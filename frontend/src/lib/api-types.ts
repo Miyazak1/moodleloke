@@ -2590,6 +2590,7 @@ export type AdaptiveRound = {
 };
 
 export type AdaptiveQuestion = SpecialPracticeQuestion & {
+  feedbackReference?: string;
   figure?: StudentQuestionFigure | null;
   topicId: number;
   topicCode: string;
@@ -2629,6 +2630,7 @@ export type AdaptiveRoundDetail = {
 export type AdaptivePracticeCheckResult = SpecialPracticeCheckResult;
 
 export type AdaptiveRoundReport = {
+  feedbackReference?: string;
   session: AdaptiveSession;
   round: AdaptiveRound;
   summary: {

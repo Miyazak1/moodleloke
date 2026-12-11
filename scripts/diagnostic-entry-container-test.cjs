@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const { randomUUID } = require('node:crypto');
 const { PrismaClient } = require('../backend/node_modules/@prisma/client');
 const database = new URL(process.env.DATABASE_URL);
-assert.equal(database.hostname, 'db'); assert.equal(database.pathname, '/moodlelike_diagnostic_acceptance');
+assert.equal(database.hostname, 'db'); assert.ok(['/moodlelike_diagnostic_acceptance', '/moodlelike_feedback_acceptance'].includes(database.pathname));
 assert.equal(process.env.DIAGNOSTIC_LOCAL_ACCEPTANCE, '1');
 const output = '/tmp/diagnostic-entry-http.json';
 const evidence = { state: 'running', runId: randomUUID(), steps: [], externalProvidersDisabled: true, fixtures: 'Dedicated local database; manual questions exercise the diagnostic planner, not production content coverage.' };
@@ -62,7 +62,13 @@ async function main() {
   const restored = (await request(route)).value;
   assert.equal(restored.round.answers[String(initial.questions[0].id)], 'B'); assert.equal(restored.round.currentQuestion, 2);
   assert.ok(restored.questions.every(q => !('correctAnswer' in q) && !('explanation' in q) && q.isCorrect === null));
-  const answers = Object.fromEntries(initial.questions.map((q, index) => [String(q.id), index % 2 ? 'A' : 'B']));
+  const directAnswers = await prisma.cscaQuestion.findMany({ where: { id: { in: initial.questions.filter(q => q.questionSource === 'csca_question').map(q => q.id) } }, select: { id: true, correctAnswer: true } });
+  const legacyAnswers = await prisma.specialPracticeQuestion.findMany({ where: { id: { in: initial.questions.filter(q => q.questionSource !== 'csca_question').map(q => q.id) } }, select: { id: true, correctAnswer: true } });
+  const correctByIdentity = new Map([...directAnswers.map(q => [`csca_question:${q.id}`, q.correctAnswer]), ...legacyAnswers.map(q => [`special_practice:${q.id}`, q.correctAnswer])]);
+  const answers = Object.fromEntries(initial.questions.map((q, index) => {
+    const correct = correctByIdentity.get(`${q.questionSource || 'special_practice'}:${q.id}`); assert.ok(correct);
+    return [String(q.id), index % 2 ? correct : q.options.find(option => option.id !== correct).id];
+  }));
   await request(route, 'PATCH', { answers, timeSpent: Object.fromEntries(initial.questions.map(q => [String(q.id), 15])), currentQuestion: 20, expectedVersion: restored.round.version });
   const submitted = (await request(route + '/submit?language=en', 'POST', {})).value;
   assert.equal(submitted.summary.total, 20); assert.equal(submitted.summary.correctCount, 10);

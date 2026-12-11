@@ -1,4 +1,5 @@
 import { QuestionFigure } from '../../../components/QuestionFigure';
+import { StudentFeedbackForm } from '../../../components/StudentFeedbackForm';
 import '../../../styles/student-question.css';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import '../../../styles/special-practice.css';
@@ -1935,6 +1936,7 @@ export function AdaptiveRoundView({
           </div>
           <h1 className="student-question-prompt"><MathContent text={currentQuestion.prompt} formatPlainMath /></h1>
           <QuestionFigure figure={currentQuestion.figure} />
+          {currentQuestion.feedbackReference && <StudentFeedbackForm onNavigate={onNavigate} key={`${detail.round.id}:${currentQuestion.questionSource}:${currentQuestion.id}`} reference={currentQuestion.feedbackReference} />}
           {isVerificationRound ? <p role="note">{adaptiveText(locale, '独立验证请先独立作答，整组提交后统一查看答案和解析。', 'Answer independently. Answers and explanations are available after submitting the whole set.', 'Hãy tự làm bài. Đáp án và lời giải sẽ có sau khi nộp cả bộ câu hỏi.')}</p> : null}
           {detail.session.mode === 'diagnostic' ? <p role="note">{adaptiveText(locale, '请独立完成诊断，整组提交后查看报告和解析。', 'Complete the diagnostic independently. Read your report and explanations after submitting the whole set.', 'Hãy tự hoàn thành chẩn đoán. Xem báo cáo và lời giải sau khi nộp cả bộ câu hỏi.')}</p> : null}
           <div className="special-answer-options">
@@ -2779,6 +2781,7 @@ export function AdaptiveRoundReportView({ roundId, onNavigate, onAgentInterventi
                 </div>
               </header>
               <QuestionFigure figure={item.figure} />
+              {item.feedbackReference && <StudentFeedbackForm onNavigate={onNavigate} key={`${report.round.id}:${item.questionSource}:${item.id}`} reference={item.feedbackReference} />}
               <section className="special-review-explanation">
                 <h3>{copy.explanation}</h3>
                 <ExplanationText text={item.explanation} />

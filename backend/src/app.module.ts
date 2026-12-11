@@ -10,10 +10,12 @@ import { LearningIntelligenceFoundationModule } from './learning-intelligence/le
 import { MeModule } from './me/me.module';
 import { PastPapersModule } from './past-papers/past-papers.module';
 import { QuestionEnginePluginModule } from './question-engine-plugin/question-engine-plugin.module';
+import { StudentFeedbackModule } from './student-feedback/student-feedback.module';
 
 @Module({
   imports: [
     AuthModule,
+    StudentFeedbackModule,
     AdminAuditModule,
     ContentModule,
     MeModule,

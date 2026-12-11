@@ -1,4 +1,5 @@
 import { practiceTopicTitle } from '../lib/adaptive-report-presentation';
+import { studentFeedbackCopy } from '../content/student-feedback-copy';
 import { PracticeUsageNotice, practiceQuotaError } from '../components/PracticeUsageNotice';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { Icon } from '../components/Icon';
@@ -2390,6 +2391,7 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
           <button type="button" className="agent-mobile-account" aria-label={t('agent.account.settings', '个人设置')} onClick={() => onNavigate(`${routes.me}?section=settings`)}>
             <UserAvatar user={currentUser} size="sm" />
           </button>
+          <button type="button" className="agent-feedback-entry" onClick={() => onNavigate(routes.feedback)}>{studentFeedbackCopy(locale).title}</button>
           <div className="agent-rail-footer">
             <button type="button" className="agent-account-card" aria-label={t('agent.account.settings', '个人设置')} onClick={() => onNavigate(`${routes.me}?section=settings`)}>
               <UserAvatar user={currentUser} size="sm" />

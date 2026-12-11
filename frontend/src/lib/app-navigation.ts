@@ -11,6 +11,7 @@ const adminRouteAliases: Partial<Record<string, PublicRoute>> = {
 
 const adminCanonicalRoutes = new Set<PublicRoute>([
   routes.adminAudit,
+  routes.adminStudentFeedback,
   routes.adminAiOperations,
   routes.adminAIQuestionBank,
   routes.adminContent,
@@ -82,6 +83,8 @@ export function isKnownRoute(route: PublicRoute) {
     route === routes.consulting ||
     route === routes.aiCoachService ||
     route === routes.agent ||
+    route === routes.feedback ||
+    route === routes.adminStudentFeedback ||
     route === routes.adminAudit ||
     route === routes.adminAiOperations ||
     route === routes.adminAIQuestionBank ||
@@ -134,7 +137,7 @@ export function buildAuthRedirectUrl(redirectTo: string) {
   return `${routes.auth}?redirect=${encodeURIComponent(safeStandaloneReturnPath(redirectTo, routes.agent))}`;
 }
 
-const enabledAdminReturnPaths = new Set<string>([routes.adminAudit, routes.adminContent, routes.adminAiOperations]);
+const enabledAdminReturnPaths = new Set<string>([routes.adminAudit, routes.adminContent, routes.adminAiOperations, routes.adminStudentFeedback]);
 
 export function safeAdminReturnPath(value: string | null | undefined) {
   const raw = String(value ?? '').trim();

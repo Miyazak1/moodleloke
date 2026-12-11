@@ -5,6 +5,8 @@ import { logout } from '../lib/auth';
 import { routes } from '../lib/routes';
 import { Icon } from './Icon';
 import { UserAvatar } from './UserAvatar';
+import { studentFeedbackCopy } from '../content/student-feedback-copy';
+import { buildAuthRedirectUrl } from '../lib/app-navigation';
 
 type SiteHeaderControlsProps = {
   currentUser: User | null;
@@ -134,7 +136,7 @@ export function SiteHeaderControls({
             type="button"
             className="site-login-button"
             disabled={isResolvingAuth}
-            onClick={() => onNavigate(`${routes.auth}?redirect=${encodeURIComponent(routes.agent)}`)}
+            onClick={() => onNavigate(buildAuthRedirectUrl(currentPath))}
           >
             {isResolvingAuth ? t('common.confirming', '确认中') : t('common.login', '登录')}
           </button>
@@ -192,6 +194,7 @@ export function SiteHeaderControls({
                 {t('header.myAccount', '我的账号')}
               </button>
               <span className="site-menu-separator" />
+              <button type="button" role="menuitem" className={menuItemClassName(routes.feedback)} onClick={() => goTo(routes.feedback)}>{studentFeedbackCopy(locale).my}</button>
               <button type="button" role="menuitem" className="site-menu-danger" disabled={isLoggingOut} onClick={() => void handleLogout()}>
                 <Icon name="lucide:log-out" />
                 {t('header.logout', '退出登录')}

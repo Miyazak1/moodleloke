@@ -139,6 +139,7 @@ function metadataFor(route: StandaloneRoute, locale: string): Metadata {
     };
   }
   const privateTitles: Partial<Record<StandaloneRoute, string>> = {
+    feedback: isEnglish ? 'My feedback · CSCAPilot' : isVietnamese ? 'Phản hồi của tôi · CSCAPilot' : '我的反馈 · CSCAPilot',
     diagnostic: isEnglish ? 'Learning diagnostic · CSCAPilot' : isVietnamese ? 'Chẩn đoán học tập · CSCAPilot' : '学习诊断 · CSCAPilot',
     agent: isEnglish ? 'Learning Agent · CSCAPilot' : isVietnamese ? 'Trợ lý học tập · CSCAPilot' : '学习 Agent · CSCAPilot',
     auth: isEnglish ? 'Sign in · CSCAPilot' : isVietnamese ? 'Đăng nhập · CSCAPilot' : '登录 · CSCAPilot',

@@ -1,4 +1,5 @@
 import { QuestionFigure } from '../QuestionFigure';
+import { StudentFeedbackForm } from '../StudentFeedbackForm';
 import '../../styles/student-question.css';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../Icon';
@@ -205,6 +206,7 @@ export function AgentAdaptiveResultMessage({
       </header>
 
       <div className="agent-report-object">
+        {report.feedbackReference && <StudentFeedbackForm onNavigate={onNavigate} key={`report:${report.round.id}`} reference={report.feedbackReference} />}
         {isVerification ? <section className="agent-verification-result" data-verdict={verificationResult?.verdict ?? 'pending'}>
           <Icon name={verificationResult?.verdict === 'repaired' ? 'lucide:badge-check' : verificationResult?.verdict === 'insufficient_evidence' ? 'lucide:circle-help' : verificationResult?.currentRoundPassed ? 'lucide:calendar-clock' : 'lucide:refresh-cw'} />
           <div><small>{t('agent.reportVerification.result', '独立验证结果')}</small><strong>{verificationTitle}</strong><p>{verificationBody}</p>{verificationResult?.nextReviewAt && verificationResult.nextAction === 'wait_for_spaced_verification' ? <em>{t('agent.reportVerification.next', '下次验证')}：{new Date(verificationResult.nextReviewAt).toLocaleDateString(locale)}</em> : null}</div>
@@ -286,6 +288,7 @@ export function AgentAdaptiveResultMessage({
                   <span className={item.isCorrect ? 'is-correct' : 'is-wrong'}>{item.isCorrect ? <Icon name="lucide:check" /> : item.position ?? item.orderNumber}</span>
                   <div>
                     <strong><MathContent text={item.prompt} formatPlainMath /></strong>
+                    {item.feedbackReference && <StudentFeedbackForm onNavigate={onNavigate} key={`${report.round.id}:${item.questionSource}:${item.id}`} reference={item.feedbackReference} />}
                     <small>{item.isUnanswered ? t('agent.report.unanswered', '未作答') : `${t('agent.report.yourAnswer', '你的答案')} ${item.selectedAnswer ?? '—'} · ${t('agent.report.correctAnswer', '正确答案')} ${item.correctAnswer}`}</small>
                     <QuestionFigure figure={item.figure} />
                     <p><MathContent text={item.explanation} formatPlainMath /></p>

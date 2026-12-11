@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PublicLearningProps } from '../components/PublicLearningHeader';
 import { practiceQuotaError } from '../components/PracticeUsageNotice';
+import { StudentFeedbackForm } from '../components/StudentFeedbackForm';
 import { useConfirmDialog } from '../components/ConfirmDialogProvider';
 import { MathContent } from '../components/MathContent';
 import { QuestionFigure } from '../components/QuestionFigure';
@@ -215,11 +216,12 @@ export function DiagnosticPage(props: PublicLearningProps) {
       <h2>{displayReport.weakTopics.length ? c.weak : c.moreEvidence}</h2><div className="diagnostic-tags">{displayReport.weakTopics.map(topic => <span key={topic.topicId}>{topic.title}</span>)}</div>
       {displayReport.diagnosticCoverage && <p>{c.coverage}: {displayReport.diagnosticCoverage.coveredCount}/{displayReport.diagnosticCoverage.totalCount}</p>}
       <p>{c.feedbackRule}</p>
+      {displayReport.feedbackReference && <StudentFeedbackForm onNavigate={props.onNavigate} key={`report:${displayReport.round.id}`} reference={displayReport.feedbackReference} />}
       <p role="status">{synced ? c.synced : syncError ? c.syncFailed : c.syncing}</p>
       {syncError && <button onClick={() => void syncReport(displayReport.round.id)}>{c.retry}</button>}
       <div className="diagnostic-actions"><button className="primary" disabled={busy || !synced} onClick={() => void practise()}>{busy ? c.preparingPractice : displayReport.weakTopics.length ? c.focus : c.general}</button><button disabled={!synced || !contextId} onClick={() => props.onNavigate(`${routes.agent}?agentContextId=${encodeURIComponent(contextId)}&agentArtifactId=${encodeURIComponent(artifactId)}&agentRoundId=${displayReport.round.id}&agentView=report&agentTaskType=diagnostic&agentSubject=${displayReport.session.subject}`)}>{c.review}</button></div>
       {busy && <p role="status">{c.preparingPractice}</p>}
-      <details><summary>{c.details}</summary>{displayReport.items.map(item => <article className="diagnostic-review-question" key={item.id}><MathContent text={item.prompt} formatPlainMath /><QuestionFigure figure={item.figure} /><p>{c.yourAnswer}: {item.selectedAnswer || c.unanswered} · {c.correctAnswer}: {item.correctAnswer}</p><MathContent text={item.explanation} formatPlainMath /></article>)}</details>
+      <details><summary>{c.details}</summary>{displayReport.items.map(item => <article className="diagnostic-review-question" key={item.id}><MathContent text={item.prompt} formatPlainMath /><QuestionFigure figure={item.figure} />{item.feedbackReference && <StudentFeedbackForm onNavigate={props.onNavigate} key={`${displayReport.round.id}:${item.questionSource}:${item.id}`} reference={item.feedbackReference} />}<p>{c.yourAnswer}: {item.selectedAnswer || c.unanswered} · {c.correctAnswer}: {item.correctAnswer}</p><MathContent text={item.explanation} formatPlainMath /></article>)}</details>
       <ApplicationHandoff source="diagnostic_report" />
       <button onClick={() => { store(intentKey, null); setIntentRevision(value => value + 1); props.onNavigate(routeToSetup); }}>{c.fresh}</button>
     </section> : detail && !detail.round.submittedAt && question ? <section className="diagnostic-card diagnostic-question" aria-label={c.diagnostic}>
@@ -228,6 +230,7 @@ export function DiagnosticPage(props: PublicLearningProps) {
       <p className="diagnostic-independent"><Icon name="lucide:shield-check" />{c.independent}</p>
       <div className="diagnostic-question-navigation" role="group" aria-label={c.question}>{detail.questions.map((q, position) => <button key={q.id} type="button" disabled={busy || conflict} aria-current={index === position ? 'step' : undefined} aria-label={`${c.question} ${position + 1}${answers[String(q.id)] ? ` · ${c.answered}` : ''}`} onClick={() => { indexRef.current = position; setIndex(position); void queue(answerRef.current, position).catch(() => undefined); }}>{position + 1}{answers[String(q.id)] ? ' ✓' : ''}</button>)}</div>
       <small>{practiceTopicTitle(question.topicCode, question.topicTitle, locale)}</small><h2><MathContent text={question.prompt} formatPlainMath /></h2><QuestionFigure figure={question.figure} />
+      {question.feedbackReference && <StudentFeedbackForm onNavigate={props.onNavigate} key={`${detail.round.id}:${question.questionSource}:${question.id}`} reference={question.feedbackReference} />}
       <div className="diagnostic-options" role="group" aria-label={c.question}>{question.options.map(option => <button key={option.id} type="button" aria-pressed={answers[String(question.id)] === option.id} disabled={busy || conflict} onClick={() => { const next = { ...answerRef.current, [String(question.id)]: option.id }; answerRef.current = next; setAnswers(next); void queue(next).catch(() => undefined); }}><b>{option.id}</b><MathContent text={option.text} formatPlainMath /></button>)}</div>
       <p role="status">{saveFailed ? c.saveFailed : saving ? c.saving : c.saved}</p>{saveFailed && !conflict && <button onClick={() => void flush().catch(() => undefined)}>{c.retry}</button>}
       <div className="diagnostic-actions"><button disabled={!index || busy || conflict} onClick={() => { const next = index - 1; indexRef.current = next; setIndex(next); void queue(answerRef.current, next).catch(() => undefined); }}>{c.previous}</button>{index < detail.questions.length - 1 && <button disabled={busy || conflict} onClick={() => { const next = index + 1; indexRef.current = next; setIndex(next); void queue(answerRef.current, next).catch(() => undefined); }}>{c.next}</button>}<button className="primary" disabled={busy || conflict} onClick={() => void finish()}>{busy ? c.submitting : c.submit}</button></div>

@@ -26,7 +26,7 @@ function withAuditContext(value: Record<string, unknown> | null | undefined, inp
   };
 }
 
-export async function recordAdminAudit(prisma: PrismaService, input: AdminAuditLogInput) {
+export async function recordAdminAudit(prisma: Pick<PrismaService, 'adminAuditLog'>, input: AdminAuditLogInput) {
   return prisma.adminAuditLog.create({
     data: {
       actorId: input.actorId,

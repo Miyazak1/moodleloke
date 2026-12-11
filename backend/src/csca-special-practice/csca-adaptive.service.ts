@@ -41,6 +41,7 @@ import { MasteryEngineService } from './mastery-engine.service';
 import { PlannerAssistantService } from './planner-assistant.service';
 import { TrainingEventService } from './training-event.service';
 import { PracticeQuotaService } from './practice-quota.service';
+import { feedbackQuestionSnapshot, issueFeedbackReference } from '../student-feedback/feedback-reference';
 
 const ADAPTIVE_ROUND_LOCK_NAMESPACE = 2_147_001_103;
 const DIAGNOSTIC_CONFIDENCE_READY_THRESHOLD = 0.45;
@@ -878,8 +879,10 @@ export class CscaAdaptiveService {
         const topic = topicMap.get(item.topicId);
         if (!question || !topic) throw new NotFoundException('自适应训练题目不存在。');
         if (!round.submittedAt && !isFigureReadyForPractice(question)) throw new ConflictException({ code: 'REQUIRED_QUESTION_FIGURE_UNAVAILABLE', message: '本题必需的图形缺失或版本不匹配，请重新准备练习。' });
+        const visible = publicQuestion(question, topic, language, { phase: round.submittedAt ? 'review' : 'question', allowExplanation: Boolean(round.submittedAt || (item.selectedAnswer && allowFeedback)) });
         return {
-          ...publicQuestion(question, topic, language, { phase: round.submittedAt ? 'review' : 'question', allowExplanation: Boolean(round.submittedAt || (item.selectedAnswer && allowFeedback)) }),
+          ...visible,
+          feedbackReference: issueFeedbackReference({ userId, kind: 'question', roundId: round.id, roundVersion: round.version, questionId: item.questionId, questionSource: item.questionSource === 'csca_question' ? 'csca_question' : 'special_practice', questionVersion: question.version, questionLanguage: language === 'zh' ? 'zh' : 'en', phase: round.submittedAt ? 'review' : 'question', snapshot: feedbackQuestionSnapshot(visible) }),
           position: item.position,
           selectedAnswer: item.selectedAnswer,
           isCorrect: allowFeedback ? item.isCorrect : null,
@@ -1259,6 +1262,7 @@ export class CscaAdaptiveService {
       const localizedExplanation = publicQuestion(question, topic, explanationLanguage);
       return {
         ...localizedQuestion,
+        feedbackReference: issueFeedbackReference({ userId, kind: 'question', roundId: round.id, roundVersion: round.version, questionId: item.questionId, questionSource: item.questionSource === 'csca_question' ? 'csca_question' : 'special_practice', questionVersion: question.version, questionLanguage: questionLanguage === 'zh' ? 'zh' : 'en', explanationLanguage: explanationLanguage === 'zh' ? 'zh' : 'en', phase: 'review', snapshot: feedbackQuestionSnapshot({ ...localizedQuestion, explanation: localizedExplanation.explanation ?? localizedQuestion.explanation }) }),
         explanation: localizedExplanation.explanation ?? localizedQuestion.explanation,
         knowledgeTags: localizedExplanation.knowledgeTags ?? localizedQuestion.knowledgeTags,
         position: item.position,
@@ -1342,6 +1346,7 @@ export class CscaAdaptiveService {
         accuracy: items.length ? Math.round((round.correctCount / items.length) * 100) : 0,
         totalSeconds: items.reduce((sum, item) => sum + item.timeSpentSeconds, 0)
       },
+      feedbackReference: issueFeedbackReference({ userId, kind: 'report', roundId: round.id, roundVersion: round.version, questionLanguage: questionLanguage === 'zh' ? 'zh' : 'en', phase: 'report', snapshot: { total: items.length, correct: round.correctCount, wrong: round.wrongCount, unanswered: round.unansweredCount } }),
       weakTopics,
       diagnosticCoverage: round.session.mode === 'diagnostic'
         ? await this.diagnosticCoverage(userId, round.session.subject as SpecialPracticeSubject, items)

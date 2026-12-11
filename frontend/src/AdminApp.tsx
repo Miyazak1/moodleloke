@@ -8,6 +8,7 @@ import { useAuthSession } from './lib/use-auth-session';
 import { AdminContentPage } from './pages/AdminContentPage';
 import { AdminOperationsPage } from './pages/AdminOperationsPage';
 import { AdminQuestionEnginePage } from './pages/AdminQuestionEnginePage';
+import { studentFeedbackCopy } from './content/student-feedback-copy';
 
 const loadAdminAIQuestionBankPage = () => import('./pages/AdminAIQuestionBankPage');
 const loadAdminTeachingAssetsPage = () => import('./pages/AdminTeachingAssetsPage');
@@ -16,6 +17,8 @@ const loadAdminPastPapersPage = () => import('./pages/AdminPastPapersPage');
 const loadAdminSpecialPracticePage = () => import('./pages/AdminSpecialPracticePage');
 const loadAdminOrganizationsPage = () => import('./pages/AdminOrganizationsPage');
 const loadAdminUsersPage = () => import('./pages/AdminUsersPage');
+const loadAdminStudentFeedbackPage = () => import('./pages/AdminStudentFeedbackPage');
+const AdminStudentFeedbackPage = lazy(() => loadAdminStudentFeedbackPage().then(module => ({ default: module.AdminStudentFeedbackPage })));
 
 const ADMIN_PAGE_PRELOADERS = [
   loadAdminAIQuestionBankPage,
@@ -48,6 +51,7 @@ function normalizeAdminPath(pathname: string) {
 
 const ADMIN_PATHS = new Set<string>([
   routes.adminAudit,
+  routes.adminStudentFeedback,
   routes.adminContent,
   routes.adminTeachingAssets,
   routes.adminAiOperations,
@@ -61,7 +65,7 @@ const ADMIN_PATHS = new Set<string>([
 
 export default function AdminApp() {
   const { currentUser, setCurrentUser, isResolvingAuth } = useAuthSession(true);
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [path, setPath] = useState(() => normalizeAdminPath(window.location.pathname));
 
   useEffect(() => {
@@ -122,6 +126,8 @@ export default function AdminApp() {
       <button type="button" onClick={goAudit}>进入运营总览</button>
       <button type="button" onClick={() => leaveAdmin(routes.home)}>返回首页</button>
     </section>
+  ) : path === routes.adminStudentFeedback ? (
+    <AdminStudentFeedbackPage currentUser={currentUser} onBack={goAudit} />
   ) : path === routes.adminAudit ? (
     <AdminOperationsPage currentUser={currentUser} onGoToContent={goContent} onGoToAuth={() => leaveAdmin(authRedirect)} />
   ) : path === routes.adminContent ? (
@@ -161,6 +167,7 @@ export default function AdminApp() {
             <img className="site-brand-logo" src="/logo-candidate-v2-csca.png" alt={t('homeNav.brand', 'CSCA 学习 Agent')} />
           </button>
           <nav className="site-nav" aria-label={t('nav.aria', '主导航')}>
+            <button type="button" className="site-link" onClick={() => navigateAdmin(routes.adminStudentFeedback)}>{studentFeedbackCopy(locale).admin}</button>
             <button type="button" className="site-link" onClick={() => leaveAdmin(routes.home)}>{t('nav.home', '首页')}</button>
             <button type="button" className="site-link" onClick={() => leaveAdmin(routes.agent)}>{t('homeNav.practice', '做题训练')}</button>
             <button type="button" className="site-link" onClick={() => leaveAdmin(`${routes.agent}?agentSection=weakness`)}>{t('homeNav.review', '错题复盘')}</button>

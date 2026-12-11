@@ -10,6 +10,8 @@ export const routes = {
   aiCoachService: '/services/ai-coach',
   agent: '/agent',
   diagnostic: '/diagnostic',
+  feedback: '/feedback',
+  adminStudentFeedback: '/admin/student-feedback',
   adminAudit: '/admin/audit',
   adminAiOperations: '/admin/ai',
   adminAIQuestionBank: '/admin/ai-question-bank',

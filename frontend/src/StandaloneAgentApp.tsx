@@ -18,6 +18,8 @@ import { useAuthSession } from './lib/use-auth-session';
 import { useI18n } from './i18n/useI18n';
 
 const loadDiagnosticPage = () => import('./pages/DiagnosticPage');
+const loadStudentFeedbackPage = () => import('./pages/StudentFeedbackPage');
+const StudentFeedbackPage = lazy(() => loadStudentFeedbackPage().then(module => ({ default: module.StudentFeedbackPage })));
 const DiagnosticPage = lazy(() => loadDiagnosticPage().then(module => ({ default: module.DiagnosticPage })));
 
 const loadAgentPage = () => import('./pages/AgentPage');
@@ -37,7 +39,7 @@ const PublicMePage = lazy(() => loadPublicMePage().then((module) => ({ default: 
 const StudentOnboardingPage = lazy(() => loadStudentOnboardingPage().then((module) => ({ default: module.StudentOnboardingPage })));
 
 function preloadStandaloneRoute(route: StandaloneRoute) {
-  const loader = route === 'diagnostic' ? loadDiagnosticPage : route === 'agent'
+  const loader = route === 'feedback' ? loadStudentFeedbackPage : route === 'diagnostic' ? loadDiagnosticPage : route === 'agent'
     ? loadAgentPage
     : route === 'home'
       ? loadPublicHomePage
@@ -212,6 +214,7 @@ export default function StandaloneAgentApp() {
             />
           )}
           {route === 'diagnostic' && <DiagnosticPage currentUser={currentUser} isResolvingAuth={isResolvingAuth} onCurrentUserChange={setCurrentUser} onNavigate={navigate} />}
+          {route === 'feedback' && <StudentFeedbackPage currentUser={currentUser} isResolvingAuth={isResolvingAuth} onCurrentUserChange={setCurrentUser} onNavigate={navigate} />}
           {route === 'about' && (
             <PublicAboutPage
               currentUser={currentUser}

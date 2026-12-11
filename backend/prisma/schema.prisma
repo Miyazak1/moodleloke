@@ -79,6 +79,8 @@ model User {
   cscaLearningDailySnapshots               CscaLearningDailySnapshot[]
   cscaLearningStreak                       CscaLearningStreak?
   practiceQuestionUsage                    PracticeQuestionUsage[]
+  submittedStudentFeedback                 StudentFeedback[] @relation("StudentFeedbackSubmitter")
+  handledStudentFeedback                   StudentFeedback[] @relation("StudentFeedbackHandler")
   cscaLearningInsights                     CscaLearningInsight[]
   cscaWrongPatterns                        CscaWrongPattern[]
   organizationMemberships                  OrganizationMember[]
@@ -1037,6 +1039,7 @@ model CscaAdaptiveRound {
   session                  CscaAdaptiveSession               @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   items                    CscaAdaptiveRoundItem[]
   interventionVerification LearningInterventionVerification?
+  studentFeedback           StudentFeedback[]
 
   @@unique([sessionId, roundIndex], map: "uq_csca_adaptive_round_session_index")
   @@index([sessionId, createdAt], map: "idx_csca_adaptive_rounds_session_created")
@@ -1100,6 +1103,41 @@ model PracticeQuestionUsage {
   @@index([userId, issuedAt], map: "idx_practice_usage_user_issued")
   @@index([allocationKind, allocationId], map: "idx_practice_usage_allocation")
   @@map("practice_question_usage")
+}
+
+model StudentFeedback {
+  id               String   @id @default(uuid())
+  userId           Int      @map("user_id")
+  clientRequestId  String   @map("client_request_id") @db.VarChar(100)
+  requestHash      String   @map("request_hash") @db.VarChar(64)
+  targetKind       String   @map("target_kind") @db.VarChar(24)
+  roundId          Int?     @map("round_id")
+  questionSource   String?  @map("question_source") @db.VarChar(60)
+  questionId       Int?     @map("question_id")
+  questionVersion  Int?     @map("question_version")
+  context          Json
+  uiLocale         String   @map("ui_locale") @db.VarChar(20)
+  questionLanguage String?  @map("question_language") @db.VarChar(20)
+  category         String   @db.VarChar(24)
+  description      String
+  status           String   @default("submitted") @db.VarChar(24)
+  publicResponse   String   @default("") @map("public_response")
+  duplicateOfId    String?  @map("duplicate_of_id")
+  handledBy        Int?     @map("handled_by")
+  version          Int      @default(1)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @default(now()) @map("updated_at")
+  user             User     @relation("StudentFeedbackSubmitter", fields: [userId], references: [id], onDelete: Cascade)
+  handler          User?    @relation("StudentFeedbackHandler", fields: [handledBy], references: [id], onDelete: SetNull)
+  round            CscaAdaptiveRound? @relation(fields: [roundId], references: [id], onDelete: SetNull)
+  duplicateOf      StudentFeedback?  @relation("StudentFeedbackDuplicate", fields: [duplicateOfId], references: [id], onDelete: SetNull)
+  duplicates       StudentFeedback[] @relation("StudentFeedbackDuplicate")
+
+  @@unique([userId, clientRequestId], map: "uq_student_feedback_request")
+  @@index([userId, createdAt, id], map: "idx_student_feedback_user_created")
+  @@index([status, createdAt, id], map: "idx_student_feedback_status_created")
+  @@index([questionSource, questionId, questionVersion], map: "idx_student_feedback_question")
+  @@map("student_feedback")
 }
 
 model CscaQuestionBlueprint {

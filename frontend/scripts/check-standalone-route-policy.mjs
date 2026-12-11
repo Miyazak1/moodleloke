@@ -36,6 +36,8 @@ assert.equal(policy.resolveStandaloneHref('/csca-special-practice/chemistry').hr
 assert.equal(policy.safeStandaloneReturnPath('/agent?agentSection=weakness'), '/agent?agentSection=weakness');
 assert.equal(policy.safeStandaloneReturnPath('/me?section=settings'), '/me?section=settings');
 assert.equal(policy.resolveStandaloneHref('/diagnostic?roundId=81&view=report').route, 'diagnostic');
+assert.equal(policy.resolveStandaloneHref('/feedback?ticket=abc').route, 'feedback');
+assert.equal(policy.safeStandaloneReturnPath('/feedback?ticket=abc'), '/feedback?ticket=abc');
 assert.equal(policy.safeStandaloneReturnPath('/diagnostic?subject=physics&language=zh'), '/diagnostic?subject=physics&language=zh');
 assert.equal(policy.safeStandaloneReturnPath('/onboarding?returnTo=%2Fagent'), '/agent');
 assert.equal(policy.safeStandaloneReturnPath('/admin/users'), '/agent');
