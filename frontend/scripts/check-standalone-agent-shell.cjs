@@ -10,6 +10,7 @@ const accountPage = fs.readFileSync(path.join(root, 'src', 'pages', 'PublicMePag
 const authPage = fs.readFileSync(path.join(root, 'src', 'pages', 'PublicAuthPage.tsx'), 'utf8');
 const publicHomePage = fs.readFileSync(path.join(root, 'src', 'pages', 'PublicHomePage.tsx'), 'utf8');
 const publicAboutPage = fs.readFileSync(path.join(root, 'src', 'pages', 'PublicAboutPage.tsx'), 'utf8');
+const learningHeader = fs.readFileSync(path.join(root, 'src', 'components', 'PublicLearningHeader.tsx'), 'utf8');
 const siteHeaderControls = fs.readFileSync(path.join(root, 'src', 'components', 'SiteHeaderControls.tsx'), 'utf8');
 const loadingState = fs.readFileSync(path.join(root, 'src', 'components', 'AppLoadingState.tsx'), 'utf8');
 const loadingStyles = fs.readFileSync(path.join(root, 'src', 'styles', 'loading.css'), 'utf8');
@@ -61,9 +62,9 @@ const checks = [
   [shell.includes("route === 'home'"), 'the root route must render the inherited public home'],
   [shell.includes("route !== 'home'"), 'the public home must not receive a duplicate shell language selector'],
   [publicHomePage.includes('getPublicContent({ locale })'), 'the public home must load locale-aware CMS content'],
-  [publicHomePage.includes('SiteHeaderControls') && siteHeaderControls.includes('site-language-button') && siteHeaderControls.includes('site-account-menu'), 'the public shell must retain the inherited CSCALite language and signed-in account controls'],
-  [homePage.includes('copy.hero.title') && homePage.includes('copy.practice.title'), 'the inherited home must render CMS-managed copy'],
-  [!/(routes\.(cscaPrep|cscaExamTime|cscaMockExam|cscaSubjects)|href=["'`]\/csca-|href=["'`]\/schools|href=["'`]\/services\/consulting)/.test(homePage), 'the inherited home must not link to retired CSCALITE student or consulting routes'],
+  [publicHomePage.includes('PublicLearningHeader') && learningHeader.includes('SiteHeaderControls') && siteHeaderControls.includes('site-language-button') && siteHeaderControls.includes('site-account-menu'), 'the public shell must retain the inherited CSCALite language and signed-in account controls'],
+  [homePage.includes('copy.hero.title') && homePage.includes('copy.subjects.title'), 'the inherited home must render CMS-managed copy'],
+  [!/(routes\.(cscaExamTime|cscaMockExam|cscaSubjects)|href=["'`]\/csca-|href=["'`]\/schools|href=["'`]\/services\/consulting)/.test(homePage), 'the inherited home must not link to retired CSCALITE student or consulting routes'],
   [contentController.includes("@Get('api/v1/content/home')") && !contentController.includes("'public-content'"), 'public home content must use only the canonical API route'],
   [appModule.includes('ContentModule'), 'the backend application must mount ContentModule'],
   [shell.includes("import('./pages/PublicMePage')"), 'the inherited personal learning center must be route-lazy-loaded'],

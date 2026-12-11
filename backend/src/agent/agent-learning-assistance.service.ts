@@ -282,7 +282,8 @@ export class AgentLearningAssistanceService {
 
   private buildAvailability(context: Awaited<ReturnType<AgentLearningAssistanceService['context']>>) {
     const planner = objectValue(context.round.plannerSnapshot);
-    const independentVerification = planner.mode === 'intervention_verification' || planner.mode === 'verification';
+    const independentVerification = planner.mode === 'intervention_verification' || planner.mode === 'verification'
+      || (planner.strategy === 'diagnostic_baseline_balanced' && !context.round.submittedAt);
     const answered = Boolean(context.item.selectedAnswer || context.round.submittedAt);
     const closed = Boolean(context.round.submittedAt);
     const actions = [

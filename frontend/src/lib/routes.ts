@@ -9,6 +9,7 @@ export const routes = {
   consulting: '/services/consulting',
   aiCoachService: '/services/ai-coach',
   agent: '/agent',
+  diagnostic: '/diagnostic',
   adminAudit: '/admin/audit',
   adminAiOperations: '/admin/ai',
   adminAIQuestionBank: '/admin/ai-question-bank',

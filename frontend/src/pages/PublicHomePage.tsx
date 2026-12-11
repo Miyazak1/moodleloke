@@ -1,6 +1,7 @@
+import { diagnosticCopy } from '../content/diagnostic-copy';
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
-import { SiteHeaderControls } from '../components/SiteHeaderControls';
+import { PublicLearningHeader } from '../components/PublicLearningHeader';
 import { getHomeCopy, mergeHomeCopyFromBlocks, type HomeCopy } from '../content/public-site';
 import { DEFAULT_CSCA_EXAM_SCHEDULE, mergeCscaExamScheduleFromBlocks, type CscaExamSchedule } from '../content/csca-exam';
 import { useI18n } from '../i18n/useI18n';
@@ -9,6 +10,11 @@ import { getPublicContent } from '../lib/api-content';
 import { routes } from '../lib/routes';
 import { HomePage } from './HomePage';
 import { ApplicationHandoff } from '../components/ApplicationHandoff';
+
+function homeLearningCopy(locale: string): HomeCopy {
+  const copy = getHomeCopy(locale); const entry = diagnosticCopy(locale);
+  return { ...copy, hero: { ...copy.hero, title: entry.title, body: entry.body } };
+}
 
 type PublicHomePageProps = {
   currentUser: User | null;
@@ -19,12 +25,12 @@ type PublicHomePageProps = {
 
 export function PublicHomePage({ currentUser, isResolvingAuth, onCurrentUserChange, onNavigate }: PublicHomePageProps) {
   const { locale, t } = useI18n();
-  const [copy, setCopy] = useState<HomeCopy>(() => getHomeCopy(locale));
+  const [copy, setCopy] = useState<HomeCopy>(() => homeLearningCopy(locale));
   const [examSchedule, setExamSchedule] = useState<CscaExamSchedule>(DEFAULT_CSCA_EXAM_SCHEDULE);
 
   useEffect(() => {
     let active = true;
-    const fallbackCopy = getHomeCopy(locale);
+    const fallbackCopy = homeLearningCopy(locale);
     setCopy(fallbackCopy);
     void getPublicContent({ locale })
       .then(({ items }) => {
@@ -43,27 +49,7 @@ export function PublicHomePage({ currentUser, isResolvingAuth, onCurrentUserChan
 
   return (
     <>
-      <header className="site-header site-header-home public-home-header">
-        <div className="site-header-inner">
-          <button type="button" className="site-brand" onClick={() => onNavigate(routes.home)}>
-            <img className="site-brand-logo" src="/logo-candidate-v2-csca.png" alt={t('homeNav.brand', 'CSCA 学习 Agent')} />
-            <span className="site-brand-parent">by Holalobe</span>
-          </button>
-          <nav className="site-nav" aria-label={t('nav.aria', '主导航')}>
-            <button type="button" className="site-link" onClick={() => onNavigate(routes.cscaPrep)}>{t('homeNav.cscaPrep', 'CSCA 准备')}</button>
-            <button type="button" className="site-link" onClick={() => onNavigate(routes.agent)}>{t('homeNav.practice', '做题训练')}</button>
-            <button type="button" className="site-link" onClick={() => onNavigate(`${routes.agent}?agentSection=weakness`)}>{t('homeNav.review', '错题复盘')}</button>
-            <button type="button" className="site-link" onClick={() => onNavigate(`${routes.agent}?agentSection=resources`)}>{t('homeNav.resources', '真题资料')}</button>
-          </nav>
-          <SiteHeaderControls
-            currentUser={currentUser}
-            isResolvingAuth={isResolvingAuth}
-            currentPath={window.location.pathname}
-            onNavigate={onNavigate}
-            onCurrentUserChange={onCurrentUserChange}
-          />
-        </div>
-      </header>
+      <PublicLearningHeader currentUser={currentUser} isResolvingAuth={isResolvingAuth} onCurrentUserChange={onCurrentUserChange} onNavigate={onNavigate} />
       <HomePage
         copy={copy}
         featuredSchools={[]}

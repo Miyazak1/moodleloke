@@ -299,6 +299,11 @@ export class AgentController {
     return this.practiceActions.startFree(user.id, body);
   }
 
+  @Post('diagnostics/start')
+  startDiagnostic(@CurrentUser() user: PrismaUser, @Body() body: unknown) {
+    return this.practiceActions.startDiagnostic(user.id, body);
+  }
+
   @Post('free-practice/:artifactId/continue')
   continueFreePractice(@CurrentUser() user: PrismaUser, @Param('artifactId') artifactId: string, @Body() body: unknown) {
     return this.practiceActions.continueFree(user.id, artifactId, body);

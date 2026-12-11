@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { CscaAdaptiveService } from '../csca-special-practice/csca-adaptive.service';
+import { ADAPTIVE_DIAGNOSTIC_ROUND_SIZE } from '../csca-special-practice/csca-adaptive.types';
 import { getWrongPatternVerificationAvailability, WRONG_PATTERN_MINIMUM_TARGET_ITEMS, WRONG_PATTERN_REQUIRED_CONSECUTIVE_PASSES } from '../csca-learning/wrong-pattern-verification.policy';
 import { CscaMockExamService } from '../csca-mock-exam/csca-mock-exam.service';
 import { LearningDecisionService } from '../learning-intelligence/decision/learning-decision.service';
@@ -18,7 +19,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { AgentEventService } from './agent-event.service';
 import { AgentInterventionVerificationService } from './agent-intervention-verification.service';
 import { AgentRuntimeFeatureFlagsService } from './agent-runtime-feature-flags.service';
-import { AgentTaskActionInputSchema, ContinueAgentFreePracticeInputSchema, StartAgentFreePracticeInputSchema, StartAgentPracticeInputSchema } from './agent.types';
+import { AgentTaskActionInputSchema, ContinueAgentFreePracticeInputSchema, StartAgentFreePracticeInputSchema, StartAgentPracticeInputSchema, StartAgentDiagnosticInputSchema } from './agent.types';
 
 const TOOL_VERSION = '1.0';
 const LEARNING_WORKSPACE_CONTAINER_TITLE = '__learning_workspace__';
@@ -197,17 +198,35 @@ export class AgentPracticeActionService {
     return this.start(userId, artifact.id, input, taskType === 'mock_exam' ? 'mock_exam' : 'practice');
   }
 
-  async startFree(userId: number, body: unknown) {
+  async startDiagnostic(userId: number, body: unknown) {
+    const parsed = StartAgentDiagnosticInputSchema.safeParse(body);
+    if (!parsed.success) throw new BadRequestException({ code: 'DIAGNOSTIC_INPUT_INVALID', message: '请选择有效的诊断科目和题目语言。' });
+    try { return await this.startFree(userId, parsed.data, true); }
+    catch (error) {
+      if (error instanceof BadRequestException) {
+        const response = error.getResponse();
+        if (typeof response !== 'object' || !('code' in response)) {
+          throw new BadRequestException({ code: 'DIAGNOSTIC_SUPPLY_UNAVAILABLE', message: '当前科目或语言的合格诊断题暂时不足。' });
+        }
+      }
+      throw error;
+    }
+  }
+
+  async startFree(userId: number, body: unknown, diagnostic = false) {
     if (!this.flags.isWebEnabled() || !this.flags.isPracticeWriteEnabled()) {
       throw new ServiceUnavailableException({ code: 'AGENT_PRACTICE_WRITE_DISABLED', message: 'Agent 练习创建能力暂未开放。' });
     }
     const input = StartAgentFreePracticeInputSchema.parse(body);
-    const toolName = 'start_student_initiated_practice';
+    if (diagnostic) input.questionCount = ADAPTIVE_DIAGNOSTIC_ROUND_SIZE;
+    const toolName = diagnostic ? 'start_student_diagnostic' : 'start_student_initiated_practice';
+    const taskType = diagnostic ? 'diagnostic' : 'free_practice';
     const keyHash = idempotencyHash(userId, toolName, input.clientRequestId);
     const existing = await this.prisma.agentToolCall.findFirst({
       where: { userId, toolName, toolVersion: TOOL_VERSION, idempotencyKeyHash: keyHash }
     });
     if (existing?.status === 'completed' && existing.output) return existing.output;
+    if (diagnostic && existing?.status === 'failed') throw new ConflictException({ code: 'DIAGNOSTIC_CREATE_FAILED', message: '诊断创建失败，请重新开始。' });
     if (existing) throw new ConflictException({ code: 'AGENT_FREE_PRACTICE_CREATE_IN_PROGRESS', message: '自由练习正在创建，请稍后重试。' });
 
     const requestedReview = input.reviewItemId
@@ -248,7 +267,7 @@ export class AgentPracticeActionService {
           userId,
           status: 'running',
           traceId: randomUUID(),
-          inputSnapshot: { schemaVersion: '1', intent: 'free_practice', source: 'student_initiated', ...input },
+          inputSnapshot: { schemaVersion: '1', intent: taskType, source: 'student_initiated', ...input },
           startedAt: new Date(),
           attemptCount: 1
         }
@@ -279,11 +298,11 @@ export class AgentPracticeActionService {
       const journeyId = randomUUID();
       const session = await this.adaptive.createSession(userId, {
         subject: input.subject,
-        mode: 'practice',
+        mode: diagnostic ? 'diagnostic' : 'practice',
         questionLanguage: input.questionLanguage
-      }, { studentInitiatedPractice: !requestedReview, independentReviewVerification: Boolean(requestedReview) });
+      }, { studentInitiatedPractice: !requestedReview, independentReviewVerification: Boolean(requestedReview), explicitDiagnostic: diagnostic });
       const focusTopicId = requestedReview?.topicId ?? input.focusTopicId;
-      const round = await this.adaptive.createRound(userId, String(session.id), requestedReview
+      const round = await this.adaptive.createRound(userId, String(session.id), diagnostic ? {} : requestedReview
         ? {
             questionCount: input.questionCount,
             ...(focusTopicId ? { focusTopicId } : {}),
@@ -296,10 +315,10 @@ export class AgentPracticeActionService {
         : focusTopicId
           ? { questionCount: input.questionCount, focusTopicId, topicMode: input.practiceMode, ...(input.difficulty ? { difficulty: input.difficulty } : {}) }
           : { questionCount: input.questionCount, ...(input.difficulty ? { difficulty: input.difficulty } : {}) });
-      const practiceKind = requestedReview ? 'review' : focusTopicId ? 'targeted_practice' : 'free_practice';
+      const practiceKind = diagnostic ? 'diagnostic' : requestedReview ? 'review' : focusTopicId ? 'targeted_practice' : 'free_practice';
       const title = input.questionLanguage === 'zh'
-        ? `${input.subject === 'math' ? '数学' : input.subject === 'physics' ? '物理' : '化学'}${requestedReview ? '错题复习' : focusTopicId ? '薄弱点训练' : '自由练习'}`
-        : `${input.subject === 'math' ? 'Math' : input.subject === 'physics' ? 'Physics' : 'Chemistry'} ${requestedReview ? 'mistake review' : focusTopicId ? 'focused practice' : 'free practice'}`;
+        ? `${input.subject === 'math' ? '数学' : input.subject === 'physics' ? '物理' : '化学'}${diagnostic ? '学习诊断' : requestedReview ? '错题复习' : focusTopicId ? '薄弱点训练' : '自由练习'}`
+        : `${input.subject === 'math' ? 'Math' : input.subject === 'physics' ? 'Physics' : 'Chemistry'} ${diagnostic ? 'learning diagnostic' : requestedReview ? 'mistake review' : focusTopicId ? 'focused practice' : 'free practice'}`;
       const artifact = await this.prisma.agentArtifact.create({
         data: {
           conversationId: conversation.id,
@@ -315,26 +334,24 @@ export class AgentPracticeActionService {
             schemaVersion: '1',
             source: 'student_initiated',
             ...(input.dailyPlanContext ? { dailyPlanContext: input.dailyPlanContext } : {}),
-            task: { type: 'free_practice', practiceKind, practiceMode: input.practiceMode, subject: input.subject, questionCount: round.questions.length, ...(input.difficulty ? { difficulty: input.difficulty } : {}), ...(focusTopicId ? { topicIds: [focusTopicId] } : {}) },
+            task: { type: taskType, practiceKind, practiceMode: input.practiceMode, subject: input.subject, questionCount: round.questions.length, ...(input.difficulty ? { difficulty: input.difficulty } : {}), ...(focusTopicId ? { topicIds: [focusTopicId] } : {}) },
             ...(requestedReview ? { review: { reviewItemId: requestedReview.id, patternType: requestedReview.patternType } } : {}),
-            freePracticeJourneyId: journeyId,
-            batchIndex: 1,
-            journeyStatus: 'active',
+            ...(diagnostic ? {} : { freePracticeJourneyId: journeyId, batchIndex: 1, journeyStatus: 'active' }),
             sessionId: round.session.id,
             roundId: round.round.id
           }
         }
       });
       const legacyRoute = `/csca-subjects/${encodeURIComponent(input.subject)}/practice/rounds/${round.round.id}?agentContextId=${encodeURIComponent(conversation.id)}&agentArtifactId=${encodeURIComponent(artifact.id)}`;
-      const route = `/agent?agentContextId=${encodeURIComponent(conversation.id)}&agentArtifactId=${encodeURIComponent(artifact.id)}&agentRoundId=${round.round.id}&agentView=practice&agentTaskType=free_practice&agentSubject=${encodeURIComponent(input.subject)}`;
+      const route = `/agent?agentContextId=${encodeURIComponent(conversation.id)}&agentArtifactId=${encodeURIComponent(artifact.id)}&agentRoundId=${round.round.id}&agentView=practice&agentTaskType=${taskType}&agentSubject=${encodeURIComponent(input.subject)}`;
       const output = {
         schemaVersion: '1', artifactId: artifact.id, conversationId: conversation.id,
         sessionId: round.session.id, roundId: round.round.id, mode: round.session.mode,
         questionCount: round.questions.length, subject: round.session.subject,
-        questionLanguage: round.session.questionLanguage, toolName, taskType: 'free_practice',
-        route, legacyRoute, journeyId, batchIndex: 1,
+        questionLanguage: round.session.questionLanguage, toolName, taskType,
+        route, legacyRoute, ...(diagnostic ? {} : { journeyId, batchIndex: 1 }),
         workspace: {
-          kind: 'adaptive_round', phase: 'practice', taskType: 'free_practice', subject: input.subject,
+          kind: 'adaptive_round', phase: 'practice', taskType, subject: input.subject,
           reasonCodes: ['student_initiated', ...(requestedReview ? ['review_due_pattern'] : focusTopicId ? ['weak_topic_focus'] : [])],
           objective: requestedReview ? '修复重复错因并完成验证' : focusTopicId ? '针对当前薄弱知识点训练' : null
         }
@@ -917,8 +934,8 @@ export class AgentPracticeActionService {
     });
     if (existingCall?.status === 'completed' && existingCall.output) {
       const storedOutput = objectValue(existingCall.output);
-      if (!verificationResult || storedOutput.verificationResult) return existingCall.output;
-      const upgradedOutput = { ...storedOutput, verificationResult };
+      if (!verificationResult || storedOutput.verificationResult) return { ...storedOutput, conversationId: artifact.conversationId };
+      const upgradedOutput = { ...storedOutput, verificationResult, conversationId: artifact.conversationId };
       await this.prisma.agentToolCall.update({ where: { id: existingCall.id }, data: { output: upgradedOutput as Prisma.InputJsonValue } });
       return upgradedOutput;
     }
@@ -950,7 +967,7 @@ export class AgentPracticeActionService {
       canContinue: artifactSnapshot.journeyStatus !== 'ended'
     } : undefined;
     const output = {
-      schemaVersion: '1', artifactId, roundId, decision,
+      schemaVersion: '1', artifactId, roundId, decision, conversationId: artifact.conversationId,
       verification: planner.mode === 'verification',
       targetCorrectCount: targetCorrect,
       targetTotal: targetItems.length,

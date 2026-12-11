@@ -1,4 +1,4 @@
-import { nextCscaWindow } from '../content/csca-exam-presentation';
+import { diagnosticCopy } from '../content/diagnostic-copy';
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Icon } from '../components/Icon';
 import { MathContent } from '../components/MathContent';
@@ -6,16 +6,11 @@ import type { CscaExamSchedule } from '../content/csca-exam';
 import type { HomeCopy } from '../content/public-site';
 import { useI18n } from '../i18n/useI18n';
 import type { School, User } from '../lib/api';
-import { getHomeMiniMock, scoreHomeMiniMock } from '../lib/api-special-practice';
-import type { HomeMiniMock, HomeMiniMockReport, SpecialPracticeSubject } from '../lib/api-types';
-import { buildAuthRedirectUrl } from '../lib/app-navigation';
-import { getStoredToken } from '../lib/auth';
+import type { SpecialPracticeSubject } from '../lib/api-types';
 import { routes } from '../lib/routes';
 import '../styles/home.css';
 
 type SubjectKey = 'math' | 'physics' | 'chem';
-type MiniMockStatus = 'idle' | 'loading' | 'submitting';
-type HomeMiniMockReportItem = HomeMiniMockReport['items'][number];
 type HomeTranslate = (key: string, fallback?: string) => string;
 
 const SUBJECT_META: Array<{
@@ -28,15 +23,6 @@ const SUBJECT_META: Array<{
   { key: 'chem', sign: 'H', href: `${routes.agent}?mode=free&subject=chemistry` }
 ];
 
-const MINI_MOCK_SUBJECTS: Record<SpecialPracticeSubject, { sign: string; path: string; className: string }> = {
-  math: { sign: '∑', path: `${routes.agent}?mode=free&subject=math`, className: 'math' },
-  physics: { sign: 'λ', path: `${routes.agent}?mode=free&subject=physics`, className: 'physics' },
-  chemistry: { sign: 'H', path: `${routes.agent}?mode=free&subject=chemistry`, className: 'chem' }
-};
-
-function formatHomeText(template: string, values: Record<string, string | number>) {
-  return template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));
-}
 function subjectCopy(t: HomeTranslate) {
   return {
     math: {
@@ -252,14 +238,6 @@ function SubjectVisual({ subject, ariaLabel }: { subject: SubjectKey; ariaLabel:
   );
 }
 
-function miniMockLanguage(locale: string) {
-  return locale === 'zh-CN' ? 'zh' : 'en';
-}
-
-function miniMockMessage(error: unknown, fallback: string) {
-  return error instanceof Error ? error.message : fallback;
-}
-
 export function HomePage({
   copy,
   featuredSchools: _featuredSchools,
@@ -280,17 +258,8 @@ export function HomePage({
   onOpenSchoolDetail: (schoolId: number) => void;
 }) {
   const { locale, t } = useI18n();
-  const nextExamWindow = nextCscaWindow(examSchedule, locale);
+  const entry = diagnosticCopy(locale);
   const [subject, setSubject] = useState<SubjectKey>('math');
-  const [miniMock, setMiniMock] = useState<HomeMiniMock | null>(null);
-  const [miniMockReport, setMiniMockReport] = useState<HomeMiniMockReport | null>(null);
-  const [miniMockStatus, setMiniMockStatus] = useState<MiniMockStatus>('loading');
-  const [miniMockError, setMiniMockError] = useState('');
-  const [miniMockSeed, setMiniMockSeed] = useState(() => new Date().toISOString().slice(0, 10));
-  const [miniMockIndex, setMiniMockIndex] = useState(0);
-  const [miniMockAnswers, setMiniMockAnswers] = useState<Record<string, string>>({});
-  const [miniMockChecks, setMiniMockChecks] = useState<Record<string, HomeMiniMockReportItem>>({});
-  const [miniMockChecking, setMiniMockChecking] = useState<Record<string, boolean>>({});
   const subjectCopies = subjectCopy(t);
   const subjects = SUBJECT_META.map((item) => ({
     ...item,
@@ -303,10 +272,10 @@ export function HomePage({
   }));
   const routeCards = [
     {
-      title: t('homeLite.routes.mockTitle', '先完成一次快速诊断'),
+      title: entry.diagnostic,
       body: t('homeLite.routes.mockBody', '用真实题完成一轮作答，快速了解当前状态和优先复盘的知识点。'),
-      action: t('homeLite.routes.mockAction', '进入学习 Agent'),
-      href: routes.agent,
+      action: entry.start,
+      href: routes.diagnostic,
       icon: 'lucide:play',
       tag: t('homeLite.routes.mockTag', '入口 01'),
       className: 'major'
@@ -340,119 +309,6 @@ export function HomePage({
     }
   ] as const;
   const activeSubject = subjectCopies[subject];
-  const miniMockQuestions = miniMock?.questions ?? [];
-  const miniMockReportItems = miniMockReport?.items ?? [];
-  const activeMiniQuestion = miniMockReportItems[miniMockIndex] ?? miniMockQuestions[miniMockIndex] ?? null;
-  const miniMockCheckedCount = miniMockQuestions.filter((question) => miniMockChecks[String(question.id)]).length;
-  const miniMockCompleted = Boolean(miniMockQuestions.length && miniMockCheckedCount === miniMockQuestions.length);
-  const miniMockCanSubmit = Boolean(miniMockCompleted && !miniMockReport);
-  const miniMockActiveResult = activeMiniQuestion && miniMockReport
-    ? miniMockReport.items.find((item) => item.id === activeMiniQuestion.id) ?? null
-    : activeMiniQuestion
-      ? miniMockChecks[String(activeMiniQuestion.id)] ?? null
-    : null;
-  const hasHomeAuth = Boolean(currentUser || getStoredToken());
-  const miniMockSubjectRows = miniMockReport
-    ? miniMockReport.subjectBreakdown ?? []
-    : miniMock?.subjects?.map((item) => ({
-      id: item.id,
-      title: subjectName(item.id, t, item.title),
-      total: item.questionCount,
-      correctCount: 0,
-      wrongCount: 0,
-      unansweredCount: Math.max(0, item.questionCount - miniMockQuestions.filter((question) => question.subject === item.id && miniMockAnswers[String(question.id)]).length),
-      accuracy: item.questionCount ? Math.round((miniMockQuestions.filter((question) => question.subject === item.id && miniMockAnswers[String(question.id)]).length / item.questionCount) * 100) : 0
-    })) ?? [];
-  useEffect(() => {
-    let cancelled = false;
-    setMiniMockStatus('loading');
-    setMiniMockError('');
-    setMiniMockReport(null);
-    setMiniMockAnswers({});
-    setMiniMockChecks({});
-    setMiniMockChecking({});
-    setMiniMockIndex(0);
-    void getHomeMiniMock({ language: miniMockLanguage(locale), seed: miniMockSeed })
-      .then((result) => {
-        if (cancelled) return;
-        setMiniMock(result);
-      })
-      .catch((error) => {
-        if (cancelled) return;
-        setMiniMock(null);
-        setMiniMockError(miniMockMessage(error, t('homeLite.practice.loadErrorBody', '题库暂时没有响应，请稍后再试。')));
-      })
-      .finally(() => {
-        if (!cancelled) setMiniMockStatus('idle');
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [locale, miniMockSeed]);
-
-  async function chooseMiniMockAnswer(questionId: number, optionId: string) {
-    const key = String(questionId);
-    if (miniMockReport || miniMockStatus !== 'idle' || miniMockChecks[key] || miniMockChecking[key]) return;
-    setMiniMockAnswers((current) => ({ ...current, [String(questionId)]: optionId }));
-    setMiniMockChecking((current) => ({ ...current, [key]: true }));
-    setMiniMockError('');
-    try {
-      const report = await scoreHomeMiniMock({
-        questionIds: [questionId],
-        answers: { [key]: optionId },
-        language: miniMockLanguage(locale)
-      });
-      const checked = report.items[0];
-      if (checked) setMiniMockChecks((current) => ({ ...current, [key]: checked }));
-    } catch (error) {
-      setMiniMockAnswers((current) => {
-        const next = { ...current };
-        delete next[key];
-        return next;
-      });
-      setMiniMockError(miniMockMessage(error, t('homeLite.practice.loadErrorBody', '题库暂时没有响应，请稍后再试。')));
-    } finally {
-      setMiniMockChecking((current) => ({ ...current, [key]: false }));
-    }
-  }
-
-  async function submitMiniMock() {
-    if (!miniMockCanSubmit || !miniMock) return;
-    setMiniMockStatus('submitting');
-    setMiniMockError('');
-    try {
-      const report = await scoreHomeMiniMock({
-        questionIds: miniMock.questions.map((question) => question.id),
-        answers: miniMockAnswers,
-        language: miniMockLanguage(locale)
-      });
-      setMiniMockReport(report);
-    } catch (error) {
-      setMiniMockError(miniMockMessage(error, t('homeLite.practice.loadErrorBody', '题库暂时没有响应，请稍后再试。')));
-    } finally {
-      setMiniMockStatus('idle');
-    }
-  }
-
-  useEffect(() => {
-    if (!miniMockCanSubmit || miniMockStatus !== 'idle') return;
-    void submitMiniMock();
-  }, [miniMockCanSubmit, miniMockStatus]);
-
-  function refreshMiniMock() {
-    setMiniMockChecks({});
-    setMiniMockChecking({});
-    setMiniMockSeed(String(Date.now()));
-  }
-
-  function startOnlineMock() {
-    if (!hasHomeAuth) {
-      onNavigate(buildAuthRedirectUrl(routes.agent));
-      return;
-    }
-    onNavigate(routes.agent);
-  }
-
   useEffect(() => {
     const items = document.querySelectorAll<HTMLElement>('.home-page [data-animate]');
     if (!('IntersectionObserver' in window)) {
@@ -485,130 +341,42 @@ export function HomePage({
 
   return (
     <div className="home-page">
-      <section className="home-csca-intro home-container" data-home-hero="csca-explained-first">
-        <header className="home-csca-intro-head" data-animate="fade-up">
-          <span className="home-eyebrow">{t('homeLite.intro.eyebrow', 'CSCA 做题训练')}</span>
-          <h1>
-            <span>{t('homeLite.intro.titleLine1', '第一次了解 CSCA？')}</span>
-            <span className="home-accent-line">{t('homeLite.intro.titleLine2', '先把这场考试看明白。')}</span>
-          </h1>
-          <p>{t('homeLite.intro.body', '先看清考试结构、科目与时间，再用真实作答找到薄弱点，让每一轮训练都有明确下一步。')}</p>
-        </header>
-
-        <div className="home-csca-explainer" aria-label={t('homeLite.intro.factsAria', 'CSCA 考试关键信息')}>
-          <article className="home-csca-definition" data-animate="fade-up">
-            <span>{t('homeLite.intro.coreLabel', '一句话理解')}</span>
-            <h2>{t('homeLite.intro.coreTitle', '覆盖数学、物理、化学的标准化学业能力测试')}</h2>
-            <p>{t('homeLite.intro.coreBody', 'CSCAPilot 用模考、短题训练、错题复盘和独立验证，把考试要求转成可以持续执行的学习路径。')}</p>
-            <div className="home-csca-impact-tags">
-              <span><Icon name="lucide:scan-search" />{t('homeLite.intro.admissionSignal', '真实作答诊断')}</span>
-              <span><Icon name="lucide:list-checks" />{t('homeLite.intro.scholarshipSignal', '三科专项训练')}</span>
-              <span><Icon name="lucide:route" />{t('homeLite.intro.notOnlyFactor', 'Agent 安排下一步')}</span>
-            </div>
-          </article>
-
-          <div className="home-csca-main-grid">
-            <section className="home-csca-subject-board">
-              <header>
-                <div>
-                  <span>{t('homeLite.intro.subjectsLabel', '考试内容')}</span>
-                  <h2>{t('homeLite.intro.subjectsTitle', '你需要考哪些科目？')}</h2>
-                </div>
-                <p>{t('homeLite.intro.subjectsIntro', '数学、物理和化学分别训练；Agent 根据目标、题源和真实作答证据安排每轮题目。')}</p>
-              </header>
-              <div className="home-csca-subject-grid">
-                <article className="math"><i>01</i><b>∑</b><span><small>{t('homeLite.intro.requiredBadge', '核心科目')}</small><strong>{t('homeLite.intro.mathTitle', '数学')}</strong><p>{t('homeLite.intro.mathRule', '函数、几何、概率与统计')}</p></span><em>{t('homeLite.intro.mathMeta', '60 分钟 · 48 题 · 100 分')}</em></article>
-                <article className="chinese"><i>02</i><b>λ</b><span><small>{t('homeLite.intro.conditionalBadge', '理科训练')}</small><strong>{t('homeLite.intro.chineseTitle', '物理')}</strong><p>{t('homeLite.intro.chineseRule', '力学、电磁、热学与光学')}</p></span><em>{t('homeLite.intro.chineseMeta', '60 分钟 · 48 题 · 100 分')}</em></article>
-                <article className="science"><i>03</i><b>H</b><span><small>{t('homeLite.intro.electiveBadge', '理科训练')}</small><strong>{t('homeLite.intro.scienceTitle', '化学')}</strong><p>{t('homeLite.intro.scienceRule', '物质结构、反应原理与有机基础')}</p></span><em>{t('homeLite.intro.scienceMeta', '60 分钟 · 48 题 · 100 分')}</em></article>
-              </div>
-            </section>
-
-            <aside className="home-csca-schedule-panel">
-              <div className="home-csca-next-window">
-              <span>{t('homeLite.intro.nextExam', '下一场常规考试')}</span>
-              <strong>{nextExamWindow.label}</strong>
-              <small>{nextExamWindow.confirmed
-                ? t('homeLite.intro.confirmedDate', '已公布日期')
-                : t('homeLite.intro.pendingDate', '具体日期与报名时间待官方公布')}</small>
-              <p>{t('examInfo.unverified', '考试安排请在官方页面核实。')}</p>
-              </div>
-              <div className="home-csca-logistics-facts">
-                <span><Icon name="lucide:clock" /><small>{t('homeLite.intro.resultsLabel', '成绩公布')}</small><strong>{t('homeLite.intro.resultsValue', '网考 / 机考后 7 个工作日内')}</strong></span>
-                <span><Icon name="lucide:badge-dollar-sign" /><small>{t('homeLite.intro.feesLabel', '考试费用')}</small><strong>{t('examInfo.unverified', '考试安排请在官方页面核实。')}</strong></span>
-              </div>
-              <div className="home-csca-actions">
-                <HomeLink href="#subjects" onNavigate={onNavigate} className="home-button primary">
-                  <Icon name="lucide:book-open-check" />{t('homeLite.intro.checkSubjects', '查看我需要考哪些科目')}
-                </HomeLink>
-                <HomeLink href="#path" onNavigate={onNavigate} className="home-button">
-                  <Icon name="lucide:calendar-clock" />{t('homeLite.intro.viewSchedule', '查看考试时间与报名信息')}
-                </HomeLink>
-                <p className="home-csca-source-note">
-                  <Icon name="lucide:shield-check" />
-                  <span>{t('homeLite.intro.requirementNote', '考试日期、费用和规则变化请以官方说明为准。')}</span>
-                  <a href="https://csca.cn/about/examintro" target="_blank" rel="noreferrer">{t('homeLite.intro.officialSource', '查看官方说明')}</a>
-                </p>
-              </div>
-            </aside>
-          </div>
-
-          <div className="home-csca-summary-grid">
-            <article>
-              <Icon name="lucide:graduation-cap" />
-              <span><small>{t('homeLite.intro.audienceLabel', '适合谁使用')}</small><strong>{t('homeLite.intro.audienceValue', '正在准备 CSCA 的学生')}</strong><p>{t('homeLite.intro.audienceDescription', '从第一次诊断到考前复盘，都可以沿同一条学习路径推进。')}</p></span>
-            </article>
-            <article>
-              <Icon name="lucide:file-check-2" />
-              <span><small>{t('homeLite.intro.purposeLabel', '如何判断进步')}</small><strong>{t('homeLite.intro.purposeValue', '用真实作答持续校准薄弱点')}</strong><p>{t('homeLite.intro.purposeDescription', '每科独立记录覆盖、正确率、错题和验证结果，不用聊天次数代替掌握度。')}</p></span>
-            </article>
-            <article>
-              <Icon name="lucide:globe-2" />
-              <span><small>{t('homeLite.intro.formatLabel', '在哪里考试')}</small><strong>{t('homeLite.intro.formatValue', '居家网考为主，也有授权考点')}</strong><p>{t('homeLite.intro.formatDescription', '考点可采用集中机考或纸笔考试，实际形式以所在地区公告为准。')}</p></span>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <div className="home-csca-bridge home-container" aria-hidden="true">
-        <span>{t('homeLite.intro.bridge', '了解考试之后，下一步是先找到自己的薄弱点。')}</span>
-        <i />
-      </div>
-
-      <section className="home-hero home-hero-prep home-container" data-home-hero="csca-mock-first">
+      <section className="home-hero home-hero-prep home-container" data-home-hero="diagnostic-and-agent">
         <div className="home-hero-grid">
           <div className="home-hero-copy" data-animate="slide-right">
             <span className="home-eyebrow">{copy.hero.kicker}</span>
             <h1><span className="home-headline-mark">{copy.hero.title}</span></h1>
             <p className="home-lead">{copy.hero.body}</p>
             <div className="home-button-row">
-              <HomeLink href={routes.agent} onNavigate={onNavigate} className="home-button primary">
-                <Icon name="lucide:play" />{t('homeLite.hero.startMock', '进入学习 Agent')}
+              <HomeLink href={routes.diagnostic} onNavigate={onNavigate} className="home-button primary">
+                <Icon name="lucide:scan-search" />{entry.start}
               </HomeLink>
-              <HomeLink href={`${routes.agent}?mode=free&subject=math`} onNavigate={onNavigate} className="home-button lime">
-                <Icon name="lucide:list-checks" />{t('homeLite.hero.choosePractice', '进入科目训练')}
+              <HomeLink href={routes.agent} onNavigate={onNavigate} className="home-button">
+                <Icon name="lucide:arrow-right" />{entry.agent}
               </HomeLink>
             </div>
+            <p className="home-entry-purpose">{entry.diagnosticHint}<br />{entry.agentHint}</p>
             <div className="home-micro-proof" aria-label={t('homeLite.hero.proofAria', '平台特点')}>
-              {copy.proofPills.slice(0, 3).map((pill, index) => <span key={pill}><b>{String(index + 1).padStart(2, '0')}</b>{pill}</span>)}
+              {entry.proof.map((pill, index) => <span key={pill}><b>{String(index + 1).padStart(2, '0')}</b>{pill}</span>)}
             </div>
           </div>
 
           <aside className="home-hero-stage" aria-label={t('homeLite.visual.stageAria', '科目互动实验台')} data-animate="slide-left" style={{ '--delay': '120ms' } as CSSProperties}>
             <div className="home-kinetic-canvas">
               <div className="home-stage-label">
-                <small>{activeSubject.kicker}</small>
+                <small>{entry.example} · {subjectName(subject, t)}</small>
                 <strong>{activeSubject.title}</strong>
               </div>
               <div className="home-subject-visual active">
                 <SubjectVisual subject={subject} ariaLabel={activeSubject.aria} />
               </div>
               <div className="home-floating-note note-a">
-                <b>{activeSubject.noteTitle}</b>
-                <span>{activeSubject.noteCopy}</span>
+                <b>{entry.report}</b>
+                <span>{entry.independent}</span>
               </div>
               <div className="home-floating-note note-b">
                 <b>{t('homeLite.visual.nextTitle', '下一步建议')}</b>
-                <span>{t('homeLite.visual.nextBody', '模考结果会连到科目训练，不只停在一个总分。')}</span>
+                <span>{entry.previewBody}</span>
               </div>
               <div className={`home-sim-panel ${subject}`}>
                 <header>
@@ -647,6 +415,11 @@ export function HomePage({
         </div>
       </section>
 
+      <section className="home-entry-steps home-container" aria-label={entry.preview}>
+        <span className="home-eyebrow">{entry.preview}</span><h2>{entry.previewTitle}</h2>
+        <ol>{entry.steps.map((step, index) => <li key={step}><b>0{index + 1}</b><span>{step}</span></li>)}</ol>
+        <p>{entry.previewBody}</p><HomeLink href={routes.diagnostic} onNavigate={onNavigate} className="home-button primary">{entry.start}<Icon name="lucide:arrow-right" /></HomeLink>
+      </section>
       <section className="home-route-band home-container" id="routes">
         <div className="home-route-wrap">
           {routeCards.map((card, index) => (
@@ -732,227 +505,6 @@ export function HomePage({
         <p className="home-science-lab-performance"><Icon name="lucide:gauge" />{t('homeLite.lab.performance', '轻量预览，打开实验后进入完整交互。')}</p>
       </section>
 
-      <section className="home-section home-container" id="practice">
-        <div className="home-section-head" data-animate>
-          <div>
-            <p className="home-section-kicker">{t('homeLite.practice.kicker', 'Mock Exam Surface')}</p>
-            <h2>{copy.practice.title}</h2>
-          </div>
-          <p>{copy.practice.body}</p>
-        </div>
-
-        <div className="home-practice-board" data-mode={miniMockReport ? 'report' : 'answer'}>
-          <article className="home-question-surface" data-animate="slide-right" data-home-marker="home-exam-slice">
-            <div className="home-question-toolbar">
-              <h3>{miniMockReport
-                ? formatHomeText(t('homeLite.practice.reportHeading', '交卷报告 · 准备度 {score}'), { score: miniMockReport.summary.accuracy })
-                : formatHomeText(t('homeLite.practice.quickHeading', '快速诊断 · {done}/{total}'), { done: miniMockCheckedCount, total: miniMockQuestions.length || 12 })}</h3>
-              <span className="home-timer">
-                <Icon name={miniMockReport ? 'lucide:check-circle-2' : 'lucide:database'} />
-                {miniMockReport ? t('homeLite.practice.completed', '已完成') : t('homeLite.practice.bankSample', '合格题库抽样')}
-              </span>
-            </div>
-            <div className="home-question-body">
-              <div className="home-mini-question-panel">
-                {miniMockStatus === 'loading' && (
-                  <div className="home-mini-empty">
-                    <Icon name="lucide:loader-circle" />
-                    <strong>{t('homeLite.practice.loadingTitle', '正在从合格题库抽题')}</strong>
-                    <span>{t('homeLite.practice.loadingBody', '数学、物理、化学各 4 题。')}</span>
-                  </div>
-                )}
-
-                {miniMockError && miniMockStatus !== 'loading' && (
-                  <div className="home-mini-empty error">
-                    <Icon name="lucide:circle-alert" />
-                    <strong>{t('homeLite.practice.loadErrorTitle', '题库暂时不可用')}</strong>
-                    <span>{miniMockError}</span>
-                    <button type="button" className="home-mini-secondary" onClick={refreshMiniMock}>{t('homeLite.practice.retry', '重新抽题')}</button>
-                  </div>
-                )}
-
-                {!miniMockError && miniMockStatus !== 'loading' && !activeMiniQuestion && (
-                  <div className="home-mini-empty">
-                    <Icon name="lucide:database-zap" />
-                    <strong>{t('homeLite.practice.emptyTitle', '合格题库还没有足够题目')}</strong>
-                    <span>{t('homeLite.practice.emptyBody', '这里不会再用假题补位，请先进入科目训练查看当前已发布题目。')}</span>
-                    <HomeLink href={`${routes.agent}?mode=free&subject=math`} onNavigate={onNavigate} className="home-mini-secondary">{t('homeLite.practice.emptyAction', '查看科目训练')}</HomeLink>
-                  </div>
-                )}
-
-                {activeMiniQuestion && (
-                  <>
-                    <div className="home-tag-row">
-                      <span className={`home-tag ${MINI_MOCK_SUBJECTS[activeMiniQuestion.subject]?.className ?? ''}`}>
-                        {subjectName(activeMiniQuestion.subject, t, activeMiniQuestion.subjectTitle)}
-                      </span>
-                      <span className="home-tag">{activeMiniQuestion.topic.module}</span>
-                      <span className="home-tag green">{activeMiniQuestion.difficulty}</span>
-                      <span className="home-tag blue">
-                        {formatHomeText(t('homeLite.practice.questionProgress', 'Q{current} / {total}'), {
-                          current: String(miniMockIndex + 1).padStart(2, '0'),
-                          total: miniMockQuestions.length || miniMockReportItems.length
-                        })}
-                      </span>
-                    </div>
-                    <h2 className="home-stem"><MathContent text={activeMiniQuestion.prompt} /></h2>
-                    <div className="home-choices">
-                      {activeMiniQuestion.options.map((option) => {
-                        const questionKey = String(activeMiniQuestion.id);
-                        const selected = miniMockReport ? miniMockActiveResult?.selected : miniMockAnswers[questionKey];
-                        const isSelected = selected === option.id;
-                        const isRight = miniMockActiveResult?.correctAnswer === option.id;
-                        const isWrong = Boolean(miniMockActiveResult && isSelected && !miniMockActiveResult.isCorrect);
-                        const isChecking = Boolean(miniMockChecking[questionKey] && isSelected);
-                        const className = [
-                          'home-choice',
-                          isSelected && !miniMockActiveResult ? 'active' : '',
-                          isRight ? 'correct' : '',
-                          isWrong ? 'wrong' : ''
-                        ].filter(Boolean).join(' ');
-                        return (
-                          <button
-                            key={option.id}
-                            className={className}
-                            type="button"
-                            onClick={() => void chooseMiniMockAnswer(activeMiniQuestion.id, option.id)}
-                            disabled={Boolean(miniMockReport) || miniMockStatus !== 'idle' || Boolean(miniMockActiveResult) || Boolean(miniMockChecking[questionKey])}
-                          >
-                            <strong>{option.id}</strong>
-                            <span><MathContent text={option.text} /></span>
-                            <small>{isChecking
-                              ? t('homeLite.practice.checking', '判题中')
-                              : isRight
-                                ? t('homeLite.practice.correctAnswer', '正确答案')
-                                : isWrong
-                                  ? t('homeLite.practice.yourAnswer', '你的答案')
-                                  : isSelected
-                                    ? t('homeLite.practice.selected', '已选择')
-                                    : ''}</small>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {miniMockActiveResult ? (
-                      <div className={miniMockActiveResult.isCorrect ? 'home-answer-note correct' : 'home-answer-note wrong'}>
-                        <b>{miniMockActiveResult.isCorrect
-                          ? t('homeLite.practice.correctPrefix', '答对了：')
-                          : formatHomeText(t('homeLite.practice.wrongPrefix', '正确答案 {answer}：'), { answer: miniMockActiveResult.correctAnswer })}</b>
-                        <MathContent text={miniMockActiveResult.explanation || t('homeLite.practice.noExplanation', '这道题暂时没有解析。')} />
-                      </div>
-                    ) : (
-                      <div className="home-answer-note">
-                        <b>{t('homeLite.practice.instantTitle', '选完马上看解析：')}</b>
-                        {t('homeLite.practice.instantBody', '这里和真实科目训练保持一致，选择答案后立即判分并显示题库预设解析；全部答完后再生成三科总结。')}
-                      </div>
-                    )}
-                    <div className="home-mini-controls">
-                      <button type="button" className="home-mini-secondary" onClick={() => setMiniMockIndex((value) => Math.max(0, value - 1))} disabled={miniMockIndex === 0}>
-                        <Icon name="lucide:arrow-left" />{t('homeLite.practice.previous', '上一题')}
-                      </button>
-                      <button type="button" className="home-mini-secondary" onClick={() => setMiniMockIndex((value) => Math.min((miniMockQuestions.length || miniMockReportItems.length) - 1, value + 1))} disabled={miniMockIndex >= (miniMockQuestions.length || miniMockReportItems.length) - 1}>
-                        {t('homeLite.practice.next', '下一题')}<Icon name="lucide:arrow-right" />
-                      </button>
-                      {miniMockReport ? (
-                        <button type="button" className="home-mini-primary" onClick={refreshMiniMock}><Icon name="lucide:refresh-cw" />{t('homeLite.practice.redo', '重做一组')}</button>
-                      ) : (
-                        <button type="button" className="home-mini-primary" onClick={startOnlineMock} disabled={!miniMockCompleted}>
-                          <Icon name={miniMockCompleted ? 'lucide:play-circle' : 'lucide:send'} />
-                          {miniMockCompleted
-                            ? (hasHomeAuth ? t('homeLite.practice.enterMock', '进入学习 Agent') : t('homeLite.practice.loginEnterMock', '登录后进入学习 Agent'))
-                            : formatHomeText(t('homeLite.practice.remaining', '还差 {count} 题'), { count: Math.max(0, miniMockQuestions.length - miniMockCheckedCount) })}
-                        </button>
-                      )}
-                    </div>
-                  </>
-                )}
-              </div>
-
-              <aside className="home-question-map" aria-label={t('homeLite.practice.progressAria', '答题进度')}>
-                <span className="home-map-title">{t('homeLite.practice.progressTitle', 'Progress map')}</span>
-                <div className="home-map-grid">
-                  {(miniMockReportItems.length ? miniMockReportItems : miniMockQuestions).map((question, index) => {
-                    const result = miniMockReportItems.find((item) => item.id === question.id);
-                    const className = [
-                      index === miniMockIndex ? 'now' : '',
-                      !miniMockReport && miniMockAnswers[String(question.id)] ? 'done' : '',
-                      result?.isCorrect ? 'correct' : '',
-                      result && !result.isCorrect ? 'wrong' : ''
-                    ].filter(Boolean).join(' ');
-                    return (
-                      <button key={question.id} type="button" className={className} onClick={() => setMiniMockIndex(index)}>
-                        {String(index + 1).padStart(2, '0')}
-                      </button>
-                    );
-                  })}
-                  {!miniMockQuestions.length && Array.from({ length: 12 }, (_, index) => (
-                    <span key={index + 1}>
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                  ))}
-                </div>
-                <span className="home-tag lime">
-                  {miniMockReport
-                    ? t('homeLite.practice.readyMock', '可以进入学习 Agent')
-                    : miniMockCanSubmit
-                      ? t('homeLite.practice.generatingResult', '正在生成本轮结果')
-                      : t('homeLite.practice.instantMap', '答完一题看一题解析')}
-                </span>
-              </aside>
-            </div>
-          </article>
-
-          <aside className="home-insight-rail" aria-label={t('homeLite.practice.railAria', '学习反馈')} data-animate="slide-left" style={{ '--delay': '140ms' } as CSSProperties}>
-            <div className="home-rail-card home-mini-score-card">
-              <h3>{miniMockReport ? t('homeLite.practice.resultTitle', '本轮结果') : t('homeLite.practice.sampleTitle', '真实题库抽样')}</h3>
-              <p>{miniMockReport
-                ? formatHomeText(t('homeLite.practice.scoreSummary', '答对 {correct} 题，错 {wrong} 题，未答 {unanswered} 题。'), {
-                  correct: miniMockReport.summary.correctCount,
-                  wrong: miniMockReport.summary.wrongCount,
-                  unanswered: miniMockReport.summary.unansweredCount
-                })
-                : t('homeLite.practice.sampleBody', '从已发布合格题库抽取 12 题，判题和解析都来自题库预设。')}</p>
-              <div className="home-mini-score">
-                <strong>{miniMockReport ? miniMockReport.summary.accuracy : miniMockCheckedCount}</strong>
-                <span>{miniMockReport
-                  ? t('homeLite.practice.scoreLabel', '准备度')
-                  : formatHomeText(t('homeLite.practice.answeredLabel', '已答 / {total}'), { total: miniMockQuestions.length || 12 })}</span>
-              </div>
-              {miniMockReport && (
-                <button type="button" className="home-mini-formal-cta" onClick={startOnlineMock}>
-                  <Icon name={hasHomeAuth ? 'lucide:play-circle' : 'lucide:log-in'} />
-                  {hasHomeAuth ? t('homeLite.practice.enterMock', '进入学习 Agent') : t('homeLite.practice.loginEnterMock', '登录后进入学习 Agent')}
-                </button>
-              )}
-            </div>
-            <div className="home-rail-card">
-              <h3>{miniMockReport ? t('homeLite.practice.subjectAccuracy', '三科正确率') : t('homeLite.practice.subjectDistribution', '三科平均分布')}</h3>
-              <p>{miniMockReport
-                ? t('homeLite.practice.subjectAccuracyBody', '每科单独拆开，交卷后能看到该补哪一科。')
-                : t('homeLite.practice.subjectDistributionBody', '默认数学、物理、化学各 4 题；题库不足时不会用假题填充。')}</p>
-              <div className="home-subject-breakdown" role="group" aria-label={t('homeLite.practice.subjectDistributionAria', '三科分布')}>
-                {miniMockSubjectRows.map((row) => {
-                  const meta = MINI_MOCK_SUBJECTS[row.id];
-                  return (
-                    <div key={row.id} className={`home-subject-breakdown-row ${meta?.className ?? ''}`}>
-                      <span>{meta?.sign}</span>
-                      <b>{subjectName(row.id, t, row.title)}</b>
-                      <i><em style={{ width: `${miniMockReport ? row.accuracy : Math.min(100, (row.total / Math.max(1, miniMock?.perSubjectTarget ?? 4)) * 100)}%` }} /></i>
-                      <small>{miniMockReport
-                        ? `${row.correctCount}/${row.total}`
-                        : formatHomeText(t('homeLite.practice.questionCount', '{done}/{total} 题'), {
-                          done: row.total,
-                          total: miniMock?.perSubjectTarget ?? 4
-                        })}</small>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </aside>
-        </div>
-      </section>
-
       <section className="home-section home-container" id="subjects">
         <div className="home-section-head" data-animate>
           <div>
@@ -982,6 +534,7 @@ export function HomePage({
         </div>
       </section>
 
+      <section className="home-exam-summary home-container"><h2>{entry.examSummary}</h2><p>{entry.examBody}</p><HomeLink href={routes.cscaPrep} onNavigate={onNavigate} className="home-button">{entry.prep}<Icon name="lucide:arrow-right" /></HomeLink></section>
       <section className="home-section home-container" id="path">
         <div className="home-section-head" data-animate>
           <div>
@@ -1023,8 +576,8 @@ export function HomePage({
             <p>{copy.library.body}</p>
           </div>
           <div className="home-button-row">
-            <HomeLink href={routes.agent} onNavigate={onNavigate} className="home-button primary"><Icon name="lucide:play" />{t('homeLite.footer.startMock', '进入学习 Agent')}</HomeLink>
-            <HomeLink href={routes.agent} onNavigate={onNavigate} className="home-button"><Icon name="lucide:book-open-check" />{t('homeLite.footer.consulting', 'CSCA 备考')}</HomeLink>
+            <HomeLink href={routes.diagnostic} onNavigate={onNavigate} className="home-button primary"><Icon name="lucide:scan-search" />{entry.start}</HomeLink>
+            <HomeLink href={routes.agent} onNavigate={onNavigate} className="home-button"><Icon name="lucide:arrow-right" />{entry.agent}</HomeLink>
           </div>
           <div className="home-footer-landing-pad" aria-hidden="true">
             <svg viewBox="0 0 360 126">

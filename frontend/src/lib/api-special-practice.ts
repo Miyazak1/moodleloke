@@ -113,8 +113,8 @@ export function submitAdaptivePracticeRound(roundId: string | number, locale?: s
   });
 }
 
-export function getAdaptivePracticeRoundReport(roundId: string | number, locale?: string) {
-  return requestJson<AdaptiveRoundReport>(`/api/v1/csca-special-practice/adaptive/rounds/${encodeURIComponent(String(roundId))}/report${adaptiveLanguageQuery(locale)}`, { withAuth: true }).then(report => presentAdaptiveReport(report, locale));
+export function getAdaptivePracticeRoundReport(roundId: string | number, locale?: string, presentationLocale = locale) {
+  return requestJson<AdaptiveRoundReport>(`/api/v1/csca-special-practice/adaptive/rounds/${encodeURIComponent(String(roundId))}/report${adaptiveLanguageQuery(locale)}`, { withAuth: true }).then(report => presentAdaptiveReport(report, presentationLocale));
 }
 
 export function completeAdaptiveConceptCard(roundId: string | number, cardId: string | number) {

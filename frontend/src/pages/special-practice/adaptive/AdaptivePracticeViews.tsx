@@ -370,6 +370,7 @@ function adaptiveRoundMode(round: { plannerSnapshot: unknown }) {
   const snapshot = round.plannerSnapshot;
   if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) return 'regular';
   const mode = (snapshot as { mode?: unknown }).mode;
+  if ((snapshot as { strategy?: unknown }).strategy === 'diagnostic_baseline_balanced') return 'diagnostic';
   return mode === 'verification' || mode === 'intervention_verification' ? mode : 'regular';
 }
 
@@ -1486,7 +1487,7 @@ export function AdaptiveRoundView({
 
   useEffect(() => {
     if (!agentAssistanceCommand || handledAssistanceCommandRef.current === agentAssistanceCommand.id || !detail || !currentQuestion) return;
-    if (adaptiveRoundMode(detail.round) !== 'regular') return;
+    if (detail.session.mode === 'diagnostic' || adaptiveRoundMode(detail.round) !== 'regular') return;
     handledAssistanceCommandRef.current = agentAssistanceCommand.id;
     if (agentAssistanceCommand.action === 'recall_concept') void recallConcept();
     else if (agentAssistanceCommand.action === 'next_step_hint') void askCoach('hint');
@@ -1865,7 +1866,7 @@ export function AdaptiveRoundView({
   const roundMode = adaptiveRoundMode(detail.round);
   const isVerificationRound = roundMode === 'verification';
   const isInterventionVerification = roundMode === 'intervention_verification';
-  const isIndependentVerification = isVerificationRound || isInterventionVerification;
+  const isIndependentVerification = isVerificationRound || isInterventionVerification || roundMode === 'diagnostic' || detail.session.mode === 'diagnostic';
   const interventionVerificationPhase = isInterventionVerification ? adaptiveRoundInterventionPhase(detail.round) : 'immediate';
   const verificationFocusTitle = isVerificationRound ? adaptiveRoundFocusTitle(detail.round, locale) : '';
 
@@ -1935,6 +1936,7 @@ export function AdaptiveRoundView({
           <h1 className="student-question-prompt"><MathContent text={currentQuestion.prompt} formatPlainMath /></h1>
           <QuestionFigure figure={currentQuestion.figure} />
           {isVerificationRound ? <p role="note">{adaptiveText(locale, '独立验证请先独立作答，整组提交后统一查看答案和解析。', 'Answer independently. Answers and explanations are available after submitting the whole set.', 'Hãy tự làm bài. Đáp án và lời giải sẽ có sau khi nộp cả bộ câu hỏi.')}</p> : null}
+          {detail.session.mode === 'diagnostic' ? <p role="note">{adaptiveText(locale, '请独立完成诊断，整组提交后查看报告和解析。', 'Complete the diagnostic independently. Read your report and explanations after submitting the whole set.', 'Hãy tự hoàn thành chẩn đoán. Xem báo cáo và lời giải sau khi nộp cả bộ câu hỏi.')}</p> : null}
           <div className="special-answer-options">
             {currentQuestion.options.map((option) => {
               const isSelected = selectedAnswer === option.id;

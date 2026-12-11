@@ -73,6 +73,12 @@ export const StartAgentPracticeInputSchema = z.strictObject({
   dailyPlanContext: DailyLearningTaskContextSchema.optional()
 });
 
+export const StartAgentDiagnosticInputSchema = z.strictObject({
+  clientRequestId: z.string().trim().min(1).max(120),
+  subject: z.enum(['math', 'physics', 'chemistry']),
+  questionLanguage: z.enum(['zh', 'en']).default('zh')
+});
+
 export const StartAgentFreePracticeInputSchema = z.strictObject({
   difficulty: z.enum(['basic', 'medium', 'hard']).optional(),
   clientRequestId: z.string().trim().min(1).max(120),

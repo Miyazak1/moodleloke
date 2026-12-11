@@ -482,7 +482,7 @@ export class CscaAdaptiveService {
     return Number(row?.questionCount ?? 0);
   }
 
-  async createSession(userId: number, input: Record<string, unknown> = {}, options: { studentInitiatedPractice?: boolean; independentReviewVerification?: boolean } = {}) {
+  async createSession(userId: number, input: Record<string, unknown> = {}, options: { studentInitiatedPractice?: boolean; independentReviewVerification?: boolean; explicitDiagnostic?: boolean } = {}) {
     const subject = assertAdaptiveSubject(input.subject);
     const hasDiagnostic = await this.hasCompletedDiagnostic(userId, subject);
     const requestedMode = cleanAdaptiveMode(input.mode);
@@ -492,7 +492,7 @@ export class CscaAdaptiveService {
     // review verification must stay a verification even without a diagnostic,
     // and must not inherit an unrelated unfinished session.
     const isolatedPractice = generatedFreePractice || (options.independentReviewVerification && requestedMode === 'practice');
-    const mode = isolatedPractice ? 'practice' : hasDiagnostic ? (requestedMode === 'diagnostic' ? 'practice' : requestedMode) : 'diagnostic';
+    const mode = options.explicitDiagnostic ? 'diagnostic' : isolatedPractice ? 'practice' : hasDiagnostic ? (requestedMode === 'diagnostic' ? 'practice' : requestedMode) : 'diagnostic';
     const questionLanguage = cleanAdaptiveQuestionLanguage(input.questionLanguage ?? input.language);
     // Explicit generated-practice launches own their sessions. Reusing a
     // global active session could return an orphaned round from a failed
@@ -850,7 +850,7 @@ export class CscaAdaptiveService {
     const language = adaptiveLanguage(languageValue || this.sessionQuestionLanguage(round.session));
     const questionMap = await this.roundQuestionMap(round.items);
     const topicMap = await this.topicMap(round.items.map((item) => item.topicId));
-    const allowFeedback = Boolean(round.submittedAt) || !verificationFromPlannerSnapshot(round.plannerSnapshot);
+    const allowFeedback = Boolean(round.submittedAt) || (round.session.mode !== 'diagnostic' && !verificationFromPlannerSnapshot(round.plannerSnapshot));
     return {
       session: this.sessionSummary(round.session),
       round: this.roundSummary(round),
@@ -886,13 +886,18 @@ export class CscaAdaptiveService {
     const currentQuestion = payload.currentQuestion !== undefined ? Math.max(1, Number(payload.currentQuestion) || 1) : round.currentQuestion;
 
     const updated = await this.prisma.cscaAdaptiveRound.update({
-      where: { id: round.id },
+      where: { id: round.id, version: round.version, submittedAt: null },
       data: {
         answers: answers as Prisma.InputJsonValue,
         timeSpent: timeSpent as Prisma.InputJsonValue,
         currentQuestion,
         version: { increment: 1 }
       }
+    }).catch(error => {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+        throw new ConflictException({ code: 'VERSION_CONFLICT', message: '自适应训练轮次已被其他操作更新，请刷新后再继续。' });
+      }
+      throw error;
     });
 
     for (const item of round.items) {
@@ -920,6 +925,9 @@ export class CscaAdaptiveService {
   async checkAnswer(userId: number, idValue: string, body: Record<string, unknown>) {
     const id = parseId(idValue, '自适应训练轮次不存在。');
     const round = await this.findRound(userId, id);
+    if (round.session.mode === 'diagnostic') {
+      throw new ConflictException({ code: 'DIAGNOSTIC_NO_LIVE_CHECK', message: '诊断将在整组提交后统一判定。' });
+    }
     if (verificationFromPlannerSnapshot(round.plannerSnapshot)) {
       throw new ConflictException({ code: 'INDEPENDENT_VERIFICATION_NO_LIVE_CHECK', message: '独立验证将在整组提交后统一判定。' });
     }

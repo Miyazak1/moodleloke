@@ -1,0 +1,53 @@
+.diagnostic-page { max-width: 1060px; width: calc(100% - 40px); margin: 36px auto 64px; color: #202b40; }
+.diagnostic-page *, .diagnostic-page *::before, .diagnostic-page *::after { box-sizing: border-box; }
+.diagnostic-heading { max-width: 780px; margin: 0 auto 28px; }
+.diagnostic-heading > span { color: #315dff; font-size: 13px; font-weight: 700; }
+.diagnostic-heading h1 { font-size: clamp(27px, 4vw, 38px); line-height: 1.25; margin: 12px 0; }
+.diagnostic-heading p, .diagnostic-card > p { color: #5d6f86; line-height: 1.8; }
+.diagnostic-card { border: 1px solid #dce5ef; border-radius: 20px; padding: 30px; background: #fff; box-shadow: 0 12px 32px #20376009; }
+.diagnostic-page button { min-height: 44px; padding: 10px 18px; border: 1px solid #cbd7f4; border-radius: 10px; background: #fff; color: #2f4f88; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.diagnostic-page button.primary { background: #315dff; color: #fff; border-color: #315dff; font-weight: 700; }
+.diagnostic-page button:disabled { opacity: .55; cursor: default; }
+.diagnostic-page button:focus-visible, .diagnostic-page select:focus-visible, .diagnostic-page summary:focus-visible { outline: 3px solid #2b55ea; outline-offset: 3px; }
+.diagnostic-setup { max-width: 780px; margin: auto; }
+.diagnostic-setup label { display: grid; gap: 10px; margin-bottom: 18px; font-weight: 700; }
+.diagnostic-setup select { width: 100%; min-height: 48px; border: 1px solid #cbd7e6; border-radius: 10px; background: white; color: #202b40; padding: 10px; font: inherit; }
+.diagnostic-setup ol { color: #5d6f86; line-height: 2; padding-left: 24px; }
+.diagnostic-notice { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: #fff1ed; color: #9e4330; border: 1px solid #ffd2c9; padding: 16px; border-radius: 12px; margin-bottom: 20px; line-height: 1.7; }
+.diagnostic-progress { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.diagnostic-progress span { color: #5d6f86; }
+.diagnostic-question progress { width: 100%; height: 7px; accent-color: #315dff; margin-top: 16px; }
+.diagnostic-independent { display: flex; gap: 9px; align-items: flex-start; padding: 12px; background: #f1faf8; border-radius: 10px; }
+.diagnostic-independent svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 5px; }
+.diagnostic-question-navigation { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+.diagnostic-question-navigation button { min-width: 44px; padding: 8px; }
+.diagnostic-question-navigation [aria-current="step"] { background: #eaf0ff; border-color: #315dff; }
+.diagnostic-question h2 { font-size: 21px; line-height: 1.8; font-weight: 600; margin: 16px 0; }
+.diagnostic-question h2 .math-content { overflow-wrap: anywhere; }
+.diagnostic-options { display: grid; gap: 12px; margin: 22px 0; }
+.diagnostic-options button { display: flex; align-items: flex-start; gap: 15px; text-align: left; padding: 16px; line-height: 1.7; min-width: 0; }
+.diagnostic-options b { flex-shrink: 0; }
+.diagnostic-options .math-content { min-width: 0; overflow-wrap: anywhere; }
+.diagnostic-options [aria-pressed="true"] { border-color: #315dff; background: #eff4ff; }
+.diagnostic-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+.diagnostic-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-bottom: 22px; border-bottom: 1px solid #e1e8ef; }
+.diagnostic-metrics div { display: grid; gap: 8px; }
+.diagnostic-metrics span { color: #5d6f86; font-size: 13px; }
+.diagnostic-metrics strong { color: #315dff; font-size: clamp(23px, 4vw, 34px); }
+.diagnostic-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.diagnostic-tags span { padding: 8px 12px; background: #eef4ff; border-radius: 9px; }
+.diagnostic-report details { border-top: 1px solid #e1e8ef; margin-top: 22px; padding-top: 18px; }
+.diagnostic-report summary { cursor: pointer; min-height: 44px; }
+.diagnostic-review-question { padding: 18px 0; border-top: 1px solid #e1e8ef; overflow-wrap: anywhere; }
+.diagnostic-page .student-question-figure { max-width: 100%; }
+.diagnostic-page .student-question-figure img { max-width: 100%; }
+.diagnostic-question .student-question-figure { max-width: 720px; margin-inline: auto; }
+@media(max-width: 600px) {
+  .diagnostic-page { width: calc(100% - 28px); margin-top: 24px; }
+  .diagnostic-card { padding: 18px; border-radius: 14px; }
+  .diagnostic-actions { display: grid; grid-template-columns: 1fr; }
+  .diagnostic-question h2 { font-size: 19px; }
+  .diagnostic-question-navigation { gap: 6px; }
+  .diagnostic-metrics { gap: 8px; }
+  .diagnostic-report h2 { font-size: 21px; }
+}

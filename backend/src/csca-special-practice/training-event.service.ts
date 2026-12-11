@@ -72,8 +72,8 @@ const PUBLIC_SITE_EVENT_TYPES = new Set([
   'agent_entry',
   'public_client_error'
 ]);
-const PUBLIC_SITE_ROUTES = new Set(['home', 'about', 'csca_prep', 'auth', 'agent', 'me', 'onboarding']);
-const PUBLIC_SITE_TARGETS = new Set(['home', 'about', 'csca_prep', 'agent', 'auth', 'me', 'onboarding', 'official_csca', 'ucac', 'consultation']);
+const PUBLIC_SITE_ROUTES = new Set(['home', 'about', 'csca_prep', 'auth', 'agent', 'diagnostic', 'me', 'onboarding']);
+const PUBLIC_SITE_TARGETS = new Set(['home', 'about', 'csca_prep', 'agent', 'diagnostic', 'auth', 'me', 'onboarding', 'official_csca', 'ucac', 'consultation']);
 const PUBLIC_SITE_METHODS = new Set(['email', 'google', 'session']);
 const PUBLIC_SITE_MODES = new Set(['login', 'register', 'forgot', 'reset', 'verify']);
 const PUBLIC_SITE_RESULTS = new Set(['success', 'failure', 'cancelled', 'pending', 'continued_unverified']);

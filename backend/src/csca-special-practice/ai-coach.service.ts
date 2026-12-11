@@ -600,6 +600,9 @@ export class AICoachService {
       });
       if (!item) throw new NotFoundException('题目不在当前自适应训练轮中。');
       const planner = item.round.plannerSnapshot;
+      if (planner && typeof planner === 'object' && !Array.isArray(planner) && planner.strategy === 'diagnostic_baseline_balanced' && !item.round.submittedAt) {
+        throw new ConflictException({ code: 'DIAGNOSTIC_ASSISTANCE_DISABLED', message: '学习诊断提交前不提供提示或解析。' });
+      }
       if (planner && typeof planner === 'object' && !Array.isArray(planner) && (planner.mode === 'intervention_verification' || planner.mode === 'verification') && !item.round.submittedAt) {
         throw new ConflictException({ code: 'INDEPENDENT_VERIFICATION_ASSISTANCE_DISABLED', message: '独立验证提交前不提供提示或解析。' });
       }

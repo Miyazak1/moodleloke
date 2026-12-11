@@ -1,8 +1,57 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
+import { mockDiagnostic } from './helpers/diagnostic-fixture';
 
 const conversationId = 'conversation-1';
 const runId = 'run-1';
 const artifactId = 'artifact-1';
+
+test('diagnostic handoff keeps a diagnostic independent inside the Agent workspace too', async ({ page }) => {
+  await mockAgentWorkspace(page);
+  await page.addInitScript(() => { localStorage.setItem('moodlelike.locale', 'en'); localStorage.setItem('moodlelike.localeSource', 'manual'); });
+  const state = await mockDiagnostic(page);
+  await page.goto('/agent?agentContextId=conversation-1&agentArtifactId=artifact-1&agentRoundId=81&agentTaskType=diagnostic&agentView=practice&agentSubject=math');
+  await expect(page.getByRole('note')).toContainText('Complete the diagnostic independently');
+  await page.getByRole('button', { name: 'A All real numbers' }).click();
+  await expect.poll(() => state.answers['101']).toBe('A');
+  expect(state.checks).toBe(0);
+  await expect(page.getByRole('button', { name: /Open question help/ })).toHaveCount(0);
+});
+
+test('diagnostic handoff does not pull the user back after leaving a pending diagnostic start', async ({ page }) => {
+  await mockAgentWorkspace(page);
+  await page.addInitScript(() => { localStorage.setItem('moodlelike.locale', 'en'); localStorage.setItem('moodlelike.localeSource', 'manual'); });
+  const state = await mockDiagnostic(page); let release!: () => void;
+  state.startGate = new Promise<void>(resolve => { release = resolve; });
+  await page.goto('/diagnostic');
+  await page.getByRole('button', { name: 'Start free diagnostic', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Selecting questions and saving your session' })).toBeVisible();
+  await page.locator('.learning-header').getByRole('link', { name: 'Enter Learning Agent', exact: true }).click();
+  await expect(page).toHaveURL(/\/agent$/); release();
+  await expect.poll(() => page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('moodlelike.diagnostic.intent.42.') && Boolean(JSON.parse(localStorage.getItem(key) || '{}').launch)))).toBe(true);
+  await expect(page).toHaveURL(/\/agent$/);
+});
+
+for (const action of ['practice', 'review'] as const) {
+  test('diagnostic handoff preserves the shared Agent learning chain for ' + action, async ({ page }) => {
+    await mockAgentWorkspace(page);
+    await page.addInitScript(() => { localStorage.setItem('moodlelike.locale', 'en'); localStorage.setItem('moodlelike.localeSource', 'manual'); });
+    const state = await mockDiagnostic(page); state.submitted = true;
+    await page.goto('/diagnostic?roundId=81&view=report');
+    await expect(page.getByText('Connected to your learning record', { exact: true })).toBeVisible();
+    if (action === 'practice') {
+      await page.getByRole('button', { name: 'Start focused practice', exact: true }).click();
+      await expect(page).toHaveURL(/agentRoundId=82/);
+      await expect(page.locator('.special-answer-options').first()).toBeVisible();
+      expect(state.practices[0]).toMatchObject({ subject: 'math', practiceMode: 'single_topic', focusTopicId: 11, questionLanguage: 'en' });
+      expect(state.practices[0]).not.toHaveProperty('reviewItemId');
+    } else {
+      await page.getByRole('button', { name: 'Review this diagnostic in Agent', exact: true }).click();
+      await expect(page).toHaveURL(/agentContextId=conversation-1/);
+      await expect(page.locator('.agent-structured-report')).toBeVisible();
+      expect(state.practices).toHaveLength(0);
+    }
+  });
+}
 
 function json(route: Route, body: unknown, status = 200) {
   return route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });

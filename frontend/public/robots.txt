@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /agent
+Disallow: /diagnostic
 Disallow: /auth
 Disallow: /login
 Disallow: /register

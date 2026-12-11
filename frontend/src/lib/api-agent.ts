@@ -830,6 +830,7 @@ export type AgentMockExamLaunch = {
 };
 
 export type AgentTaskSettlement = {
+  conversationId?: string;
   schemaVersion: '1';
   artifactId: string;
   roundId: number;
@@ -1169,6 +1170,10 @@ export function startAgentPrescription(
     withAuth: true,
     body: JSON.stringify(input)
   });
+}
+
+export function startAgentDiagnostic(input: { clientRequestId: string; subject: 'math' | 'physics' | 'chemistry'; questionLanguage: 'zh' | 'en' }) {
+  return requestJson<AgentPracticeLaunch>('/api/v1/agent/diagnostics/start', { method: 'POST', withAuth: true, body: JSON.stringify(input) });
 }
 
 export function startAgentFreePractice(input: {

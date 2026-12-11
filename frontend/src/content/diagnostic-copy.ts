@@ -1,0 +1,62 @@
+const en = {
+  preparingPractice: 'Preparing your next practice set',
+  proof: ['Free diagnostic and practice', 'One record across three subjects', 'Mistake review and verification'], example: 'Learning illustration',
+  diagnostic: 'Free diagnostic', start: 'Start free diagnostic', agent: 'Enter Learning Agent', continueAgent: 'Continue learning',
+  prep: 'CSCA exam guide', resources: 'Learning resources', menu: 'Open navigation', closeMenu: 'Close navigation', home: 'CSCAPilot home',
+  title: 'Find your weak points. Know what to practise next.', body: 'Start with a learning diagnostic, or enter your Learning Agent to practise and review. Your answers connect to one learning record.',
+  diagnosticHint: 'New here? Start with a diagnostic and get your own report.', agentHint: 'Already learning? Continue practice, mistakes and your study plan.',
+  preview: 'Your diagnostic journey', previewTitle: 'A clear report, then a practical next step.',
+  steps: ['Choose a subject and question language', 'Answer independently and submit the set', 'Read your report and start focused practice'],
+  previewBody: 'The report shows your actual answers, topic coverage and weak points. It also explains where more evidence is needed.',
+  examSummary: 'New to CSCA?', examBody: 'Read about subjects, examination arrangements and requirements. Confirm official registration information with CSCA.',
+  setupTitle: 'Start your learning diagnostic', setupBody: 'Choose one subject. Answer independently; explanations become available after submission. This is a learning diagnostic, not a full mock exam or an official score.',
+  subject: 'Subject', language: 'Question language', subjects: { math: 'Math', physics: 'Physics', chemistry: 'Chemistry' },
+  zh: 'Chinese', en: 'English', login: 'Sign in to start', loginBody: 'Sign in before starting so your diagnostic, report and later practice stay together.',
+  verify: 'Verify your email before starting.', verifyAction: 'Open account settings', loading: 'Reading your diagnostic', creating: 'Preparing your diagnostic', creatingBody: 'Selecting questions and saving your session. Please wait; retrying will not intentionally create another copy.',
+  resume: 'Continue diagnostic', retry: 'Retry', chooseAgain: 'Choose another subject', preparingQuestions: 'Questions in this diagnostic',
+  noSupply: 'There are not enough suitable diagnostic questions in this language or subject yet. Your choice is saved. Try another subject or question language.',
+  failed: 'The diagnostic could not be loaded or saved. Your saved answers are kept. Please retry.', unavailable: 'This diagnostic is unavailable for this account. Return to the start page.',
+  conflict: 'The diagnostic changed in another request. Reload the saved version before continuing.', translation: 'Approved question translations are unavailable. Try another question language or subject.',
+  disabled: 'Diagnostics are temporarily unavailable. You can still enter the Learning Agent.',
+  question: 'Question', of: 'of', answered: 'answered', previous: 'Previous', next: 'Next', submit: 'Submit diagnostic', submitting: 'Saving your diagnostic',
+  independent: 'Answer independently. Explanations are shown after submission.', saveFailed: 'Saving has not completed. Retry saving before submitting.', saved: 'Answers saved', saving: 'Saving answers…', reload: 'Reload saved version',
+  confirmTitle: 'Submit this diagnostic?', confirmBody: 'Some questions are unanswered. Submit anyway? Unanswered questions will appear in the report.', confirm: 'Submit', cancel: 'Keep answering',
+  report: 'Your diagnostic report', reportBody: 'This is a starting point for your next practice, not an official CSCA score or a mastery guarantee.',
+  correct: 'Correct', accuracy: 'Accuracy', duration: 'Time spent', coverage: 'Topic coverage', weak: 'Topics to practise first', moreEvidence: 'More learning evidence is needed',
+  focus: 'Start focused practice', general: 'Start your first practice set', review: 'Review this diagnostic in Agent', details: 'Questions and explanations',
+  yourAnswer: 'Your answer', correctAnswer: 'Correct answer', unanswered: 'Unanswered', syncing: 'Updating your learning record', syncFailed: 'Your report is saved, but the Agent learning record is not fully synchronized yet. Retry synchronization.',
+  synced: 'Connected to your learning record', reportAgain: 'View saved report', fresh: 'Start a new diagnostic', total: 'questions',
+  feedbackRule: 'A short diagnostic may not cover every topic. Keep practising to improve the evidence.',
+  expiredIntent: 'This saved start belongs to a different selection. Please start again.'
+};
+type Copy = typeof en;
+const zh: Copy = {
+  preparingPractice: '正在准备下一组针对练习',
+  proof: ['诊断与练习免费', '三科学习记录', '错题复盘与验证'], example: '学习过程示意',
+  diagnostic: '免费诊断', start: '开始免费诊断', agent: '进入学习 Agent', continueAgent: '继续学习', prep: 'CSCA 考试介绍', resources: '学习资源', menu: '打开导航', closeMenu: '关闭导航', home: 'CSCAPilot 首页',
+  title: '找到薄弱点，知道下一步练什么。', body: '先用学习诊断找到起点，也可以直接进入学习 Agent 做题、复盘。你的作答会连接到同一份学习记录。',
+  diagnosticHint: '第一次使用？完成诊断，获得自己的报告。', agentHint: '已经在学习？继续练习、错题复盘与学习计划。',
+  preview: '诊断如何进行', previewTitle: '看懂自己的报告，再开始有方向的练习。', steps: ['选择科目与题目语言', '独立作答并整组提交', '查看报告，开始针对练习'], previewBody: '报告展示真实作答、知识点覆盖和薄弱点，也会说明哪些方面还需要更多证据。',
+  examSummary: '第一次了解 CSCA？', examBody: '查看考试科目、安排和要求。正式考试报名信息请以 CSCA 官方发布为准。',
+  setupTitle: '开始你的学习诊断', setupBody: '选择一个科目，独立作答，提交后再看解析。这是学习诊断，不是完整模考，也不是官方成绩。', subject: '诊断科目', language: '题目语言', subjects: { math: '数学', physics: '物理', chemistry: '化学' }, zh: '中文', en: '英文',
+  login: '登录后开始诊断', loginBody: '开始前登录，让诊断、报告与后续练习保存在同一个账号中。', verify: '请先验证邮箱再开始诊断。', verifyAction: '前往账号设置', loading: '正在读取诊断', creating: '正在准备诊断题目', creatingBody: '正在选题并保存诊断记录，请稍候。重试会复用本次创建请求。',
+  resume: '继续诊断', retry: '重试', chooseAgain: '重新选择科目', preparingQuestions: '本次诊断题量', noSupply: '当前科目或语言的合格诊断题暂时不足，选择已保留。可以更换科目或题目语言。', failed: '诊断读取或保存未完成，已保存的作答仍然保留，请重试。', unavailable: '当前账号无法访问这份诊断，请返回诊断起始页。', conflict: '其他请求已经更新了诊断，请重新读取已保存版本再继续。', translation: '当前题目暂缺审核通过的译文，请更换题目语言或科目。', disabled: '诊断暂时不可用，你仍可进入学习 Agent。',
+  question: '第', of: '/', answered: '题已答', previous: '上一题', next: '下一题', submit: '提交诊断', submitting: '正在保存诊断结果', independent: '请独立作答，整组提交后可查看解析。', saveFailed: '作答尚未保存成功，请先重试保存再提交。', saved: '作答已保存', saving: '正在保存作答…', reload: '重新读取已保存版本',
+  confirmTitle: '提交本次诊断？', confirmBody: '还有题目未作答，确认提交吗？未作答题会在报告中明确展示。', confirm: '确认提交', cancel: '继续作答',
+  report: '你的诊断报告', reportBody: '这份报告是下一步学习的起点，不代表官方 CSCA 成绩，也不等同于已经掌握全部知识。', correct: '答对', accuracy: '正确率', duration: '用时', coverage: '知识点覆盖', weak: '优先练习的知识点', moreEvidence: '仍需积累更多学习证据', focus: '开始针对练习', general: '开始第一组练习', review: '在 Agent 复盘本次诊断', details: '题目与解析', yourAnswer: '你的答案', correctAnswer: '正确答案', unanswered: '未作答', syncing: '正在更新学习记录', syncFailed: '诊断报告已保存，但 Agent 学习记录尚未同步完成，请重试同步。', synced: '已连接学习记录', reportAgain: '查看已保存报告', fresh: '开始新的诊断', total: '题', feedbackRule: '短诊断未必覆盖所有知识点，继续练习才能积累更充分的学习证据。', expiredIntent: '保存的创建请求与当前选择不同，请重新开始。'
+};
+const vi: Copy = {
+  ...en,
+  preparingPractice: 'Đang chuẩn bị bộ luyện tập tiếp theo',
+  proof: ['Chẩn đoán và luyện tập miễn phí', 'Hồ sơ chung cho ba môn', 'Ôn lỗi sai và xác minh'], example: 'Minh họa học tập',
+  diagnostic: 'Chẩn đoán miễn phí', start: 'Bắt đầu chẩn đoán miễn phí', agent: 'Vào Learning Agent', continueAgent: 'Tiếp tục học', prep: 'Hướng dẫn thi CSCA', resources: 'Tài liệu học tập', menu: 'Mở điều hướng', closeMenu: 'Đóng điều hướng', home: 'Trang chủ CSCAPilot',
+  title: 'Tìm điểm yếu. Biết nên luyện gì tiếp theo.', body: 'Bắt đầu bằng chẩn đoán học tập hoặc vào Agent để luyện tập và ôn lại. Các câu trả lời được nối vào cùng một hồ sơ học tập.', diagnosticHint: 'Lần đầu sử dụng? Làm chẩn đoán để có báo cáo riêng.', agentHint: 'Đã học trước đó? Tiếp tục luyện tập và ôn lỗi sai.',
+  preview: 'Quy trình chẩn đoán', previewTitle: 'Hiểu báo cáo rồi luyện tập có định hướng.', steps: ['Chọn môn và ngôn ngữ câu hỏi', 'Tự trả lời và nộp cả bộ câu hỏi', 'Xem báo cáo và luyện tập trọng tâm'], previewBody: 'Báo cáo hiển thị câu trả lời thật, phạm vi chủ đề và điểm yếu, đồng thời nêu phần cần thêm bằng chứng.',
+  examSummary: 'Mới tìm hiểu CSCA?', examBody: 'Xem môn thi, lịch thi và yêu cầu. Thông tin đăng ký phải được xác nhận trên trang CSCA chính thức.',
+  setupTitle: 'Bắt đầu chẩn đoán học tập', setupBody: 'Chọn một môn và tự làm bài. Lời giải xuất hiện sau khi nộp. Đây không phải bài thi thử đầy đủ hay điểm chính thức.', subject: 'Môn học', language: 'Ngôn ngữ câu hỏi', subjects: { math: 'Toán', physics: 'Vật lý', chemistry: 'Hóa học' }, zh: 'Tiếng Trung', en: 'Tiếng Anh',
+  login: 'Đăng nhập để bắt đầu', loginBody: 'Đăng nhập trước để lưu chẩn đoán, báo cáo và luyện tập trong cùng tài khoản.', verify: 'Hãy xác minh email trước khi bắt đầu.', verifyAction: 'Mở cài đặt tài khoản', loading: 'Đang đọc chẩn đoán', creating: 'Đang chuẩn bị câu hỏi', creatingBody: 'Đang chọn câu hỏi và lưu phiên. Vui lòng chờ; thử lại sẽ dùng lại yêu cầu này.', resume: 'Tiếp tục chẩn đoán', retry: 'Thử lại', chooseAgain: 'Chọn môn khác', preparingQuestions: 'Số câu chẩn đoán',
+  noSupply: 'Chưa đủ câu chẩn đoán phù hợp cho môn hoặc ngôn ngữ này. Hãy chọn môn hay ngôn ngữ khác.', failed: 'Chưa tải hoặc lưu được chẩn đoán. Câu trả lời đã lưu vẫn được giữ lại.', unavailable: 'Tài khoản này không truy cập được chẩn đoán. Hãy quay về trang bắt đầu.', conflict: 'Chẩn đoán đã thay đổi. Hãy tải phiên bản đã lưu.', translation: 'Chưa có bản dịch được duyệt. Hãy đổi ngôn ngữ hoặc môn học.', disabled: 'Chẩn đoán tạm thời không khả dụng. Bạn vẫn có thể vào Agent.',
+  question: 'Câu', of: '/', answered: 'câu đã trả lời', previous: 'Câu trước', next: 'Câu tiếp', submit: 'Nộp chẩn đoán', submitting: 'Đang lưu kết quả', independent: 'Tự làm bài. Lời giải xuất hiện sau khi nộp cả bộ.', saveFailed: 'Chưa lưu được câu trả lời. Hãy thử lưu lại trước khi nộp.', saved: 'Đã lưu câu trả lời', saving: 'Đang lưu…', reload: 'Tải phiên bản đã lưu', confirmTitle: 'Nộp chẩn đoán?', confirmBody: 'Vẫn còn câu chưa trả lời. Bạn có muốn nộp không?', confirm: 'Nộp bài', cancel: 'Tiếp tục làm',
+  report: 'Báo cáo chẩn đoán của bạn', reportBody: 'Đây là điểm bắt đầu cho việc luyện tập, không phải điểm CSCA chính thức hay cam kết thành thạo.', correct: 'Đúng', accuracy: 'Tỷ lệ đúng', duration: 'Thời gian', coverage: 'Phạm vi chủ đề', weak: 'Chủ đề nên luyện trước', moreEvidence: 'Cần thêm bằng chứng học tập', focus: 'Luyện tập trọng tâm', general: 'Bắt đầu bộ luyện tập đầu tiên', review: 'Ôn chẩn đoán trong Agent', details: 'Câu hỏi và lời giải', yourAnswer: 'Câu trả lời của bạn', correctAnswer: 'Đáp án đúng', unanswered: 'Chưa trả lời', syncing: 'Đang cập nhật hồ sơ học tập', syncFailed: 'Báo cáo đã lưu nhưng hồ sơ Agent chưa đồng bộ. Hãy thử lại.', synced: 'Đã nối với hồ sơ học tập', reportAgain: 'Xem báo cáo đã lưu', fresh: 'Bắt đầu chẩn đoán mới', total: 'câu', feedbackRule: 'Chẩn đoán ngắn có thể chưa phủ hết chủ đề. Hãy tiếp tục luyện tập để có thêm bằng chứng.', expiredIntent: 'Yêu cầu đã lưu không khớp lựa chọn. Hãy bắt đầu lại.'
+};
+export function diagnosticCopy(locale: string): Copy { return locale === 'zh-CN' ? zh : locale === 'vi' ? vi : en; }

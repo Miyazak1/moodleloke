@@ -17,6 +17,9 @@ import { resolveStandaloneHref, resolveStandaloneLocation, type StandaloneRoute 
 import { useAuthSession } from './lib/use-auth-session';
 import { useI18n } from './i18n/useI18n';
 
+const loadDiagnosticPage = () => import('./pages/DiagnosticPage');
+const DiagnosticPage = lazy(() => loadDiagnosticPage().then(module => ({ default: module.DiagnosticPage })));
+
 const loadAgentPage = () => import('./pages/AgentPage');
 const loadPublicHomePage = () => import('./pages/PublicHomePage');
 const loadPublicAboutPage = () => import('./pages/PublicAboutPage');
@@ -34,7 +37,7 @@ const PublicMePage = lazy(() => loadPublicMePage().then((module) => ({ default: 
 const StudentOnboardingPage = lazy(() => loadStudentOnboardingPage().then((module) => ({ default: module.StudentOnboardingPage })));
 
 function preloadStandaloneRoute(route: StandaloneRoute) {
-  const loader = route === 'agent'
+  const loader = route === 'diagnostic' ? loadDiagnosticPage : route === 'agent'
     ? loadAgentPage
     : route === 'home'
       ? loadPublicHomePage
@@ -64,7 +67,7 @@ function readInitialAuthMode() {
 
 function telemetryRoute(route: StandaloneRoute): PublicTelemetryRoute | null {
   if (route === 'csca-prep') return 'csca_prep';
-  if (route === 'home' || route === 'about' || route === 'agent' || route === 'auth' || route === 'me' || route === 'onboarding') return route;
+  if (route === 'home' || route === 'about' || route === 'agent' || route === 'diagnostic' || route === 'auth' || route === 'me' || route === 'onboarding') return route;
   return null;
 }
 
@@ -133,7 +136,7 @@ export default function StandaloneAgentApp() {
     const resolution = resolveStandaloneHref(legacyLearningPath, window.location.origin);
     const from = telemetryRoute(route);
     const target = telemetryRoute(resolution.route) as PublicTelemetryTarget | null;
-    if (from && target && from !== target && (from === 'home' || from === 'about' || from === 'csca_prep' || from === 'auth')) {
+    if (from && target && from !== target && (from === 'home' || from === 'about' || from === 'csca_prep' || from === 'auth' || from === 'diagnostic')) {
       trackPublicEvent({ eventType: 'public_cta_click', route: from, locale, target });
     }
     preloadStandaloneRoute(resolution.route);
@@ -160,7 +163,7 @@ export default function StandaloneAgentApp() {
   const isAgent = route === 'agent';
   const mainClassName = isAgent
     ? 'site-main site-main-agent'
-    : route === 'home' || route === 'about' || route === 'csca-prep'
+    : route === 'home' || route === 'about' || route === 'csca-prep' || route === 'diagnostic'
       ? 'site-main site-main-home'
       : 'site-main';
   const agentHost = createAgentHostBridge({
@@ -209,7 +212,7 @@ export default function StandaloneAgentApp() {
           </div>
         </header>
       ) : null}
-      {(route !== 'home' && route !== 'about' && route !== 'csca-prep' && route !== 'me' && (!isAgent || (!isResolvingAuth && !currentUser))) ? <div className="standalone-language-bar"><LanguageSelector compact /></div> : null}
+      {(route !== 'diagnostic' && route !== 'home' && route !== 'about' && route !== 'csca-prep' && route !== 'me' && (!isAgent || (!isResolvingAuth && !currentUser))) ? <div className="standalone-language-bar"><LanguageSelector compact /></div> : null}
       <main className={mainClassName}>
         <ErrorBanner message={error} />
         <Suspense fallback={<AppLoadingState variant="page" />}>
@@ -229,6 +232,7 @@ export default function StandaloneAgentApp() {
               onNavigate={navigate}
             />
           )}
+          {route === 'diagnostic' && <DiagnosticPage currentUser={currentUser} isResolvingAuth={isResolvingAuth} onCurrentUserChange={setCurrentUser} onNavigate={navigate} />}
           {route === 'about' && (
             <PublicAboutPage
               currentUser={currentUser}

@@ -1,4 +1,4 @@
-export type StandaloneRoute = 'home' | 'about' | 'csca-prep' | 'agent' | 'auth' | 'onboarding' | 'me' | 'not-found';
+export type StandaloneRoute = 'home' | 'about' | 'csca-prep' | 'agent' | 'diagnostic' | 'auth' | 'onboarding' | 'me' | 'not-found';
 
 export type StandaloneRouteResolution = {
   route: StandaloneRoute;
@@ -12,6 +12,7 @@ const ROUTE_PATHS = {
   about: '/about',
   cscaPrep: '/csca-prep',
   agent: '/agent',
+  diagnostic: '/diagnostic',
   auth: '/auth',
   login: '/login',
   register: '/register',
@@ -97,6 +98,9 @@ export function resolveStandaloneLocation(pathname: string, search = '', hash = 
   if (normalizedPathname === ROUTE_PATHS.agent) {
     return { route: 'agent', pathname: normalizedPathname, href: `${normalizedPathname}${normalizedSearch}${normalizedHash}`, shouldCanonicalize };
   }
+  if (normalizedPathname === ROUTE_PATHS.diagnostic) {
+    return { route: 'diagnostic', pathname: normalizedPathname, href: `${normalizedPathname}${normalizedSearch}${normalizedHash}`, shouldCanonicalize };
+  }
   return {
     route: 'not-found',
     pathname: normalizedPathname,
@@ -124,9 +128,9 @@ export function safeStandaloneReturnPath(value: string | null | undefined, fallb
   const raw = String(value ?? '').trim();
   const safeFallback = (() => {
     const resolved = resolveStandaloneHref(fallback);
-    return resolved.route === 'agent' || resolved.route === 'me' ? resolved.href : ROUTE_PATHS.agent;
+    return resolved.route === 'agent' || resolved.route === 'me' || resolved.route === 'diagnostic' ? resolved.href : ROUTE_PATHS.agent;
   })();
   if (!raw || raw.length > 300 || raw.startsWith('//') || raw.includes('\\') || /[\u0000-\u001f\u007f]/.test(raw)) return safeFallback;
   const resolved = resolveStandaloneHref(raw);
-  return resolved.route === 'agent' || resolved.route === 'me' ? resolved.href : safeFallback;
+  return resolved.route === 'agent' || resolved.route === 'me' || resolved.route === 'diagnostic' ? resolved.href : safeFallback;
 }

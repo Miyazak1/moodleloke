@@ -79,8 +79,9 @@ async function main() {
   const { TrainingEventService } = require('../backend/src/csca-special-practice/training-event.service');
   const rows = [];
   const events = new TrainingEventService({ cscaTrainingEvent: { create: async value => { rows.push(value); return value.data; } } });
-  for (const target of ['ucac', 'consultation']) await events.recordPublicSiteEvent(null, { eventType: 'public_cta_click', visitId: '11111111-1111-4111-8111-111111111111', route: 'agent', locale: 'en', target });
-  assert.equal(rows.length, 2);
+  for (const target of ['ucac', 'consultation', 'diagnostic']) await events.recordPublicSiteEvent(null, { eventType: 'public_cta_click', visitId: '11111111-1111-4111-8111-111111111111', route: 'agent', locale: 'en', target });
+  await events.recordPublicSiteEvent(null, { eventType: 'public_cta_click', visitId: '11111111-1111-4111-8111-111111111111', route: 'diagnostic', locale: 'en', target: 'agent' });
+  assert.equal(rows.length, 4);
   await assert.rejects(() => events.recordPublicSiteEvent(null, { eventType: 'public_cta_click', route: 'agent', target: 'ucac', email: 'private@example.org' }), /telemetry/i);
   console.log('PASS: exam dates, English display, configured handoff, report integrity and telemetry privacy.');
 }
