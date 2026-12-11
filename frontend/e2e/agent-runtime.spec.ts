@@ -62,6 +62,7 @@ const journeyState = {
 };
 
 async function mockAgentWorkspace(page: Page) {
+  await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
   await page.addInitScript(() => {
     window.localStorage.setItem('cscalite.locale', 'zh-CN');
     window.localStorage.setItem('cscalite.localeSource', 'manual');
@@ -830,8 +831,8 @@ test('reviews a concrete mistake and launches an independently verified targeted
     dailyPlanContext: { taskId: 'review:71', taskKind: 'mistake_review', entry: 'today_plan' }
   });
   expect(startBodies[0]).not.toHaveProperty('conversationId');
-  await expect(page.getByLabel('具体错题证据').getByRole('alert')).toContainText('复盘记录已保存');
-  await expect(page.getByRole('button', { name: '继续普通练习', exact: true })).toBeVisible();
+  await expect(page.getByLabel('具体错题证据').getByRole('alert')).toContainText('复盘记录已保留');
+  await expect(page.getByRole('button', { name: '练同知识点新题', exact: true })).toBeVisible();
   await page.getByRole('button', { name: '已复盘，开始独立验证', exact: true }).click();
   await expect.poll(() => startBodies.length).toBe(2);
   expect(startBodies[1]).toMatchObject({ subject: 'physics', questionCount: 3, focusTopicId: 47, reviewItemId: 71, patternType: 'concept_confusion' });
@@ -845,6 +846,7 @@ test('reviews a concrete mistake and launches an independently verified targeted
 test('restores a verification report and shows the durable learning verdict', async ({ page }, testInfo) => {
   await mockAgentWorkspace(page);
   let settleAttempts = 0;
+  let allowSettlement = false;
   const now = '2026-09-23T08:00:00.000Z';
   const verificationArtifact = {
     ...artifact, id: 'verification-task-1', type: 'learning_task', status: 'completed',
@@ -869,7 +871,7 @@ test('restores a verification report and shows the durable learning verdict', as
   }));
   await page.route('**/api/v1/agent/practice-rounds/191/settle', (route) => {
     settleAttempts += 1;
-    if (settleAttempts <= 2) return json(route, { message: '验证结论暂时无法同步。' }, 503);
+    if (!allowSettlement) return json(route, { message: '验证结论暂时无法同步。' }, 503);
     return json(route, {
       schemaVersion: '1', artifactId: 'verification-task-1', roundId: 191, decision: 'completed', verification: true,
       targetCorrectCount: 3, targetTotal: 3, targetAccuracy: 100,
@@ -880,8 +882,10 @@ test('restores a verification report and shows the durable learning verdict', as
   await page.goto(`/agent?agentContextId=${conversationId}&agentArtifactId=verification-task-1&agentRoundId=191&agentView=report&agentTaskType=free_practice&agentSubject=physics`);
   const result = page.locator('.agent-verification-result');
   await expect(result).toContainText('验证结论暂时无法同步');
+  allowSettlement = true;
+  const attemptsBeforeRetry = settleAttempts;
   await result.getByRole('button', { name: '重试同步', exact: true }).click();
-  await expect.poll(() => settleAttempts).toBe(3);
+  await expect.poll(() => settleAttempts).toBeGreaterThan(attemptsBeforeRetry);
   await expect(result).toContainText('本轮通过，仍需间隔验证');
   await expect(result).toContainText('当前通过 1/2 次');
   await expect(result).not.toContainText('该薄弱点已修复');
@@ -1339,6 +1343,177 @@ test('creates the recommended practice and opens it inside the Agent workspace',
   expect(typeof requestBody?.clientRequestId).toBe('string');
 });
 
+async function mockReportFollowUp(page: Page, state: 'ready' | 'waiting' | 'empty' | 'supply' | 'changed' = 'ready', english = false) {
+  await mockAgentWorkspace(page);
+  if (english) await page.addInitScript(() => { localStorage.setItem('moodlelike.locale', 'en'); localStorage.setItem('moodlelike.localeSource', 'manual'); });
+  await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
+  const now = '2026-12-10T08:00:00.000Z';
+  const session = { id: 51, userId: 42, subject: 'math', mode: 'practice', status: 'active', questionLanguage: 'zh', startedAt: now, completedAt: null, createdAt: now, updatedAt: now };
+  const round = { id: 81, sessionId: 51, roundIndex: 1, status: 'completed', plannerSnapshot: { mode: 'practice', requestedDifficulty: 'hard' }, answers: { '101': 'A' }, timeSpent: { '101': 16 }, currentQuestion: 1, correctCount: 0, wrongCount: 5, unansweredCount: 0, startedAt: now, submittedAt: now, version: 2 };
+  const requests: Record<string, unknown>[] = [];
+  const reviews: Record<string, unknown>[] = [];
+  const order: string[] = [];
+  const checks: unknown[] = [];
+  page.on('request', request => {
+    if (request.method() === 'POST' && request.url().endsWith('/rounds/82/check')) checks.push(request.postDataJSON());
+  });
+  let wrongLoads = 0;
+  await page.route('**/api/v1/csca-special-practice/adaptive/rounds/81/report**', route => json(route, {
+    session, round, summary: { correctCount: 0, wrongCount: 5, unansweredCount: 0, total: 5, accuracy: 0, totalSeconds: 16 },
+    weakTopics: [{ topicId: 11, code: 'functions', title: '函数' }], items: [], nextRecommendation: 'continue_weak_topics',
+    learningDecision: {
+      schemaVersion: '1', policyVersion: 'adaptive-mastery-decision-v1', generatedByAI: false, source: 'rules_and_learning_evidence', adaptationPending: false, status: 'needs_review',
+      headline: '巩固函数', explanation: '先复盘，再验证。', topics: [],
+      evidenceBasis: { answeredCount: 5, firstAttemptCount: 5, independentCorrectCount: 0, assistedCorrectCount: 0, averageSeconds: 16, stateSource: 'round_only' },
+      // Deliberately stale: review must resolve the current record (92), not 71.
+      nextStep: { type: 'review_mistakes', label: '复习本轮错题', reason: '先复盘，再练习。', subject: 'math', topicId: 11, reviewItemId: 71, patternType: 'concept_gap', dueAt: null, questionCount: 5 }
+    }
+  }));
+  await page.route('**/api/v1/agent/practice-rounds/81/settle', route => json(route, { schemaVersion: '1', roundId: 81, artifactId: 'free-task-1', conversationId, taskType: 'free_practice', learningOutcome: 'completed', nextAction: 'continue', learningReview: null }));
+  await page.route(url => url.pathname === '/api/v1/me/csca/wrong-questions', route => {
+    wrongLoads++;
+    return json(route, { summary: { total: state === 'empty' ? 0 : 1, unreviewed: 1, dueForReview: 1, patternTypes: [] }, reviewPacks: [], items: state === 'empty' ? [] : [{
+      itemKey: 'adaptive_round:81:101', sourceType: 'adaptive_round', sourceId: 81, questionId: 101, subject: 'math', topicId: 11, topicTitle: '函数',
+      topic: { id: 11, slug: 'functions', title: '函数', subject: 'math', module: '代数' }, prompt: english ? 'Original mistake: find the domain of f(x) = x.' : '本轮原错题：函数定义域',
+      options: [{ id: 'A', text: english ? 'Positive numbers' : '正数' }, { id: 'B', text: english ? 'Real numbers' : '实数' }], selected: 'A', selectedAnswer: 'A', correctAnswer: 'B', explanation: english ? 'The function is defined for all real numbers.' : '先看函数定义再判断范围。',
+      structuredExplanation: english ? { whyWrong: 'The domain constraint was overlooked.', correctApproach: 'Check all constraints.', avoidNextTime: 'Find the domain first.' } : { whyWrong: '遗漏了定义域条件。', correctApproach: '检查全部约束。', avoidNextTime: '先确定定义域。' },
+      patternType: 'concept_gap', patternLabel: '概念漏洞', status: 'unreviewed', knowledgeTags: ['函数'], timeSpentSeconds: 16,
+      lastWrongAt: now, nextReviewAt: state === 'waiting' ? '2099-12-10T08:00:00.000Z' : now, completedAt: now,
+      reviewPattern: { id: 92, status: state === 'waiting' ? 'improving' : 'active', patternType: 'concept_gap', nextReviewAt: state === 'waiting' ? '2099-12-10T08:00:00.000Z' : now, verificationStatus: 'not_started', verificationRequired: true, verificationHref: '/verify/92' }
+    }] });
+  });
+  await page.route('**/api/v1/me/csca/wrong-questions/review-complete', route => {
+    reviews.push(route.request().postDataJSON()); order.push('review');
+    return json(route, { id: 92, status: 'active', nextReviewAt: now, reviewCount: 1, lastReviewCompletedAt: now, verificationStatus: 'pending_verification', verificationRequired: true, verificationHref: '/verify/92' });
+  });
+  await page.route('**/api/v1/agent/free-practice/start', route => {
+    const body = route.request().postDataJSON(); requests.push(body); order.push(body.reviewItemId ? 'verification' : 'ordinary');
+    if (body.reviewItemId && (state === 'supply' || state === 'changed')) return json(route, {
+      code: state === 'supply' ? 'ADAPTIVE_VERIFICATION_POOL_EXHAUSTED' : 'AGENT_REVIEW_ITEM_UNAVAILABLE', message: 'Verification not started'
+    }, state === 'supply' ? 400 : 409);
+    return json(route, { schemaVersion: '1', artifactId: 'focused-task-2', conversationId, sessionId: 52, roundId: 82, mode: 'practice', questionCount: body.questionCount, subject: 'math', questionLanguage: 'zh', taskType: 'free_practice', toolName: 'start_student_initiated_practice', route: '/agent', legacyRoute: '/csca-subjects/math/practice/rounds/82', workspace: { kind: 'adaptive_round', phase: 'practice', taskType: 'free_practice', subject: 'math', reasonCodes: ['student_initiated'], objective: null } });
+  });
+  await page.route('**/api/v1/csca-special-practice/adaptive/rounds/82**', route => json(route, {
+    session: { ...session, id: 52 }, round: { ...round, id: 82, sessionId: 52, status: 'active', submittedAt: null, answers: {}, timeSpent: {}, currentQuestion: 1, version: 1, plannerSnapshot: requests.at(-1)?.reviewItemId ? { mode: 'verification', focus: { reviewItemId: 92, topicId: 11, patternType: 'concept_gap' } } : { mode: 'practice' } },
+    questions: [{ id: 102, orderNumber: 1, difficulty: 'hard', questionType: 'single-choice', prompt: english ? 'Find the domain of f(x) = ln(x).' : '同知识点新题：函数的定义域是？', options: [{ id: 'A', text: english ? 'Real numbers' : '实数' }, { id: 'B', text: english ? 'Positive numbers' : '正数' }], topicId: 11, topicCode: 'functions', topicTitle: english ? 'Functions' : '函数', position: 1 }]
+  }));
+  await page.route('**/api/v1/csca-special-practice/adaptive/ai/entitlement', route => json(route, { enabled: false, balanceUnits: 0 }));
+  await page.goto('/agent?agentContextId=' + conversationId + '&agentArtifactId=free-task-1&agentRoundId=81&agentView=report&agentTaskType=free_practice&agentSubject=math');
+  return { requests, reviews, order, checks, wrongLoads: () => wrongLoads };
+}
+
+test('P0 English report launches ordinary topic practice without claiming verification', async ({ page }, testInfo) => {
+  const state = await mockReportFollowUp(page, 'ready', true);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('button', { name: 'Practise new questions on this topic', exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Review the weak points from this round').first()).toBeVisible();
+  await expect.poll(() => page.locator('.agent-structured-report').innerText()).not.toMatch(/[\u3400-\u9fff]/);
+  await expect(page.locator('.application-handoff a').first()).toHaveAttribute('href', /utm_content=practice_report/);
+  await page.screenshot({ path: testInfo.outputPath('english-report.png') });
+  await page.getByRole('button', { name: 'Practise new questions on this topic', exact: true }).first().click();
+  await expect(page).toHaveURL(/agentRoundId=82/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Find the domain');
+  await expect(page.getByRole('button', { name: 'B Positive numbers' })).toBeVisible();
+  expect(state.requests[0]).not.toHaveProperty('reviewItemId');
+  expect(state.reviews).toHaveLength(0);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+test('P0 English mistake review keeps its independent verification identity', async ({ page }, testInfo) => {
+  const state = await mockReportFollowUp(page, 'ready', true);
+  await page.getByRole('button', { name: 'Review and verify independently', exact: true }).first().click();
+  const evidence = page.locator('.agent-wrong-evidence');
+  await expect(evidence).toContainText('Original mistake');
+  await expect(evidence).not.toContainText('函数');
+  await evidence.getByRole('button', { name: 'View explanation and learn', exact: true }).click();
+  await page.screenshot({ path: testInfo.outputPath('english-mistake-review.png') });
+  await evidence.getByRole('button', { name: 'Reviewed — start independent verification', exact: true }).click();
+  await expect(page).toHaveURL(/agentRoundId=82/);
+  expect(state.order).toEqual(['review', 'verification']);
+  expect(state.requests[0]).toMatchObject({ reviewItemId: 92, patternType: 'concept_gap' });
+});
+
+for (const entry of ['report', 'rail'] as const) {
+  test('separates ordinary topic practice from review verification in ' + entry, async ({ page }, testInfo) => {
+    test.skip(entry === 'rail' && testInfo.project.name !== 'desktop', 'The report rail is desktop-only.');
+    const state = await mockReportFollowUp(page);
+    const container = entry === 'rail' ? page.getByRole('complementary', { name: '本轮结果与下一步' }) : page.getByLabel('本轮学习报告');
+    await expect(container.getByRole('button', { name: '复盘并独立验证', exact: true })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+    await container.getByRole('button', { name: '练同知识点新题', exact: true }).click();
+    await expect(page).toHaveURL(/agentRoundId=82/);
+    await expect(page.getByLabel('Agent 学习任务工作区')).toContainText('同知识点新题');
+    expect(state.requests).toHaveLength(1);
+    expect(state.requests[0]).toMatchObject({ subject: 'math', questionCount: 5, practiceMode: 'single_topic', focusTopicId: 11, difficulty: 'hard' });
+    expect(state.requests[0]).not.toHaveProperty('reviewItemId');
+    expect(state.requests[0]).not.toHaveProperty('patternType');
+    expect(state.reviews).toHaveLength(0);
+    await page.reload();
+    await expect(page.getByLabel('Agent 学习任务工作区')).toContainText('同知识点新题');
+  });
+
+  test('hands report review to current mistake evidence before independent verification in ' + entry, async ({ page }, testInfo) => {
+    test.skip(entry === 'rail' && testInfo.project.name !== 'desktop', 'The report rail is desktop-only.');
+    const state = await mockReportFollowUp(page);
+    const container = entry === 'rail' ? page.getByRole('complementary', { name: '本轮结果与下一步' }) : page.getByLabel('本轮学习报告');
+    await container.getByRole('button', { name: '复盘并独立验证', exact: true }).click();
+    const evidence = page.getByLabel('具体错题证据');
+    await expect(evidence).toContainText('本轮原错题');
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+    expect(state.requests).toHaveLength(0); expect(state.reviews).toHaveLength(0);
+    await expect(evidence.getByRole('button', { name: '已复盘，开始独立验证', exact: true })).toBeDisabled();
+    await evidence.getByRole('button', { name: '查看解析并学习', exact: true }).click();
+    await evidence.getByRole('button', { name: '已复盘，开始独立验证', exact: true }).click();
+    await expect(page).toHaveURL(/agentRoundId=82/);
+    expect(state.order).toEqual(['review', 'verification']);
+    expect(state.reviews[0]).toMatchObject({ subject: 'math', topicId: 11, questionId: 101, patternType: 'concept_gap' });
+    expect(state.requests[0]).toMatchObject({ questionCount: 3, reviewItemId: 92, patternType: 'concept_gap', focusTopicId: 11 });
+    await expect(page.getByLabel('Agent 学习任务工作区')).toContainText('同知识点新题');
+    await expect(page.getByRole('note')).toContainText('整组提交后');
+    const draft = page.waitForRequest(request => request.method() === 'PATCH' && request.url().includes('/rounds/82'));
+    await page.locator('.special-answer-options button').first().click();
+    await draft;
+    expect(state.checks).toHaveLength(0);
+  });
+}
+
+for (const outcome of ['waiting', 'empty', 'supply', 'changed'] as const) {
+  test('keeps review binding and offers explicit ordinary practice when verification is ' + outcome, async ({ page }) => {
+    const state = await mockReportFollowUp(page, outcome);
+    await page.getByLabel('本轮学习报告').getByRole('button', { name: '复盘并独立验证', exact: true }).click();
+    const evidence = page.getByLabel('具体错题证据');
+    if (outcome === 'empty') {
+      await expect(evidence).toContainText('未找到可复盘的错题');
+      await expect(evidence.getByRole('button', { name: '已复盘，开始独立验证', exact: true })).toHaveCount(0);
+    } else {
+      await evidence.getByRole('button', { name: '查看解析并学习', exact: true }).click();
+      if (outcome === 'waiting') {
+        await expect(evidence).toContainText('下次验证');
+        await expect(evidence.getByRole('button', { name: '等待间隔验证', exact: true })).toBeDisabled();
+      } else {
+        await evidence.getByRole('button', { name: '已复盘，开始独立验证', exact: true }).click();
+        await expect(page.getByRole('alert').filter({ hasText: outcome === 'supply' ? '合格的独立验证题暂时不足' : '这项错题复习已经完成或发生变化' })).toBeVisible();
+        expect(state.requests).toHaveLength(1);
+        expect(state.requests[0]).toMatchObject({ reviewItemId: 92 });
+        expect(state.reviews).toHaveLength(1);
+        if (outcome === 'supply') {
+          await evidence.getByRole('button', { name: '已复盘，开始独立验证', exact: true }).click();
+          await expect.poll(() => state.requests.length).toBe(2);
+          expect(state.reviews).toHaveLength(1);
+          expect(state.requests[1]).toMatchObject({ reviewItemId: 92 });
+        }
+      }
+    }
+    const before = state.requests.length;
+    await evidence.getByRole('button', { name: '练同知识点新题', exact: true }).click();
+    await expect(page).toHaveURL(/agentRoundId=82/);
+    expect(state.requests).toHaveLength(before + 1);
+    expect(state.requests.at(-1)).not.toHaveProperty('reviewItemId');
+    expect(state.requests.at(-1)).not.toHaveProperty('patternType');
+    if (outcome === 'waiting' || outcome === 'empty') expect(state.reviews).toHaveLength(0);
+  });
+}
+
 test('keeps free-practice defaults separate and preserves the current batch when continuing', async ({ page }, testInfo) => {
   await mockAgentWorkspace(page);
   await page.addInitScript(() => {
@@ -1452,7 +1627,7 @@ test('keeps free-practice defaults separate and preserves the current batch when
   const mistakeResponse = page.getByLabel('本轮学习报告').getByLabel('Agent 错题响应');
   await expect(mistakeResponse).toContainText('检测到 3 道错题，先复盘，再用新题验证');
   await expect(page.getByLabel('本轮学习报告').getByRole('button', { name: '复盘这 3 道错题' })).toBeVisible();
-  await expect(page.getByLabel('本轮学习报告').getByRole('button', { name: '复盘后练同知识点新题' })).toBeVisible();
+  await expect(page.getByLabel('本轮学习报告').getByRole('button', { name: '练同知识点新题' })).toBeVisible();
   await expect(page.getByLabel('本轮学习报告').getByRole('button', { name: '查看学习计划' })).toBeVisible();
   await expect(page.getByLabel('本轮学习报告').locator('.agent-report-disclosures details').nth(1)).toContainText('查看题目明细1');
   const embeddedSuggestion = page.getByLabel('本轮学习报告').locator('.agent-intervention-card.is-embedded');

@@ -1,4 +1,5 @@
 import { Icon } from '../components/Icon';
+import { ApplicationHandoff } from '../components/ApplicationHandoff';
 import { SiteHeaderControls } from '../components/SiteHeaderControls';
 import { useI18n } from '../i18n/useI18n';
 import type { User } from '../lib/api';
@@ -71,6 +72,7 @@ export function PublicAboutPage({ currentUser, isResolvingAuth, onCurrentUserCha
           <div><span>{t('about.supportKicker', '支持与说明')}</span><h2>{t('about.supportTitle', '需要帮助时，从账号与学习入口继续。')}</h2><p>{t('about.supportBody', '登录后可在个人设置管理账号，在学习 Agent 中继续练习与查看学习记录。')}</p></div>
           <div><button type="button" onClick={() => onNavigate(routes.me)}>{t('about.personalSettings', '个人设置')}</button><button type="button" className="primary" onClick={() => onNavigate(routes.agent)}>{t('about.learningWorkspace', '学习 Agent')}</button></div>
         </section>
+        <ApplicationHandoff source="about" />
       </main>
 
       <footer className="public-about-footer">

@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const distDir = path.resolve(import.meta.dirname, '..', 'dist');
+const distArg = process.argv.find(arg => arg.startsWith('--dist-dir='))?.slice('--dist-dir='.length);
+const distDir = distArg ? path.resolve(distArg) : path.resolve(import.meta.dirname, '..', 'dist');
 const indexPath = path.join(distDir, 'index.html');
 const source = fs.readFileSync(indexPath, 'utf8');
 

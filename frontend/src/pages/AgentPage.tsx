@@ -1,6 +1,8 @@
+import { practiceTopicTitle } from '../lib/adaptive-report-presentation';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { Icon } from '../components/Icon';
 import { AgentPracticePreparation, type PracticePreparation } from '../components/agent/AgentPracticePreparation';
+import { AgentReportPracticeActions, reportPracticeSelection } from '../components/agent/AgentReportPracticeActions';
 import { MathContent } from '../components/MathContent';
 import { UserAvatar } from '../components/UserAvatar';
 import { AgentPastPaperWorkspace } from '../components/agent/AgentPastPaperWorkspace';
@@ -15,7 +17,7 @@ import {
 } from '../components/agent/AgentLearningCards';
 import { AgentLearningSettingsView } from '../components/agent/AgentLearningSettingsView';
 import { AgentLearningTools } from '../components/agent/AgentLearningTools';
-import { AgentWeaknessWorkspace, type DailyPlanReviewHandoff, type WeaknessPracticeSelection } from '../components/agent/AgentWeaknessWorkspace';
+import { AgentWeaknessWorkspace, type DailyPlanReviewHandoff, type WeaknessPracticeSelection, type WeaknessReviewFocus } from '../components/agent/AgentWeaknessWorkspace';
 import { AgentAdaptiveResultMessage, AgentMockExamResultMessage } from '../components/agent/AgentStructuredReportMessage';
 import { useI18n } from '../i18n/useI18n';
 import { agentDisabledRedirectUrl, isAgentWebEnabled } from '../lib/agent-feature';
@@ -174,6 +176,11 @@ function formatAgentUserError(error: unknown, locale: string, fallback: string) 
         forbidden: '当前账号暂时不能执行这项操作。',
         unavailable: '这项学习内容暂时不可用，请返回后重新选择。',
         conflict: '学习状态已经更新，请刷新后重试。',
+        reviewUnavailable: '这项错题复习已经完成或发生变化，请到“错题与薄弱点”查看最新记录。',
+        verificationNotDue: '独立验证尚未到期，请先复盘错题或继续普通练习。',
+        creating: '练习正在创建，请稍候，避免重复点击。',
+        verificationSupply: '合格的独立验证题暂时不足，复盘记录已保留。可以先练同知识点新题；普通练习不计为独立验证。',
+        translation: '所选题目语言暂缺审核通过的题干或选项翻译。请选择其他知识点或切换题目语言后重试。',
         limited: '操作过于频繁，请稍后再试。',
         supply: '当前科目暂时没有可用题目，你的选择已保留。',
         scope: '该知识点尚未纳入数学1.43正式出题范围，现有题库不足以组成所选批次。请选择其他知识点或减少题量。'
@@ -186,6 +193,11 @@ function formatAgentUserError(error: unknown, locale: string, fallback: string) 
           forbidden: 'Tài khoản hiện tại chưa thể thực hiện thao tác này.',
           unavailable: 'Nội dung học này tạm thời không khả dụng. Hãy quay lại và chọn lại.',
           conflict: 'Trạng thái học đã được cập nhật. Hãy tải lại rồi thử lại.',
+          reviewUnavailable: 'Mục ôn tập này đã hoàn tất hoặc thay đổi. Hãy xem bản ghi mới nhất trong mục lỗi sai và điểm yếu.',
+          verificationNotDue: 'Chưa đến hạn kiểm tra độc lập. Hãy ôn lại lỗi sai hoặc tiếp tục luyện tập thông thường.',
+          creating: 'Bài luyện tập đang được tạo. Vui lòng chờ và không nhấn lại.',
+          verificationSupply: 'Chưa đủ câu hỏi xác minh độc lập đạt yêu cầu. Phần ôn tập được giữ lại. Bạn có thể luyện câu mới cùng chủ đề; luyện tập thường không được tính là xác minh độc lập.',
+          translation: 'Chưa có bản dịch đề hoặc lựa chọn đã duyệt cho ngôn ngữ này. Hãy chọn chủ đề khác hoặc đổi ngôn ngữ câu hỏi.',
           limited: 'Bạn thao tác quá nhanh. Hãy thử lại sau.',
           supply: 'Hiện chưa có câu hỏi phù hợp cho môn này. Lựa chọn của bạn đã được giữ lại.',
           scope: 'Chủ đề này chưa có trong bộ tạo Toán 1.43 và ngân hàng hiện tại không đủ câu hỏi. Hãy chọn chủ đề khác hoặc giảm số câu.'
@@ -197,6 +209,11 @@ function formatAgentUserError(error: unknown, locale: string, fallback: string) 
           forbidden: 'This account cannot perform that action right now.',
           unavailable: 'This learning content is temporarily unavailable. Go back and choose again.',
           conflict: 'Your learning state has changed. Refresh and try again.',
+          reviewUnavailable: 'This mistake review has completed or changed. Open mistakes and weaknesses for the latest record.',
+          verificationNotDue: 'Independent verification is not due yet. Review your mistakes or continue ordinary practice first.',
+          creating: 'Your practice is being created. Please wait without clicking again.',
+          verificationSupply: 'Not enough qualified independent-verification questions are available. Your review is saved. You can practise new questions on this topic; ordinary practice does not count as independent verification.',
+          translation: 'Approved question or option translations are not available in this language. Choose another topic or change the question language and try again.',
           limited: 'Too many attempts. Please try again shortly.',
           supply: 'No questions are currently available for this subject. Your selection has been saved.',
           scope: 'Math 1.43 does not yet generate this topic, and the existing bank cannot fill this batch. Choose another topic or fewer questions.'
@@ -207,6 +224,11 @@ function formatAgentUserError(error: unknown, locale: string, fallback: string) 
   if (code === 'EMAIL_UNVERIFIED') return copy.verify;
   if (code === 'ADAPTIVE_PRACTICE_POOL_EXHAUSTED') return copy.supply;
   if (code === 'MATH_ENGINE_TOPIC_UNSUPPORTED') return copy.scope;
+  if (code === 'AGENT_REVIEW_ITEM_UNAVAILABLE' || code === 'ADAPTIVE_REVIEW_ITEM_UNAVAILABLE') return copy.reviewUnavailable;
+  if (code === 'AGENT_VERIFICATION_NOT_DUE' || code === 'ADAPTIVE_VERIFICATION_NOT_DUE') return copy.verificationNotDue;
+  if (code === 'AGENT_FREE_PRACTICE_CREATE_IN_PROGRESS') return copy.creating;
+  if (code === 'QUESTION_TRANSLATION_UNAVAILABLE') return copy.translation;
+  if (code === 'ADAPTIVE_VERIFICATION_POOL_EXHAUSTED' || code === 'INTERVENTION_VERIFICATION_SUPPLY_UNAVAILABLE') return copy.verificationSupply;
   if (error.status === 401) return copy.session;
   if (error.status === 403) return copy.forbidden;
   if (error.status === 404) return copy.unavailable;
@@ -491,6 +513,7 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
   const [journeyOverviewRevision, setJourneyOverviewRevision] = useState(0);
   const [dailyPlanRefreshStatus, setDailyPlanRefreshStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [dailyPlanReviewHandoff, setDailyPlanReviewHandoff] = useState<DailyPlanReviewHandoff | null>(null);
+  const [reportReviewFocus, setReportReviewFocus] = useState<WeaknessReviewFocus | null>(null);
   const journeyOverviewRequestRef = useRef(0);
   const [practiceQuestionContext, setPracticeQuestionContext] = useState<AgentPracticeQuestionContext | null>(null);
   const [practiceAssistanceEvents, setPracticeAssistanceEvents] = useState<AgentPracticeAssistanceEvent[]>([]);
@@ -1662,7 +1685,7 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
     setIsAdjustingFreePractice((value) => !value);
   }
 
-  async function beginFreePractice(selection?: WeaknessPracticeSelection): Promise<boolean> {
+  async function beginFreePractice(selection?: WeaknessPracticeSelection, onFailure?: (message: string) => void): Promise<boolean> {
     if (isStartingFreePractice || freePracticeContinuationBusy || !currentUser) return false;
     const next = selection ?? configuredFreePracticeSelection();
     const practiceMode = next.practiceMode ?? (next.focusTopicId ? 'single_topic' : 'mixed');
@@ -1698,6 +1721,7 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
         locale,
         t('agent.freePractice.startRecoverable', '自由练习还没有开始；科目和题量已保留。')
       );
+      onFailure?.(failureMessage);
       showError(
         failureMessage,
         { kind: 'free-start', label: t('agent.freePractice.retryStart', '重试开始'), ...(selection ? { practiceSelection: selection } : {}) }
@@ -1901,6 +1925,7 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
       entry
     } satisfies AgentDailyPlanLaunchContext : undefined;
     if (task.action === 'open_weakness') {
+      setReportReviewFocus(null);
       if (task.review && dailyPlanContext) {
         setDailyPlanReviewHandoff({
           reviewItemId: task.review.reviewItemId,
@@ -1934,19 +1959,23 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
     }
   }
 
-  function followAdaptiveDecision() {
-    const next = adaptiveReport?.learningDecision?.nextStep;
-    if (next && (next.type === 'review_mistakes' || next.type === 'targeted_practice')) {
-      void beginFreePractice({
-        subject: next.subject,
-        questionCount: next.questionCount,
-        ...(next.topicId ? { focusTopicId: next.topicId } : {}),
-        ...(next.reviewItemId && next.patternType ? { reviewItemId: next.reviewItemId, patternType: next.patternType } : {})
-      });
-      return;
-    }
-    if (next?.type === 'delayed_verification') return;
-    void continueFreePracticeBatch();
+  function openReportReview() {
+    if (!adaptiveReport || isStartingFreePractice || freePracticeContinuationBusy) return;
+    const next = adaptiveReport.learningDecision?.nextStep;
+    const selection = reportPracticeSelection(adaptiveReport);
+    const topicId = selection?.focusTopicId;
+    const title = adaptiveReport.weakTopics.find(topic => topic.topicId === topicId)?.title
+      ?? adaptiveReport.items.find(item => item.topicId === topicId)?.topicTitle
+      ?? subjectLabel(adaptiveReport.session.subject, t);
+    setDailyPlanReviewHandoff(null);
+    setReportReviewFocus({
+      key: `report:${adaptiveReport.round.id}`, label: title,
+      subject: adaptiveReport.session.subject,
+      ...(topicId ? { topicId } : {}),
+      ...(next?.patternType ? { patternType: next.patternType } : {})
+    });
+    clearErrorNotice();
+    chooseJourneySection('weakness');
   }
 
   function renderDailyPlanRefreshPanel() {
@@ -2582,6 +2611,7 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
                         onReportLoaded={setAdaptiveReport}
                         onNavigate={(path) => void handleLearningWorkspaceNavigation(path)}
                         onStartTargeted={(selection) => void beginFreePractice(selection)}
+                        onReviewMistakes={openReportReview}
                         onContinue={workspaceTaskType === 'free_practice' ? () => void continueFreePracticeBatch() : undefined}
                         isPreparingNext={freePracticeContinuationBusy === 'continue' || isStartingFreePractice}
                         onOpenPlan={() => chooseJourneySection('settings')}
@@ -2836,10 +2866,10 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
                 <div className="agent-report-rail-score"><strong>{adaptiveReport.summary.accuracy}%</strong><span>{t('agent.report.correct', '答对')} {adaptiveReport.summary.correctCount}/{adaptiveReport.summary.total}</span></div>
                 <div className="agent-report-rail-topics">
                   <small>{t('agent.reportRail.focus', '优先巩固')}</small>
-                  <div>{adaptiveReport.weakTopics.length ? adaptiveReport.weakTopics.slice(0, 3).map((topic) => <span key={topic.topicId}>{topic.title}</span>) : <span className="is-good">{t('agent.report.noObviousWeakness', '暂无明显薄弱点')}</span>}</div>
+                  <div>{adaptiveReport.weakTopics.length ? adaptiveReport.weakTopics.slice(0, 3).map((topic) => <span key={topic.topicId}>{practiceTopicTitle(topic.code, topic.title, locale)}</span>) : <span className="is-good">{t('agent.report.noObviousWeakness', '暂无明显薄弱点')}</span>}</div>
                 </div>
-                {adaptiveReport.learningDecision ? <div className="agent-report-rail-decision"><small>掌握判断 · 规则计算</small><strong>{adaptiveReport.learningDecision.headline}</strong><span>{adaptiveReport.learningDecision.adaptationPending ? '最新证据正在同步，建议已优先采用本轮作答。' : '知识状态已同步，AI 不直接修改掌握度。'}</span></div> : null}
-                {practiceSettlement?.verificationResult ? <div className="agent-report-rail-decision" data-verdict={practiceSettlement.verificationResult.verdict}><small>独立验证</small><strong>{practiceSettlement.verificationResult.verdict === 'repaired' ? '已修复' : practiceSettlement.verificationResult.verdict === 'insufficient_evidence' ? '证据不足' : practiceSettlement.verificationResult.currentRoundPassed ? '本轮通过，待间隔验证' : '仍需巩固'}</strong><span>{practiceSettlement.verificationResult.consecutivePassCount}/{practiceSettlement.verificationResult.requiredPassCount} 次连续通过 · 目标题 {practiceSettlement.targetCorrectCount}/{practiceSettlement.targetTotal}</span></div> : null}
+                {adaptiveReport.learningDecision ? <div className="agent-report-rail-decision"><small>{t('agent.reportVerification.ruleDecision', '规则判断 · 来自真实作答证据')}</small><strong>{adaptiveReport.learningDecision.headline}</strong><span>{adaptiveReport.learningDecision.adaptationPending ? t('agent.reportVerification.adaptationPending', '最新证据已保存，知识状态正在异步更新；当前建议已优先采用本轮作答。') : t('agent.reportVerification.adaptationSynced', '知识状态已同步。AI 不直接修改掌握度。')}</span></div> : null}
+                {practiceSettlement?.verificationResult ? <div className="agent-report-rail-decision" data-verdict={practiceSettlement.verificationResult.verdict}><small>{t('agent.weaknessEvidence.independentVerification', '独立验证')}</small><strong>{practiceSettlement.verificationResult.verdict === 'repaired' ? t('agent.reportVerification.repaired', '该薄弱点已修复') : practiceSettlement.verificationResult.verdict === 'insufficient_evidence' ? t('agent.reportVerification.insufficient', '本轮证据不足') : practiceSettlement.verificationResult.currentRoundPassed ? t('agent.reportVerification.passed', '本轮通过，仍需间隔验证') : t('agent.reportVerification.needsWork', '该薄弱点仍需巩固')}</strong><span>{practiceSettlement.verificationResult.consecutivePassCount}/{practiceSettlement.verificationResult.requiredPassCount} {t('agent.p0Report.passes', '次连续通过')} · {t('agent.p0Report.targetItems', '目标题')} {practiceSettlement.targetCorrectCount}/{practiceSettlement.targetTotal}</span></div> : null}
               </> : <div className="agent-report-rail-loading"><Icon name="lucide:loader-circle" />{t('agent.report.loading', '正在整理本轮学习结果')}</div>}
             </section>
 
@@ -2847,14 +2877,13 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
               <header><small>{t('agent.reportRail.next', '下一步')}</small><strong>{adaptiveReport?.learningDecision?.nextStep.label ?? t('agent.freePractice.nextBatch', '继续下一批')}</strong></header>
               <p>{adaptiveReport?.learningDecision?.nextStep.reason ?? t('agent.freePractice.nextBatchRailHint', '默认沿用本批科目和题量，也可以只调整下一批。')}</p>
               <div className="agent-report-rail-config"><span>{subjectLabel(currentFreePracticeConfig().subject, t)}</span><span>{currentFreePracticeConfig().practiceMode === 'single_topic' ? t('agent.freePractice.topicMode', '按知识点练习') : t('agent.freePractice.mixedMode', '混合练习')}</span><span>{currentFreePracticeConfig().questionCount} {t('agent.freePractice.questions', '题')}</span></div>
-              <button type="button" className="primary" disabled={freePracticeContinuationBusy !== null || adaptiveReport?.learningDecision?.nextStep.type === 'delayed_verification'} onClick={followAdaptiveDecision}><Icon name={freePracticeContinuationBusy === 'continue' ? 'lucide:loader-circle' : adaptiveReport?.learningDecision?.nextStep.type === 'delayed_verification' ? 'lucide:calendar-clock' : 'lucide:play'} />{adaptiveReport?.learningDecision?.nextStep.type === 'review_mistakes' ? '开始针对练习' : adaptiveReport?.learningDecision?.nextStep.label ?? t('agent.freePractice.continueSame', '继续下一批')}</button>
-              {(adaptiveReport?.learningDecision?.nextStep.type === 'review_mistakes' || adaptiveReport?.learningDecision?.nextStep.type === 'targeted_practice') ? <button type="button" disabled={freePracticeContinuationBusy !== null} onClick={() => void continueFreePracticeBatch()}><Icon name="lucide:arrow-right" />{t('agent.freePractice.continueSame', '继续下一批')}</button> : null}
+              {adaptiveReport ? <AgentReportPracticeActions report={adaptiveReport} busy={freePracticeContinuationBusy !== null || isStartingFreePractice} onReview={openReportReview} onPractice={selection => void beginFreePractice(selection)} onContinue={() => void continueFreePracticeBatch()} /> : null}
               <button type="button" disabled={freePracticeContinuationBusy !== null} onClick={toggleFreePracticeAdjustment}><Icon name="lucide:sliders-horizontal" />{isAdjustingFreePractice ? t('agent.freePractice.finishAdjust', '收起调整') : t('agent.freePractice.adjust', '调整下一批')}</button>
               <button type="button" onClick={() => chooseJourneySection('settings')}><Icon name="lucide:calendar-range" />查看学习计划</button>
               {isAdjustingFreePractice ? <div className="agent-report-rail-adjust">
                 <label><small>{t('agent.freePractice.mode', '练习方式')}</small><span><button type="button" className={freePracticeMode === 'mixed' ? 'active' : ''} onClick={() => updateFreePracticeMode('mixed')}>{t('agent.freePractice.mixedMode', '混合练习')}</button><button type="button" className={freePracticeMode === 'single_topic' ? 'active' : ''} onClick={() => updateFreePracticeMode('single_topic')}>{t('agent.freePractice.topicMode', '按知识点练习')}</button></span></label>
                 <label><small>{t('agent.freePractice.subject', '科目')}</small><span>{(['math', 'physics', 'chemistry'] as const).map((subject) => <button key={subject} type="button" className={freePracticeSubject === subject ? 'active' : ''} onClick={() => setFreePracticeSubject(subject)}>{subjectLabel(subject, t)}</button>)}</span></label>
-                {freePracticeMode === 'single_topic' ? <label><small>{t('agent.freePractice.topic', '知识点')}</small><select value={freePracticeTopicId ?? ''} disabled={freePracticeTopicsLoading || !freePracticeTopics.length} onChange={(event) => selectFreePracticeTopic(Number(event.target.value))}><option value="" disabled>{t('agent.freePractice.selectTopic', '请选择知识点')}</option>{freePracticeTopics.map((topic) => <option key={topic.topicId} value={topic.topicId}>{topic.title}</option>)}</select></label> : null}
+                {freePracticeMode === 'single_topic' ? <label><small>{t('agent.freePractice.topic', '知识点')}</small><select value={freePracticeTopicId ?? ''} disabled={freePracticeTopicsLoading || !freePracticeTopics.length} onChange={(event) => selectFreePracticeTopic(Number(event.target.value))}><option value="" disabled>{t('agent.freePractice.selectTopic', '请选择知识点')}</option>{freePracticeTopics.map((topic) => <option key={topic.topicId} value={topic.topicId}>{practiceTopicTitle(topic.code, topic.title, locale)}</option>)}</select></label> : null}
                 {freePracticeSubject === 'math' ? <label><small>{t('agent.freePractice.difficulty', '题目难度')}</small><select value={freePracticeDifficulty} onChange={(event) => setFreePracticeDifficulty(event.target.value as typeof freePracticeDifficulty)}>
                   <option value="auto">{t('agent.freePractice.autoDifficulty', '系统适配')}</option><option value="basic">{t('agent.freePractice.basicDifficulty', '基础')}</option><option value="medium">{t('agent.freePractice.mediumDifficulty', '中等')}</option><option value="hard">{t('agent.freePractice.hardDifficulty', '困难')}</option>
                 </select></label> : null}
@@ -2924,6 +2953,7 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
               onGoPractice={() => chooseJourneySection('today')}
               onStartPractice={beginFreePractice}
               dailyPlanReview={dailyPlanReviewHandoff}
+              reviewFocus={reportReviewFocus}
               onReviewCompleted={() => setJourneyOverviewRevision((current) => current + 1)}
             />
           ) : journeySection === 'resources' ? (
@@ -2980,7 +3010,7 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
                 <span>{t('agent.freePractice.topic', '选择知识点')}</span>
                 <select value={freePracticeTopicId ?? ''} disabled={freePracticeTopicsLoading || !freePracticeTopics.length} onChange={(event) => selectFreePracticeTopic(Number(event.target.value))}>
                   <option value="" disabled>{freePracticeTopicsLoading ? t('agent.freePractice.loadingTopics', '正在读取知识点…') : t('agent.freePractice.selectTopic', '请选择知识点')}</option>
-                  {freePracticeTopics.map((topic) => <option key={topic.topicId} value={topic.topicId}>{topic.module ? `${topic.module} · ` : ''}{topic.title}</option>)}
+                  {freePracticeTopics.map((topic) => <option key={topic.topicId} value={topic.topicId}>{topic.module && (locale === 'zh-CN' || !/[\u3400-\u9fff]/.test(topic.module)) ? `${topic.module} · ` : ''}{practiceTopicTitle(topic.code, topic.title, locale)}</option>)}
                 </select>
                 {freePracticeTopicsError ? <small role="alert">{freePracticeTopicsError}</small> : <small>{t('agent.freePractice.topicOnlyHint', '本批所有题目只来自所选知识点。')}</small>}
                 {freePracticeTopics.find(topic => topic.topicId === freePracticeTopicId)?.questionGeneration?.reason === 'spatial_coordinate_scope_not_in_math143' ? <small role="status">{t('agent.freePractice.spatialCoordinateBankOnly', '空间直角坐标系目前使用现有题库，数学1.43尚未覆盖其正式出题；题库用尽后将提示缺题。')}</small> : null}

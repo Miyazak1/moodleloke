@@ -149,3 +149,9 @@
 .agent-report-adjustment label button.active { border-color: rgba(49, 93, 255, .35); background: var(--agent-blue-soft); color: var(--agent-blue); }
 .agent-report-adjustment > button { min-height: 31px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--agent-blue); color: #fff; font-size: 8px; font-weight: 900; white-space: nowrap; }
 .agent-report-adjustment > button svg { width: 12px; height: 12px; margin-left: 5px; }
+.agent-practice-purpose {
+  flex-basis: 100%;
+  color: var(--text-muted, #62738b);
+  font-size: 12px;
+  line-height: 1.6;
+}

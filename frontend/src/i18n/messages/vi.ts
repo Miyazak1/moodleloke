@@ -3,6 +3,11 @@ import { enMessages } from './en';
 
 export const viMessages = {
   ...zhCNMessages,
+  examInfo: { unverified: 'Kiểm tra lịch thi trên trang chính thức.' },
+  applicationHandoff: {
+    title: 'Chuẩn bị chọn trường và nộp hồ sơ', body: 'Tìm hiểu trường và dịch vụ hồ sơ với UCAC. Chẩn đoán học tập chỉ hỗ trợ ôn thi, không phải điểm chính thức hay kết luận tuyển sinh.',
+    ucac: 'Tìm hiểu trường với UCAC', consult: 'Tư vấn hồ sơ du học'
+  },
   common: {
     ...zhCNMessages.common,
     loadingPage: 'Đang tải trang',
@@ -68,6 +73,17 @@ export const viMessages = {
     menuSuffix: 'menu'
   },
   agent: {
+    report: {
+      answerEvidence: 'Bằng chứng trả lời', continueFailed: 'Chưa tạo được lượt tiếp theo. Kết quả hiện tại đã lưu.', correct: 'Đúng', correctAnswer: 'Đáp án đúng', coverage: 'Phạm vi bằng chứng', diagnosticComplete: 'Đã hoàn tất chẩn đoán', diagnosticCoverageCopy: 'Đã bao phủ {covered}/{total} chiều chẩn đoán; {remaining} chiều cần thêm bằng chứng.', duration: 'Thời gian làm', items: 'câu', learningCoverageCopy: 'Đã bao phủ {covered}/{total} chiều kiến thức; {remaining} chiều cần thêm bằng chứng.', loadFailed: 'Không tải được báo cáo lượt này.', loadFailedTitle: 'Báo cáo chưa có', loading: 'Đang đọc kết quả lượt này', loadingBody: 'Đang đọc câu trả lời và bằng chứng học tập.', noObviousWeakness: 'Chưa thấy điểm yếu rõ ràng', noWeakTopic: 'Cần thêm bằng chứng', pendingDecisionBody: 'Câu trả lời đã lưu. Bằng chứng học tập đang đồng bộ.', pendingDecisionTitle: 'Đang chờ đánh giá học tập', repairCopy: 'Các câu tương tự sẽ được ưu tiên ở lượt sau.', repairPlan: 'Kế hoạch ôn tập', retryLoad: 'Tải lại', reviewFirst: 'Xem câu sai trước', reviewQuestions: 'Ôn lại câu hỏi lượt này', roundComplete: 'Đã hoàn tất lượt này', settlementFailed: 'Kết quả đã lưu nhưng bằng chứng chưa đồng bộ. Hãy đồng bộ lại.', unanswered: 'Chưa trả lời', viewDiagnosticEvidence: 'Xem bằng chứng chẩn đoán', viewEvidence: 'Xem bằng chứng', viewLearningEvidence: 'Xem bằng chứng học tập', viewQuestions: 'Xem chi tiết câu hỏi', weakTopics: 'Chủ đề ưu tiên', yourAnswer: 'Câu trả lời của bạn'
+    },
+    workspace: { aria: 'Không gian học tập Agent', kicker: 'Nhiệm vụ học hiện tại', chatReportAria: 'Báo cáo học tập lượt này', chatReportTitle: 'Kết quả, bằng chứng và bước tiếp theo', report: 'Kết quả và bước tiếp theo', practice: 'Luyện tập trong Agent', resize: 'Đổi độ rộng bảng nhiệm vụ', resizeContext: 'Đổi độ rộng bảng ngữ cảnh', resizeHint: 'Kéo để đổi kích thước; nhấp đúp để đặt lại', moveTaskCenter: 'Chuyển nhiệm vụ vào giữa', moveChatCenter: 'Chuyển không gian học vào giữa', swap: 'Đổi vị trí nhiệm vụ và không gian học', close: 'Đóng bảng nhiệm vụ', unavailable: 'Nhiệm vụ trước không còn khả dụng. Hãy luyện tập tự do hoặc lấy đề xuất mới.' },
+    tools: { heading: 'Công cụ học tập', shortTitle: 'Công cụ học tập', open: 'Mở công cụ học tập' },
+    practiceActions: {
+      reviewTime: 'Xem lịch ôn tập và xác minh', reviewVerify: 'Ôn tập và xác minh độc lập', ordinary: 'Luyện câu mới cùng chủ đề',
+      ordinaryHint: 'Luyện tập thường cập nhật hồ sơ học tập nhưng không được tính là xác minh lỗi sai độc lập.', refreshReview: 'Làm mới hồ sơ ôn tập',
+      noReviewEvidence: 'Không tìm thấy câu sai để ôn lại. Hãy làm mới hồ sơ. Luyện câu mới thông thường không hoàn tất xác minh lỗi sai độc lập.'
+    },
+    p0Report: { passes: 'lần đạt liên tiếp', targetItems: 'câu mục tiêu' },
     subject: { math: 'Toán học', physics: 'Vật lý học', chemistry: 'Hóa học', general: 'Tổng hợp' },
     task: { diagnostic: 'Chẩn đoán nhanh', review: 'Ôn câu sai', targetedPractice: 'Luyện tập trọng tâm', mockExam: 'Thi thử trực tuyến', conceptLearning: 'Bài giảng kiến thức', learning: 'Nhiệm vụ học tập', freePractice: 'Luyện tập tự do', interventionVerification: 'Xác minh sau bài giảng' },
     confidence: { low: 'độ tin cậy thấp', medium: 'độ tin cậy vừa', high: 'độ tin cậy cao' },
@@ -1401,10 +1417,10 @@ export const viMessages = {
     guideScholarshipPoint3: 'Chỉ dùng tư vấn khi yêu cầu chưa rõ',
     faqOneQuestion: 'CSCA là gì?',
     faqOneAnswer: 'CSCA là bài đánh giá học thuật cho ứng viên quốc tế bậc đại học tại Trung Quốc. Trường sẽ xem xét cùng ngành học, ngôn ngữ giảng dạy và hồ sơ đăng ký.',
-    faqTwoQuestion: 'Kỳ thi CSCA tiếp theo năm 2026 là khi nào?',
-    faqTwoAnswer: 'Mốc mặc định hiện hiển thị là ngày 27 tháng 6 năm 2026. Trang này được cập nhật thủ công; hãy luôn xác nhận với hệ thống đăng ký chính thức và yêu cầu của trường.',
+    faqTwoQuestion: 'Kỳ thi CSCA tiếp theo là khi nào?',
+    faqTwoAnswer: 'Kiểm tra ngày thi và hạn đăng ký tiếp theo trên hệ thống chính thức. Không suy ra kỳ thi tiếp theo từ một ngày đã hết hạn.',
     faqThreeQuestion: 'Lệ phí CSCA là bao nhiêu?',
-    faqThreeAnswer: 'Mốc tham khảo mặc định là 450 CNY cho một môn và 700 CNY cho hai môn trở lên. Lệ phí thực tế phụ thuộc hệ thống đăng ký.',
+    faqThreeAnswer: 'Kiểm tra lệ phí hiện tại trên hệ thống đăng ký chính thức. Sản phẩm luyện tập CSCAPilot và đăng ký thi chính thức là hai dịch vụ riêng.',
     faqFourQuestion: 'CSCA gồm những môn nào?',
     faqFourAnswer: 'Các môn thường gặp gồm tiếng Trung, Toán, Vật lý và Hóa học. Môn cụ thể phụ thuộc trường mục tiêu, ngành học và ngôn ngữ giảng dạy.',
     faqFiveQuestion: 'Có thể thi CSCA bằng tiếng Anh không?',

@@ -8,6 +8,7 @@ import type { User } from '../lib/api';
 import { getPublicContent } from '../lib/api-content';
 import { routes } from '../lib/routes';
 import { HomePage } from './HomePage';
+import { ApplicationHandoff } from '../components/ApplicationHandoff';
 
 type PublicHomePageProps = {
   currentUser: User | null;
@@ -73,6 +74,7 @@ export function PublicHomePage({ currentUser, isResolvingAuth, onCurrentUserChan
         onNavigate={onNavigate}
         onOpenSchoolDetail={() => onNavigate(routes.agent)}
       />
+      <ApplicationHandoff source="home" />
       <footer className="public-home-footer">
         <div className="public-home-footer-inner">
           <div className="public-home-footer-brand">

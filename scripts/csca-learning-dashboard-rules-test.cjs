@@ -2248,6 +2248,31 @@ async function testMockTrendReturnsSubjectBackflow() {
   assertEqual(dashboard.mockTrend.nextAction?.href, '/csca-subjects/math', 'Mock trend should point back to subject training.');
 }
 
+async function testReviewCannotReopenWaitingOrChangedVerification() {
+  let writes = 0;
+  const pattern = { id: 31, userId: 909, subject: 'math', topicId: 9, patternType: 'concept_gap',
+    status: 'improving', nextReviewAt: new Date(Date.now() + 86400000), updatedAt: new Date(), metadata: {} };
+  const waiting = new CscaLearningService(makeBasePrisma({ cscaWrongPattern: {
+    findFirst: async () => pattern,
+    update: async () => { writes++; throw new Error('A pending spaced check must not be reopened.'); }
+  } }));
+  let conflict;
+  try { await waiting.completeWrongPatternReview(909, 31); } catch (error) { conflict = error; }
+  assertEqual(conflict?.getResponse().code, 'ADAPTIVE_VERIFICATION_NOT_DUE', 'Review must retain the spaced verification gate.');
+  assertEqual(writes, 0, 'A blocked review must not mutate the pattern.');
+  const changed = new CscaLearningService(makeBasePrisma({ cscaWrongPattern: {
+    findFirst: async () => ({ ...pattern, status: 'active' }),
+    update: async ({ where }) => {
+      assertEqual(where.status, 'active', 'Review updates must compare the status that was read.');
+      assertEqual(where.updatedAt, pattern.updatedAt, 'Review updates must compare the version that was read.');
+      throw Object.assign(new Error('Concurrent verification changed the row'), { code: 'P2025' });
+    }
+  } }));
+  conflict = null;
+  try { await changed.completeWrongPatternReview(909, 31); } catch (error) { conflict = error; }
+  assertEqual(conflict?.getResponse().code, 'ADAPTIVE_REVIEW_ITEM_UNAVAILABLE', 'A concurrent change must request a fresh record instead of resetting verification.');
+}
+
 async function main() {
   testReadinessCalibrationSchedulerUsesShanghaiTime();
   await testAdminTrainingObservabilityExposesHighDifficultyThresholdDistribution();
@@ -2278,6 +2303,7 @@ async function main() {
   await testCorrectEvidenceDoesNotVerifyReviewedPatterns();
   await testWrongPatternVerificationPassesAndFailsExplicitly();
   await testWrongPatternReviewQueueAndCompletion();
+  await testReviewCannotReopenWaitingOrChangedVerification();
   await testMockTrendReturnsSubjectBackflow();
   console.log('CSCA learning dashboard rule tests passed.');
 }

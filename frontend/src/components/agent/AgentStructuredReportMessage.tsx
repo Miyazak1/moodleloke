@@ -5,6 +5,9 @@ import { Icon } from '../Icon';
 import { MathContent } from '../MathContent';
 import { useI18n } from '../../i18n/useI18n';
 import { AgentAsyncState } from './AgentAsyncState';
+import { ApplicationHandoff } from '../ApplicationHandoff';
+import { AgentReportPracticeActions } from './AgentReportPracticeActions';
+import type { WeaknessPracticeSelection } from './AgentWeaknessWorkspace';
 import {
   createAdaptivePracticeRound,
   createAdaptivePracticeSession,
@@ -57,6 +60,7 @@ export function AgentAdaptiveResultMessage({
   onOpenPlan,
   onConfigurePractice,
   onOpenWeakness,
+  onReviewMistakes,
   onSettlementLoaded
 }: {
   roundId: number;
@@ -65,12 +69,13 @@ export function AgentAdaptiveResultMessage({
   customActions?: ReactNode;
   renderFollowUp?: (report: AdaptiveRoundReport) => ReactNode;
   onReportLoaded?: (report: AdaptiveRoundReport | null) => void;
-  onStartTargeted?: (selection: { subject: 'math' | 'physics' | 'chemistry'; questionCount: number; focusTopicId?: number; reviewItemId?: number; patternType?: string }) => void;
+  onStartTargeted?: (selection: WeaknessPracticeSelection) => void;
   onContinue?: () => void;
   isPreparingNext?: boolean;
   onOpenPlan?: () => void;
   onConfigurePractice?: () => void;
   onOpenWeakness?: () => void;
+  onReviewMistakes?: () => void;
   onSettlementLoaded?: (settlement: AgentTaskSettlement) => void;
 }) {
   const { locale, t } = useI18n();
@@ -188,27 +193,6 @@ export function AgentAdaptiveResultMessage({
     window.setTimeout(() => questionDetailsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 0);
   }
 
-  function runDecisionAction() {
-    if (preparationBusy) return;
-    const next = decision?.nextStep;
-    if (!next || next.type === 'continue_practice' || next.type === 'broaden_coverage') {
-      if (onContinue) onContinue();
-      else void startNextRound();
-      return;
-    }
-    if (next.type === 'delayed_verification') return;
-    if (onStartTargeted) {
-      onStartTargeted({
-        subject: next.subject,
-        questionCount: next.questionCount,
-        ...(next.topicId ? { focusTopicId: next.topicId } : {}),
-        ...(next.reviewItemId && next.patternType ? { reviewItemId: next.reviewItemId, patternType: next.patternType } : {})
-      });
-      return;
-    }
-    void startNextRound();
-  }
-
   return (
     <section className="agent-structured-report" aria-label={t('agent.workspace.chatReportAria', '本轮学习报告')}>
       <header className="agent-report-intro">
@@ -249,22 +233,17 @@ export function AgentAdaptiveResultMessage({
           <ol><li><b>1</b><span><strong>{t('agent.mistakeResponse.stepReview', '复盘本轮错题')}</strong><small>{t('agent.mistakeResponse.stepReviewBody', '核对你的答案、正确答案和题目解析。')}</small></span></li><li><b>2</b><span><strong>{t('agent.mistakeResponse.stepVerify', '完成同知识点新题')}</strong><small>{t('agent.mistakeResponse.stepVerifyBody', '独立作答，用新证据确认是否真正理解。')}</small></span></li></ol>
         </section> : null}
 
-        {customActions ?? (isVerification ? (
+        {customActions ?? (
           <div className="agent-report-actions">
-            {wrongItems.length ? <button type="button" onClick={openQuestionReview}><Icon name="lucide:book-open-check" />{t('agent.report.reviewFirst', '先看错题')}</button> : null}
-            {verificationResult?.verdict === 'repaired' && onContinue ? <button type="button" className="primary" disabled={preparationBusy} onClick={onContinue}><Icon name="lucide:arrow-right" />{t('agent.reportVerification.expandCoverage', '继续扩大知识覆盖')}</button> : null}
-            {onOpenWeakness ? <button type="button" className={verificationResult?.verdict === 'repaired' ? '' : 'primary'} onClick={onOpenWeakness}><Icon name="lucide:history" />{verificationResult?.verdict === 'repaired' ? t('agent.reportVerification.viewWeakness', '查看薄弱点') : t('agent.reportVerification.backWeakness', '回到错题与薄弱点')}</button> : null}
-          </div>
-        ) : (
-          <div className="agent-report-actions">
-            {wrongItems.length ? <button type="button" onClick={openQuestionReview}><Icon name="lucide:book-open-check" />{significantMistakes ? t('agent.mistakeResponse.reviewButton', '复盘这 {count} 道错题').replace('{count}', String(summary.wrongCount)) : t('agent.report.reviewFirst', '先看错题')}</button> : null}
-            <button type="button" className="primary" disabled={preparationBusy || decision?.nextStep.type === 'delayed_verification'} onClick={runDecisionAction}><Icon name={preparationBusy ? 'lucide:loader-circle' : decision?.nextStep.type === 'delayed_verification' ? 'lucide:calendar-clock' : 'lucide:play'} />{preparationBusy ? t('agent.report.preparing', '正在准备') : significantMistakes && (decision?.nextStep.type === 'review_mistakes' || decision?.nextStep.type === 'targeted_practice') ? t('agent.mistakeResponse.targetedButton', '复盘后练同知识点新题') : decision?.nextStep.label ?? t('agent.report.nextRound', '继续下一轮')}</button>
-            {onContinue && (decision?.nextStep.type === 'review_mistakes' || decision?.nextStep.type === 'targeted_practice') ? <button type="button" disabled={preparationBusy} onClick={onContinue}><Icon name={isPreparingNext ? 'lucide:loader-circle' : 'lucide:arrow-right'} />{isPreparingNext ? t('agent.freePractice.prepareNextTitle', '正在准备下一批练习') : t('agent.reportVerification.continueBatch', '继续下一批')}</button> : null}
+            {wrongItems.length ? <button type="button" disabled={preparationBusy} onClick={openQuestionReview}><Icon name="lucide:book-open-check" />{significantMistakes ? t('agent.mistakeResponse.reviewButton', '复盘这 {count} 道错题').replace('{count}', String(summary.wrongCount)) : t('agent.report.reviewFirst', '先看错题')}</button> : null}
+            <AgentReportPracticeActions report={report} busy={preparationBusy} onReview={onReviewMistakes ?? onOpenWeakness} onPractice={onStartTargeted} onContinue={onContinue ?? (() => void startNextRound())} />
+            {isVerification && onOpenWeakness ? <button type="button" disabled={preparationBusy} onClick={onOpenWeakness}><Icon name="lucide:history" />{t('agent.reportVerification.backWeakness', '回到错题与薄弱点')}</button> : null}
             {onOpenPlan ? <button type="button" onClick={onOpenPlan}><Icon name="lucide:calendar-range" />{t('agent.reportVerification.viewPlan', '查看学习计划')}</button> : null}
           </div>
-        ))}
+        )}
 
         {renderFollowUp ? <div className="agent-report-follow-up">{renderFollowUp(report)}</div> : null}
+        <ApplicationHandoff source={isDiagnostic ? 'diagnostic_report' : 'practice_report'} />
 
         {onConfigurePractice ? <div className="agent-report-actions"><button type="button" disabled={preparationBusy} onClick={onConfigurePractice}><Icon name="lucide:sliders-horizontal" />{t('agent.freePractice.configure', '自选知识点和难度')}</button></div> : null}
         <div className="agent-report-disclosures">

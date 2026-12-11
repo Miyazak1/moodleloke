@@ -1,0 +1,66 @@
+'use strict';
+// Local production-image probe. Never reads the repository .env.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { randomUUID } = require('node:crypto');
+const { PrismaClient } = require('../backend/node_modules/@prisma/client');
+const arg = name => process.argv.find(value => value.startsWith(name + '='))?.slice(name.length + 1);
+const base = new URL(arg('--base-url'));
+const privateDocker = process.env.CSCAPILOT_P0_PRIVATE_DOCKER === '1';
+const allowedHttpHosts = privateDocker ? ['cscapilot-p0-frontend-20261211'] : ['127.0.0.1', 'localhost'];
+assert.ok(base.protocol === 'http:' && allowedHttpHosts.includes(base.hostname) && !base.username && !base.password, 'Local acceptance endpoint only');
+const database = process.env.MATH_ENGINE_ACCEPTANCE_DATABASE_URL;
+const databaseUrl = new URL(database);
+assert.ok((privateDocker ? ['db'] : ['127.0.0.1', 'localhost']).includes(databaseUrl.hostname) && databaseUrl.pathname === '/moodlelike_math_engine_acceptance', 'Dedicated local acceptance database only');
+const output = arg('--output');
+assert.ok(output && path.isAbsolute(output), 'Absolute evidence output required');
+const prisma = new PrismaClient({ datasources: { db: { url: database } } });
+const evidence = { state: 'running', runId: randomUUID(), steps: [], providerConfiguration: 'disabled' };
+const save = () => fs.writeFileSync(output, JSON.stringify(evidence, null, 2));
+async function main() {
+  let token;
+  const request = async (route, method = 'GET', body) => {
+    const response = await fetch(new URL(route, base), { method, signal: AbortSignal.timeout(180000), headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+    const value = await response.json();
+    assert.ok(response.ok, `${route}: ${response.status} ${JSON.stringify(value)}`);
+    return value;
+  };
+  const pass = name => { evidence.steps.push(name); save(); console.log('PASS ' + name); };
+  const html = await fetch(base).then(response => { assert.equal(response.status, 200); return response.text(); });
+  assert.ok(html.includes('CSCAPilot') && html.includes('/assets/'));
+  pass('production Nginx serves the built application');
+  const auth = await request('/api/v1/auth/register', 'POST', { email: `p0-container-${evidence.runId}@example.test`, password: 'Local-container-probe-123!' });
+  token = auth.tokens.accessToken;
+  const userId = Number(auth.user.id); evidence.userId = userId;
+  // Only this newly created fixture account is verified; no real mail is sent.
+  await prisma.user.update({ where: { id: userId }, data: { emailVerifiedAt: new Date() } });
+  const topic = await prisma.cscaExamTopic.findUniqueOrThrow({ where: { code: 'M-FUNC-001' } });
+  const [stock, legacy] = await Promise.all([prisma.cscaQuestion.findMany({ where: { topicId: topic.id }, select: { id: true } }), prisma.specialPracticeQuestion.findMany({ select: { id: true } })]);
+  await prisma.cscaQuestionExposure.createMany({ data: [...stock.map(q => ({ userId, questionId: q.id, source: 'adaptive_round:csca_question' })), ...legacy.map(q => ({ userId, questionId: q.id, source: 'adaptive_round:special_practice' }))], skipDuplicates: true });
+  const launch = await request('/api/v1/agent/free-practice/start', 'POST', { clientRequestId: randomUUID(), subject: 'math', questionCount: 3, questionLanguage: 'en', practiceMode: 'single_topic', focusTopicId: topic.id, difficulty: 'hard' });
+  const route = `/api/v1/csca-special-practice/adaptive/rounds/${launch.roundId}`;
+  const round = await request(route);
+  assert.equal(round.questions.length, 3);
+  assert.ok(round.questions.every(q => !/[\u3400-\u9fff]/.test(q.prompt + q.options.map(option => option.text).join('')) && !('correctAnswer' in q)));
+  const stored = await prisma.cscaQuestion.findMany({ where: { id: { in: round.questions.map(q => q.id) } } });
+  assert.equal(stored.length, 3); assert.ok(stored.every(q => q.sourceType === 'verified_math_engine'));
+  pass('production backend generates three real English Math 1.43 questions');
+  const answers = Object.fromEntries(round.questions.map(q => [String(q.id), q.options.find(option => option.id !== stored.find(row => row.id === q.id).correctAnswer).id]));
+  await request(route, 'PATCH', { answers, timeSpent: Object.fromEntries(round.questions.map(q => [String(q.id), 20])) });
+  const report = await request(route + '/submit', 'POST', {});
+  assert.equal(report.summary.wrongCount, 3);
+  await request(`/api/v1/agent/practice-rounds/${launch.roundId}/settle`, 'POST', {});
+  const wrongs = await request('/api/v1/me/csca/wrong-questions');
+  assert.equal(wrongs.items.filter(item => item.sourceId === launch.roundId).length, 3);
+  assert.ok(wrongs.items.filter(item => item.sourceId === launch.roundId).every(item => !/[\u3400-\u9fff]/.test(item.prompt)));
+  pass('production submission, settlement and English mistake review persist');
+  const next = await request(`/api/v1/agent/free-practice/${launch.artifactId}/continue`, 'POST', { clientRequestId: randomUUID(), subject: 'math', questionCount: 3, questionLanguage: 'en', practiceMode: 'single_topic', focusTopicId: topic.id, difficulty: 'hard' });
+  assert.notEqual(next.roundId, launch.roundId);
+  const detail = await request(`/api/v1/csca-special-practice/adaptive/rounds/${next.roundId}`);
+  assert.equal(detail.questions.length, 3);
+  assert.ok(detail.questions.every(q => !round.questions.some(old => old.id === q.id)));
+  pass('production next-set continuation uses unseen questions');
+  evidence.state = 'pass'; save();
+}
+main().catch(error => { evidence.state = 'failed'; evidence.error = error.message; save(); console.error(error.message); process.exitCode = 1; }).finally(() => prisma.$disconnect());

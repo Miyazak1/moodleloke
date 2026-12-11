@@ -349,6 +349,7 @@ function friendlyPracticeError(error: unknown, fallback: string, locale = 'zh-CN
   if (!message || message === 'Failed to fetch') return fallback;
   if (message.includes('请先登录')) return adaptiveText(locale, '请先登录。', 'Please sign in first.', 'Vui lòng đăng nhập trước.');
   if (error instanceof ApiError) {
+    if (error.code === 'QUESTION_TRANSLATION_UNAVAILABLE') return adaptiveText(locale, '所选题目语言暂缺审核通过的翻译，请切换语言或知识点。', 'Approved question translations are not available. Change the question language or topic.', 'Chưa có bản dịch câu hỏi đã duyệt. Hãy đổi ngôn ngữ hoặc chủ đề.');
     if (error.status === 401) return adaptiveText(locale, '登录状态已失效，请重新登录。', 'Your session has expired. Please sign in again.', 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
     if (error.code === 'EMAIL_UNVERIFIED') return adaptiveText(locale, '请先完成邮箱验证。', 'Please verify your email first.', 'Vui lòng xác minh email trước.');
     if (error.status === 403) return adaptiveText(locale, '当前账号暂时不能执行这项操作。', 'This action is not available for the current account.', 'Tài khoản hiện tại chưa thể thực hiện thao tác này.');
@@ -1368,7 +1369,7 @@ export function AdaptiveRoundView({
   }
 
   async function reviewHandwrittenWork(file: File) {
-    if (!detail || !currentQuestion || !isAgentLearningRound || isInterventionVerification) return;
+    if (!detail || !currentQuestion || !isAgentLearningRound || isIndependentVerification) return;
     const key = String(currentQuestion.id);
     setHandwritingReviews((current) => ({ ...current, [key]: { status: 'uploading', fileName: file.name } }));
     try {
@@ -1485,7 +1486,7 @@ export function AdaptiveRoundView({
 
   useEffect(() => {
     if (!agentAssistanceCommand || handledAssistanceCommandRef.current === agentAssistanceCommand.id || !detail || !currentQuestion) return;
-    if (adaptiveRoundMode(detail.round) === 'intervention_verification') return;
+    if (adaptiveRoundMode(detail.round) !== 'regular') return;
     handledAssistanceCommandRef.current = agentAssistanceCommand.id;
     if (agentAssistanceCommand.action === 'recall_concept') void recallConcept();
     else if (agentAssistanceCommand.action === 'next_step_hint') void askCoach('hint');
@@ -1567,7 +1568,7 @@ export function AdaptiveRoundView({
     if (!detail || isPaused || isFinishing || checkingAnswers[questionKey] || checks[questionKey]) return;
     setError(null);
     setAnswers((current) => ({ ...current, [questionKey]: selected }));
-    if (adaptiveRoundMode(detail.round) === 'intervention_verification') return;
+    if (adaptiveRoundMode(detail.round) !== 'regular') return;
     setCheckingAnswers((current) => ({ ...current, [questionKey]: true }));
     try {
       const checked = await checkAdaptivePracticeAnswer(detail.round.id, {
@@ -1864,6 +1865,7 @@ export function AdaptiveRoundView({
   const roundMode = adaptiveRoundMode(detail.round);
   const isVerificationRound = roundMode === 'verification';
   const isInterventionVerification = roundMode === 'intervention_verification';
+  const isIndependentVerification = isVerificationRound || isInterventionVerification;
   const interventionVerificationPhase = isInterventionVerification ? adaptiveRoundInterventionPhase(detail.round) : 'immediate';
   const verificationFocusTitle = isVerificationRound ? adaptiveRoundFocusTitle(detail.round, locale) : '';
 
@@ -1885,13 +1887,13 @@ export function AdaptiveRoundView({
               : adaptiveText(locale, '讲解后独立验证', 'Independent post-lesson check', 'Xác minh độc lập sau bài học')}</span>}
           <strong>{copy.answeredProgress(answeredCount, detail.questions.length)}</strong>
           <span className="special-taking-question-time">{copy.currentQuestionTime(formatSeconds(currentSeconds))}</span>
-          {!isInterventionVerification && !isAgentLearningRound && <span className={aiCreditEmpty ? 'special-ai-credit-chip empty' : 'special-ai-credit-chip'}>{aiCreditLabel}</span>}
+          {!isIndependentVerification && !isAgentLearningRound && <span className={aiCreditEmpty ? 'special-ai-credit-chip empty' : 'special-ai-credit-chip'}>{aiCreditLabel}</span>}
           <button type="button" className={isPaused ? 'active' : ''} onClick={() => setIsPaused((value) => !value)} disabled={isFinishing}>{isPaused ? copy.resume : copy.pause}</button>
           <details className="special-taking-status-more">
             <summary>{adaptiveText(locale, '状态', 'Status', 'Trạng thái')}</summary>
             <div>
-              {!isInterventionVerification && <span>{copy.correctCount(correctCount)}</span>}
-              {!isInterventionVerification && <span>{copy.wrongCount(wrongCount)}</span>}
+              {!isIndependentVerification && <span>{copy.correctCount(correctCount)}</span>}
+              {!isIndependentVerification && <span>{copy.wrongCount(wrongCount)}</span>}
               <span>{adaptiveText(locale, `总用时 ${formatSeconds(totalSeconds)}`, `Total time ${formatSeconds(totalSeconds)}`, `Tổng thời gian ${formatSeconds(totalSeconds)}`)}</span>
             </div>
           </details>
@@ -1902,7 +1904,7 @@ export function AdaptiveRoundView({
         <details className="special-question-nav" aria-label={copy.questionNavigation}>
           <summary className="special-question-nav-head">
             <strong>{copy.questionNavigation}</strong>
-            <span>{isInterventionVerification
+            <span>{isIndependentVerification
               ? copy.answeredProgress(answeredCount, detail.questions.length)
               : adaptiveText(locale, `${ADAPTIVE_COPY.answeredProgress(answeredCount, detail.questions.length)} · 正确 ${correctCount} · 错误 ${wrongCount}`, `${answeredCount}/${detail.questions.length} answered · Correct ${correctCount} · Wrong ${wrongCount}`, `${answeredCount}/${detail.questions.length} đã trả lời · Đúng ${correctCount} · Sai ${wrongCount}`)}</span>
           </summary>
@@ -1932,6 +1934,7 @@ export function AdaptiveRoundView({
           </div>
           <h1 className="student-question-prompt"><MathContent text={currentQuestion.prompt} formatPlainMath /></h1>
           <QuestionFigure figure={currentQuestion.figure} />
+          {isVerificationRound ? <p role="note">{adaptiveText(locale, '独立验证请先独立作答，整组提交后统一查看答案和解析。', 'Answer independently. Answers and explanations are available after submitting the whole set.', 'Hãy tự làm bài. Đáp án và lời giải sẽ có sau khi nộp cả bộ câu hỏi.')}</p> : null}
           <div className="special-answer-options">
             {currentQuestion.options.map((option) => {
               const isSelected = selectedAnswer === option.id;
@@ -1962,14 +1965,14 @@ export function AdaptiveRoundView({
               </div>
             </div>
           )}
-          {!isInterventionVerification && isAgentLearningRound && (
+          {!isIndependentVerification && isAgentLearningRound && (
             <button type="button" className="agent-assistance-bridge" onClick={onOpenAgentHelp}>
               <Icon name="lucide:message-circle-question" />
               <span><strong>{adaptiveText(locale, '打开本题问答', 'Open question help', 'Mở hỏi đáp câu này')}</strong><small>{adaptiveText(locale, '在右侧询问本题，或使用知识点、提示和手写检查。', 'Ask about this question on the right, or use concept, hint, and handwriting tools.', 'Hỏi về câu này ở bên phải hoặc dùng công cụ khái niệm, gợi ý và chữ viết tay.')}</small></span>
               <em>{adaptiveText(locale, '打开', 'Open', 'Mở')}</em>
             </button>
           )}
-          {!isInterventionVerification && !isAgentLearningRound && currentHandwritingReview && (
+          {!isIndependentVerification && !isAgentLearningRound && currentHandwritingReview && (
             <div className={`agent-handwriting-review ${currentHandwritingReview.status}`} role="status">
               <div className="agent-handwriting-review-head">
                 <span><Icon name="lucide:scan-line" />{adaptiveText(locale, '手写过程检查', 'Handwritten work review', 'Kiểm tra bài viết tay')}</span>
@@ -1993,7 +1996,7 @@ export function AdaptiveRoundView({
               )}
             </div>
           )}
-          {!isInterventionVerification && !isAgentLearningRound && !selectedAnswer && !currentHint && (
+          {!isIndependentVerification && !isAgentLearningRound && !selectedAnswer && !currentHint && (
             <div className="special-coach-inline">
               <span>{isAgentLearningRound ? adaptiveText(locale, '学习辅助', 'Learning assistance', 'Hỗ trợ học tập') : 'AI Coach'}</span>
               <p>{conceptReminders[currentQuestionKey] ?? (aiCreditEmpty ? copy.aiCreditFallback : adaptiveText(locale, '卡住时再看提示，先保留独立思考空间。', 'Use a hint only when stuck, and keep space for independent thinking first.', 'Chỉ xem gợi ý khi bị kẹt, trước hết hãy giữ không gian tự suy nghĩ.'))}</p>
@@ -2017,7 +2020,7 @@ export function AdaptiveRoundView({
               )}
             </div>
           )}
-          {!isInterventionVerification && !isAgentLearningRound && currentHint && (
+          {!isIndependentVerification && !isAgentLearningRound && currentHint && (
             <div className={`special-explanation-box special-coach-panel${isAgentLearningRound ? ' agent-assistance-result' : ''}`}>
               <div className="special-explanation-summary">
                 <span>{isAgentLearningRound ? adaptiveText(locale, '学习辅助', 'Learning assistance', 'Hỗ trợ học tập') : 'AI Coach'}</span>

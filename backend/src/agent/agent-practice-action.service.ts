@@ -281,7 +281,7 @@ export class AgentPracticeActionService {
         subject: input.subject,
         mode: 'practice',
         questionLanguage: input.questionLanguage
-      }, { studentInitiatedPractice: !requestedReview });
+      }, { studentInitiatedPractice: !requestedReview, independentReviewVerification: Boolean(requestedReview) });
       const focusTopicId = requestedReview?.topicId ?? input.focusTopicId;
       const round = await this.adaptive.createRound(userId, String(session.id), requestedReview
         ? {

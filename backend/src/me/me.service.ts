@@ -5,6 +5,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { SchoolsService } from '../schools/schools.service';
 import { organizationRoleAllows } from '../csca-special-practice/organization-permissions';
 import { TrainingEventService } from '../csca-special-practice/training-event.service';
+import { MATH_ENGINE_SOURCE, isReadyMathEngineQuestion } from '../csca-special-practice/math-engine-question.policy';
 import { UpdateScoreGoalInputV1Schema, UpdateStudyAvailabilityInputV1Schema } from '../learning-intelligence/contracts/learning-intelligence.contracts';
 import { AgentLearningPreferenceRecord, AgentLearningSettingsRecord, AgentScoreGoalRecord, AgentStudyAvailabilityRecord, CompareSchoolRecord, CscaWrongQuestionItem, CscaWrongQuestionPattern, CscaWrongQuestionResponse, CscaWrongQuestionSourceType, CscaWrongQuestionStructuredExplanation, MyAICredits, SavedSchoolRecord, StudentProfileRecord } from './me.types';
 
@@ -1384,7 +1385,7 @@ export class MeService {
     const cscaQuestionMap = new Map(cscaQuestions
       .filter((question) => (
         question.status === 'approved' &&
-        isUsableQuestionVersion(question.generationMetadata) &&
+        (question.sourceType === MATH_ENGINE_SOURCE ? isReadyMathEngineQuestion(question) : isUsableQuestionVersion(question.generationMetadata)) &&
         question.topic.status === 'published' &&
         question.syllabusVersion === question.topic.syllabusVersion
       ))
@@ -1416,6 +1417,9 @@ export class MeService {
       const examTopic = examTopicMap.get(item.topicId);
       const baseTopic = topicLike(question.topic);
       const topic = examTopic ? topicLike({ id: examTopic.id, code: examTopic.code, title: examTopic.title, subject: examTopic.subject, module: examTopic.module }) : baseTopic;
+      const translations = 'localizations' in question ? question.localizations
+        : 'generationMetadata' in question ? recordFrom(question.generationMetadata).localizations : null;
+      const localized = recordFrom(recordFrom(translations)[round.session.questionLanguage || 'zh']);
       return [{
         itemKey: `${sourceType}:${round.id}:${question.id}`,
         sourceType,
@@ -1425,12 +1429,12 @@ export class MeService {
         topicId: item.topicId,
         topicTitle: topic.title,
         topic,
-        prompt: question.prompt,
-        options: optionsFromJson(question.options),
+        prompt: cleanString(localized.prompt, question.prompt),
+        options: optionsFromJson(localized.options).length ? optionsFromJson(localized.options) : optionsFromJson(question.options),
         selected,
         selectedAnswer: selected,
         correctAnswer: question.correctAnswer,
-        explanation: question.explanation,
+        explanation: cleanString(localized.explanation, question.explanation),
         aiExplanationId: null,
         structuredExplanation: null,
         ...defaultMistakePatternFields(),

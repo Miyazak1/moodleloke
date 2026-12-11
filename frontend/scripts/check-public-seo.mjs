@@ -5,7 +5,8 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const workspace = path.resolve(root, '..');
 const publicDir = path.join(root, 'public');
-const distDir = path.join(root, 'dist');
+const distArg = process.argv.find(arg => arg.startsWith('--dist-dir='))?.slice('--dist-dir='.length);
+const distDir = distArg ? path.resolve(distArg) : path.join(root, 'dist');
 const origin = 'https://www.cscapilot.com';
 const publicRoutes = ['/', '/csca-prep', '/about'];
 

@@ -1,5 +1,5 @@
 import { questionFigure, isFigureReadyForPractice } from './question-figure.policy';
-import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, Optional } from '@nestjs/common';
+import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { VerifiedQuestionSupplyService } from '../question-engine-plugin/verified-question-supply.service';
 import { MATH_ENGINE_SOURCE, isReadyMathEngineQuestion } from './math-engine-question.policy';
 import { Prisma } from '@prisma/client';
@@ -153,20 +153,9 @@ function fallbackOptionText(text: string, id: string, language: string) {
 
 function fallbackPromptText(prompt: string, topicTitle: string, orderNumber: number, language: string) {
   if (language === 'zh' || !hasHan(prompt)) return prompt;
-  const source = prompt.replace(/^【[^】]+】\s*/, '').trim();
-  if (/氧化还原反应的本质是/.test(source)) {
-    return language === 'vi'
-      ? 'Bản chất của phản ứng oxi hóa khử là gì?'
-      : 'What is the essence of a redox reaction?';
-  }
-  if (/工业流程中循环利用未反应物，主要目的是/.test(source)) {
-    return language === 'vi'
-      ? 'In an industrial process, what is the main purpose of recycling unreacted materials?'
-      : 'In an industrial process, what is the main purpose of recycling unreacted materials?';
-  }
-  return language === 'vi'
-    ? `${topicTitle}: Câu ${orderNumber}. Chọn phương án phù hợp nhất với chủ đề này.`
-    : `${topicTitle}: Question ${orderNumber}. Choose the option that best matches this topic.`;
+  // Missing translation is a supply/content gap, never permission to replace
+  // the mathematical statement while retaining its old answer key.
+  throw new ServiceUnavailableException({ code: 'QUESTION_TRANSLATION_UNAVAILABLE', message: 'An approved question translation is not available for the selected language.' });
 }
 
 function fallbackExplanationText(explanation: string, correctAnswer: string | undefined, topicTitle: string, language: string) {
@@ -328,6 +317,9 @@ function publicQuestion(question: {
   const difficulty = cleanString(localizedQuestion?.difficulty, question.difficulty);
   const prompt = cleanString(localizedQuestion?.prompt, question.prompt);
   const baseOptions = localizedOptions.length ? localizedOptions : optionsFromJson(question.options);
+  if (language !== 'zh' && baseOptions.some(option => hasHan(option.text))) {
+    throw new ServiceUnavailableException({ code: 'QUESTION_TRANSLATION_UNAVAILABLE', message: 'Approved option translations are not available for the selected language.' });
+  }
   return {
     id: question.id,
     orderNumber: question.orderNumber,
@@ -490,18 +482,22 @@ export class CscaAdaptiveService {
     return Number(row?.questionCount ?? 0);
   }
 
-  async createSession(userId: number, input: Record<string, unknown> = {}, options: { studentInitiatedPractice?: boolean } = {}) {
+  async createSession(userId: number, input: Record<string, unknown> = {}, options: { studentInitiatedPractice?: boolean; independentReviewVerification?: boolean } = {}) {
     const subject = assertAdaptiveSubject(input.subject);
     const hasDiagnostic = await this.hasCompletedDiagnostic(userId, subject);
     const requestedMode = cleanAdaptiveMode(input.mode);
     const generatedFreePractice = options.studentInitiatedPractice && subject === 'math'
       && requestedMode === 'practice' && this.questionSupply?.isEnabled();
-    const mode = generatedFreePractice ? 'practice' : hasDiagnostic ? (requestedMode === 'diagnostic' ? 'practice' : requestedMode) : 'diagnostic';
+    // The review identity was validated by the action service. An explicit
+    // review verification must stay a verification even without a diagnostic,
+    // and must not inherit an unrelated unfinished session.
+    const isolatedPractice = generatedFreePractice || (options.independentReviewVerification && requestedMode === 'practice');
+    const mode = isolatedPractice ? 'practice' : hasDiagnostic ? (requestedMode === 'diagnostic' ? 'practice' : requestedMode) : 'diagnostic';
     const questionLanguage = cleanAdaptiveQuestionLanguage(input.questionLanguage ?? input.language);
     // Explicit generated-practice launches own their sessions. Reusing a
     // global active session could return an orphaned round from a failed
     // launch, with a different requested topic/difficulty on the next attempt.
-    const activeSession = generatedFreePractice ? null : await this.prisma.cscaAdaptiveSession.findFirst({
+    const activeSession = isolatedPractice ? null : await this.prisma.cscaAdaptiveSession.findFirst({
       where: { userId, subject, mode, status: 'active' },
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }]
     });
@@ -612,7 +608,7 @@ export class CscaAdaptiveService {
     const plan = input.difficulty && !isDiagnostic && !verification ? { ...assistedPlan, requestedDifficulty: input.difficulty,
       plannedTopics: assistedPlan.plannedTopics.map(topic => ({ ...topic, targetDifficulty: input.difficulty === 'basic' ? '基础' : input.difficulty === 'medium' ? '中等' : '较难', targetDifficultyReason: 'student_selected_difficulty' })) } : assistedPlan;
     const generatedSupply = !isDiagnostic && !verification && session.subject === 'math' && this.questionSupply?.isEnabled();
-    const options = generatedSupply ? { unseenOnly: true } : { excludeGenerated: isDiagnostic || Boolean(verification) };
+    const options = generatedSupply ? { unseenOnly: true } : { excludeGenerated: isDiagnostic || Boolean(verification), unseenOnly: Boolean(verification) };
     let plannedQuestions = await this.questionProvider.pickQuestions(userId, plan.plannedTopics, roundSize, input.difficulty, options);
     if (generatedSupply && plannedQuestions.length < roundSize) {
       const cycle = await this.prisma.cscaAdaptiveRound.count({ where: { sessionId: session.id } });
@@ -633,8 +629,8 @@ export class CscaAdaptiveService {
       });
       const unsupportedMathTopic = generatedSupply && plan.plannedTopics.some(topic => !this.questionSupply!.topicAvailability(topic.code).available);
       throw new BadRequestException({
-        code: unsupportedMathTopic ? 'MATH_ENGINE_TOPIC_UNSUPPORTED' : ADAPTIVE_PRACTICE_POOL_EXHAUSTED,
-        message: unsupportedMathTopic ? '该知识点尚未纳入数学1.43正式出题范围，现有题库暂不足以组成所选批次。' : '这组练习你已经刷完啦。我们正在补充新的适配题，稍后再来会有更多题目。',
+        code: verification ? 'ADAPTIVE_VERIFICATION_POOL_EXHAUSTED' : unsupportedMathTopic ? 'MATH_ENGINE_TOPIC_UNSUPPORTED' : ADAPTIVE_PRACTICE_POOL_EXHAUSTED,
+        message: verification ? '合格的独立验证题暂时不足，请先复盘或进行普通练习。' : unsupportedMathTopic ? '该知识点尚未纳入数学1.43正式出题范围，现有题库暂不足以组成所选批次。' : '这组练习你已经刷完啦。我们正在补充新的适配题，稍后再来会有更多题目。',
         shortage: {
           subject: session.subject,
           requested: roundSize,
@@ -854,6 +850,7 @@ export class CscaAdaptiveService {
     const language = adaptiveLanguage(languageValue || this.sessionQuestionLanguage(round.session));
     const questionMap = await this.roundQuestionMap(round.items);
     const topicMap = await this.topicMap(round.items.map((item) => item.topicId));
+    const allowFeedback = Boolean(round.submittedAt) || !verificationFromPlannerSnapshot(round.plannerSnapshot);
     return {
       session: this.sessionSummary(round.session),
       round: this.roundSummary(round),
@@ -863,11 +860,11 @@ export class CscaAdaptiveService {
         if (!question || !topic) throw new NotFoundException('自适应训练题目不存在。');
         if (!round.submittedAt && !isFigureReadyForPractice(question)) throw new ConflictException({ code: 'REQUIRED_QUESTION_FIGURE_UNAVAILABLE', message: '本题必需的图形缺失或版本不匹配，请重新准备练习。' });
         return {
-          ...publicQuestion(question, topic, language, { phase: round.submittedAt ? 'review' : 'question', allowExplanation: Boolean(item.selectedAnswer || round.submittedAt) }),
+          ...publicQuestion(question, topic, language, { phase: round.submittedAt ? 'review' : 'question', allowExplanation: Boolean(round.submittedAt || (item.selectedAnswer && allowFeedback)) }),
           position: item.position,
           selectedAnswer: item.selectedAnswer,
-          isCorrect: item.isCorrect,
-          ...(item.selectedAnswer ? { correctAnswer: question.correctAnswer } : {}),
+          isCorrect: allowFeedback ? item.isCorrect : null,
+          ...(item.selectedAnswer && allowFeedback ? { correctAnswer: question.correctAnswer } : {}),
           usedHint: item.usedHint,
           usedExplanation: item.usedExplanation,
           timeSpentSeconds: item.timeSpentSeconds
@@ -923,7 +920,7 @@ export class CscaAdaptiveService {
   async checkAnswer(userId: number, idValue: string, body: Record<string, unknown>) {
     const id = parseId(idValue, '自适应训练轮次不存在。');
     const round = await this.findRound(userId, id);
-    if (isInterventionVerification(round.plannerSnapshot)) {
+    if (verificationFromPlannerSnapshot(round.plannerSnapshot)) {
       throw new ConflictException({ code: 'INDEPENDENT_VERIFICATION_NO_LIVE_CHECK', message: '独立验证将在整组提交后统一判定。' });
     }
     const explanationLanguage = adaptiveLanguage(String(body.language ?? body.questionLanguage ?? 'zh'));

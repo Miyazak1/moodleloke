@@ -7,6 +7,7 @@ require('../backend/node_modules/ts-node').register({
 });
 
 const { MeService } = require('../backend/src/me/me.service');
+const { mathEngineContentHash } = require('../backend/src/csca-special-practice/math-engine-question.policy');
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -113,7 +114,7 @@ function makeService() {
           id: 402,
           sessionId: 302,
           submittedAt: new Date('2026-06-09T02:00:00.000Z'),
-          session: { id: 302, userId: 7, subject: 'math', mode: 'practice' },
+          session: { id: 302, userId: 7, subject: 'math', mode: 'practice', questionLanguage: 'en' },
           items: [
             { id: 2, questionId: 101, questionSource: 'special_practice', topicId: 501, position: 1, selectedAnswer: null, isCorrect: null, usedExplanation: false, timeSpentSeconds: 10 },
             { id: 3, questionId: 901, questionSource: 'csca_question', topicId: 501, position: 2, selectedAnswer: 'A', isCorrect: false, usedExplanation: false, timeSpentSeconds: 22 },
@@ -219,6 +220,24 @@ async function testServerSideFilters() {
 async function main() {
   await testUnifiedSources();
   await testServerSideFilters();
+  const service = makeService();
+  const originalFind = service.prisma.cscaQuestion.findMany;
+  let tamper = false;
+  service.prisma.cscaQuestion.findMany = async input => (await originalFind(input)).map(question => {
+    if (question.id !== 901) return question;
+    const generated = { ...question, sourceType: 'verified_math_engine',
+      generationMetadata: { localizations: { en: { prompt: 'Approved English engine question', options: [{ id: 'A', text: 'One' }, { id: 'D', text: 'Four' }], explanation: 'Approved English explanation.' } }, practiceAdmission: { version: 'verified-math-practice-v1', state: 'ready', scope: 'ordinary_practice_only' } },
+      reviewMetadata: { publication: { state: 'published', pluginId: 'verified-math-1.43', scope: 'ordinary_practice_only' } } };
+    generated.generationMetadata.practiceAdmission.contentHash = mathEngineContentHash(generated);
+    if (tamper) generated.prompt += ' changed after publication';
+    return generated;
+  });
+  assert((await service.listCscaWrongQuestions(7)).items.some(item => item.questionId === 901), 'Published Math 1.43 mistakes must remain reviewable without legacy AI governance metadata.');
+  const translated = (await service.listCscaWrongQuestions(7)).items.find(item => item.questionId === 901);
+  assertEqual(translated.prompt, 'Approved English engine question', 'Wrong-bank review must preserve the question language of its round.');
+  assertEqual(translated.explanation, 'Approved English explanation.', 'Wrong-bank review must use the real approved explanation.');
+  tamper = true;
+  assert(!(await service.listCscaWrongQuestions(7)).items.some(item => item.questionId === 901), 'Content-mismatched engine questions must stay out of the wrong bank.');
   console.log('CSCA wrong question rule tests passed.');
 }
 

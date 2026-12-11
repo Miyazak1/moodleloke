@@ -164,7 +164,7 @@ test('renders the inherited public home and routes every student intent into Age
 
   await page.goto('/csca-prep');
   await expect(page.getByText('CSCAPilot 是独立学习与备考工具，不是 CSCA 官方报名网站。')).toBeVisible();
-  await expect(page.getByText(/本页信息最近核验：.*2026/)).toBeVisible();
+  await expect(page.getByText('考试安排请在官方页面核实。')).toBeVisible();
   await expect.poll(() => page.locator('script#cscapilot-structured-data').textContent()).toContain('FAQPage');
   await expect(page.getByText(/© \d{4} CSCAPilot · by Holalobe/)).toBeVisible();
   await page.goto('/');

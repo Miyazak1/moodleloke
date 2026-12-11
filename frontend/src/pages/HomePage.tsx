@@ -1,3 +1,4 @@
+import { nextCscaWindow } from '../content/csca-exam-presentation';
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Icon } from '../components/Icon';
 import { MathContent } from '../components/MathContent';
@@ -257,27 +258,6 @@ function miniMockLanguage(locale: string) {
 
 function miniMockMessage(error: unknown, fallback: string) {
   return error instanceof Error ? error.message : fallback;
-}
-
-function nextCscaWindow(schedule: CscaExamSchedule, locale: string) {
-  const scheduledDate = new Date(`${schedule.nextExamDate}T00:00:00Z`);
-  const now = new Date();
-  if (Number.isFinite(scheduledDate.getTime()) && scheduledDate.getTime() >= now.getTime()) {
-    return {
-      label: new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(scheduledDate),
-      confirmed: true
-    };
-  }
-
-  const regularMonths = [0, 2, 3, 5, 11];
-  const currentMonth = now.getUTCMonth();
-  const nextMonth = regularMonths.find((month) => month > currentMonth);
-  const year = nextMonth === undefined ? now.getUTCFullYear() + 1 : now.getUTCFullYear();
-  const month = nextMonth ?? regularMonths[0];
-  return {
-    label: new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month, 1))),
-    confirmed: false
-  };
 }
 
 export function HomePage({
@@ -550,13 +530,11 @@ export function HomePage({
               <small>{nextExamWindow.confirmed
                 ? t('homeLite.intro.confirmedDate', '已公布日期')
                 : t('homeLite.intro.pendingDate', '具体日期与报名时间待官方公布')}</small>
-              <div className="home-csca-months" aria-label={t('homeLite.intro.frequencyValue', '每年 1、3、4、6、12 月')}>
-                {['1', '3', '4', '6', '12'].map((month) => <b className={month === '12' ? 'active' : ''} key={month}>{month}{t('homeLite.intro.monthSuffix', '月')}</b>)}
-              </div>
+              <p>{t('examInfo.unverified', '考试安排请在官方页面核实。')}</p>
               </div>
               <div className="home-csca-logistics-facts">
                 <span><Icon name="lucide:clock" /><small>{t('homeLite.intro.resultsLabel', '成绩公布')}</small><strong>{t('homeLite.intro.resultsValue', '网考 / 机考后 7 个工作日内')}</strong></span>
-                <span><Icon name="lucide:badge-dollar-sign" /><small>{t('homeLite.intro.feesLabel', '考试费用')}</small><strong>{t('homeLite.intro.feesValue', '1 科 ¥450；2 科及以上 ¥700')}</strong></span>
+                <span><Icon name="lucide:badge-dollar-sign" /><small>{t('homeLite.intro.feesLabel', '考试费用')}</small><strong>{t('examInfo.unverified', '考试安排请在官方页面核实。')}</strong></span>
               </div>
               <div className="home-csca-actions">
                 <HomeLink href="#subjects" onNavigate={onNavigate} className="home-button primary">

@@ -1,0 +1,8 @@
+.application-handoff { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: 1120px; margin: 18px auto; padding: 20px; border: 1px solid #dce6ec; border-radius: 16px; background: #f6fbfa; box-sizing: border-box; }
+.application-handoff > div { min-width: 0; }
+.application-handoff h3 { margin: 0 0 6px; font-size: 16px; color: #202337; }
+.application-handoff p { max-width: 650px; margin: 0; font-size: 13px; line-height: 1.7; color: #62738b; }
+.application-handoff-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.application-handoff-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid #c9d7ff; border-radius: 9px; background: #fff; color: #315dff; font-size: 13px; text-decoration: none; overflow-wrap: anywhere; }
+.application-handoff-actions svg { width: 16px; height: 16px; flex-shrink: 0; }
+@media (max-width: 600px) { .application-handoff { margin: 14px 12px; padding: 14px; } .application-handoff-actions, .application-handoff-actions a { width: 100%; box-sizing: border-box; } }

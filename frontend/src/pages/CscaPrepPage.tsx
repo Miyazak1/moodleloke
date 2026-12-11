@@ -1,3 +1,4 @@
+import { nextCscaWindow, examText, examSubject, verifiedExamDate, officialCscaUrl } from '../content/csca-exam-presentation';
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { SiteHeaderControls } from '../components/SiteHeaderControls';
@@ -34,31 +35,9 @@ export function CscaPrepPage({ currentUser, isResolvingAuth, onCurrentUserChange
     return () => { active = false; };
   }, [locale]);
 
-  const nextExamWindow = (() => {
-    const announced = new Date(`${schedule.nextExamDate}T00:00:00Z`);
-    const now = new Date();
-    if (Number.isFinite(announced.getTime()) && announced.getTime() >= now.getTime()) {
-      return {
-        label: new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(announced),
-        confirmed: true
-      };
-    }
-    const regularMonths = [0, 2, 3, 5, 11];
-    const nextMonth = regularMonths.find((month) => month > now.getUTCMonth());
-    const year = nextMonth === undefined ? now.getUTCFullYear() + 1 : now.getUTCFullYear();
-    return {
-      label: new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(year, nextMonth ?? regularMonths[0], 1))),
-      confirmed: false
-    };
-  })();
-  const officialSourceUrl = schedule.sourceUrl.includes('apply4ch.com') ? 'https://csca.cn/about/examintro' : schedule.sourceUrl;
-  const verifiedDate = (() => {
-    const date = new Date(`${schedule.lastVerifiedAt}T00:00:00Z`);
-    return Number.isNaN(date.getTime())
-      ? schedule.lastVerifiedAt
-      : new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(date);
-  })();
-  const subjectRows = schedule.subjects.filter((item) => ['数学', '物理', '化学'].some((name) => item.name.includes(name)));
+  const nextExamWindow = nextCscaWindow(schedule, locale);
+  const officialSourceUrl = officialCscaUrl(schedule.sourceUrl);
+  const verifiedDate = verifiedExamDate(schedule.lastVerifiedAt, locale);
   const prepSteps = [
     ['stepSchoolLabel', 'stepSchoolTitle', 'stepSchoolBody', 'stepSchoolAction', routes.agent],
     ['stepRequirementsLabel', 'stepRequirementsTitle', 'stepRequirementsBody', 'stepRequirementsAction', `${routes.agent}?agentSection=progress`],
@@ -104,7 +83,7 @@ export function CscaPrepPage({ currentUser, isResolvingAuth, onCurrentUserChange
             <span>{t('cscaPrep.labKicker', 'Practice Lab')}</span>
             <h2>{t('cscaPrep.labTitle', '三科结果汇成下一组练习')}</h2>
             <div className="csca-prep-route-lines">
-              {SUBJECTS.map((subject, index) => <div key={subject.key} className={subject.color}><b>{String(index + 1).padStart(2, '0')}</b><Icon name={subject.icon} /><strong>{t(`subjects.${subject.key}`, subject.fallback)}</strong><i /></div>)}
+              {SUBJECTS.map((subject, index) => <div key={subject.key} className={subject.color}><b>{String(index + 1).padStart(2, '0')}</b><Icon name={subject.icon} /><strong>{t(`agent.subject.${subject.key}`, subject.fallback)}</strong><i /></div>)}
               <div className="result"><Icon name="lucide:route" /><strong>{t('cscaPrep.stepRequirementsTitle', '交卷后看薄弱点')}</strong><Icon name="lucide:arrow-right" /></div>
             </div>
           </div>
@@ -120,17 +99,17 @@ export function CscaPrepPage({ currentUser, isResolvingAuth, onCurrentUserChange
 
         <section id="exam-info" className="csca-prep-info-grid" aria-label={t('cscaPrep.keyInfoAria', 'CSCA 考试关键信息')}>
           <article className="featured"><Icon name="lucide:calendar-check" /><span>{t('cscaPrep.nextExam', '下一次考试')}</span><strong>{nextExamWindow.label}</strong><small>{nextExamWindow.confirmed ? t('homeLite.intro.confirmedDate', '已公布日期') : t('homeLite.intro.pendingDate', '具体日期与报名时间待官方公布')}</small></article>
-          <article><Icon name="lucide:clock-3" /><span>{t('cscaPrep.regularSchedule', '常规安排')}</span><strong>{schedule.regularScheduleText}</strong><small>{t('cscaPrep.beijingTime', '北京时间')}</small></article>
-          <article><Icon name="lucide:clipboard-check" /><span>{t('cscaPrep.examFormatKicker', '考试形式')}</span><strong>{schedule.examFormat.mode}</strong><small>{schedule.examFormat.delivery}</small></article>
-          <article><Icon name="lucide:badge-dollar-sign" /><span>{t('cscaPrep.feesKicker', '考试费用')}</span><strong>{schedule.fees[0]?.value}</strong><small>{schedule.fees[1]?.label}: {schedule.fees[1]?.value}</small></article>
+          <article><Icon name="lucide:clock-3" /><span>{t('cscaPrep.regularSchedule', '常规安排')}</span><strong>{examText(schedule.regularScheduleText, locale)}</strong><small>{t('cscaPrep.beijingTime', '北京时间')}</small></article>
+          <article><Icon name="lucide:clipboard-check" /><span>{t('cscaPrep.examFormatKicker', '考试形式')}</span><strong>{examText(schedule.examFormat.mode, locale)}</strong><small>{examText(schedule.examFormat.delivery, locale)}</small></article>
+          <article><Icon name="lucide:badge-dollar-sign" /><span>{t('cscaPrep.feesKicker', '考试费用')}</span><strong>{schedule.fees[0]?.value ?? examText(undefined, locale)}</strong><small>{schedule.fees[1] ? `${examText(schedule.fees[1].label, locale)}: ${schedule.fees[1].value}` : t('cscaPrep.sourceTitle', '考试安排最终以官方发布为准。')}</small></article>
         </section>
 
         <section className="csca-prep-section">
           <div className="csca-prep-section-heading"><span className="csca-prep-kicker">{t('cscaPrep.subjectsKicker', '考试科目')}</span><h2>{t('cscaPrep.subjectsTitle', '数学、物理、化学分开练，但结果回到同一份报告。')}</h2><p>{t('cscaPrep.subjectsBody', '学习 Agent 用真实作答诊断薄弱点，再安排短题训练和复盘。')}</p></div>
           <div className="csca-prep-subjects">
             {SUBJECTS.map((subject, index) => {
-              const row = subjectRows[index];
-              return <article key={subject.key} className={subject.color}><div><Icon name={subject.icon} /><span>0{index + 1}</span></div><h3>{t(`subjects.${subject.key}`, subject.fallback)}</h3><p>{row?.syllabusItems.join(' · ')}</p><dl><div><dt>{t('cscaPrep.examLanguage', '考试语言')}</dt><dd>{row?.language ?? '—'}</dd></div><div><dt>{t('cscaPrep.duration', '时长')}</dt><dd>{row?.durationMinutes ?? 60} {t('cscaPrep.minutes', '分钟')}</dd></div><div><dt>{t('cscaPrep.questionCount', '题数')}</dt><dd>{row?.questions ?? '—'}</dd></div></dl><button type="button" onClick={() => onNavigate(`${routes.agent}?mode=free&subject=${subject.key}`)}>{t('cscaPrep.stepMockAction', '查看科目学习')}<Icon name="lucide:arrow-right" /></button></article>;
+              const row = examSubject(schedule, subject.key);
+              return <article key={subject.key} className={subject.color}><div><Icon name={subject.icon} /><span>0{index + 1}</span></div><h3>{t(`agent.subject.${subject.key}`, subject.fallback)}</h3><p>{row?.syllabusItems.map(value => examText(value, locale)).join(' · ')}</p><dl><div><dt>{t('cscaPrep.examLanguage', '考试语言')}</dt><dd>{examText(row?.language, locale)}</dd></div><div><dt>{t('cscaPrep.duration', '时长')}</dt><dd>{row?.durationMinutes ?? '—'} {t('cscaPrep.minutes', '分钟')}</dd></div><div><dt>{t('cscaPrep.questionCount', '题数')}</dt><dd>{examText(row?.questions, locale)}</dd></div></dl><button type="button" onClick={() => onNavigate(`${routes.agent}?mode=free&subject=${subject.key}`)}>{t('cscaPrep.stepMockAction', '查看科目学习')}<Icon name="lucide:arrow-right" /></button></article>;
             })}
           </div>
         </section>
@@ -145,7 +124,7 @@ export function CscaPrepPage({ currentUser, isResolvingAuth, onCurrentUserChange
           <div>{faqs.map((faq, index) => <details key={faq.question} open={index === 0}><summary>{faq.question}<Icon name="lucide:chevron-down" /></summary><p>{faq.answer}</p></details>)}</div>
         </section>
 
-        <section className="csca-prep-source"><Icon name="lucide:badge-info" /><div><span className="csca-prep-kicker">{t('cscaPrep.sourceKicker', '官方信息')}</span><h2>{t('cscaPrep.sourceTitle', '考试安排最终以官方发布为准。')}</h2><p>{t('cscaPrep.sourceBody', '本页用于组织练习路径和时间提醒。')}</p><small className="csca-prep-verified">{t('cscaPrep.lastVerified', '本页信息最近核验：')} {verifiedDate}</small><strong className="csca-prep-independent">{t('cscaPrep.independentNotice', 'CSCAPilot 是独立学习与备考工具，不是 CSCA 官方报名网站。')}</strong></div><a href={officialSourceUrl} target="_blank" rel="noreferrer" onClick={() => trackPublicEvent({ eventType: 'public_cta_click', route: 'csca_prep', target: 'official_csca' })}>{schedule.sourceLabel}<Icon name="lucide:arrow-up-right" /></a></section>
+        <section className="csca-prep-source"><Icon name="lucide:badge-info" /><div><span className="csca-prep-kicker">{t('cscaPrep.sourceKicker', '官方信息')}</span><h2>{t('cscaPrep.sourceTitle', '考试安排最终以官方发布为准。')}</h2><p>{t('cscaPrep.sourceBody', '本页用于组织练习路径和时间提醒。')}</p><small className="csca-prep-verified">{verifiedDate ? `${t('cscaPrep.lastVerified', '本页信息最近核验：')} ${verifiedDate}` : t('examInfo.unverified', '考试安排请在官方页面核实。')}</small><strong className="csca-prep-independent">{t('cscaPrep.independentNotice', 'CSCAPilot 是独立学习与备考工具，不是 CSCA 官方报名网站。')}</strong></div><a href={officialSourceUrl} target="_blank" rel="noreferrer" onClick={() => trackPublicEvent({ eventType: 'public_cta_click', route: 'csca_prep', target: 'official_csca' })}>{t('about.officialLink', '查看 CSCA 官方信息')}<Icon name="lucide:arrow-up-right" /></a></section>
       </main>
 
       <footer className="csca-prep-footer"><img className="site-brand-logo site-brand-logo-footer" src="/logo-candidate-v2-csca.png" alt="CSCAPilot" /><span>© {new Date().getFullYear()} CSCAPilot · by Holalobe</span><button type="button" onClick={() => onNavigate(routes.about)}>{t('homeFooter.trustTitle', '服务与信任')}</button><button type="button" onClick={() => onNavigate(routes.agent)}>{t('cscaPrep.practiceAction', '进入学习 Agent')}<Icon name="lucide:arrow-right" /></button></footer>

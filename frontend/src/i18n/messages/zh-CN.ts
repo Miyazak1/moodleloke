@@ -1,4 +1,9 @@
 export const zhCNMessages = {
+  examInfo: { unverified: '考试安排请在官方页面核实。' },
+  applicationHandoff: {
+    title: '准备下一步选校与申请', body: '在 UCAC 了解院校与申请服务。学习诊断用于辅助准备，不代表官方成绩或录取结论。',
+    ucac: '前往 UCAC 选校与申请', consult: '咨询留学申请'
+  },
   common: {
     loadingPage: '正在加载页面',
     account: '账号',
@@ -58,6 +63,17 @@ export const zhCNMessages = {
     menuSuffix: '菜单'
   },
   agent: {
+    report: {
+      answerEvidence: '作答证据', continueFailed: '下一批未能创建，本轮结果已保留。', correct: '答对', correctAnswer: '正确答案', coverage: '证据覆盖', diagnosticComplete: '诊断已完成', diagnosticCoverageCopy: '已覆盖 {covered}/{total} 个诊断维度，仍有 {remaining} 个维度需要后续补充证据。', duration: '本轮用时', items: '题', learningCoverageCopy: '本轮覆盖 {covered}/{total} 个知识维度，仍有 {remaining} 个维度需要后续补充证据。', loadFailed: '本轮结果暂时无法加载。', loadFailedTitle: '报告暂不可用', loading: '正在读取本轮结果', loadingBody: '正在读取作答和学习证据。', noObviousWeakness: '暂无明显薄弱点', noWeakTopic: '仍需积累证据', pendingDecisionBody: '作答已保存，学习证据仍在同步。', pendingDecisionTitle: '学习判断待同步', repairCopy: '下一轮将优先安排同类变式题。', repairPlan: '补救安排', retryLoad: '重试读取', reviewFirst: '先看错题', reviewQuestions: '复盘本轮题目', roundComplete: '本轮已完成', settlementFailed: '结果已保存，学习证据同步未完成，请重试同步。', unanswered: '未作答', viewDiagnosticEvidence: '查看诊断依据', viewEvidence: '查看依据', viewLearningEvidence: '查看学习依据', viewQuestions: '查看题目明细', weakTopics: '优先关注', yourAnswer: '你的答案'
+    },
+    workspace: { aria: 'Agent 学习任务工作区', kicker: '当前学习任务', chatReportAria: '本轮学习报告', chatReportTitle: '结果、学习证据与下一步', report: '本轮结果与下一步', practice: '在 Agent 内完成练习', resize: '调整任务面板宽度', resizeContext: '调整右侧栏宽度', resizeHint: '拖动调整宽度，双击恢复默认', moveTaskCenter: '将任务移到中间', moveChatCenter: '将工作台移到中间', swap: '交换工作台与任务位置', close: '关闭任务面板', unavailable: '之前的学习任务已经失效，已返回学习工作台。你可以重新开始自由练习或获取新的推荐。' },
+    tools: { heading: '学习工具', shortTitle: '学习工具', open: '打开学习工具' },
+    practiceActions: {
+      reviewTime: '查看复盘与验证时间', reviewVerify: '复盘并独立验证', ordinary: '练同知识点新题',
+      ordinaryHint: '普通练习会更新学习记录，不计为错因独立验证。', refreshReview: '刷新复盘记录',
+      noReviewEvidence: '未找到可复盘的错题，请刷新记录。普通新题练习不会完成错因独立验证。'
+    },
+    p0Report: { passes: '次连续通过', targetItems: '目标题' },
     subject: { math: '数学', physics: '物理', chemistry: '化学', general: '综合' },
     task: { diagnostic: '短诊断', review: '错题复习', targetedPractice: '针对性练习', mockExam: '在线模考', conceptLearning: '知识点讲解', learning: '学习任务', freePractice: '自由练习', interventionVerification: '讲解后验证' },
     confidence: { low: '低置信度', medium: '中等置信度', high: '高置信度' },
@@ -1236,10 +1252,10 @@ export const zhCNMessages = {
     guideScholarshipPoint3: '不确定时再进入人工咨询',
     faqOneQuestion: '什么是 CSCA？',
     faqOneAnswer: 'CSCA 是面向来华本科国际学生的学业水平测试，学校会结合专业、授课语言和申请材料判断是否要求提交。',
-    faqTwoQuestion: '2026年下一次 CSCA 考试是什么时候？',
-    faqTwoAnswer: '当前默认展示为 2026年6月27日。页面信息由后台手动维护，最终以官方报名系统和学校要求为准。',
+    faqTwoQuestion: '下一次 CSCA 考试是什么时候？',
+    faqTwoAnswer: '请在官方报名系统核实下一次考试日期和报名截止时间。已过期的日期不能用来推算下一考期。',
     faqThreeQuestion: 'CSCA 考试费用是多少？',
-    faqThreeAnswer: '默认参考为单科 ¥450 CNY，两科及以上 ¥700 CNY；实际费用以报名系统公布为准。',
+    faqThreeAnswer: '请在官方报名系统核实当期考试费用。CSCAPilot 练习产品与官方考试报名是不同服务。',
     faqFourQuestion: 'CSCA 考哪些科目？',
     faqFourAnswer: '常见科目包括中文、数学、物理、化学等。具体科目要按目标学校、专业方向和授课语言确认。',
     faqFiveQuestion: 'CSCA 可以用英文考试吗？',

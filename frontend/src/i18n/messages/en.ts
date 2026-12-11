@@ -1,4 +1,9 @@
 export const enMessages = {
+  examInfo: { unverified: 'Verify examination arrangements on the official website.' },
+  applicationHandoff: {
+    title: 'Plan your university application', body: 'Explore universities and application services with UCAC. Learning diagnostics support preparation; they are not official scores or admission decisions.',
+    ucac: 'Explore universities with UCAC', consult: 'Ask about study applications'
+  },
   common: {
     loadingPage: 'Loading page',
     account: 'Account',
@@ -58,6 +63,17 @@ export const enMessages = {
     menuSuffix: ' menu'
   },
   agent: {
+    report: {
+      answerEvidence: 'Answer evidence', continueFailed: 'The next set could not be created. Your current result is saved.', correct: 'Correct', correctAnswer: 'Correct answer', coverage: 'Evidence coverage', diagnosticComplete: 'Diagnostic completed', diagnosticCoverageCopy: 'Covered {covered}/{total} diagnostic dimensions; {remaining} still need more evidence.', duration: 'Time spent', items: 'questions', learningCoverageCopy: 'Covered {covered}/{total} learning dimensions; {remaining} still need more evidence.', loadFailed: 'This round’s report could not be loaded.', loadFailedTitle: 'Report unavailable', loading: 'Loading this round’s results', loadingBody: 'Reading answers and learning evidence.', noObviousWeakness: 'No clear weak point yet', noWeakTopic: 'More evidence is needed', pendingDecisionBody: 'Your answers are saved. Learning evidence is still being synchronized.', pendingDecisionTitle: 'Learning decision pending', repairCopy: 'Similar questions will be prioritized in a later round.', repairPlan: 'Review plan', retryLoad: 'Retry loading', reviewFirst: 'View mistakes first', reviewQuestions: 'Review this round’s questions', roundComplete: 'Round completed', settlementFailed: 'The result is saved; learning evidence could not be synchronized. Retry synchronization.', unanswered: 'Unanswered', viewDiagnosticEvidence: 'View diagnostic evidence', viewEvidence: 'View evidence', viewLearningEvidence: 'View learning evidence', viewQuestions: 'View question details', weakTopics: 'Priority topics', yourAnswer: 'Your answer'
+    },
+    workspace: { aria: 'Agent learning workspace', kicker: 'Current learning task', chatReportAria: 'This round’s learning report', chatReportTitle: 'Results, learning evidence and next steps', report: 'Results and next steps', practice: 'Practise in Agent', resize: 'Resize the task panel', resizeContext: 'Resize the context panel', resizeHint: 'Drag to resize; double-click to reset', moveTaskCenter: 'Move the task to the center', moveChatCenter: 'Move the workbench to the center', swap: 'Swap task and workbench', close: 'Close task panel', unavailable: 'The previous task is no longer available. Start free practice or request a new recommendation.' },
+    tools: { heading: 'Learning tools', shortTitle: 'Learning tools', open: 'Open learning tools' },
+    practiceActions: {
+      reviewTime: 'View review and verification date', reviewVerify: 'Review and verify independently', ordinary: 'Practise new questions on this topic',
+      ordinaryHint: 'Ordinary practice updates learning records but does not count as independent mistake verification.', refreshReview: 'Refresh review records',
+      noReviewEvidence: 'No reviewable mistakes were found. Refresh the records. Ordinary new-question practice does not complete independent mistake verification.'
+    },
+    p0Report: { passes: 'consecutive passes', targetItems: 'target questions' },
     subject: { math: 'Math', physics: 'Physics', chemistry: 'Chemistry', general: 'General' },
     task: { diagnostic: 'Quick diagnostic', review: 'Mistake review', targetedPractice: 'Targeted practice', mockExam: 'Online mock', conceptLearning: 'Concept lesson', learning: 'Learning task', freePractice: 'Free practice', interventionVerification: 'Post-lesson verification' },
     confidence: { low: 'low confidence', medium: 'medium confidence', high: 'high confidence' },
@@ -1232,10 +1248,10 @@ export const enMessages = {
     guideScholarshipPoint3: 'Use consultation only when the requirement is unclear',
     faqOneQuestion: 'What is CSCA?',
     faqOneAnswer: 'CSCA is an academic assessment for international undergraduate applicants to China. Schools consider it together with major, teaching language, and application materials.',
-    faqTwoQuestion: 'When is the next 2026 CSCA exam?',
-    faqTwoAnswer: 'The current default display is June 27, 2026. This page is maintained manually; always confirm with the official registration system and school requirements.',
+    faqTwoQuestion: 'When is the next CSCA exam?',
+    faqTwoAnswer: 'Check the official registration system for the next examination date and registration deadline. An expired date does not establish the next examination window.',
     faqThreeQuestion: 'How much does CSCA cost?',
-    faqThreeAnswer: 'The default reference is ¥450 CNY for one subject and ¥700 CNY for two or more subjects. Actual fees depend on the registration system.',
+    faqThreeAnswer: 'Check the current official registration system for examination fees. CSCAPilot practice products and official examination registration are separate services.',
     faqFourQuestion: 'Which subjects does CSCA include?',
     faqFourAnswer: 'Common subjects include Chinese, math, physics, and chemistry. The exact subjects depend on your target school, major, and teaching language.',
     faqFiveQuestion: 'Can I take CSCA in English?',

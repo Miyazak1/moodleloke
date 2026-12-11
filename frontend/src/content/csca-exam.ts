@@ -50,15 +50,15 @@ export type CscaExamSchedule = {
 export const CSCA_EXAM_BLOCK_KEY = 'csca.exam.schedule';
 
 export const DEFAULT_CSCA_EXAM_SCHEDULE: CscaExamSchedule = {
-  title: '2026年 CSCA 考试安排',
+  title: 'CSCA 考试信息',
   subtitle: '考试时间与费用',
-  nextExamDate: '2026-06-27',
+  nextExamDate: '',
   registrationWindow: {
-    start: '2026-04-01T12:00:00+08:00',
-    end: '2026-04-09T12:00:00+08:00',
+    start: '',
+    end: '',
     timezone: 'Asia/Shanghai'
   },
-  regularScheduleText: '2026年起每年5次：1月、3月、4月、6月、12月',
+  regularScheduleText: '请查看官方考试安排',
   scoreReleaseText: '居家网考和集中机考考后7个工作日内；纸笔考试考后14个工作日内',
   examFormat: {
     mode: '在线机考',
@@ -66,11 +66,7 @@ export const DEFAULT_CSCA_EXAM_SCHEDULE: CscaExamSchedule = {
     delivery: '按科目分时段完成',
     scoreRange: '每科 0-100 分'
   },
-  fees: [
-    { label: '单科报名', value: '¥450 CNY' },
-    { label: '两科及以上', value: '¥700 CNY' },
-    { label: '备注', value: '费用以报名系统公布为准' }
-  ],
+  fees: [],
   subjects: [
     { name: '中文（文科）', language: '仅中文', durationMinutes: 90, questions: '50道选择题', scoreRange: '0-100', syllabusItems: ['现代汉语基础', '文学常识与运用', '阅读理解'] },
     { name: '中文（理科）', language: '仅中文', durationMinutes: 90, questions: '50道选择题', scoreRange: '0-100', syllabusItems: ['语言表达', '基础阅读', '学术中文'] },
@@ -78,15 +74,10 @@ export const DEFAULT_CSCA_EXAM_SCHEDULE: CscaExamSchedule = {
     { name: '物理', language: '中文或英文', durationMinutes: 60, questions: '48道选择题', scoreRange: '0-100', syllabusItems: ['力学', '电磁学', '热学与光学'] },
     { name: '化学', language: '中文或英文', durationMinutes: 60, questions: '48道选择题', scoreRange: '0-100', syllabusItems: ['物质结构', '化学反应原理', '有机化学基础'] }
   ],
-  sessions: [
-    { subject: '专业中文', startsAtBeijing: '2026-06-27T12:00:00+08:00', endsAtBeijing: '2026-06-27T13:30:00+08:00' },
-    { subject: '物理', startsAtBeijing: '2026-06-27T15:00:00+08:00', endsAtBeijing: '2026-06-27T16:00:00+08:00' },
-    { subject: '数学', startsAtBeijing: '2026-06-27T18:00:00+08:00', endsAtBeijing: '2026-06-27T19:00:00+08:00' },
-    { subject: '化学', startsAtBeijing: '2026-06-27T20:30:00+08:00', endsAtBeijing: '2026-06-27T21:30:00+08:00' }
-  ],
+  sessions: [],
   sourceUrl: 'https://csca.cn/about/examintro',
   sourceLabel: 'CSCA 官方报名与考试信息',
-  lastVerifiedAt: '2026-09-29'
+  lastVerifiedAt: ''
 };
 
 function readString(value: unknown, fallback: string) {
@@ -136,7 +127,7 @@ export function mergeCscaExamScheduleFromBlocks(blocks: PublicContentBlock[]): C
     },
     fees: readArray(body.fees, fallback.fees, (item, index) => {
       const record = readRecord(item);
-      const fallbackItem = fallback.fees[index] ?? fallback.fees[0];
+      const fallbackItem = fallback.fees[index] ?? { label: '', value: '' };
       return {
         label: readString(record.label, fallbackItem.label),
         value: readString(record.value, fallbackItem.value),
@@ -157,7 +148,7 @@ export function mergeCscaExamScheduleFromBlocks(blocks: PublicContentBlock[]): C
     }),
     sessions: readArray(body.sessions, fallback.sessions, (item, index) => {
       const record = readRecord(item);
-      const fallbackItem = fallback.sessions[index] ?? fallback.sessions[0];
+      const fallbackItem = fallback.sessions[index] ?? { subject: '', startsAtBeijing: '', endsAtBeijing: '' };
       return {
         subject: readString(record.subject, fallbackItem.subject),
         startsAtBeijing: readString(record.startsAtBeijing, fallbackItem.startsAtBeijing),

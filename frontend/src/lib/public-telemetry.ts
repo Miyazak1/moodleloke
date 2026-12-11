@@ -1,7 +1,7 @@
 import { API_BASE, readStoredToken } from './request';
 
 export type PublicTelemetryRoute = 'home' | 'about' | 'csca_prep' | 'auth' | 'agent' | 'me' | 'onboarding';
-export type PublicTelemetryTarget = PublicTelemetryRoute | 'official_csca';
+export type PublicTelemetryTarget = PublicTelemetryRoute | 'official_csca' | 'ucac' | 'consultation';
 export type PublicTelemetryEvent = {
   eventType: 'public_page_view' | 'public_cta_click' | 'auth_started' | 'auth_completed' | 'email_verification_result' | 'agent_entry' | 'public_client_error';
   route?: PublicTelemetryRoute;

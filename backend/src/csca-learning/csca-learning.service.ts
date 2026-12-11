@@ -1,9 +1,9 @@
-import { BadRequestException, Injectable, NotFoundException, Optional } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { TrainingEventService } from '../csca-special-practice/training-event.service';
 import { DailyLearningTaskContextSchema, type DailyLearningTaskContext } from '../learning-intelligence/execution/daily-learning-task-execution.contract';
 import { DailyLearningTaskExecutionService } from '../learning-intelligence/execution/daily-learning-task-execution.service';
-import { decideWrongPatternVerification } from './wrong-pattern-verification.policy';
+import { decideWrongPatternVerification, getWrongPatternVerificationAvailability } from './wrong-pattern-verification.policy';
 import {
   CscaLearningSubject,
   CscaWrongPatternReviewQueueResponse,
@@ -1524,6 +1524,14 @@ export class CscaLearningService {
     if (!pattern) {
       throw new NotFoundException('复盘任务不存在或已完成。');
     }
+    const availability = getWrongPatternVerificationAvailability(pattern);
+    if (!availability.allowed) {
+      throw new ConflictException({
+        code: 'ADAPTIVE_VERIFICATION_NOT_DUE',
+        message: '间隔验证尚未到期，复盘不会提前开启下一次验证。',
+        nextReviewAt: availability.nextReviewAt
+      });
+    }
     const now = new Date();
     const metadata = jsonRecord(pattern.metadata);
     const reviewCount = Math.max(0, Number(metadata.reviewCount ?? 0) || 0) + 1;
@@ -1541,7 +1549,7 @@ export class CscaLearningService {
         })].slice(0, 14)
       : priorPlanCompletions;
     const updated = await this.prisma.cscaWrongPattern.update({
-      where: { id: pattern.id },
+      where: { id: pattern.id, userId, status: pattern.status, updatedAt: pattern.updatedAt },
       data: {
         // Completing the explanation/review phase must leave the first
         // independent verification immediately startable. Only a completed
@@ -1559,6 +1567,11 @@ export class CscaLearningService {
           } : {})
         }
       }
+    }).catch((error: unknown) => {
+      if (error && typeof error === 'object' && 'code' in error && error.code === 'P2025') {
+        throw new ConflictException({ code: 'ADAPTIVE_REVIEW_ITEM_UNAVAILABLE', message: '错因记录已变化，请读取最新记录后继续。' });
+      }
+      throw error;
     });
     const subject = validSubject(updated.subject);
     const verification = wrongPatternVerificationState({ metadata: updated.metadata, lastCorrectAt: updated.lastCorrectAt });
