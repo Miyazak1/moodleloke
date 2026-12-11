@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PublicLearningProps } from '../components/PublicLearningHeader';
+import { practiceQuotaError } from '../components/PracticeUsageNotice';
 import { useConfirmDialog } from '../components/ConfirmDialogProvider';
 import { MathContent } from '../components/MathContent';
 import { QuestionFigure } from '../components/QuestionFigure';
@@ -62,6 +63,7 @@ export function DiagnosticPage(props: PublicLearningProps) {
   function explain(cause: unknown) {
     const text = copy.current;
     if (cause instanceof ApiError) {
+      if (cause.code === 'PRACTICE_DAILY_LIMIT_REACHED') return practiceQuotaError(locale);
       if (cause.status === 401) return text.loginBody;
       if (cause.code === 'EMAIL_UNVERIFIED') return text.verify;
       if (cause.code === 'VERSION_CONFLICT') return text.conflict;

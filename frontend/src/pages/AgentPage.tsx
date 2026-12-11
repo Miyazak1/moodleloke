@@ -1,4 +1,5 @@
 import { practiceTopicTitle } from '../lib/adaptive-report-presentation';
+import { PracticeUsageNotice, practiceQuotaError } from '../components/PracticeUsageNotice';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { Icon } from '../components/Icon';
 import { AgentPracticePreparation, type PracticePreparation } from '../components/agent/AgentPracticePreparation';
@@ -222,6 +223,7 @@ function formatAgentUserError(error: unknown, locale: string, fallback: string) 
   if (!(error instanceof ApiError)) return fallback;
   const code = String(error.code ?? '').toUpperCase();
   if (code === 'EMAIL_UNVERIFIED') return copy.verify;
+  if (code === 'PRACTICE_DAILY_LIMIT_REACHED') return practiceQuotaError(locale);
   if (code === 'ADAPTIVE_PRACTICE_POOL_EXHAUSTED') return copy.supply;
   if (code === 'MATH_ENGINE_TOPIC_UNSUPPORTED') return copy.scope;
   if (code === 'AGENT_REVIEW_ITEM_UNAVAILABLE' || code === 'ADAPTIVE_REVIEW_ITEM_UNAVAILABLE') return copy.reviewUnavailable;
@@ -500,6 +502,8 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
   const [freePracticeTopicsLoading, setFreePracticeTopicsLoading] = useState(false);
   const [freePracticeTopicsError, setFreePracticeTopicsError] = useState('');
   const [isStartingFreePractice, setIsStartingFreePractice] = useState(false);
+  const pendingPracticeStart = useRef<{ signature: string; id: string } | null>(null);
+  const pendingPracticeContinue = useRef<{ signature: string; id: string } | null>(null);
   const [isStartingLearning, setIsStartingLearning] = useState(false);
   const [learningEntryError, setLearningEntryError] = useState('');
   const [freePracticeContinuationBusy, setFreePracticeContinuationBusy] = useState<'continue' | 'end' | null>(null);
@@ -1699,9 +1703,11 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
     clearErrorNotice();
     setIsStartingFreePractice(true);
     setPracticePreparation({ kind: 'start', phase: 'preparing', count: next.questionCount });
+    const signature = JSON.stringify({ userId: currentUser.id, selection: next, questionLanguage });
+    if (pendingPracticeStart.current?.signature !== signature) pendingPracticeStart.current = { signature, id: clientRequestId() };
     try {
       const launch = await startAgentFreePractice({
-        clientRequestId: clientRequestId(),
+        clientRequestId: pendingPracticeStart.current!.id,
         subject: next.subject, questionCount: next.questionCount,
         ...(next.subject === 'math' && next.difficulty ? { difficulty: next.difficulty } : {}),
         questionLanguage,
@@ -1711,6 +1717,7 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
         ...(next.patternType ? { patternType: next.patternType } : {}),
         ...(next.dailyPlanContext ? { dailyPlanContext: next.dailyPlanContext } : {})
       });
+      pendingPracticeStart.current = null;
       setPracticePreparation(null);
       openLearningWorkspace(launch);
       await loadJourneyState().catch(() => null);
@@ -1721,6 +1728,8 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
         locale,
         t('agent.freePractice.startRecoverable', '自由练习还没有开始；科目和题量已保留。')
       );
+      if (nextError instanceof ApiError && nextError.status >= 400) pendingPracticeStart.current = null;
+      window.dispatchEvent(new Event('moodlelike:practice-usage-changed'));
       onFailure?.(failureMessage);
       showError(
         failureMessage,
@@ -1764,21 +1773,26 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
     clearErrorNotice();
     setFreePracticeContinuationBusy('continue');
     setPracticePreparation({ kind: 'continue', phase: 'settling', count: next.questionCount });
+    const signature = JSON.stringify({ userId: currentUser?.id, artifactId: learningWorkspace.artifactId, selection: next, questionLanguage });
+    if (pendingPracticeContinue.current?.signature !== signature) pendingPracticeContinue.current = { signature, id: clientRequestId() };
     try {
       await settleAgentPractice(learningWorkspace.roundId);
       setPracticePreparation({ kind: 'continue', phase: 'preparing', count: next.questionCount });
       const launch = await continueAgentFreePractice(learningWorkspace.artifactId, {
-        clientRequestId: clientRequestId(), subject: next.subject, questionCount: next.questionCount,
+        clientRequestId: pendingPracticeContinue.current!.id, subject: next.subject, questionCount: next.questionCount,
         ...(next.subject === 'math' && next.difficulty ? { difficulty: next.difficulty } : {}),
         questionLanguage,
         practiceMode: next.practiceMode ?? (next.focusTopicId ? 'single_topic' : 'mixed'),
         ...(next.focusTopicId ? { focusTopicId: next.focusTopicId } : {})
       });
+      pendingPracticeContinue.current = null;
       setIsAdjustingFreePractice(false);
       setPracticePreparation(null);
       openLearningWorkspace(launch);
       await loadJourneyState().catch(() => undefined);
     } catch (nextError) {
+      window.dispatchEvent(new Event('moodlelike:practice-usage-changed'));
+      if (nextError instanceof ApiError && nextError.status >= 400) pendingPracticeContinue.current = null;
       showError(
         formatAgentUserError(nextError, locale, t('agent.freePractice.continueRecoverable', '下一批尚未创建；本批结果已经保留。')),
         { kind: 'free-continue', label: t('agent.freePractice.retryContinue', '重试继续'), practiceSelection: next }
@@ -2877,6 +2891,7 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
               <header><small>{t('agent.reportRail.next', '下一步')}</small><strong>{adaptiveReport?.learningDecision?.nextStep.label ?? t('agent.freePractice.nextBatch', '继续下一批')}</strong></header>
               <p>{adaptiveReport?.learningDecision?.nextStep.reason ?? t('agent.freePractice.nextBatchRailHint', '默认沿用本批科目和题量，也可以只调整下一批。')}</p>
               <div className="agent-report-rail-config"><span>{subjectLabel(currentFreePracticeConfig().subject, t)}</span><span>{currentFreePracticeConfig().practiceMode === 'single_topic' ? t('agent.freePractice.topicMode', '按知识点练习') : t('agent.freePractice.mixedMode', '混合练习')}</span><span>{currentFreePracticeConfig().questionCount} {t('agent.freePractice.questions', '题')}</span></div>
+              {adaptiveReport && workspaceTaskType === 'free_practice' ? <PracticeUsageNotice refreshKey={`${currentUser?.id}:${learningWorkspace?.roundId}`} batchSize={currentFreePracticeConfig().questionCount} disabled={freePracticeContinuationBusy !== null || isStartingFreePractice} onUseRemaining={count => void continueFreePracticeBatch({ ...currentFreePracticeConfig(), questionCount: count })} /> : null}
               {adaptiveReport ? <AgentReportPracticeActions report={adaptiveReport} busy={freePracticeContinuationBusy !== null || isStartingFreePractice} onReview={openReportReview} onPractice={selection => void beginFreePractice(selection)} onContinue={() => void continueFreePracticeBatch()} /> : null}
               <button type="button" disabled={freePracticeContinuationBusy !== null} onClick={toggleFreePracticeAdjustment}><Icon name="lucide:sliders-horizontal" />{isAdjustingFreePractice ? t('agent.freePractice.finishAdjust', '收起调整') : t('agent.freePractice.adjust', '调整下一批')}</button>
               <button type="button" onClick={() => chooseJourneySection('settings')}><Icon name="lucide:calendar-range" />查看学习计划</button>
@@ -2995,6 +3010,7 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
               {resumableWorkspace ? <button type="button" onClick={() => void startOrResumeLearning()} disabled={isStartingLearning || isStartingFreePractice}><Icon name="lucide:rotate-ccw" />{resumableActionLabel}</button> : null}
             </section> : null}
             <section className="agent-free-practice-card">
+              <PracticeUsageNotice refreshKey={`${currentUser?.id}:${learningWorkspace?.roundId}`} batchSize={freePracticeCount} disabled={isStartingFreePractice} onUseRemaining={count => void beginFreePractice({ ...configuredFreePracticeSelection(), questionCount: count })} />
               <fieldset>
                 <legend>{t('agent.freePractice.mode', '练习方式')}</legend>
                 <div role="radiogroup" aria-label={t('agent.freePractice.mode', '练习方式')}>

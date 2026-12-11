@@ -77,6 +77,10 @@ services:
       # target-gap -> prescription chain. Keep it enabled by default for this
       # isolated deployment; operators can still explicitly disable a layer.
       CSCA_AGENT_FOUNDATION_ENABLED: ${CSCA_AGENT_FOUNDATION_ENABLED:-true}
+      # Meter ordinary new questions, but enforce no daily cap by default.
+      PRACTICE_DAILY_LIMIT_ENABLED: ${PRACTICE_DAILY_LIMIT_ENABLED:-false}
+      PRACTICE_DAILY_LIMIT: ${PRACTICE_DAILY_LIMIT:-200}
+      PRACTICE_DAILY_LIMIT_EFFECTIVE_AT: ${PRACTICE_DAILY_LIMIT_EFFECTIVE_AT:-}
       CSCA_LEARNING_EVIDENCE_WRITE_ENABLED: ${CSCA_LEARNING_EVIDENCE_WRITE_ENABLED:-true}
       CSCA_LEARNING_SHADOW_PROJECTION_ENABLED: ${CSCA_LEARNING_SHADOW_PROJECTION_ENABLED:-true}
       CSCA_TARGET_GAP_ENABLED: ${CSCA_TARGET_GAP_ENABLED:-true}

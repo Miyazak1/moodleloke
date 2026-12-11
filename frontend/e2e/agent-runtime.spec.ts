@@ -5,6 +5,45 @@ const conversationId = 'conversation-1';
 const runId = 'run-1';
 const artifactId = 'artifact-1';
 
+for (const enabled of [false, true]) {
+  test('practice allowance ' + (enabled ? 'offers an explicit smaller batch without changing the selection' : 'stays hidden when the server switch is off'), async ({ page }, testInfo) => {
+    await mockAgentWorkspace(page);
+    await page.addInitScript(() => localStorage.setItem('moodlelike.agent.learningMode', 'free'));
+    let submitted: Record<string, unknown> | null = null;
+    await page.route('**/api/v1/csca-special-practice/adaptive/usage', route => json(route, { enabled, limit: 200, used: 198, recordedToday: 198, remaining: enabled ? 2 : null, timezone: 'Asia/Shanghai', resetsAt: '2026-12-12T16:00:00Z', effectiveAt: '2026-12-11T00:00:00Z', policyVersion: 'practice-new-questions-v1' }));
+    await page.route('**/api/v1/agent/free-practice/start', async route => { submitted = route.request().postDataJSON(); return json(route, { errorCode: 'PRACTICE_DAILY_LIMIT_REACHED', message: 'Daily limit' }, 409); });
+    await page.goto('/agent');
+    const card = page.locator('.agent-free-practice-card'); await expect(card).toBeVisible();
+    if (!enabled) { await expect(card.locator('.practice-usage-notice')).toHaveCount(0); return; }
+    await expect(card.locator('.practice-usage-notice')).toContainText('198/200');
+    await expect(card.locator('.practice-usage-notice')).toContainText('北京时间');
+    await expect(card.getByRole('radio', { name: '5 题', exact: true })).toHaveAttribute('aria-checked', 'true');
+    await card.screenshot({ path: testInfo.outputPath('practice-allowance.png') });
+    await card.getByRole('button', { name: '练剩余 2 题', exact: true }).click();
+    await expect.poll(() => submitted).toMatchObject({ questionCount: 2 });
+    await expect(page.getByRole('alert')).toContainText('今日新题额度不足');
+    await expect(page.getByRole('alert')).not.toContainText('学习状态已经更新');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
+test('practice allowance retries an ambiguous start with the same request identity', async ({ page }) => {
+  await mockAgentWorkspace(page);
+  await page.addInitScript(() => localStorage.setItem('moodlelike.agent.learningMode', 'free'));
+  const requests: Array<Record<string, unknown>> = [];
+  await page.route('**/api/v1/csca-special-practice/adaptive/usage', route => json(route, { enabled: false, remaining: null }));
+  await page.route('**/api/v1/agent/free-practice/start', async route => {
+    requests.push(route.request().postDataJSON());
+    if (requests.length === 1) return route.abort('connectionreset');
+    return json(route, { errorCode: 'PRACTICE_DAILY_LIMIT_REACHED', message: 'Daily limit' }, 409);
+  });
+  await page.goto('/agent'); await page.getByRole('button', { name: '开始练习', exact: true }).click();
+  await page.getByRole('button', { name: '重试开始', exact: true }).click();
+  await expect.poll(() => requests.length).toBe(2);
+  expect(requests[1].clientRequestId).toBe(requests[0].clientRequestId);
+  await expect(page.getByRole('alert')).toContainText('今日新题额度不足');
+});
+
 test('diagnostic handoff keeps a diagnostic independent inside the Agent workspace too', async ({ page }) => {
   await mockAgentWorkspace(page);
   await page.addInitScript(() => { localStorage.setItem('moodlelike.locale', 'en'); localStorage.setItem('moodlelike.localeSource', 'manual'); });

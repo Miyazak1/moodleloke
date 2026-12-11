@@ -2540,6 +2540,18 @@ export type AdaptiveSubjectSummary = {
   nextAction: 'start_diagnostic' | 'continue_training' | string;
 };
 
+export type DailyPracticeUsage = {
+  enabled: boolean;
+  limit: number;
+  used: number;
+  recordedToday: number;
+  remaining: number | null;
+  timezone: 'Asia/Shanghai';
+  resetsAt: string;
+  effectiveAt: string | null;
+  policyVersion: string;
+};
+
 export type AdaptiveTrainingOverview = {
   subjects: AdaptiveSubjectSummary[];
   roundSize: number;

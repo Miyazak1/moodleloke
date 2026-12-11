@@ -1,4 +1,5 @@
-import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, Optional } from '@nestjs/common';
+import { PracticeQuotaService } from './practice-quota.service';
 import { CscaExamTopic, CscaQuestion, Prisma, SpecialPracticeQuestion, SpecialPracticeSession, SpecialPracticeTopic } from '@prisma/client';
 import { recordAdminAudit } from '../admin-audit/admin-audit-log';
 import {
@@ -689,7 +690,8 @@ export class CscaSpecialPracticeService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly learningFeatureFlags: LearningIntelligenceFeatureFlagsService,
-    @Inject(LEARNING_EVIDENCE_WRITER) private readonly learningEvidenceWriter: LearningEvidenceWriter
+    @Inject(LEARNING_EVIDENCE_WRITER) private readonly learningEvidenceWriter: LearningEvidenceWriter,
+    @Optional() private readonly practiceQuota?: PracticeQuotaService
   ) {}
 
   async getOverview() {
@@ -1014,6 +1016,7 @@ export class CscaSpecialPracticeService {
   }
 
   async createSession(slug: string, userId?: number, input: Record<string, unknown> = {}) {
+    await this.practiceQuota?.preflight(userId);
     const language = cleanPracticeLanguage(input.language);
     const topic = await this.prisma.specialPracticeTopic.findFirst({
       where: { slug, status: 'published' },
@@ -1029,7 +1032,7 @@ export class CscaSpecialPracticeService {
         availability
       });
     }
-    const session = await this.prisma.specialPracticeSession.create({
+    const create = (tx: Prisma.TransactionClient | PrismaService) => tx.specialPracticeSession.create({
       data: {
         topicId: topic.id,
         userId,
@@ -1037,6 +1040,12 @@ export class CscaSpecialPracticeService {
         questionSnapshot: questions.map((question) => questionSnapshot(question, language)) as Prisma.InputJsonValue
       } as Prisma.SpecialPracticeSessionUncheckedCreateInput
     });
+    const session = userId && this.practiceQuota ? await this.prisma.$transaction(async tx => {
+      const usage = await this.practiceQuota!.prepare(tx, userId, questions.map(q => ({ questionId: q.id, questionSource: 'special_practice' })));
+      const created = await create(tx);
+      await this.practiceQuota!.record(tx, usage, 'special_practice_session', created.id);
+      return created;
+    }) : await create(this.prisma);
     return sessionSummary(session, topic);
   }
 

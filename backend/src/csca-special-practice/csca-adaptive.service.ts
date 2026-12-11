@@ -40,6 +40,7 @@ import { SpecialPracticeSubject } from './csca-special-practice.types';
 import { MasteryEngineService } from './mastery-engine.service';
 import { PlannerAssistantService } from './planner-assistant.service';
 import { TrainingEventService } from './training-event.service';
+import { PracticeQuotaService } from './practice-quota.service';
 
 const ADAPTIVE_ROUND_LOCK_NAMESPACE = 2_147_001_103;
 const DIAGNOSTIC_CONFIDENCE_READY_THRESHOLD = 0.45;
@@ -351,7 +352,8 @@ export class CscaAdaptiveService {
     private readonly plannerAssistant: PlannerAssistantService,
     private readonly learningFeatureFlags: LearningIntelligenceFeatureFlagsService,
     @Inject(LEARNING_EVIDENCE_WRITER) private readonly learningEvidenceWriter: LearningEvidenceWriter,
-    @Optional() private readonly questionSupply?: VerifiedQuestionSupplyService
+    @Optional() private readonly questionSupply?: VerifiedQuestionSupplyService,
+    @Optional() private readonly practiceQuota?: PracticeQuotaService
   ) {}
 
   async getOverview(userId?: number) {
@@ -590,6 +592,7 @@ export class CscaAdaptiveService {
       }
     }
 
+    if (!isDiagnostic && !verification) await this.practiceQuota?.preflight(userId);
     const basePlan = isDiagnostic
       ? await this.planner.planDiagnosticRound(session.subject as SpecialPracticeSubject, roundSize)
       : verification
@@ -640,10 +643,25 @@ export class CscaAdaptiveService {
       });
     }
 
+    // Validate the actual student presentation before committing exposure or
+    // usage. Missing translations must not leave a charged, unusable round.
+    if (this.practiceQuota) {
+      const questionMap = await this.roundQuestionMap(plannedQuestions);
+      const topics = await this.topicMap(plannedQuestions.map(q => q.topicId));
+      const language = adaptiveLanguage(this.sessionQuestionLanguage(session));
+      for (const item of plannedQuestions) {
+        const question = questionMap.get(roundQuestionKey(item.questionSource, item.questionId));
+        const topic = topics.get(item.topicId);
+        if (!question || !topic) throw new NotFoundException('自适应训练题目不存在。');
+        if (!isFigureReadyForPractice(question)) throw new ConflictException({ code: 'REQUIRED_QUESTION_FIGURE_UNAVAILABLE', message: '本题必需的图形缺失或版本不匹配，请重新准备练习。' });
+        publicQuestion(question, topic, language, { allowExplanation: false });
+      }
+    }
     const allocation = await this.prisma.$transaction(async tx => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(2147001104::int, ${session.id}::int)`;
     const existing = await tx.cscaAdaptiveRound.findFirst({ where: { sessionId: session.id, submittedAt: null }, orderBy: { id: 'desc' } });
     if (existing) return { round: existing, created: false };
+    const usage = !isDiagnostic && !verification && this.practiceQuota ? await this.practiceQuota.prepare(tx, userId, plannedQuestions) : null;
     const roundCount = await tx.cscaAdaptiveRound.count({ where: { sessionId: session.id } });
     const round = await tx.cscaAdaptiveRound.create({
       data: {
@@ -662,6 +680,7 @@ export class CscaAdaptiveService {
       }
     });
 
+    if (usage) await this.practiceQuota!.record(tx, usage, 'adaptive_round', round.id);
     for (const question of plannedQuestions) {
       await tx.cscaQuestionExposure.upsert({
         where: { userId_questionId_source: { userId, questionId: question.questionId, source: `${ADAPTIVE_EXPOSURE_SOURCE}:${question.questionSource}` } },
@@ -1923,6 +1942,7 @@ export class CscaAdaptiveService {
     if (topicId !== undefined && (!Number.isInteger(topicId) || topicId <= 0)) throw new BadRequestException('错题验证主题参数不正确。');
     const patternType = String(record.patternType ?? '').trim().slice(0, 80) || undefined;
     if (reviewItemId === undefined && topicId === undefined && !patternType) return undefined;
+    if (!reviewItemId || !patternType) throw new BadRequestException({ code: 'ADAPTIVE_REVIEW_ITEM_UNAVAILABLE', message: '独立验证需要有效的错题复习项。' });
     return { reviewItemId, topicId, patternType };
   }
 

@@ -78,6 +78,7 @@ model User {
   cscaTrainingEvents                       CscaTrainingEvent[]
   cscaLearningDailySnapshots               CscaLearningDailySnapshot[]
   cscaLearningStreak                       CscaLearningStreak?
+  practiceQuestionUsage                    PracticeQuestionUsage[]
   cscaLearningInsights                     CscaLearningInsight[]
   cscaWrongPatterns                        CscaWrongPattern[]
   organizationMemberships                  OrganizationMember[]
@@ -1081,6 +1082,24 @@ model CscaQuestionExposure {
   @@index([userId, lastSeenAt], map: "idx_csca_question_exposures_user_seen")
   @@index([questionId], map: "idx_csca_question_exposures_question")
   @@map("csca_question_exposures")
+}
+
+model PracticeQuestionUsage {
+  id             BigInt   @id @default(autoincrement())
+  userId         Int      @map("user_id")
+  questionSource String   @map("question_source") @db.VarChar(60)
+  questionId     Int      @map("question_id")
+  allocationKind String   @map("allocation_kind") @db.VarChar(40)
+  allocationId   Int      @map("allocation_id")
+  businessDay    DateTime @map("business_day") @db.Date
+  issuedAt       DateTime @map("issued_at")
+  policyVersion  String   @map("policy_version") @db.VarChar(60)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionSource, questionId], map: "uq_practice_usage_user_question")
+  @@index([userId, issuedAt], map: "idx_practice_usage_user_issued")
+  @@index([allocationKind, allocationId], map: "idx_practice_usage_allocation")
+  @@map("practice_question_usage")
 }
 
 model CscaQuestionBlueprint {

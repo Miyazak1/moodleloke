@@ -15,6 +15,7 @@ import { AdaptiveRoundCreatePayload, AdaptiveRoundPatchPayload } from './csca-ad
 import { CscaSpecialPracticeService } from './csca-special-practice.service';
 import { SpecialPracticeSessionPatchPayload } from './csca-special-practice.types';
 import { TrainingEventService } from './training-event.service';
+import { PracticeQuotaService } from './practice-quota.service';
 
 @Controller()
 @Access('verifiedUser')
@@ -29,7 +30,8 @@ export class CscaSpecialPracticeController {
     private readonly aiObservabilityService: AIObservabilityService,
     private readonly aiUsageMeterService: AIUsageMeterService,
     private readonly trainingEvents: TrainingEventService,
-    private readonly aiGatewayService: AiGatewayService
+    private readonly aiGatewayService: AiGatewayService,
+    private readonly practiceQuota: PracticeQuotaService
   ) {}
 
   @Get(['csca-special-practice/overview', 'api/v1/csca-special-practice/overview'])
@@ -62,6 +64,13 @@ export class CscaSpecialPracticeController {
   @UseGuards(OptionalUserGuard)
   getAdaptiveOverview(@CurrentUser() user?: PrismaUser) {
     return this.cscaAdaptiveService.getOverview(user?.id);
+  }
+
+  @Get('api/v1/csca-special-practice/adaptive/usage')
+  @Access('user')
+  @UseGuards(RequiredUserGuard)
+  getPracticeUsage(@CurrentUser() user: PrismaUser) {
+    return this.practiceQuota.summary(user.id);
   }
 
   @Post(['csca-special-practice/adaptive/sessions', 'api/v1/csca-special-practice/adaptive/sessions'])
