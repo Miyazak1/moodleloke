@@ -1,0 +1,356 @@
+{
+  "schemaVersion": "cscapilot-nonmath-source-recovery-candidates-v1",
+  "date": "2026-12-11",
+  "scope": "local_only_editorial_revision_drafts",
+  "originalRowsModified": false,
+  "originalAnswersModified": false,
+  "existingDatabaseWrites": 0,
+  "providerCalls": 0,
+  "costUsd": 0,
+  "reviewAttestation": null,
+  "studentPublicationAllowed": false,
+  "items": [
+    {
+      "source": {
+        "scope": "existing_local_cscalite_question_bank",
+        "questionId": 1155,
+        "version": 1,
+        "sourceContentSha256": "2761339efa816be61b08cc4cd23a8015131da3c33977d29ed64bc66ba463d291",
+        "evidenceFile": "existing-four-choice-content.json",
+        "previousTopicCode": "P-MECH-004",
+        "previousStatus": "approved",
+        "previousPublicationScope": "ordinary_practice_only"
+      },
+      "subject": "physics",
+      "proposedTopicCode": "P-THERM-001",
+      "reason": "Temperature and molecular kinetic energy, not macroscopic work and energy.",
+      "revisionKind": "question_specific_explanation_and_topic_review",
+      "targetLanguage": "en",
+      "draft": {
+        "prompt": "When hot water is poured into a beaker containing cold alcohol, the temperature of the mixture will eventually reach the same temperature. Considering the scale of the size of the molecules of the fluids, which of the following is the primary reason for this phenomenon?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The high temperature water will rise to the top of the container until it has cooled and then mixes with the alcohol."
+          },
+          {
+            "id": "B",
+            "text": "The molecules of the water continue to have a higher kinetic energy than the molecules of the alcohol, but the two liquids mix until the energy is spread evenly throughout the container."
+          },
+          {
+            "id": "C",
+            "text": "The hot water produces thermal radiation that is absorbed by the cold alcohol until the kinetic energy of all the molecules is the same."
+          },
+          {
+            "id": "D",
+            "text": "The water molecules collide with the alcohol molecules, transferring energy until the average kinetic energy of both the water and alcohol molecules are the same."
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "Collisions transfer energy between the water and alcohol molecules until thermal equilibrium is reached. At equilibrium the liquids have the same temperature and the same average translational molecular kinetic energy. This is the microscopic energy-transfer description in D."
+      },
+      "draftContentSha256": "8414d5b982761354a70bb15f9c9052b40d2d7e4108dd5a27d170a3b4c5e4edd7",
+      "checks": {
+        "standardFourOptions": true,
+        "answerPreserved": true,
+        "englishStructurePassed": true
+      },
+      "studentPublicationAllowed": false,
+      "status": "source_bound_revision_draft_pending_independent_review"
+    },
+    {
+      "source": {
+        "scope": "existing_local_cscalite_question_bank",
+        "questionId": 1177,
+        "version": 1,
+        "sourceContentSha256": "13a8d6c840316e3c28b8559e9e8abae88e8b227d8eb470a2711c87887e48b718",
+        "evidenceFile": "existing-four-choice-content.json",
+        "previousTopicCode": "P-THERM-003",
+        "previousStatus": "approved",
+        "previousPublicationScope": "ordinary_practice_only"
+      },
+      "subject": "physics",
+      "proposedTopicCode": "P-THERM-003",
+      "reason": "Retain the first-law topic; replace the unreviewed-answer placeholder.",
+      "revisionKind": "question_specific_explanation_and_topic_review",
+      "targetLanguage": "en",
+      "draft": {
+        "prompt": "During an isothermal expansion, a confined ideal gas does 150 J of work against its surroundings. Which of the following describes the heat transfer during this process?",
+        "options": [
+          {
+            "id": "A",
+            "text": "150 J of heat was added to the gas."
+          },
+          {
+            "id": "B",
+            "text": "150 J of heat was removed from the gas."
+          },
+          {
+            "id": "C",
+            "text": "300 J of heat was added to the gas."
+          },
+          {
+            "id": "D",
+            "text": "300 J of heat was removed from the gas."
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "The internal energy of an ideal gas depends only on temperature. The expansion is isothermal, so the internal energy change is zero. Using heat absorbed = change in internal energy + work done by the gas, the heat absorbed is 150 J. Therefore A is correct."
+      },
+      "draftContentSha256": "7c04034b74cd6f73dbb4b63e47bf28d9860ebdb45a69493c3c50b481f79861df",
+      "checks": {
+        "standardFourOptions": true,
+        "answerPreserved": true,
+        "englishStructurePassed": true
+      },
+      "studentPublicationAllowed": false,
+      "status": "source_bound_revision_draft_pending_independent_review"
+    },
+    {
+      "source": {
+        "scope": "existing_local_cscalite_question_bank",
+        "questionId": 1225,
+        "version": 1,
+        "sourceContentSha256": "a18c1da306f19c930eac3e5fe444125958b0dd20606f9ef23823dbe8c87a0e1b",
+        "evidenceFile": "existing-four-choice-content.json",
+        "previousTopicCode": "P-MECH-006",
+        "previousStatus": "approved",
+        "previousPublicationScope": "ordinary_practice_only"
+      },
+      "subject": "physics",
+      "proposedTopicCode": "P-OPT-002",
+      "reason": "Double-slit optical interference, rather than mechanical waves.",
+      "revisionKind": "question_specific_explanation_and_topic_review",
+      "targetLanguage": "en",
+      "draft": {
+        "prompt": "Which of the following changes to a double-slit interference experiment would increase the widths of the fringes in the interference pattern that appears on the screen?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Use light of a shorter wavelength."
+          },
+          {
+            "id": "B",
+            "text": "Move the screen closer to the slits."
+          },
+          {
+            "id": "C",
+            "text": "Move the slits closer together."
+          },
+          {
+            "id": "D",
+            "text": "Use light with a lower wave speed."
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "For a double-slit experiment, the fringe spacing is proportional to the wavelength and screen distance, and inversely proportional to slit separation: Δx = λL/d. Bringing the slits closer reduces d and increases the fringe spacing. Therefore C is correct."
+      },
+      "draftContentSha256": "090ba3c6bd98d50e1d1b2701f34904b91da3209143ee468483d59e5455fa02d3",
+      "checks": {
+        "standardFourOptions": true,
+        "answerPreserved": true,
+        "englishStructurePassed": true
+      },
+      "studentPublicationAllowed": false,
+      "status": "source_bound_revision_draft_pending_independent_review"
+    },
+    {
+      "source": {
+        "scope": "existing_local_cscalite_question_bank",
+        "questionId": 1184,
+        "version": 1,
+        "sourceContentSha256": "29c442406fecf5cece0d3fa98c113ebe365da6dc1451fdad093ed59301b20005",
+        "evidenceFile": "existing-four-choice-content.json",
+        "previousTopicCode": "P-MODERN-001",
+        "previousStatus": "approved",
+        "previousPublicationScope": "ordinary_practice_only"
+      },
+      "subject": "physics",
+      "proposedTopicCode": "P-MODERN-001",
+      "reason": "Retain photoelectric effect; review the conventional single-photon model.",
+      "revisionKind": "question_specific_explanation_and_topic_review",
+      "targetLanguage": "en",
+      "draft": {
+        "prompt": "In an experiment designed to study the photoelectric effect, it is observed that low-intensity visible light of wavelength 550 nm produced no photoelectrons. Which of the following best describes what would occur if the intensity of this light were increased dramatically?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Almost immediately, photoelectrons would be produced with a kinetic energy equal to the energy of the incident photons."
+          },
+          {
+            "id": "B",
+            "text": "Almost immediately, photoelectrons would be produced with a kinetic energy equal to the energy of the incident photons minus the work function of the metal."
+          },
+          {
+            "id": "C",
+            "text": "After several seconds, necessary for the electrons to absorb sufficient energy from the incident light, photoelectrons would be produced with a kinetic energy equal to the energy of the incident photons minus the work function of the metal."
+          },
+          {
+            "id": "D",
+            "text": "Nothing would happen."
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "In the conventional photoelectric model, one photon must supply at least the work function to release an electron. Increasing intensity at the same wavelength increases photon flux, but not the energy of each photon. The light remains below the threshold in this model, so no photoelectrons are emitted. Therefore D is correct."
+      },
+      "draftContentSha256": "cba8da2d907ed9d3596c689f3bceacf018f17c565b590ef53088fe3b5b4199f7",
+      "checks": {
+        "standardFourOptions": true,
+        "answerPreserved": true,
+        "englishStructurePassed": true
+      },
+      "studentPublicationAllowed": false,
+      "status": "source_bound_revision_draft_pending_independent_review"
+    },
+    {
+      "source": {
+        "scope": "local_offline_archive_special_practice",
+        "questionId": 603,
+        "version": 1,
+        "sourceContentSha256": "718e5b1f7037eb40b3fed7e1d373b87a15ec63e0fa6b71ae4030807d6380bcd7",
+        "evidenceFile": "online-archive-content-only.sql",
+        "previousTopicCode": "physics-atomic",
+        "previousStatus": "published",
+        "previousPublicationScope": null
+      },
+      "subject": "physics",
+      "proposedTopicCode": "P-MODERN-002",
+      "reason": "Use the actual atomic-transition item, not every item in the atomic directory.",
+      "revisionKind": "question_specific_explanation_and_topic_review",
+      "targetLanguage": "en",
+      "draft": {
+        "prompt": "When an atom transitions from a higher energy level to a lower one, it will ( ).",
+        "options": [
+          {
+            "id": "A",
+            "text": "absorbs a photon"
+          },
+          {
+            "id": "B",
+            "text": "mass becomes zero"
+          },
+          {
+            "id": "C",
+            "text": "emits a photon"
+          },
+          {
+            "id": "D",
+            "text": "charge disappears"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "When an atom makes a radiative transition from a higher to a lower energy level, it releases the energy difference as a photon: hν = E_high − E_low. The corresponding choice is C, emits a photon."
+      },
+      "draftContentSha256": "2ae735f11689dbf843175684780b88e05b543e0b4e09db4e9464e797645eaaaf",
+      "checks": {
+        "standardFourOptions": true,
+        "answerPreserved": true,
+        "englishStructurePassed": true
+      },
+      "studentPublicationAllowed": false,
+      "status": "source_bound_revision_draft_pending_independent_review"
+    },
+    {
+      "source": {
+        "scope": "local_offline_archive_special_practice",
+        "questionId": 624,
+        "version": 1,
+        "sourceContentSha256": "f96d7a5eb3338f2454b31ca071a1b0886b5678871032c9cfa86b4a451b1fe56c",
+        "evidenceFile": "online-archive-content-only.sql",
+        "previousTopicCode": "physics-nuclear",
+        "previousStatus": "published",
+        "previousPublicationScope": null
+      },
+      "subject": "physics",
+      "proposedTopicCode": "P-MODERN-003",
+      "reason": "Use the actual half-life item, not photoelectric items in the nuclear directory.",
+      "revisionKind": "question_specific_explanation_and_topic_review",
+      "targetLanguage": "en",
+      "draft": {
+        "prompt": "After a radioactive element goes through 4 half-lives, the remaining amount is ( ) of the original amount.",
+        "options": [
+          {
+            "id": "A",
+            "text": "$\\frac{4}{2}$"
+          },
+          {
+            "id": "B",
+            "text": "$\\frac{1}{4}$"
+          },
+          {
+            "id": "C",
+            "text": "$0$"
+          },
+          {
+            "id": "D",
+            "text": "$\\frac{1}{16}$"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "After each half-life, half of the radioactive sample remains. After four half-lives the remaining fraction is (1/2)^4 = 1/16. This is option D."
+      },
+      "draftContentSha256": "96b905d8c9c4bdf2af6f11d75bbc753e5fc876caa6019e9c5ccf6a36f6ea17a6",
+      "checks": {
+        "standardFourOptions": true,
+        "answerPreserved": true,
+        "englishStructurePassed": true
+      },
+      "studentPublicationAllowed": false,
+      "status": "source_bound_revision_draft_pending_independent_review"
+    },
+    {
+      "source": {
+        "scope": "existing_local_cscalite_question_bank",
+        "questionId": 941,
+        "version": 1,
+        "sourceContentSha256": "d690ba54031ee0523e488f5cac17500605e414213b41f000f42dac1e8f928229",
+        "evidenceFile": "existing-four-choice-content.json",
+        "previousTopicCode": "C-BASIC-005",
+        "previousStatus": "approved",
+        "previousPublicationScope": null
+      },
+      "subject": "chemistry",
+      "proposedTopicCode": "C-BASIC-005",
+      "reason": "Recover the previously supervised gas-state application and supply an English translation.",
+      "revisionKind": "english_translation",
+      "targetLanguage": "en",
+      "draft": {
+        "prompt": "A sealed, graduated cylinder with a movable piston contains a fixed amount of gas. Initially, the pressure is 100 kPa, the volume is 2.40 L and the temperature is 27 ℃. After a slow adjustment, the pressure is 120 kPa and the temperature is 127 ℃. Treat the gas as ideal, with a constant amount of substance and thermal equilibrium at each state. Find the final volume.",
+        "options": [
+          {
+            "id": "A",
+            "text": "2.00 L"
+          },
+          {
+            "id": "B",
+            "text": "2.67 L"
+          },
+          {
+            "id": "C",
+            "text": "3.20 L"
+          },
+          {
+            "id": "D",
+            "text": "1.50 L"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "Convert temperatures to kelvin using the original approximation: T₁=27+273=300 K and T₂=127+273=400 K. For a fixed amount of ideal gas, P₁V₁/T₁=P₂V₂/T₂, so V₂=2.40×(400/300)×(100/120)=2.67 L. Therefore B is correct."
+      },
+      "draftContentSha256": "445fbc03e02c2e1132636f3ac85134125b779cc878968948a2b9046b98b57f60",
+      "checks": {
+        "standardFourOptions": true,
+        "answerPreserved": true,
+        "englishStructurePassed": true
+      },
+      "studentPublicationAllowed": false,
+      "status": "source_bound_revision_draft_pending_independent_review"
+    }
+  ],
+  "limitations": [
+    "Seven representative source-bound revisions are not a twenty-question diagnostic or full topic/difficulty coverage.",
+    "Ordinary-practice-only external approvals have not been promoted to initial diagnostic admission.",
+    "Historical archive IDs and current database IDs remain distinct.",
+    "English revision and source scientific checks still require the existing independent review workflow."
+  ]
+}

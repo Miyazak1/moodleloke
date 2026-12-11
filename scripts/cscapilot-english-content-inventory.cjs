@@ -20,6 +20,9 @@ function auditQuestion(record){
  if(!answers.length||answers.some(a=>!baseOptions.some(o=>o.id===a)))gaps.push('answer_key_invalid_or_missing');
  if(l.correctAnswer!==undefined&&text(l.correctAnswer)!==text(b.answer))gaps.push('localized_answer_changed');
  if(/not translated|translation pending|explanation unavailable|full standard explanation.*not translated/i.test(text(en.explanation)))gaps.push('explanation_placeholder');
+ // Historical published seed rows sometimes contain fluent English but no
+ // question-specific solution. Do not count that shared template as a translation.
+ if(/Analyze the conditions in the question and compare them with choices A-D\.[\s\S]*Review the related rule, formula, or definition before moving to the next question\./i.test(text(en.explanation))&&!gaps.includes('explanation_placeholder'))gaps.push('explanation_placeholder');
  if(englishOptions.some(o=>/^Option\s+[A-Z]$/i.test(o.text)))warnings.push('generic_option_placeholder');
  if(!native&&Object.keys(l).length){const before=protectedTokens(JSON.stringify([b.prompt,b.options,b.explanation])),after=protectedTokens(JSON.stringify([en.prompt,en.options,en.explanation]));if(JSON.stringify(before)!==JSON.stringify(after))warnings.push('protected_notation_requires_review');}
  if(record.diagramRequired)warnings.push('source_diagram_requires_visual_verification');
@@ -50,6 +53,41 @@ function matchReviewSlots(slots, rows, exactDifficulty) {
  }
  slots.forEach((_,index)=>assign(index,new Set()));
  return slots.map((slot,index)=>({...slot,questionId:assignment.get(index)?.id??null}));
+}
+
+function auditHistoricalPracticeRows(legacyRows, legacyTopics, externalRows) {
+ const targetTopics=[
+  ['P-THERM-001','physics-molecular-kinetic',/molecular|molecules|kinetic energy/i],
+  ['P-THERM-003','physics-thermodynamics-first-law',/internal energy|first law|work.*heat|heat.*work/i],
+  ['P-OPT-002','physics-physical-optics',/interference|diffraction|polariz/i],
+  ['P-MODERN-001','physics-photoelectric-effect',/photoelectric|photoelectron|threshold frequency/i],
+  ['P-MODERN-002','physics-atomic',/atom.*energy level|energy level.*atom|hydrogen atom/i],
+  ['P-MODERN-003','physics-nuclear',/half.life|nuclear|radioactiv|mass defect/i],
+  ['C-BASIC-005','chemistry-ideal-gas',/ideal gas|gas law|gas constant|pressure.*gas|gas.*pressure/i]
+ ];
+ const rows=legacyRows.filter(q=>['physics','chemistry'].includes(q.subject)).map(q=>({
+  ...auditQuestion({id:`archive:special_practice:${q.id}:v${q.version}`,subject:q.subject,layer:'historical_legacy_practice',language:'zh',reviewStatus:q.status,
+   fields:{prompt:q.prompt,options:q.options,answer:q.correctAnswer,explanation:q.explanation,localizations:q.localizations}}),
+  slug:legacyTopics.find(t=>t.id===q.topicId)?.slug??'',
+  englishPrompt:text(q.localizations?.en?.prompt)
+ }));
+ const external=externalRows.map(q=>({...auditQuestion({id:`local:csca_question:${q.id}:v${q.version}`,subject:q.subject,layer:'historical_local_question_bank',language:/[\u3400-\u9fff]/.test(q.prompt)?'zh':'en',reviewStatus:q.status,
+  fields:{prompt:q.prompt,options:q.options,answer:q.correct_answer,explanation:q.explanation,localizations:q.generation_metadata?.localizations??{}}}),topicCode:q.topic_code,sourceType:q.source_type,
+  publicationScope:q.review_metadata?.externalImport?.publicationScope??null}));
+ return {scope:'historical_content_evidence_not_current_moodlelike_inventory',studentPublicationAllowed:false,databaseWrites:0,
+  legacyPublishedNonAiRows:rows.filter(r=>r.reviewStatus==='published'&&!r.slug.startsWith('csca-ai-')).length,
+  sharedEnglishExplanationPlaceholders:rows.filter(r=>r.gaps.includes('explanation_placeholder')).length,
+  existingLocalFourOptionRows:external.length,
+  sourceSummary:['physics','chemistry'].map(subject=>({subject,legacy:summary(rows.filter(r=>r.subject===subject&&!r.slug.startsWith('csca-ai-'))),existingFourChoice:summary(external.filter(r=>r.subject===subject))})),
+  targetTopics:targetTopics.map(([code,slug,pattern])=>{
+   const legacy=rows.filter(r=>r.slug===slug),local=external.filter(r=>r.topicCode===code);
+   return {topicCode:code,legacySlug:slug,historicalPublishedRows:legacy.filter(r=>r.reviewStatus==='published').length,
+    genericExplanationRows:legacy.filter(r=>r.gaps.includes('explanation_placeholder')).length,
+    lexicalReviewLeads:legacy.filter(r=>pattern.test(r.englishPrompt)).map(r=>r.id),
+    existingFourOptionRows:local.length,existingFourOptionSourceTypes:[...new Set(local.map(r=>r.sourceType))],
+    initialDiagnosticAdmissionEstablished:false,
+    warning:'Directory labels, lexical matches and approved/ordinary-practice status do not establish diagnostic topic coverage or a reviewed translation.'};
+  }),limitations:['Historical and current local IDs must never be merged without explicit lineage/version mapping.','Lexical matches are review leads only, not semantic approval.','Nonstandard external options must not be truncated into a four-choice question.','Shared legacy explanation templates are not question-specific solutions.']};
 }
 
 function diagnosticPreparation(workspaceRoot, rows) {
@@ -113,6 +151,27 @@ function buildInventory({workspaceRoot,snapshot}){
  const priorityMathTopics=syllabus.topics.map(topic=>({code:topic.code,title:topic.title,weight:topic.weight,pastPaper:summary(rows.filter(r=>r.layer==='source_file'&&r.subject==='math'&&r.sourceType==='past_paper'&&r.topicCodes.includes(topic.code))),difficultyCounts:Object.fromEntries(Object.entries(group(rows.filter(r=>r.layer==='source_file'&&r.subject==='math'&&r.sourceType==='past_paper'&&r.topicCodes.includes(topic.code)),r=>r.difficulty??'unmapped')).map(([k,v])=>[k,v.length]))}));
  return {schemaVersion:'cscapilot-english-content-inventory-v1',scope:'local_only_not_production_coverage',snapshotSha256:sha256(snapshot),sourceSetSha256:local.sourceSetSha256,sourceFileCount:documents.size,overview,topics:topicSummary,priorityMathTopics,rows,priorities,diagnosticPreparation:diagnosticPreparation(workspaceRoot,rows),diagnosticReadiness:{approvedNonDemoLocalEnglishRows:rows.filter(r=>r.layer==='local_question_bank'&&!r.demoOnly&&r.structuralEnglishComplete&&r.reviewStatus==='approved').length,admissionEstablished:false,reason:'Content and diagnostic admission require existing review/publication and real supply validation; inventory does not approve them.'},excludedSourceQuestions:[...documents].map(([file,d])=>({file,count:d.document?.excludedQuestions?.length??0})),providerCalls:0,costUsd:0,databaseWrites:0,studentPublicationAllowed:false,limitations:['English completeness is structural, not a semantic or scientific approval.','Local demo rows are excluded from real content coverage and repair priorities.','Original-language references and generated ordinary practice are not diagnostic admission.','This report is an inventory input, not a qualified capacity/work-pack or review attestation.']};
 }
-function run(){const args=Object.fromEntries(process.argv.slice(2).map(s=>s.replace(/^--/,'').split(/=(.*)/s).slice(0,2)));if(!args.snapshot||!args['out-dir'])throw Error('Usage: --snapshot=<readonly content JSON> --out-dir=<new task directory>');const report=buildInventory({workspaceRoot:path.resolve(__dirname,'..'),snapshot:JSON.parse(fs.readFileSync(args.snapshot,'utf8'))});fs.mkdirSync(args['out-dir'],{recursive:true});fs.writeFileSync(path.join(args['out-dir'],'inventory.json'),JSON.stringify(report,null,2),{flag:'wx'});fs.writeFileSync(path.join(args['out-dir'],'priorities.json'),JSON.stringify(report.priorities,null,2),{flag:'wx'});fs.writeFileSync(path.join(args['out-dir'],'diagnostic-preparation.json'),JSON.stringify(report.diagnosticPreparation,null,2),{flag:'wx'});console.log(JSON.stringify({sourceFileCount:report.sourceFileCount,overview:report.overview,topicCount:report.topics.length,priorityCount:report.priorities.length,providerCalls:0,databaseWrites:0},null,2));}
+function loadHistoricalPracticeAudit(archiveSqlPath, bankSnapshotPath) {
+ const {parseCopyRows,decodeCopyText}=require('./csca-subject-practice-source-corpus-dump-mirror-audit.cjs');
+ const sql=fs.readFileSync(archiveSqlPath,'utf8'),bank=JSON.parse(fs.readFileSync(bankSnapshotPath,'utf8'));
+ if(bank.scope!=='existing_local_cscalite_readonly_not_current_moodlelike'||bank.databaseWrites!==0||!Array.isArray(bank.questions))throw Error('Explicit historical local read-only content evidence required');
+ const legacyTopics=parseCopyRows(sql,'special_practice_topics').map(t=>({id:Number(t.id),subject:t.subject,slug:t.slug}));
+ const legacyRows=parseCopyRows(sql,'special_practice_questions').map(q=>({id:Number(q.id),version:Number(q.version),topicId:Number(q.topic_id),subject:legacyTopics.find(t=>t.id===Number(q.topic_id))?.subject,status:q.status,
+  prompt:decodeCopyText(q.prompt),options:JSON.parse(decodeCopyText(q.options)),correctAnswer:decodeCopyText(q.correct_answer),explanation:decodeCopyText(q.explanation),localizations:JSON.parse(decodeCopyText(q.localizations)||'null')}));
+ return {...auditHistoricalPracticeRows(legacyRows,legacyTopics,bank.questions),evidence:{archiveSqlPath,archiveContentSha256:sha256(sql),bankSnapshotPath,bankSnapshotSha256:sha256(bank)}};
+}
+
+function run(){
+ const args=Object.fromEntries(process.argv.slice(2).map(s=>s.replace(/^--/,'').split(/=(.*)/s).slice(0,2)));
+ if(!args.snapshot||!args['out-dir'])throw Error('Usage: --snapshot=<readonly content JSON> --out-dir=<new task directory>');
+ if(Boolean(args['archive-content-sql'])!==Boolean(args['historical-bank-snapshot']))throw Error('Historical archive and bank snapshot must both be explicit');
+ const report=buildInventory({workspaceRoot:path.resolve(__dirname,'..'),snapshot:JSON.parse(fs.readFileSync(args.snapshot,'utf8'))});
+ if(args['archive-content-sql'])report.historicalPracticeAudit=loadHistoricalPracticeAudit(args['archive-content-sql'],args['historical-bank-snapshot']);
+ fs.mkdirSync(args['out-dir'],{recursive:true});
+ for(const [name,data]of [['inventory',report],['priorities',report.priorities],['diagnostic-preparation',report.diagnosticPreparation],...(report.historicalPracticeAudit?[['historical-bank-audit',report.historicalPracticeAudit]]:[])]){
+  fs.writeFileSync(path.join(args['out-dir'],name+'.json'),JSON.stringify(data,null,2),{flag:'wx'});
+ }
+ console.log(JSON.stringify({sourceFileCount:report.sourceFileCount,overview:report.overview,topicCount:report.topics.length,priorityCount:report.priorities.length,historicalEvidenceIncluded:Boolean(report.historicalPracticeAudit),providerCalls:0,databaseWrites:0},null,2));
+}
 if(require.main===module)try{run()}catch(e){console.error(e.message);process.exitCode=1}
-module.exports={auditQuestion,buildInventory,summary,matchReviewSlots,diagnosticPreparation};
+module.exports={auditQuestion,buildInventory,summary,matchReviewSlots,diagnosticPreparation,auditHistoricalPracticeRows,loadHistoricalPracticeAudit};
