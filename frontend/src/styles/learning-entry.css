@@ -10,6 +10,8 @@
 .learning-agent-link { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 1px solid #cbd7f4; padding: 8px 14px; border-radius: 10px; text-decoration: none; color: #244dd8; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .learning-agent-link svg, .learning-menu-toggle svg { width: 19px; height: 19px; }
 .learning-menu-toggle { display: none; }
+.home-page .home-exam-overview { min-height: 0; padding: 32px 0; scroll-margin-top: 88px; }
+.home-exam-overview .home-csca-main-grid { margin-top: 0; }
 .learning-header a:focus-visible, .learning-header button:focus-visible { outline: 3px solid #315dff; outline-offset: 3px; }
 .home-entry-steps, .home-exam-summary { border: 1px solid #dce5ef; border-radius: 20px; background: #f5fbfa; padding: 30px; margin-block: 32px; }
 .home-entry-steps h2, .home-exam-summary h2 { font-size: clamp(22px, 3vw, 32px); line-height: 1.3; }

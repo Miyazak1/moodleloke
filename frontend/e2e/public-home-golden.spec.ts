@@ -104,6 +104,12 @@ test('keeps public navigation, languages and distinct learning intents consisten
   const hero = page.locator('[data-home-hero="diagnostic-and-agent"]');
   await expect(hero.getByRole('link', { name: '开始免费诊断', exact: true })).toBeInViewport();
   await expect(hero.getByRole('link', { name: '进入学习 Agent', exact: true })).toHaveAttribute('href', '/agent');
+  const exams = page.locator('#exam-overview');
+  await expect(exams.getByRole('heading', { name: '你需要考哪些科目？' })).toBeVisible();
+  await expect(exams.locator('.home-csca-subject-grid article strong')).toHaveText(['数学', '物理', '化学']);
+  await expect(exams.getByRole('link', { name: '开始免费诊断' })).toHaveAttribute('href', '/diagnostic');
+  await expect(exams.getByRole('link', { name: '查看考试时间与报名信息' })).toHaveAttribute('href', '/csca-prep#exam-info');
+  await expect(page.locator('.home-entry-steps')).toHaveCount(0);
   async function openLanguage() {
     const menu = page.locator('.learning-menu-toggle');
     if (await menu.isVisible() && await menu.getAttribute('aria-expanded') !== 'true') await menu.click();

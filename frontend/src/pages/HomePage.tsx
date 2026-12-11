@@ -2,6 +2,7 @@ import { diagnosticCopy } from '../content/diagnostic-copy';
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Icon } from '../components/Icon';
 import { MathContent } from '../components/MathContent';
+import { nextCscaWindow, examText, officialCscaUrl } from '../content/csca-exam-presentation';
 import type { CscaExamSchedule } from '../content/csca-exam';
 import type { HomeCopy } from '../content/public-site';
 import { useI18n } from '../i18n/useI18n';
@@ -259,6 +260,7 @@ export function HomePage({
 }) {
   const { locale, t } = useI18n();
   const entry = diagnosticCopy(locale);
+  const nextExamWindow = nextCscaWindow(examSchedule, locale);
   const [subject, setSubject] = useState<SubjectKey>('math');
   const subjectCopies = subjectCopy(t);
   const subjects = SUBJECT_META.map((item) => ({
@@ -415,10 +417,68 @@ export function HomePage({
         </div>
       </section>
 
-      <section className="home-entry-steps home-container" aria-label={entry.preview}>
-        <span className="home-eyebrow">{entry.preview}</span><h2>{entry.previewTitle}</h2>
-        <ol>{entry.steps.map((step, index) => <li key={step}><b>0{index + 1}</b><span>{step}</span></li>)}</ol>
-        <p>{entry.previewBody}</p><HomeLink href={routes.diagnostic} onNavigate={onNavigate} className="home-button primary">{entry.start}<Icon name="lucide:arrow-right" /></HomeLink>
+      <section className="home-csca-intro home-container home-exam-overview" id="exam-overview">
+        <div className="home-csca-explainer">
+          <div className="home-csca-main-grid">
+            <section className="home-csca-subject-board">
+              <header>
+                <div>
+                  <span>{t('homeLite.intro.subjectsLabel', '考试内容')}</span>
+                  <h2>{t('homeLite.intro.subjectsTitle', '你需要考哪些科目？')}</h2>
+                </div>
+                <p>{t('homeLite.intro.subjectsIntro', '数学、物理和化学分别训练；Agent 根据目标、题源和真实作答证据安排每轮题目。')}</p>
+              </header>
+              <div className="home-csca-subject-grid">
+                <article className="math"><i>01</i><b>∑</b><span><small>{t('homeLite.intro.requiredBadge', '核心科目')}</small><strong>{t('homeLite.intro.mathTitle', '数学')}</strong><p>{t('homeLite.intro.mathRule', '函数、几何、概率与统计')}</p></span><em>{t('homeLite.intro.mathMeta', '60 分钟 · 48 题 · 100 分')}</em></article>
+                <article className="chinese"><i>02</i><b>λ</b><span><small>{t('homeLite.intro.conditionalBadge', '理科训练')}</small><strong>{t('homeLite.intro.chineseTitle', '物理')}</strong><p>{t('homeLite.intro.chineseRule', '力学、电磁、热学与光学')}</p></span><em>{t('homeLite.intro.chineseMeta', '60 分钟 · 48 题 · 100 分')}</em></article>
+                <article className="science"><i>03</i><b>H</b><span><small>{t('homeLite.intro.electiveBadge', '理科训练')}</small><strong>{t('homeLite.intro.scienceTitle', '化学')}</strong><p>{t('homeLite.intro.scienceRule', '物质结构、反应原理与有机基础')}</p></span><em>{t('homeLite.intro.scienceMeta', '60 分钟 · 48 题 · 100 分')}</em></article>
+              </div>
+            </section>
+
+            <aside className="home-csca-schedule-panel">
+              <div className="home-csca-next-window">
+              <span>{t('homeLite.intro.nextExam', '下一场常规考试')}</span>
+              <strong>{nextExamWindow.label}</strong>
+              <small>{nextExamWindow.confirmed
+                ? t('homeLite.intro.confirmedDate', '已公布日期')
+                : t('homeLite.intro.pendingDate', '具体日期与报名时间待官方公布')}</small>
+              <p>{t('examInfo.unverified', '考试安排请在官方页面核实。')}</p>
+              </div>
+              <div className="home-csca-logistics-facts">
+                <span><Icon name="lucide:clock" /><small>{t('homeLite.intro.resultsLabel', '成绩公布')}</small><strong>{examText(examSchedule.scoreReleaseText, locale)}</strong></span>
+                <span><Icon name="lucide:badge-dollar-sign" /><small>{t('homeLite.intro.feesLabel', '考试费用')}</small><strong>{t('examInfo.unverified', '考试安排请在官方页面核实。')}</strong></span>
+              </div>
+              <div className="home-csca-actions">
+                <HomeLink href={routes.diagnostic} onNavigate={onNavigate} className="home-button primary">
+                  <Icon name="lucide:book-open-check" />{entry.start}
+                </HomeLink>
+                <HomeLink href={`${routes.cscaPrep}#exam-info`} onNavigate={onNavigate} className="home-button">
+                  <Icon name="lucide:calendar-clock" />{t('homeLite.intro.viewSchedule', '查看考试时间与报名信息')}
+                </HomeLink>
+                <p className="home-csca-source-note">
+                  <Icon name="lucide:shield-check" />
+                  <span>{t('homeLite.intro.requirementNote', '考试日期、费用和规则变化请以官方说明为准。')}</span>
+                  <a href={officialCscaUrl(examSchedule.sourceUrl)} target="_blank" rel="noreferrer">{t('homeLite.intro.officialSource', '查看官方说明')}</a>
+                </p>
+              </div>
+            </aside>
+          </div>
+
+          <div className="home-csca-summary-grid">
+            <article>
+              <Icon name="lucide:graduation-cap" />
+              <span><small>{t('homeLite.intro.audienceLabel', '适合谁使用')}</small><strong>{t('homeLite.intro.audienceValue', '正在准备 CSCA 的学生')}</strong><p>{t('homeLite.intro.audienceDescription', '从第一次诊断到考前复盘，都可以沿同一条学习路径推进。')}</p></span>
+            </article>
+            <article>
+              <Icon name="lucide:file-check-2" />
+              <span><small>{t('homeLite.intro.purposeLabel', '如何判断进步')}</small><strong>{t('homeLite.intro.purposeValue', '用真实作答持续校准薄弱点')}</strong><p>{t('homeLite.intro.purposeDescription', '每科独立记录覆盖、正确率、错题和验证结果，不用聊天次数代替掌握度。')}</p></span>
+            </article>
+            <article>
+              <Icon name="lucide:globe-2" />
+              <span><small>{t('homeLite.intro.formatLabel', '在哪里考试')}</small><strong>{t('homeLite.intro.formatValue', '居家网考为主，也有授权考点')}</strong><p>{t('homeLite.intro.formatDescription', '考点可采用集中机考或纸笔考试，实际形式以所在地区公告为准。')}</p></span>
+            </article>
+          </div>
+        </div>
       </section>
       <section className="home-route-band home-container" id="routes">
         <div className="home-route-wrap">
@@ -534,7 +594,6 @@ export function HomePage({
         </div>
       </section>
 
-      <section className="home-exam-summary home-container"><h2>{entry.examSummary}</h2><p>{entry.examBody}</p><HomeLink href={routes.cscaPrep} onNavigate={onNavigate} className="home-button">{entry.prep}<Icon name="lucide:arrow-right" /></HomeLink></section>
       <section className="home-section home-container" id="path">
         <div className="home-section-head" data-animate>
           <div>
