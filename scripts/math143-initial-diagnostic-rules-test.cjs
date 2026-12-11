@@ -5,6 +5,13 @@ const{mathEngineContentHash,isReadyMathEngineQuestion,isReadyInitialDiagnosticMa
 const{AdaptiveQuestionProviderService}=require('../backend/src/csca-special-practice/adaptive-question-provider.service');
 const{isIndependentVerificationQuestion}=require('../backend/src/csca-special-practice/student-question-eligibility');
 const{VerifiedMathSupplyDemandSchema}=require('../backend/src/agent/question-supply-fulfillment.contract');
+const{studentMathExplanation}=require('../backend/src/csca-special-practice/math-engine-explanation.presentation');
+const narrative='Check the domain. ';
+const conclusion='The final set is [-7/5,-1); choose A.';
+const appendix='Effective restriction witnesses: [{"omitted":"first restriction","relaxedSet":"[-7/5,1)","witness":"-1"}]. ';
+assert.equal(studentMathExplanation(narrative+appendix+conclusion),narrative+conclusion);
+assert.equal(studentMathExplanation(narrative+appendix.replaceAll('"','\\"')+conclusion),narrative+conclusion);
+for(const original of [narrative+conclusion,'Use a witness to show x is excluded.',narrative+appendix,narrative+'Effective restriction witnesses: [not valid JSON]. '+conclusion,narrative+'Effective restriction witnesses: [{"omitted":"x","solution":"keep this"}]. '+conclusion])assert.equal(studentMathExplanation(original),original);
 const syllabus=require('../docs/csca-math-syllabus-2025.json');
 async function main(){
  const topics=syllabus.topics.map((t,i)=>({...t,id:i+1}));const catalog=topics.flatMap(t=>['basic','medium','hard'].map(difficulty=>({id:t.code+':'+difficulty,topicCode:t.code,difficulty,scopes:[{id:'fixture',capacity:5}]})));

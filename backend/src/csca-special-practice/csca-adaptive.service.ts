@@ -2,6 +2,7 @@ import { questionFigure, isFigureReadyForPractice } from './question-figure.poli
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { VerifiedQuestionSupplyService } from '../question-engine-plugin/verified-question-supply.service';
 import { MATH_ENGINE_SOURCE, isReadyMathEngineQuestion } from './math-engine-question.policy';
+import { studentMathExplanation } from './math-engine-explanation.presentation';
 import { Prisma } from '@prisma/client';
 import {
   subjectPracticeCurrentPolicyBlockReasons
@@ -336,7 +337,7 @@ function publicQuestion(question: {
     questionSource: question.questionSource || 'special_practice',
     generatedQuestion: generatedQuestionInfo(question),
     figure: questionFigure(question, presentation.phase ?? 'question', language).display ?? null,
-    ...(presentation.allowExplanation !== false && question.explanation !== undefined ? { explanation: fallbackExplanationText(cleanString(localizedQuestion?.explanation, question.explanation), question.correctAnswer, topicTitle, language) } : {}),
+    ...(presentation.allowExplanation !== false && question.explanation !== undefined ? { explanation: fallbackExplanationText(question.sourceType === MATH_ENGINE_SOURCE ? studentMathExplanation(cleanString(localizedQuestion?.explanation, question.explanation)) : cleanString(localizedQuestion?.explanation, question.explanation), question.correctAnswer, topicTitle, language) } : {}),
     ...(question.knowledgeTags !== undefined ? { knowledgeTags: localizedTags.length ? localizedTags : tagsFromJson(question.knowledgeTags) } : {})
   };
 }

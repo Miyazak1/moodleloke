@@ -28,11 +28,80 @@ function auditQuestion(record){
 }
 function group(rows,key){const result={};for(const row of rows){const name=key(row);(result[name]??=[]).push(row);}return result;}
 function summary(rows){return {total:rows.length,demoOnly:rows.filter(r=>r.demoOnly).length,nativeEnglish:rows.filter(r=>r.language==='en').length,structuralEnglishComplete:rows.filter(r=>r.structuralEnglishComplete).length,withContentGaps:rows.filter(r=>r.gaps.length).length,withWarnings:rows.filter(r=>r.warnings.length).length,approved:rows.filter(r=>r.reviewStatus==='approved').length,gaps:Object.fromEntries(Object.entries(group(rows.flatMap(r=>r.gaps.map(g=>({g}))),r=>r.g)).map(([k,v])=>[k,v.length]))};}
+
+// This prepares existing content for review. It never grants runtime admission.
+// Match distinct source/content identities globally; a greedy per-topic count can
+// incorrectly reuse one multi-topic question for several diagnostic slots.
+function matchReviewSlots(slots, rows, exactDifficulty) {
+ const owner=new Map(), assignment=new Map();
+ function assign(slotIndex, visited) {
+  const slot=slots[slotIndex];
+  for(const row of rows) {
+   if(!row.topicCodes.includes(slot.topicCode)||(exactDifficulty&&row.difficulty!==slot.difficulty))continue;
+   const identity=row.sourceIdentity;
+   if(visited.has(identity))continue;
+   visited.add(identity);
+   const previous=owner.get(identity);
+   if(previous===undefined||assign(previous,visited)){
+    owner.set(identity,slotIndex);assignment.set(slotIndex,row);return true;
+   }
+  }
+  return false;
+ }
+ slots.forEach((_,index)=>assign(index,new Set()));
+ return slots.map((slot,index)=>({...slot,questionId:assignment.get(index)?.id??null}));
+}
+
+function diagnosticPreparation(workspaceRoot, rows) {
+ return ['physics','chemistry'].map(subject=>{
+  const syllabus=JSON.parse(fs.readFileSync(path.join(workspaceRoot,`docs/csca-${subject}-syllabus-2025.json`),'utf8'));
+  const topics=syllabus.topics.map((t,index)=>({...t,order:index})).sort((a,b)=>(b.weight??1)-(a.weight??1)||a.order-b.order);
+  const papers=rows.filter(r=>r.subject===subject&&r.layer==='source_file'&&r.sourceType==='past_paper'&&!r.demoOnly);
+  const sourceCache=new Map();
+  const enriched=papers.map(row=>{
+   const [file,number]=[row.sourceDocumentId,row.questionNumber];
+   if(!sourceCache.has(file))sourceCache.set(file,JSON.parse(fs.readFileSync(path.join(workspaceRoot,file),'utf8')));
+   const document=sourceCache.get(file),q=document.questions.find((q,i)=>String(q.questionNumber||i+1)===number);
+   const baseOptions=options(q.options);
+   return {...row,sourceIdentity:sha256([text(q.promptText),baseOptions,text(q.correctAnswer)]),
+    candidateReviewable:row.structuralEnglishComplete&&!row.warnings.length&&baseOptions.length===4&&baseOptions.map(o=>o.id).join('')==='ABCD'&&document.document.usagePolicy?.allowQuestionDisplay===true,
+    sourceFields:{prompt:q.promptText,options:q.options,correctAnswer:q.correctAnswer,explanation:q.explanation},sourceLabel:document.document.sourceLabel};
+  });
+  const reviewable=enriched.filter(r=>r.candidateReviewable);
+  const cells=topics.flatMap(topic=>['basic','medium','hard'].map(difficulty=>{
+   const matching=enriched.filter(r=>r.topicCodes.includes(topic.code)&&r.difficulty===difficulty);
+   return {topicCode:topic.code,title:topic.title,difficulty,
+    existingEnglish:matching.filter(r=>r.structuralEnglishComplete).length,
+    diagramOrQualityHold:matching.filter(r=>r.structuralEnglishComplete&&!r.candidateReviewable).length,
+    reviewableExistingEnglish:reviewable.filter(r=>r.topicCodes.includes(topic.code)&&r.difficulty===difficulty).length,
+    translationCandidates:matching.filter(r=>!r.structuralEnglishComplete).map(r=>r.id)};
+  }));
+  // Mirror current non-math planner order, including its hard/challenge bands.
+  // Syllabus order is a source-only preview; actual published DB IDs may differ.
+  const bands=['basic','medium','medium','hard','hard'];
+  const slots=Array.from({length:20},(_,i)=>({slot:i+1,topicCode:topics[i%topics.length].code,difficulty:bands[i%bands.length]}));
+  const strict=matchReviewSlots(slots,reviewable,true),coverage=matchReviewSlots(slots,reviewable,false);
+  const selected=new Set([...strict,...coverage].map(s=>s.questionId).filter(Boolean));
+  return {subject,scope:'offline_source_review_preparation_not_runtime_inventory',topicCount:topics.length,
+   existingEnglishPastPaperCount:enriched.filter(r=>r.structuralEnglishComplete).length,
+   reviewableCount:reviewable.length,cells,
+   topicsWithoutEnglish:topics.filter(t=>!enriched.some(r=>r.topicCodes.includes(t.code)&&r.structuralEnglishComplete)).map(t=>t.code),
+   topicsWithoutAnySource:topics.filter(t=>!enriched.some(r=>r.topicCodes.includes(t.code))).map(t=>t.code),
+   requestedPlannerDifficultyCounts:{basic:4,medium:8,hard:8},strictMatchedSlots:strict.filter(s=>s.questionId).length,
+   coverageOnlyMatchedSlots:coverage.filter(s=>s.questionId).length,strictReviewSlots:strict,coverageOnlyReviewSlots:coverage,
+   reviewQuestions:enriched.filter(r=>selected.has(r.id)),
+   translationPriority:enriched.filter(r=>!r.structuralEnglishComplete).map(r=>({id:r.id,sourceDocumentId:r.sourceDocumentId,questionNumber:r.questionNumber,sourceContentSha256:r.sourceContentSha256,
+    topicCodes:r.topicCodes,difficulty:r.difficulty,fillsMissingEnglishCell:cells.some(c=>!c.existingEnglish&&c.difficulty===r.difficulty&&r.topicCodes.includes(c.topicCode)),
+    blockedByOriginalFigure:r.warnings.includes('source_diagram_requires_visual_verification'),sourceFields:r.sourceFields})).sort((a,b)=>Number(b.fillsMissingEnglishCell)-Number(a.fillsMissingEnglishCell)||a.id.localeCompare(b.id)),
+   studentPublicationAllowed:false,independentHumanReviewCompleted:false,
+   limitations:['Existing English is structural completeness, not semantic/scientific approval.','The live non-math picker can relax planner difficulty; this report never calls that exact difficulty coverage.','Publication, actual database order, source review and original figures must be verified before real three-subject acceptance.']};
+ });
+}
 function buildInventory({workspaceRoot,snapshot}){
  if(snapshot.schemaVersion!=='cscapilot-local-content-snapshot-v1'||snapshot.scope!=='local_readonly_snapshot'||snapshot.database!=='moodlelike')throw Error('Only explicit local moodlelike content snapshots are accepted');
  const local=localRecordsFromWorkspace(workspaceRoot),documents=new Map();
  for(const record of local.records){if(!documents.has(record.sourceDocumentId)){const payload=JSON.parse(fs.readFileSync(path.join(workspaceRoot,record.sourceDocumentId),'utf8'));documents.set(record.sourceDocumentId,payload);}}
- const rows=local.records.map(record=>{const doc=documents.get(record.sourceDocumentId),q=doc.questions.find((q,i)=>String(q.questionNumber||i+1)===record.questionNumber);return auditQuestion({...record,id:record.sourceQuestionId,layer:'source_file',sourceType:doc.document.sourceType,sourceLineageKey:record.documentFamilyIdentity+'|'+record.questionNumber,topicCodes:q.topicCodes??[],difficulty:q.analysis?.difficulty,reviewStatus:q.reviewStatus,diagramRequired:Boolean(q.analysis?.stemPattern?.hasDiagram||q.analysis?.stemPattern?.hasTable),existingIssues:q.analysisIssues??[],fields:record.fields});});
+ const rows=local.records.map(record=>{const doc=documents.get(record.sourceDocumentId),q=doc.questions.find((q,i)=>String(q.questionNumber||i+1)===record.questionNumber);return {...auditQuestion({...record,id:record.sourceQuestionId,layer:'source_file',sourceType:doc.document.sourceType,sourceLineageKey:record.documentFamilyIdentity+'|'+record.questionNumber,topicCodes:q.topicCodes??[],difficulty:q.analysis?.difficulty,reviewStatus:q.reviewStatus,diagramRequired:Boolean(q.analysis?.stemPattern?.hasDiagram||q.analysis?.stemPattern?.hasTable),existingIssues:q.analysisIssues??[],fields:record.fields}),sourceDocumentId:record.sourceDocumentId,questionNumber:record.questionNumber};});
  const topicById=new Map(snapshot.topics.map(t=>[t.id,t]));
  for(const q of snapshot.questions){const meta=q.generation_metadata??{},topic=topicById.get(q.topic_id);rows.push(auditQuestion({id:'csca_question:'+q.id,subject:q.subject,layer:'local_question_bank',language:'zh',sourceType:q.source_type,version:q.version,topicCodes:[topic?.code].filter(Boolean),difficulty:q.designed_difficulty,reviewStatus:q.status,demoOnly:/demo|fixture|smoke/i.test(q.source_type)||meta.marker==='LOCAL_DEMO_ONLY',fields:{prompt:q.prompt,options:q.options,answer:q.correct_answer,explanation:q.explanation,localizations:meta.localizations??{}}}));}
  for(const q of snapshot.legacyQuestions){const topic=snapshot.legacyTopics.find(t=>t.id===q.topic_id);rows.push(auditQuestion({id:'special_practice:'+q.id,subject:topic?.subject,layer:'legacy_question_bank',language:'zh',sourceType:'special_practice',version:q.version,topicCodes:[topic?.slug].filter(Boolean),reviewStatus:q.status,fields:{prompt:q.prompt,options:q.options,answer:q.correct_answer,explanation:q.explanation,localizations:q.localizations??{}}}));}
@@ -42,8 +111,8 @@ function buildInventory({workspaceRoot,snapshot}){
  const priorities=rows.filter(r=>!r.demoOnly&&(r.gaps.length||r.warnings.length||r.reviewStatus!=='approved')).map(r=>({id:r.id,subject:r.subject,priority:r.subject==='math'&&r.sourceType==='past_paper'?1:r.sourceType==='past_paper'?2:3,action:r.gaps.some(g=>/chinese|placeholder|missing/.test(g))?'translation_or_source_repair':'review_existing_english_do_not_retranslate',reasons:[...r.gaps,...r.warnings,...(r.reviewStatus!=='approved'?['approval_not_established']:[])],sourceLineageKey:r.sourceLineageKey,sourceContentSha256:r.sourceContentSha256,existingPipeline:'source-corpus-translation-work-pack → response-gate → human-review → revision-materialize → progress',publicationAllowed:false})).sort((a,b)=>a.priority-b.priority||a.id.localeCompare(b.id));
  const syllabus=JSON.parse(fs.readFileSync(path.join(workspaceRoot,'docs/csca-math-syllabus-2025.json'),'utf8'));
  const priorityMathTopics=syllabus.topics.map(topic=>({code:topic.code,title:topic.title,weight:topic.weight,pastPaper:summary(rows.filter(r=>r.layer==='source_file'&&r.subject==='math'&&r.sourceType==='past_paper'&&r.topicCodes.includes(topic.code))),difficultyCounts:Object.fromEntries(Object.entries(group(rows.filter(r=>r.layer==='source_file'&&r.subject==='math'&&r.sourceType==='past_paper'&&r.topicCodes.includes(topic.code)),r=>r.difficulty??'unmapped')).map(([k,v])=>[k,v.length]))}));
- return {schemaVersion:'cscapilot-english-content-inventory-v1',scope:'local_only_not_production_coverage',snapshotSha256:sha256(snapshot),sourceSetSha256:local.sourceSetSha256,sourceFileCount:documents.size,overview,topics:topicSummary,priorityMathTopics,rows,priorities,diagnosticReadiness:{approvedNonDemoLocalEnglishRows:rows.filter(r=>r.layer==='local_question_bank'&&!r.demoOnly&&r.structuralEnglishComplete&&r.reviewStatus==='approved').length,admissionEstablished:false,reason:'Content and diagnostic admission require existing review/publication and real supply validation; inventory does not approve them.'},excludedSourceQuestions:[...documents].map(([file,d])=>({file,count:d.document?.excludedQuestions?.length??0})),providerCalls:0,costUsd:0,databaseWrites:0,studentPublicationAllowed:false,limitations:['English completeness is structural, not a semantic or scientific approval.','Local demo rows are excluded from real content coverage and repair priorities.','Original-language references and generated ordinary practice are not diagnostic admission.','This report is an inventory input, not a qualified capacity/work-pack or review attestation.']};
+ return {schemaVersion:'cscapilot-english-content-inventory-v1',scope:'local_only_not_production_coverage',snapshotSha256:sha256(snapshot),sourceSetSha256:local.sourceSetSha256,sourceFileCount:documents.size,overview,topics:topicSummary,priorityMathTopics,rows,priorities,diagnosticPreparation:diagnosticPreparation(workspaceRoot,rows),diagnosticReadiness:{approvedNonDemoLocalEnglishRows:rows.filter(r=>r.layer==='local_question_bank'&&!r.demoOnly&&r.structuralEnglishComplete&&r.reviewStatus==='approved').length,admissionEstablished:false,reason:'Content and diagnostic admission require existing review/publication and real supply validation; inventory does not approve them.'},excludedSourceQuestions:[...documents].map(([file,d])=>({file,count:d.document?.excludedQuestions?.length??0})),providerCalls:0,costUsd:0,databaseWrites:0,studentPublicationAllowed:false,limitations:['English completeness is structural, not a semantic or scientific approval.','Local demo rows are excluded from real content coverage and repair priorities.','Original-language references and generated ordinary practice are not diagnostic admission.','This report is an inventory input, not a qualified capacity/work-pack or review attestation.']};
 }
-function run(){const args=Object.fromEntries(process.argv.slice(2).map(s=>s.replace(/^--/,'').split(/=(.*)/s).slice(0,2)));if(!args.snapshot||!args['out-dir'])throw Error('Usage: --snapshot=<readonly content JSON> --out-dir=<new task directory>');const report=buildInventory({workspaceRoot:path.resolve(__dirname,'..'),snapshot:JSON.parse(fs.readFileSync(args.snapshot,'utf8'))});fs.mkdirSync(args['out-dir'],{recursive:true});fs.writeFileSync(path.join(args['out-dir'],'inventory.json'),JSON.stringify(report,null,2),{flag:'wx'});fs.writeFileSync(path.join(args['out-dir'],'priorities.json'),JSON.stringify(report.priorities,null,2),{flag:'wx'});console.log(JSON.stringify({sourceFileCount:report.sourceFileCount,overview:report.overview,topicCount:report.topics.length,priorityCount:report.priorities.length,providerCalls:0,databaseWrites:0},null,2));}
+function run(){const args=Object.fromEntries(process.argv.slice(2).map(s=>s.replace(/^--/,'').split(/=(.*)/s).slice(0,2)));if(!args.snapshot||!args['out-dir'])throw Error('Usage: --snapshot=<readonly content JSON> --out-dir=<new task directory>');const report=buildInventory({workspaceRoot:path.resolve(__dirname,'..'),snapshot:JSON.parse(fs.readFileSync(args.snapshot,'utf8'))});fs.mkdirSync(args['out-dir'],{recursive:true});fs.writeFileSync(path.join(args['out-dir'],'inventory.json'),JSON.stringify(report,null,2),{flag:'wx'});fs.writeFileSync(path.join(args['out-dir'],'priorities.json'),JSON.stringify(report.priorities,null,2),{flag:'wx'});fs.writeFileSync(path.join(args['out-dir'],'diagnostic-preparation.json'),JSON.stringify(report.diagnosticPreparation,null,2),{flag:'wx'});console.log(JSON.stringify({sourceFileCount:report.sourceFileCount,overview:report.overview,topicCount:report.topics.length,priorityCount:report.priorities.length,providerCalls:0,databaseWrites:0},null,2));}
 if(require.main===module)try{run()}catch(e){console.error(e.message);process.exitCode=1}
-module.exports={auditQuestion,buildInventory,summary};
+module.exports={auditQuestion,buildInventory,summary,matchReviewSlots,diagnosticPreparation};

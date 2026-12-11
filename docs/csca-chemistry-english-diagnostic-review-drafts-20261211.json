@@ -1,0 +1,350 @@
+{
+  "schemaVersion": "cscapilot-chemistry-editorial-drafts-v1",
+  "date": "2026-12-11",
+  "source": "existing_local_past_paper_content",
+  "providerCalls": 0,
+  "costUsd": 0,
+  "databaseWrites": 0,
+  "formalWorkPack": false,
+  "reviewAttestation": null,
+  "studentPublicationAllowed": false,
+  "nextStep": "Bind current source inventory/capacity through existing translation work-pack, response-gate, independent human-review and revision-materialize; drafts cannot be published directly.",
+  "items": [
+    {
+      "sourceDocumentId": "docs/csca-chemistry-past-paper-2026-03-zh-source.json",
+      "questionNumber": "19",
+      "sourceContentSha256": "963ad399c052dd15ffabc912ecf07593c8325b47d943faf6f89c96935bdde48d",
+      "sourceLineageKey": "chemistry|past_paper|2026|2026-03-15|19",
+      "topicCodes": [
+        "C-BASIC-001"
+      ],
+      "difficulty": "medium",
+      "targetLanguage": "en",
+      "translatedFields": {
+        "prompt": "Which of the following statements is incorrect?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Dry ice can be used for artificial rainmaking."
+          },
+          {
+            "id": "B",
+            "text": "Baking soda can be used to treat excess stomach acid."
+          },
+          {
+            "id": "C",
+            "text": "Formaldehyde can be used to soak seafood to keep it fresh."
+          },
+          {
+            "id": "D",
+            "text": "Nitrogen can be used in food packaging to prevent spoilage."
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Formaldehyde is toxic and must not be used to soak food. Therefore, choose C."
+      },
+      "draftContentSha256": "8a4d502952ef6658fef1cfac92c2447ba0d8e5a974346684e1607a98eefa1c3f",
+      "checks": {
+        "structuralEnglishComplete": true,
+        "protectedNotationInvariant": true,
+        "correctAnswerInvariant": true
+      },
+      "status": "editorial_draft_pending_bound_work_pack_and_independent_review",
+      "studentPublicationAllowed": false
+    },
+    {
+      "sourceDocumentId": "docs/csca-chemistry-past-paper-2026-03-zh-source.json",
+      "questionNumber": "36",
+      "sourceContentSha256": "77ca1e89e8348de8ee80f8cfe83f79a3263a1af61a93bf0f81263007ae5594d7",
+      "sourceLineageKey": "chemistry|past_paper|2026|2026-03-15|36",
+      "topicCodes": [
+        "C-MATTER-004"
+      ],
+      "difficulty": "medium",
+      "targetLanguage": "en",
+      "translatedFields": {
+        "prompt": "Which combination of reagents is used to test for SO42−?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Dilute hydrochloric acid and BaCl2 solution"
+          },
+          {
+            "id": "B",
+            "text": "Dilute nitric acid and AgNO3 solution"
+          },
+          {
+            "id": "C",
+            "text": "Dilute sulfuric acid and Ba(NO3)2 solution"
+          },
+          {
+            "id": "D",
+            "text": "Dilute hydrochloric acid and AgNO3 solution"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "First add dilute HCl to eliminate interference, then add BaCl2 to test for SO42−. Therefore, choose A."
+      },
+      "draftContentSha256": "e423a16f0e4adcba2309d02be4680d5d82fb43dbafe47e586b7069969feb2481",
+      "checks": {
+        "structuralEnglishComplete": true,
+        "protectedNotationInvariant": true,
+        "correctAnswerInvariant": true
+      },
+      "status": "editorial_draft_pending_bound_work_pack_and_independent_review",
+      "studentPublicationAllowed": false
+    },
+    {
+      "sourceDocumentId": "docs/csca-chemistry-past-paper-2026-03-zh-source.json",
+      "questionNumber": "38",
+      "sourceContentSha256": "3a81cbc47e5a46b11ee8ef7ec27e592ca293c6b934ca186c3b51ba3b8db173a1",
+      "sourceLineageKey": "chemistry|past_paper|2026|2026-03-15|38",
+      "topicCodes": [
+        "C-MATTER-002"
+      ],
+      "difficulty": "hard",
+      "targetLanguage": "en",
+      "translatedFields": {
+        "prompt": "Which of the following is an addition reaction?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Methane reacts with chlorine in light."
+          },
+          {
+            "id": "B",
+            "text": "Benzene reacts with concentrated nitric acid in the presence of concentrated sulfuric acid."
+          },
+          {
+            "id": "C",
+            "text": "Ethene reacts with hydrogen chloride to form chloroethane."
+          },
+          {
+            "id": "D",
+            "text": "Ethanol reacts with oxygen over a copper catalyst."
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Ethene + HCl → CH3CH2Cl: the double bond opens in an addition reaction. A/B are substitution reactions; D is oxidation. Therefore, choose C."
+      },
+      "draftContentSha256": "283507e29bb1b2872edd0aae3e7fc2619a347420f3f150fa3694b381e9a3d20e",
+      "checks": {
+        "structuralEnglishComplete": true,
+        "protectedNotationInvariant": true,
+        "correctAnswerInvariant": true
+      },
+      "status": "editorial_draft_pending_bound_work_pack_and_independent_review",
+      "studentPublicationAllowed": false
+    },
+    {
+      "sourceDocumentId": "docs/csca-chemistry-past-paper-2026-03-zh-source.json",
+      "questionNumber": "39",
+      "sourceContentSha256": "c3988118f73a362abb27b50febafd80b0619d1834db2044a39e8e94b3e8caae1",
+      "sourceLineageKey": "chemistry|past_paper|2026|2026-03-15|39",
+      "topicCodes": [
+        "C-MATTER-002"
+      ],
+      "difficulty": "hard",
+      "targetLanguage": "en",
+      "translatedFields": {
+        "prompt": "Which statement about organic substances is correct?",
+        "options": [
+          {
+            "id": "A",
+            "text": "All organic substances are poorly soluble in water."
+          },
+          {
+            "id": "B",
+            "text": "Organic substances always contain carbon."
+          },
+          {
+            "id": "C",
+            "text": "No organic substance conducts electricity."
+          },
+          {
+            "id": "D",
+            "text": "All organic substances are covalent compounds."
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "Organic substances always contain carbon. A: some dissolve in water; C: some conduct electricity; D: some contain ionic bonds. Therefore, choose B."
+      },
+      "draftContentSha256": "a15aa48cd173add2dfb3b32f778415c85f53356aeb69346f90fdc7a02be27bfd",
+      "checks": {
+        "structuralEnglishComplete": true,
+        "protectedNotationInvariant": true,
+        "correctAnswerInvariant": true
+      },
+      "status": "editorial_draft_pending_bound_work_pack_and_independent_review",
+      "studentPublicationAllowed": false
+    },
+    {
+      "sourceDocumentId": "docs/csca-chemistry-past-paper-2026-04-25-zh-source.json",
+      "questionNumber": "17",
+      "sourceContentSha256": "2ea9f1d837f6657714b7fc03c6dc07ef0cad318c9556bcb017d768ed78d09682",
+      "sourceLineageKey": "chemistry|past_paper|2026|2026-04-25|17",
+      "topicCodes": [
+        "C-MATTER-004"
+      ],
+      "difficulty": "medium",
+      "targetLanguage": "en",
+      "translatedFields": {
+        "prompt": "Which chemical reagents can be used to test for sulfate ions?",
+        "options": [
+          {
+            "id": "A",
+            "text": "BaCl2 and dilute sulfuric acid"
+          },
+          {
+            "id": "B",
+            "text": "BaCl2 and dilute hydrochloric acid"
+          },
+          {
+            "id": "C",
+            "text": "AgNO3 and dilute nitric acid"
+          },
+          {
+            "id": "D",
+            "text": "NaCl and dilute hydrochloric acid"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "To test for SO4^2-, first add dilute hydrochloric acid to eliminate interference, then add BaCl2 solution. A white precipitate indicates sulfate ions. Therefore, choose B."
+      },
+      "draftContentSha256": "5bb30848932a750e1a820aef89cdef9b95670d287879382cf5e51ffffcc38161",
+      "checks": {
+        "structuralEnglishComplete": true,
+        "protectedNotationInvariant": true,
+        "correctAnswerInvariant": true
+      },
+      "status": "editorial_draft_pending_bound_work_pack_and_independent_review",
+      "studentPublicationAllowed": false
+    },
+    {
+      "sourceDocumentId": "docs/csca-chemistry-past-paper-2026-04-25-zh-source.json",
+      "questionNumber": "21",
+      "sourceContentSha256": "b8b8bc163df8b10312abb7d1ea22af3492fa0c7e6bdbba31afe76d2291288139",
+      "sourceLineageKey": "chemistry|past_paper|2026|2026-04-25|21",
+      "topicCodes": [
+        "C-MATTER-004"
+      ],
+      "difficulty": "medium",
+      "targetLanguage": "en",
+      "translatedFields": {
+        "prompt": "Which of the following is a double displacement reaction?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Hydrogen burns in oxygen."
+          },
+          {
+            "id": "B",
+            "text": "Sodium hydrogen carbonate decomposes on heating."
+          },
+          {
+            "id": "C",
+            "text": "Zinc reacts with dilute sulfuric acid."
+          },
+          {
+            "id": "D",
+            "text": "Hydrochloric acid reacts with sodium hydroxide."
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "Hydrochloric acid reacts with sodium hydroxide in a neutralization reaction, which is a double displacement reaction."
+      },
+      "draftContentSha256": "e25f91bbb0ad74d8a6f3ccd91eaad09ae2fa5decbca06e2dde85dc21586a95e1",
+      "checks": {
+        "structuralEnglishComplete": true,
+        "protectedNotationInvariant": true,
+        "correctAnswerInvariant": true
+      },
+      "status": "editorial_draft_pending_bound_work_pack_and_independent_review",
+      "studentPublicationAllowed": false
+    },
+    {
+      "sourceDocumentId": "docs/csca-chemistry-past-paper-2026-04-25-zh-source.json",
+      "questionNumber": "32",
+      "sourceContentSha256": "dbcce7b46838732bff7b2e3998ec48e1fa1e8cb02ec242a61e7a9263b33f7e83",
+      "sourceLineageKey": "chemistry|past_paper|2026|2026-04-25|32",
+      "topicCodes": [
+        "C-EXP-003"
+      ],
+      "difficulty": "medium",
+      "targetLanguage": "en",
+      "translatedFields": {
+        "prompt": "Which of the following gases can be dried with soda lime?",
+        "options": [
+          {
+            "id": "A",
+            "text": "CO2"
+          },
+          {
+            "id": "B",
+            "text": "SO2"
+          },
+          {
+            "id": "C",
+            "text": "NH3"
+          },
+          {
+            "id": "D",
+            "text": "Cl2"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "NH3 is a basic gas and can be dried with soda lime."
+      },
+      "draftContentSha256": "050165a3ba75a56a260a63c47b45b975d479b3e7cc0a2ff7cc5496dc7e91b2bf",
+      "checks": {
+        "structuralEnglishComplete": true,
+        "protectedNotationInvariant": true,
+        "correctAnswerInvariant": true
+      },
+      "status": "editorial_draft_pending_bound_work_pack_and_independent_review",
+      "studentPublicationAllowed": false
+    },
+    {
+      "sourceDocumentId": "docs/csca-chemistry-past-paper-2026-04-25-zh-source.json",
+      "questionNumber": "46",
+      "sourceContentSha256": "540277bb9ded27b8852a668d583d948f58fac0c09fd2ee20440302f8356ac9a1",
+      "sourceLineageKey": "chemistry|past_paper|2026|2026-04-25|46",
+      "topicCodes": [
+        "C-MATTER-002"
+      ],
+      "difficulty": "hard",
+      "targetLanguage": "en",
+      "translatedFields": {
+        "prompt": "U burns in the yellow-green gas Z2 to form UZ (UZ turns moist blue litmus paper red). V burns in W2 to form VW2 (VW2 turns clear limewater milky). VU4 is the simplest organic compound. What are U, V, W and Z, respectively?",
+        "options": [
+          {
+            "id": "A",
+            "text": "H, C, O, Cl"
+          },
+          {
+            "id": "B",
+            "text": "Cl, N, O, H"
+          },
+          {
+            "id": "C",
+            "text": "H, S, O, Cl"
+          },
+          {
+            "id": "D",
+            "text": "N, Cl, H, Na"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Z2 is a yellow-green gas, Cl2, so Z = Cl. U reacts with Cl2 to form UZ, which turns moist blue litmus paper red. UZ is HCl, so U = H. VW2 turns clear limewater milky and is CO2, so V = C and W = O. VU4 is CH4, consistent with these deductions. Therefore, choose A."
+      },
+      "draftContentSha256": "d3b3888a1852e9cbe0241c78567dac1b630923713ddf6f760091fe1f4ab640aa",
+      "checks": {
+        "structuralEnglishComplete": true,
+        "protectedNotationInvariant": true,
+        "correctAnswerInvariant": true
+      },
+      "status": "editorial_draft_pending_bound_work_pack_and_independent_review",
+      "studentPublicationAllowed": false
+    }
+  ]
+}
