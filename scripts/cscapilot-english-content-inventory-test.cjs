@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict');const{auditQuestion,summary,buildInventory}=require('./cscapilot-english-content-inventory.cjs');
+const base={id:'local:1',subject:'math',layer:'test',language:'zh',fields:{prompt:'求 $x^2$。',options:[{id:'A',text:'1'},{id:'B',text:'2'}],answer:'A',explanation:'取 $x=1$。',localizations:{en:{prompt:'Find $x^2$.',options:[{id:'A',text:'1'},{id:'B',text:'2'}],explanation:'Use $x=1$.'}}}};
+let row=auditQuestion(base);assert.equal(row.structuralEnglishComplete,true);assert.equal(row.studentPublicationAllowed,false);assert.deepEqual(row.warnings,[]);
+row=auditQuestion({...base,fields:{...base.fields,localizations:{}}});assert.ok(row.gaps.includes('prompt_contains_chinese'));assert.ok(row.gaps.includes('explanation_contains_chinese'));
+row=auditQuestion({...base,fields:{...base.fields,localizations:{en:{...base.fields.localizations.en,options:[{id:'B',text:'1'},{id:'A',text:'2'}],correctAnswer:'B'}}}});assert.ok(row.gaps.includes('option_ids_or_order_changed'));assert.ok(row.gaps.includes('localized_answer_changed'));
+row=auditQuestion({...base,fields:{...base.fields,localizations:{en:{...base.fields.localizations.en,explanation:'The translation pending for this explanation.'}}}});assert.ok(row.gaps.includes('explanation_placeholder'));
+row=auditQuestion({...base,fields:{...base.fields,localizations:{en:{...base.fields.localizations.en,prompt:'Find $x^3$.'}}}});assert.ok(row.warnings.includes('protected_notation_requires_review'));
+row=auditQuestion({...base,demoOnly:true});assert.equal(summary([row]).demoOnly,1);assert.equal(row.studentPublicationAllowed,false);
+row=auditQuestion({...base,language:'en',fields:{...base.fields,prompt:'Find x.',explanation:'Use the definition.',localizations:{}}});assert.equal(row.structuralEnglishComplete,true);assert.equal(row.reviewStatus,'not_recorded');
+assert.throws(()=>buildInventory({workspaceRoot:process.cwd(),snapshot:{database:'production'}}),/local moodlelike/);
+console.log('PASS English inventory: missing/placeholder text, stable option and answer binding, protected notation, demo isolation and no implicit approval.');
