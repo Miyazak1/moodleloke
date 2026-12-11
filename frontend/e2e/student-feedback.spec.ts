@@ -57,7 +57,7 @@ test('student feedback preserves a loaded list on failure and paginates after re
 
 test('student feedback links the diagnostic question and report without answering or altering the diagnostic',async({page})=>{
  const state=await mockFeedback(page);const diagnostic=await mockDiagnostic(page);diagnostic.feedback.enabled=true;
- await page.goto('/diagnostic?roundId=81');const card=page.locator('.diagnostic-question');await card.getByRole('button',{name:'Report a problem',exact:true}).click();
+ await page.goto('/diagnostic?roundId=81');const card=page.locator('.diagnostic-question');await card.getByRole('button',{name:'Report a question problem',exact:true}).click();
  const form=card.locator('.student-feedback-form');await form.getByLabel('Describe the problem').fill('The diagram label is difficult to read.');await form.getByRole('button',{name:'Submit feedback',exact:true}).click();await expect(form.getByRole('status')).toContainText('Feedback submitted');
  expect(state.posts[0]).toMatchObject({reference:'fixture-question-reference',uiLocale:'en'});expect(diagnostic.answers).toEqual({});expect(diagnostic.checks).toBe(0);
  diagnostic.submitted=true;await page.goto('/diagnostic?roundId=81&view=report');const report=page.locator('.diagnostic-report');await report.getByRole('button',{name:'Report a problem',exact:true}).click();
@@ -72,6 +72,25 @@ test('student feedback admin keeps the response on concurrent conflict and saves
  await detail.getByRole('button',{name:'Refresh',exact:true}).click();await expect(detail.getByText('Another reviewer started.',{exact:true})).toBeVisible();
  await detail.getByRole('button',{name:'Save status and response',exact:true}).click();await expect(detail.getByRole('status')).toContainText('Status saved');expect(state.patches[1]).toMatchObject({expectedVersion:2,status:'resolved',response:'The diagram label has been checked.'});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:testInfo.outputPath('admin-feedback.png'),fullPage:true});
+});
+
+test('student feedback retry keeps the diagnostic answer and explanation in place',async({page},testInfo)=>{
+ const feedback=await mockFeedback(page);feedback.postFailure=true;const diagnostic=await mockDiagnostic(page);diagnostic.feedback.enabled=true;
+ await page.goto('/diagnostic?roundId=81');const card=page.locator('.diagnostic-question');
+ await card.getByRole('button',{name:'A All real numbers',exact:true}).click();await expect.poll(()=>diagnostic.answers['101']).toBe('A');
+ const url=page.url();const form=card.locator('.student-feedback-form');const button=form.getByRole('button',{name:'Report a question problem',exact:true});
+ await expect(button).toBeVisible();await button.click();await form.getByLabel('Describe the problem').fill('Please check the diagram label.');
+ await form.getByRole('button',{name:'Submit feedback',exact:true}).click();await expect(form.getByRole('alert')).toContainText('not confirmed');
+ await expect(form.getByLabel('Describe the problem')).toHaveValue('Please check the diagram label.');await expect(page).toHaveURL(url);
+ await form.getByRole('button',{name:'Submit feedback',exact:true}).click();await expect(form.getByRole('status')).toContainText('Continue answering this question');await expect(form.locator('form')).toHaveCount(0);
+ await expect(card.getByRole('button',{name:'A All real numbers',exact:true})).toHaveAttribute('aria-pressed','true');expect(diagnostic.answers['101']).toBe('A');expect(diagnostic.checks).toBe(0);expect(diagnostic.submitted).toBe(false);await expect(page).toHaveURL(url);
+ await card.getByRole('button',{name:'Question 2',exact:true}).click();await expect(card.locator('.student-feedback-form [role="status"]')).toHaveCount(0);
+ diagnostic.submitted=true;await page.goto('/diagnostic?roundId=81&view=report');await page.locator('.diagnostic-report details summary').click();
+ const review=page.locator('.diagnostic-review-question').first();const explanation=review.locator('.student-feedback-form');
+ await explanation.getByRole('button',{name:'Report an explanation problem',exact:true}).click();await explanation.getByLabel('Describe the problem').fill('Please check the explanation steps.');const reportUrl=page.url();
+ await explanation.getByRole('button',{name:'Submit feedback',exact:true}).click();await expect(explanation.getByRole('status')).toContainText('Continue reading this explanation');await expect(explanation.locator('form')).toHaveCount(0);
+ await expect(review).toContainText('Use the function definition');await expect(page).toHaveURL(reportUrl);expect(diagnostic.practices).toHaveLength(0);
+ await page.screenshot({path:testInfo.outputPath('diagnostic-explanation-feedback.png'),fullPage:true});
 });
 
 test('student feedback login returns to the feedback page',async({page})=>{

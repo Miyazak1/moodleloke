@@ -288,10 +288,10 @@ export function AgentAdaptiveResultMessage({
                   <span className={item.isCorrect ? 'is-correct' : 'is-wrong'}>{item.isCorrect ? <Icon name="lucide:check" /> : item.position ?? item.orderNumber}</span>
                   <div>
                     <strong><MathContent text={item.prompt} formatPlainMath /></strong>
-                    {item.feedbackReference && <StudentFeedbackForm onNavigate={onNavigate} key={`${report.round.id}:${item.questionSource}:${item.id}`} reference={item.feedbackReference} />}
                     <small>{item.isUnanswered ? t('agent.report.unanswered', '未作答') : `${t('agent.report.yourAnswer', '你的答案')} ${item.selectedAnswer ?? '—'} · ${t('agent.report.correctAnswer', '正确答案')} ${item.correctAnswer}`}</small>
                     <QuestionFigure figure={item.figure} />
                     <p><MathContent text={item.explanation} formatPlainMath /></p>
+                    {item.feedbackReference && <StudentFeedbackForm context="explanation" onNavigate={onNavigate} key={`${report.round.id}:${item.questionSource}:${item.id}`} reference={item.feedbackReference} />}
                   </div>
                 </article>
               ))}

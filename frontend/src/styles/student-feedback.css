@@ -8,6 +8,13 @@
 .student-feedback-form button, .feedback-inbox button, .student-feedback-page > button { min-height: 44px; padding: 9px 14px; border: 1px solid #cad6ef; border-radius: 8px; background: #f7faff; color: #244dd8; font: inherit; cursor: pointer; max-width: 100%; white-space: normal; }
 .student-feedback-form button:disabled, .feedback-inbox button:disabled { opacity: .6; cursor: wait; }
 .student-feedback-form [role="alert"], .feedback-inbox [role="alert"] { color: #a6362d; }
+.student-feedback-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600 !important; }
+.student-feedback-trigger svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.student-feedback-form.is-inline { margin-block: 10px; padding: 0; border: 0; background: transparent; }
+.student-feedback-form.is-inline.is-open { padding: 14px; border: 1px solid #cad6ef; background: #f8faff; }
+.student-feedback-form.is-inline form { margin-top: 12px; }
+.student-feedback-form.is-inline [role="status"] { color: #146353; font-size: 14px; line-height: 1.6; margin-block: 8px; }
+.student-feedback-trigger:focus-visible { outline: 3px solid #315dff; outline-offset: 3px; }
 .feedback-toolbar { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
 .feedback-toolbar h2 { margin-right: auto; }
 .feedback-list { display: grid; gap: 12px; margin-block: 16px; }

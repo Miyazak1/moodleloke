@@ -92,6 +92,43 @@ for (const action of ['practice', 'review'] as const) {
   });
 }
 
+for (const phase of ['practice','explanation'] as const) {
+  test('question feedback stays on the current Agent '+phase+' after submission',async({page},testInfo)=>{
+    await mockAgentWorkspace(page);
+    await page.addInitScript(()=>{localStorage.setItem('moodlelike.locale','en');localStorage.setItem('moodlelike.localeSource','manual')});
+    const state=await mockDiagnostic(page);state.feedback.enabled=true;state.submitted=phase==='explanation';
+    const posts:Record<string,unknown>[]=[];let checks=0,saves=0;
+    await page.route('**/api/v1/me/student-feedback',async route=>{
+      const body=route.request().postDataJSON();posts.push(body);
+      return json(route,{id:'11111111-1111-4111-8111-111111111111',status:'submitted'},201);
+    });
+    await page.route('**/api/v1/csca-special-practice/adaptive/rounds/82/check',route=>{checks++;return json(route,{questionId:101,selected:'B',correctAnswer:'B',isCorrect:true,explanation:'Use the function definition.',knowledgeTags:[]})});
+    await page.route('**/api/v1/csca-special-practice/adaptive/rounds/82',route=>route.request().method()==='PATCH'?json(route,{id:82,version:++saves+1}):route.fallback());
+    const url=phase==='practice'?'/agent?agentContextId=conversation-1&agentArtifactId=artifact-1&agentRoundId=82&agentTaskType=free_practice&agentView=practice&agentSubject=math':'/agent?agentContextId=conversation-1&agentArtifactId=artifact-1&agentRoundId=81&agentTaskType=diagnostic&agentView=report&agentSubject=math';
+    await page.goto(url);
+    if(phase==='practice'){
+      await page.locator('.special-answer-options button').filter({hasText:'Positive numbers'}).click();
+      await expect.poll(()=>checks).toBe(1);
+    }else{
+      const details=page.locator('.agent-report-question-list').locator('..');
+      if(!(await details.getAttribute('open')))await details.locator('summary').click();
+    }
+    const parent=phase==='practice'?page.locator('.special-question-card'):page.locator('.agent-report-question-list article').first();
+    const form=parent.locator('.student-feedback-form').first();const label=phase==='practice'?'Report a question problem':'Report an explanation problem';
+    const button=form.getByRole('button',{name:label,exact:true});await expect(button).toBeVisible();
+    const box=await button.boundingBox();expect(box?.height).toBeGreaterThanOrEqual(44);
+    await button.click();await form.getByLabel('Describe the problem').fill('The figure or explanation needs checking.');
+    const before=page.url();await form.getByRole('button',{name:'Submit feedback',exact:true}).click();
+    await expect(form.getByRole('status')).toContainText('Feedback submitted');await expect(form.locator('form')).toHaveCount(0);
+    await expect(form.getByRole('link')).toHaveCount(0);await expect(page).toHaveURL(before);
+    await expect(button).toBeFocused();expect(posts).toHaveLength(1);expect(posts[0].reference).toBe('fixture-question-reference');
+    if(phase==='practice'){await expect(parent.locator('.page-kicker').first()).toContainText('Q1');await expect(parent.locator('.special-answer-options button.selected')).toContainText('Positive numbers');expect(checks).toBe(1);}
+    else await expect(parent).toContainText('Use the function definition');
+    expect(state.practices).toHaveLength(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await page.screenshot({path:testInfo.outputPath('inline-feedback-'+phase+'.png'),fullPage:true});
+  });
+}
+
 function json(route: Route, body: unknown, status = 200) {
   return route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
 }

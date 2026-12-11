@@ -47,7 +47,7 @@ export async function mockDiagnostic(page: Page) {
       state.practices.push(route.request().postDataJSON());
       return fulfill(route, { ...launch, taskType: 'free_practice', roundId: 82, mode: 'practice', route: '/agent?agentContextId=conversation-1&agentArtifactId=artifact-1&agentRoundId=82&agentView=practice&agentTaskType=free_practice&agentSubject=math' });
     }
-    if (path === '/api/v1/csca-special-practice/adaptive/rounds/82') return fulfill(route, { session: { ...session(), mode: 'practice' }, round: { ...round(), id: 82, submittedAt: null, answers: {} }, questions: questions() });
+    if (path === '/api/v1/csca-special-practice/adaptive/rounds/82') return fulfill(route, { session: { ...session(), mode: 'practice' }, round: { ...round(), id: 82, plannerSnapshot: { strategy: 'adaptive_balanced' }, submittedAt: null, answers: {} }, questions: questions() });
     return route.fallback();
   });
   return Object.assign(state, { sizing, feedback });

@@ -1,5 +1,7 @@
 const en = {
   title: 'Feedback', report: 'Report a problem', my: 'My feedback', admin: 'Student feedback',
+  questionReport: 'Report a question problem', explanationReport: 'Report an explanation problem',
+  stayQuestion: 'Continue answering this question. Track the response later in My feedback.', stayExplanation: 'Continue reading this explanation. Track the response later in My feedback.',
   intro: 'Tell us about a question, translation, diagram or a problem using CSCAPilot.',
   category: 'Problem type', description: 'Describe the problem', placeholder: 'What happened, and what did you expect? (5–2000 characters)',
   privacy: 'Do not include passwords, payment details or contact information. Only the related content and language are attached; feedback does not change your answer or score.',
@@ -21,6 +23,7 @@ const en = {
 };
 const zh: typeof en = {
   ...en, title: '问题反馈', report: '反馈问题', my: '我的反馈', admin: '学生反馈',
+  questionReport: '题目有误？反馈', explanationReport: '解析有误？反馈', stayQuestion: '可继续作答，处理结果可稍后在“我的反馈”查看。', stayExplanation: '可继续看解析，处理结果可稍后在“我的反馈”查看。',
   intro: '反馈题目、译文、图示或 CSCAPilot 使用中遇到的问题。', category: '问题类别', description: '问题描述', placeholder: '遇到了什么问题？你期待的结果是什么？（5–2000 字）',
   privacy: '请勿填写密码、支付信息或联系方式。仅关联相关内容与语言，提交反馈不会修改作答或成绩。', linked: '将关联当前查看的题目或报告。', general: '一般使用反馈',
   submit: '提交反馈', sending: '正在提交…', sent: '反馈已提交', view: '查看我的反馈', close: '关闭',
@@ -33,6 +36,7 @@ const zh: typeof en = {
 };
 const vi: typeof en = {
   ...en, title: 'Phản hồi', report: 'Báo lỗi', my: 'Phản hồi của tôi', admin: 'Phản hồi học viên',
+  questionReport: 'Báo lỗi câu hỏi', explanationReport: 'Báo lỗi lời giải', stayQuestion: 'Tiếp tục làm câu hỏi này. Xem trả lời sau trong Phản hồi của tôi.', stayExplanation: 'Tiếp tục đọc lời giải này. Xem trả lời sau trong Phản hồi của tôi.',
   intro: 'Báo lỗi câu hỏi, bản dịch, hình vẽ hoặc vấn đề khi dùng CSCAPilot.', category: 'Loại vấn đề', description: 'Mô tả vấn đề', placeholder: 'Điều gì đã xảy ra, và bạn mong đợi kết quả gì? (5–2000 ký tự)',
   privacy: 'Không nhập mật khẩu, thông tin thanh toán hoặc liên hệ. Chỉ đính kèm nội dung và ngôn ngữ liên quan; phản hồi không thay đổi đáp án hay điểm.', linked: 'Phản hồi gắn với câu hỏi hoặc báo cáo đang xem.', general: 'Phản hồi chung',
   submit: 'Gửi phản hồi', sending: 'Đang gửi…', sent: 'Đã gửi phản hồi', view: 'Xem phản hồi của tôi', close: 'Đóng', failed: 'Chưa xác nhận gửi thành công. Nội dung được giữ lại; hãy thử lại.', invalid: 'Chọn loại vấn đề và nhập 5–2000 ký tự.', expired: 'Tham chiếu nội dung không còn hợp lệ. Nội dung được giữ lại; mở lại câu hỏi và thử lại.', limited: 'Bạn gửi quá nhiều phản hồi. Hãy thử lại sau; vẫn có thể xem phản hồi đã gửi.',
