@@ -7,9 +7,11 @@ import { isStudentConsumableAiVersionStatus } from '../ai-questioning/question-v
 import { PrismaService } from '../prisma/prisma.service';
 import { ADAPTIVE_EXPOSURE_SOURCE, AdaptivePlannedQuestion, AdaptivePlannedTopic, IndependentVerificationQuestion } from './csca-adaptive.types';
 import { isIndependentVerificationQuestion, isStandardStudentChoiceQuestion } from './student-question-eligibility';
-import { MATH_ENGINE_SOURCE, isReadyMathEngineQuestion, mathEngineIdentityKey } from './math-engine-question.policy';
+import { MATH_ENGINE_SOURCE, isReadyMathEngineQuestion, isReadyInitialDiagnosticMathQuestion, mathEngineIdentityKey } from './math-engine-question.policy';
+import { diagnosticDifficultyBand } from './math-initial-diagnostic.policy';
 
 type CandidateQuestion = {
+  mathIdentity?: string;
   id: number;
   source: 'special_practice' | 'csca_question';
   difficulty: string;
@@ -193,7 +195,7 @@ export class AdaptiveQuestionProviderService {
       }));
   }
 
-  async pickQuestions(userId: number, plannedTopics: AdaptivePlannedTopic[], limit: number, difficulty?: 'basic' | 'medium' | 'hard', options: { unseenOnly?: boolean; excludeGenerated?: boolean } = {}): Promise<AdaptivePlannedQuestion[]> {
+  async pickQuestions(userId: number, plannedTopics: AdaptivePlannedTopic[], limit: number, difficulty?: 'basic' | 'medium' | 'hard', options: { unseenOnly?: boolean; excludeGenerated?: boolean; initialMathDiagnostic?: boolean } = {}): Promise<AdaptivePlannedQuestion[]> {
     const matchesDifficulty = (value: string) => !difficulty || (/难|提高|挑战|hard/.test(value) ? 'hard' : /中|medium/.test(value) ? 'medium' : 'basic') === difficulty;
     const topicIds = plannedTopics.map((topic) => topic.topicId);
     const directQuestions = await this.prisma.cscaQuestion.findMany({
@@ -273,6 +275,7 @@ export class AdaptiveQuestionProviderService {
       question.syllabusVersion === question.topic.syllabusVersion &&
       isFigureReadyForPractice(question) &&
       (question.sourceType !== MATH_ENGINE_SOURCE || isReadyMathEngineQuestion(question)) &&
+      (!options.initialMathDiagnostic || (question.sourceType === MATH_ENGINE_SOURCE && isReadyInitialDiagnosticMathQuestion(question) && Boolean(mathEngineIdentityKey(question)) && isStandardStudentChoiceQuestion(question))) &&
       (question.sourceType !== MATH_ENGINE_SOURCE || !seenMathIdentities.has(mathEngineIdentityKey(question) ?? '')) &&
       (!options.excludeGenerated || ![MATH_ENGINE_SOURCE, 'math_reading_pilot'].includes(question.sourceType)) &&
       !isOnlineMockExamQuestion(question.generationMetadata, question.reviewMetadata) &&
@@ -295,7 +298,8 @@ export class AdaptiveQuestionProviderService {
       items.push({
         id: question.id,
         source: 'csca_question',
-        difficulty: question.empiricalDifficulty && (question.difficultyConfidence ?? 0) >= 0.35 ? question.empiricalDifficulty : question.designedDifficulty,
+        difficulty: !options.initialMathDiagnostic && question.empiricalDifficulty && (question.difficultyConfidence ?? 0) >= 0.35 ? question.empiricalDifficulty : question.designedDifficulty,
+        mathIdentity: mathEngineIdentityKey(question) ?? undefined,
         exposurePenalty: exposurePenaltyFromGovernance(question.reviewMetadata),
         profilePriority: profilePriorityFromGenerationMetadata(question.generationMetadata),
         topicId: question.topicId,
@@ -306,6 +310,7 @@ export class AdaptiveQuestionProviderService {
     }
 
     for (const mapping of mappings) {
+      if (options.initialMathDiagnostic) continue;
       const question = questionMap.get(mapping.sourceId);
       if (!question) continue;
       const aiRows = aiRowsBySourceQuestionId.get(mapping.sourceId) ?? [];
@@ -339,11 +344,13 @@ export class AdaptiveQuestionProviderService {
     // persisted contract is migrated to composite source:id keys, never place
     // equal numeric ids from two source tables in the same round.
     const selectedIds = new Set<number>();
+    const selectedIdentities = new Set<string>();
     for (const plannedTopic of plannedTopics) {
       const preferredQuestionIds = new Set(plannedTopic.preferredQuestionIds ?? []);
       const candidates = (candidatesByTopic.get(plannedTopic.topicId) ?? [])
         .filter(candidate => matchesDifficulty(candidate.difficulty))
         .filter((candidate) => !selectedIds.has(candidate.id))
+        .filter(candidate => !options.initialMathDiagnostic || (diagnosticDifficultyBand(candidate.difficulty) === diagnosticDifficultyBand(plannedTopic.targetDifficulty) && Boolean(candidate.mathIdentity) && !selectedIdentities.has(candidate.mathIdentity!)))
         .filter(candidate => !options.unseenOnly || !exposureMap.has(`${ADAPTIVE_EXPOSURE_SOURCE}:${candidate.source}:${candidate.id}`))
         .sort((a, b) => {
           const aPreferred = a.source === 'csca_question' && preferredQuestionIds.has(a.id) ? 0 : 1;
@@ -366,6 +373,7 @@ export class AdaptiveQuestionProviderService {
       const next = candidates[0];
       if (!next) continue;
       selectedIds.add(next.id);
+      if(next.mathIdentity)selectedIdentities.add(next.mathIdentity);
       selected.push({
         ...plannedTopic,
         questionId: next.id,
@@ -375,7 +383,7 @@ export class AdaptiveQuestionProviderService {
       if (selected.length >= limit) return selected;
     }
 
-    if (selected.length >= limit) return selected;
+    if (selected.length >= limit || options.initialMathDiagnostic) return selected;
 
     const fallbackCandidates = Array.from(candidatesByTopic.values()).flat()
       .filter(candidate => matchesDifficulty(candidate.difficulty))

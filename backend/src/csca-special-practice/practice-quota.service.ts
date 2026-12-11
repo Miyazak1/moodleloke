@@ -56,8 +56,11 @@ export class PracticeQuotaService {
 
   // Called after the session lock, inside the existing allocation transaction.
   // Never hold this lock while requesting generation or translations.
-  async prepare(tx: Prisma.TransactionClient, userId: number, input: PracticeQuestionIdentity[]): Promise<Allocation> {
+  async lockAllocation(tx: Prisma.TransactionClient, userId: number) {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(2147001200::int, ${userId}::int)`;
+  }
+  async prepare(tx: Prisma.TransactionClient, userId: number, input: PracticeQuestionIdentity[]): Promise<Allocation> {
+    await this.lockAllocation(tx,userId);
     const directIds = input.filter(q => q.questionSource === 'csca_question').map(q => q.questionId);
     // The old AI import represents the same special-practice question under a
     // second ID. Use its existing source mapping rather than charging it twice.

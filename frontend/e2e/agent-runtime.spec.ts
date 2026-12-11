@@ -129,6 +129,21 @@ for (const phase of ['practice','explanation'] as const) {
   });
 }
 
+test('Math 1.43 diagnostic report explains initial qualification and preserves Agent handoff',async({page},testInfo)=>{
+  await mockAgentWorkspace(page);
+  await page.addInitScript(()=>{localStorage.setItem('moodlelike.locale','en');localStorage.setItem('moodlelike.localeSource','manual')});
+  const state=await mockDiagnostic(page);state.submitted=true;state.basis.enabled=true;
+  await page.goto('/diagnostic?roundId=81&view=report');
+  await expect(page.getByRole('note')).toContainText('Math 1.43 verified questions');
+  await expect(page.getByRole('note')).toContainText('not a predicted exam score');
+  await page.screenshot({path:testInfo.outputPath('math143-initial-diagnostic-report.png'),fullPage:true});
+  await page.getByRole('button',{name:'Review this diagnostic in Agent',exact:true}).click();
+  await expect(page.locator('.agent-structured-report').getByRole('note')).toContainText('Math 1.43 verified questions');
+  await page.goto('/diagnostic?roundId=81&view=report');await page.getByRole('button',{name:'Start focused practice',exact:true}).click();
+  await expect(page).toHaveURL(/agentRoundId=82/);await expect(page.locator('.special-answer-options')).toBeVisible();expect(state.practices[0]).not.toHaveProperty('reviewItemId');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
 function json(route: Route, body: unknown, status = 200) {
   return route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
 }

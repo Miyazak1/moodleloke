@@ -42,6 +42,7 @@ import { PlannerAssistantService } from './planner-assistant.service';
 import { TrainingEventService } from './training-event.service';
 import { PracticeQuotaService } from './practice-quota.service';
 import { feedbackQuestionSnapshot, issueFeedbackReference } from '../student-feedback/feedback-reference';
+import { mathInitialDiagnosticBlueprint } from './math-initial-diagnostic.policy';
 
 const ADAPTIVE_ROUND_LOCK_NAMESPACE = 2_147_001_103;
 const DIAGNOSTIC_CONFIDENCE_READY_THRESHOLD = 0.45;
@@ -316,7 +317,7 @@ function publicQuestion(question: {
   const localizedOptions = optionsFromJson(localizedQuestion?.options);
   const localizedTags = stringsFromJson(localizedQuestion?.knowledgeTags);
   const topicTitle = cleanString(localizedTopic?.title, question.topic?.title || topic.title);
-  const difficulty = cleanString(localizedQuestion?.difficulty, question.difficulty);
+  const difficulty = question.sourceType === MATH_ENGINE_SOURCE ? question.difficulty : cleanString(localizedQuestion?.difficulty, question.difficulty);
   const prompt = cleanString(localizedQuestion?.prompt, question.prompt);
   const baseOptions = localizedOptions.length ? localizedOptions : optionsFromJson(question.options);
   if (language !== 'zh' && baseOptions.some(option => hasHan(option.text))) {
@@ -491,13 +492,14 @@ export class CscaAdaptiveService {
     const requestedMode = cleanAdaptiveMode(input.mode);
     const generatedFreePractice = options.studentInitiatedPractice && subject === 'math'
       && requestedMode === 'practice' && this.questionSupply?.isEnabled();
+    const generatedInitialDiagnostic = options.explicitDiagnostic && subject === 'math' && this.questionSupply?.isEnabled();
     // The review identity was validated by the action service. An explicit
     // review verification must stay a verification even without a diagnostic,
     // and must not inherit an unrelated unfinished session.
-    const isolatedPractice = generatedFreePractice || (options.independentReviewVerification && requestedMode === 'practice');
+    const isolatedPractice = generatedFreePractice || generatedInitialDiagnostic || (options.independentReviewVerification && requestedMode === 'practice');
     const mode = options.explicitDiagnostic ? 'diagnostic' : isolatedPractice ? 'practice' : hasDiagnostic ? (requestedMode === 'diagnostic' ? 'practice' : requestedMode) : 'diagnostic';
     const questionLanguage = cleanAdaptiveQuestionLanguage(input.questionLanguage ?? input.language);
-    // Explicit generated-practice launches own their sessions. Reusing a
+    // Explicit generated launches own their sessions; Agent request keys restore retries. Reusing a
     // global active session could return an orphaned round from a failed
     // launch, with a different requested topic/difficulty on the next attempt.
     const activeSession = isolatedPractice ? null : await this.prisma.cscaAdaptiveSession.findFirst({
@@ -551,6 +553,7 @@ export class CscaAdaptiveService {
     if (existingRound) return this.getRound(userId, String(existingRound.id));
 
     const isDiagnostic = session.mode === 'diagnostic';
+    const initialMathDiagnostic = isDiagnostic && session.subject === 'math' && Boolean(this.questionSupply?.isEnabled());
     const defaultRoundSize = isDiagnostic ? ADAPTIVE_DIAGNOSTIC_ROUND_SIZE : ADAPTIVE_ROUND_SIZE;
     const requestedRoundSize = Number(input.questionCount);
     const roundSize = Number.isInteger(requestedRoundSize) && requestedRoundSize > 0
@@ -595,7 +598,7 @@ export class CscaAdaptiveService {
 
     if (!isDiagnostic && !verification) await this.practiceQuota?.preflight(userId);
     const basePlan = isDiagnostic
-      ? await this.planner.planDiagnosticRound(session.subject as SpecialPracticeSubject, roundSize)
+      ? await this.planner.planDiagnosticRound(session.subject as SpecialPracticeSubject, roundSize, initialMathDiagnostic ? this.questionSupply!.diagnosticCatalog() : undefined)
       : verification
         ? await this.planner.planVerificationRound(userId, session.subject as SpecialPracticeSubject, roundSize, { ...verification, topicId: focusTopicId })
         : topicMode === 'single_topic'
@@ -612,8 +615,12 @@ export class CscaAdaptiveService {
     const plan = input.difficulty && !isDiagnostic && !verification ? { ...assistedPlan, requestedDifficulty: input.difficulty,
       plannedTopics: assistedPlan.plannedTopics.map(topic => ({ ...topic, targetDifficulty: input.difficulty === 'basic' ? '基础' : input.difficulty === 'medium' ? '中等' : '较难', targetDifficultyReason: 'student_selected_difficulty' })) } : assistedPlan;
     const generatedSupply = !isDiagnostic && !verification && session.subject === 'math' && this.questionSupply?.isEnabled();
-    const options = generatedSupply ? { unseenOnly: true } : { excludeGenerated: isDiagnostic || Boolean(verification), unseenOnly: Boolean(verification) };
-    let plannedQuestions = await this.questionProvider.pickQuestions(userId, plan.plannedTopics, roundSize, input.difficulty, options);
+    const options = initialMathDiagnostic ? { initialMathDiagnostic:true, unseenOnly:true } : generatedSupply ? { unseenOnly: true } : { excludeGenerated: isDiagnostic || Boolean(verification), unseenOnly: Boolean(verification) };
+    let plannedQuestions = await this.questionProvider.pickQuestions(userId, plan.plannedTopics, roundSize, initialMathDiagnostic ? undefined : input.difficulty, options);
+    if(initialMathDiagnostic && plannedQuestions.length<roundSize) {
+      await this.questionSupply!.prepareInitialDiagnostic(userId,`initial-diagnostic:${session.id}`,plan.plannedTopics,plannedQuestions);
+      plannedQuestions=await this.questionProvider.pickQuestions(userId,plan.plannedTopics,roundSize,undefined,options);
+    }
     if (generatedSupply && plannedQuestions.length < roundSize) {
       const cycle = await this.prisma.cscaAdaptiveRound.count({ where: { sessionId: session.id } });
       await this.questionSupply!.preparePractice(userId, `adaptive:${session.id}:${cycle + 1}:${focusTopicId ?? 'mixed'}:${roundSize}:${input.difficulty ?? 'adaptive'}`,
@@ -633,7 +640,7 @@ export class CscaAdaptiveService {
       });
       const unsupportedMathTopic = generatedSupply && plan.plannedTopics.some(topic => !this.questionSupply!.topicAvailability(topic.code).available);
       throw new BadRequestException({
-        code: verification ? 'ADAPTIVE_VERIFICATION_POOL_EXHAUSTED' : unsupportedMathTopic ? 'MATH_ENGINE_TOPIC_UNSUPPORTED' : ADAPTIVE_PRACTICE_POOL_EXHAUSTED,
+        code: initialMathDiagnostic ? 'MATH_DIAGNOSTIC_SUPPLY_INCOMPLETE' : verification ? 'ADAPTIVE_VERIFICATION_POOL_EXHAUSTED' : unsupportedMathTopic ? 'MATH_ENGINE_TOPIC_UNSUPPORTED' : ADAPTIVE_PRACTICE_POOL_EXHAUSTED,
         message: verification ? '合格的独立验证题暂时不足，请先复盘或进行普通练习。' : unsupportedMathTopic ? '该知识点尚未纳入数学1.43正式出题范围，现有题库暂不足以组成所选批次。' : '这组练习你已经刷完啦。我们正在补充新的适配题，稍后再来会有更多题目。',
         shortage: {
           subject: session.subject,
@@ -662,6 +669,11 @@ export class CscaAdaptiveService {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(2147001104::int, ${session.id}::int)`;
     const existing = await tx.cscaAdaptiveRound.findFirst({ where: { sessionId: session.id, submittedAt: null }, orderBy: { id: 'desc' } });
     if (existing) return { round: existing, created: false };
+    if(initialMathDiagnostic) {
+      await this.practiceQuota?.lockAllocation(tx,userId);
+      const fresh=await this.questionProvider.pickQuestions(userId,plan.plannedTopics,roundSize,undefined,options);
+      if(fresh.length!==roundSize || fresh.some((item,index)=>item.questionId!==plannedQuestions[index]?.questionId))throw new ConflictException({code:'MATH_DIAGNOSTIC_ALLOCATION_CHANGED',message:'诊断题目状态已变化，请重试准备。'});
+    }
     const usage = !isDiagnostic && !verification && this.practiceQuota ? await this.practiceQuota.prepare(tx, userId, plannedQuestions) : null;
     const roundCount = await tx.cscaAdaptiveRound.count({ where: { sessionId: session.id } });
     const round = await tx.cscaAdaptiveRound.create({
@@ -691,7 +703,7 @@ export class CscaAdaptiveService {
     }
 
     return { round, created: true };
-    });
+    }, initialMathDiagnostic ? {maxWait:10000,timeout:30000} : undefined);
     const round = allocation.round;
     if (!allocation.created) return this.getRound(userId, String(round.id));
     await this.trainingEvents.record({
@@ -1349,8 +1361,9 @@ export class CscaAdaptiveService {
       feedbackReference: issueFeedbackReference({ userId, kind: 'report', roundId: round.id, roundVersion: round.version, questionLanguage: questionLanguage === 'zh' ? 'zh' : 'en', phase: 'report', snapshot: { total: items.length, correct: round.correctCount, wrong: round.wrongCount, unanswered: round.unansweredCount } }),
       weakTopics,
       diagnosticCoverage: round.session.mode === 'diagnostic'
-        ? await this.diagnosticCoverage(userId, round.session.subject as SpecialPracticeSubject, items)
+        ? await this.diagnosticCoverage(userId, round.session.subject as SpecialPracticeSubject, items, mathInitialDiagnosticBlueprint(round.plannerSnapshot)?.topicCodes)
         : null,
+      ...(mathInitialDiagnosticBlueprint(round.plannerSnapshot) ? {diagnosticBasis:mathInitialDiagnosticBlueprint(round.plannerSnapshot)} : {}),
       nextRecommendation: weakTopics.length ? 'continue_weak_topics' : 'try_challenge_round',
       learningDecision,
       remediationPlan,
@@ -1743,9 +1756,9 @@ export class CscaAdaptiveService {
     topicTitle: string;
     isCorrect: boolean | null;
     isUnanswered: boolean;
-  }>) {
+  }>, topicCodes?: string[]) {
     const topics = await this.prisma.cscaExamTopic.findMany({
-      where: { subject, status: 'published' },
+      where: { subject, status: 'published', ...(topicCodes ? {code:{in:topicCodes}} : {}) },
       orderBy: [{ weight: 'desc' }, { id: 'asc' }]
     });
     if (!topics.length) {

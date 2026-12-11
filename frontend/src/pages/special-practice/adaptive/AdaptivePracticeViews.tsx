@@ -61,6 +61,7 @@ import { pickLocalized, type LocalizedMap } from '../../../i18n/locale-utils';
 import { type Locale } from '../../../i18n/locales';
 import { useI18n } from '../../../i18n/useI18n';
 import { CSCA_PRACTICE_TOPIC_LABELS } from '../../../content/localized/csca-subjects';
+import { practiceTopicTitle } from '../../../lib/adaptive-report-presentation';
 import { FunctionShiftMicroLesson } from './FunctionShiftMicroLesson';
 
 export type AgentPracticeQuestionContext = {
@@ -326,7 +327,7 @@ function subjectLabel(subject: string, locale: string) {
 
 function practiceTopicLabel(code: string, title: string, locale: string) {
   const labels = CSCA_PRACTICE_TOPIC_LABELS[locale as keyof typeof CSCA_PRACTICE_TOPIC_LABELS];
-  return labels?.[code] ?? title;
+  return labels?.[code] ?? practiceTopicTitle(code,title,locale);
 }
 
 function adaptiveTopicLabel(question: Pick<AdaptiveQuestion, 'topicCode' | 'topicTitle'>, locale: string) {
@@ -1929,7 +1930,7 @@ export function AdaptiveRoundView({
             <div>
               <p className="page-kicker">Q{currentIndex + 1} / {currentQuestion.difficulty} / {currentTopicTitle}</p>
               {SHOW_AI_GENERATED_QUESTION_BADGE && currentQuestion.generatedQuestion?.badgeLabel && (
-                <span className="adaptive-generated-question-badge">{currentQuestion.generatedQuestion.badgeLabel}</span>
+                <span className="adaptive-generated-question-badge">{currentQuestion.generatedQuestion.sourceKind === 'verified_math_engine_1_43' ? adaptiveText(locale,'数学生成题 · 已核验','Verified math question','Câu hỏi toán đã kiểm tra') : currentQuestion.generatedQuestion.badgeLabel}</span>
               )}
             </div>
             <span className="special-question-timer">{formatSeconds(currentSeconds)}</span>

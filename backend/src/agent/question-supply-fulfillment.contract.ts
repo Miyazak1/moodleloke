@@ -47,7 +47,7 @@ export type QuestionSupplyDemandV1 = z.infer<typeof QuestionSupplyDemandV1Schema
 
 export const VerifiedMathSupplyDemandSchema = z.object({
   schemaVersion: z.literal('question-supply-plugin-v2'), requestKey: z.string().min(1).max(240),
-  source: z.literal('student_free_practice'), subjectCode: z.literal('math'), topicId: z.number().int().positive(),
+  source: z.enum(['student_free_practice', 'student_initial_diagnostic']), subjectCode: z.literal('math'), topicId: z.number().int().positive(),
   topicCode: z.string().min(1).max(140), difficulty: z.enum(['basic', 'medium', 'hard']),
   requestedCount: z.number().int().min(1).max(10), userId: z.number().int().positive().optional(),
   excludedIds: z.array(z.number().int().positive()).max(100).default([]), sourcePolicy: z.literal('reviewed_published_only')

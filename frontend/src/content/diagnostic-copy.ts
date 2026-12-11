@@ -1,4 +1,5 @@
 const en = {
+  generatedBasis: 'Math 1.43 verified questions · 12 topics · 6 basic, 10 medium and 4 hard questions. Difficulty labels have not been calibrated with student data; this is an initial learning diagnostic, not a predicted exam score.',
   preparingPractice: 'Preparing your next practice set',
   proof: ['Free diagnostic and practice', 'One record across three subjects', 'Mistake review and verification'], example: 'Learning illustration',
   diagnostic: 'Free diagnostic', start: 'Start free diagnostic', agent: 'Enter Learning Agent', continueAgent: 'Continue learning',
@@ -31,6 +32,7 @@ const en = {
 };
 type Copy = typeof en;
 const zh: Copy = {
+  generatedBasis: '数学 1.43 核验题 · 12 个知识点 · 基础 6 题、中等 10 题、较难 4 题。难度标签尚未经过学生数据校准；这是初始学习诊断，不是考试预测分。',
   preparingPractice: '正在准备下一组针对练习',
   proof: ['诊断与练习免费', '三科学习记录', '错题复盘与验证'], example: '学习过程示意',
   diagnostic: '免费诊断', start: '开始免费诊断', agent: '进入学习 Agent', continueAgent: '继续学习', prep: 'CSCA 考试介绍', resources: '学习资源', menu: '打开导航', closeMenu: '关闭导航', home: 'CSCAPilot 首页',
@@ -47,6 +49,7 @@ const zh: Copy = {
 };
 const vi: Copy = {
   ...en,
+  generatedBasis: 'Câu hỏi đã kiểm tra từ Math 1.43 · 12 chủ đề · 6 câu cơ bản, 10 trung bình, 4 khó. Độ khó chưa được hiệu chuẩn bằng dữ liệu học viên; đây là chẩn đoán học tập ban đầu, không phải điểm thi dự đoán.',
   preparingPractice: 'Đang chuẩn bị bộ luyện tập tiếp theo',
   proof: ['Chẩn đoán và luyện tập miễn phí', 'Hồ sơ chung cho ba môn', 'Ôn lỗi sai và xác minh'], example: 'Minh họa học tập',
   diagnostic: 'Chẩn đoán miễn phí', start: 'Bắt đầu chẩn đoán miễn phí', agent: 'Vào Learning Agent', continueAgent: 'Tiếp tục học', prep: 'Hướng dẫn thi CSCA', resources: 'Tài liệu học tập', menu: 'Mở điều hướng', closeMenu: 'Đóng điều hướng', home: 'Trang chủ CSCAPilot',

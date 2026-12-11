@@ -8,6 +8,8 @@ import { QuestionEnginePluginRegistryService } from './question-engine-plugin-re
 import { VerifiedQuestionPublicationService } from './verified-question-publication.service';
 import { VERIFIED_MATH_PLUGIN_ID, type MathDifficulty, type MathCell } from './verified-math143.adapter';
 import { verifiedMathCellsForTopic, verifiedMathSeedLimit } from './verified-math-topic-binding';
+import { diagnosticDifficultyBand } from '../csca-special-practice/math-initial-diagnostic.policy';
+import type { AdaptivePlannedQuestion } from '../csca-special-practice/csca-adaptive.types';
 
 const json = (value: unknown) => JSON.parse(JSON.stringify(value)) as Prisma.InputJsonValue;
 @Injectable()
@@ -16,6 +18,7 @@ export class VerifiedQuestionSupplyService implements QuestionSupplyProductionAd
   constructor(private readonly prisma: PrismaService, private readonly registry: QuestionEnginePluginRegistryService,
     private readonly publication: VerifiedQuestionPublicationService) {}
   isEnabled() { return this.registry.isVerifiedMathEnabled(); }
+  diagnosticCatalog() { return this.registry.mathCatalog().cells; }
   topicAvailabilities(topicCodes: string[]) {
     const catalog = this.isEnabled() ? this.registry.mathCatalog().cells : [];
     return new Map(topicCodes.map(code => [code, this.topicAvailability(code, catalog)]));
@@ -34,7 +37,7 @@ export class VerifiedQuestionSupplyService implements QuestionSupplyProductionAd
     if (!this.isEnabled()) throw new ServiceUnavailableException('VERIFIED_MATH_PLUGIN_NOT_READY');
     const input = parsed.data;
     const key = createHash('sha256').update(JSON.stringify([VERIFIED_MATH_PLUGIN_ID, input.requestKey, input.userId ?? null,
-      input.topicId, input.topicCode, input.difficulty, input.requestedCount, input.sourcePolicy])).digest('hex');
+      input.topicId, input.topicCode, input.difficulty, input.requestedCount, input.sourcePolicy, ...(input.source === 'student_initial_diagnostic' ? [input.source] : [])])).digest('hex');
     const task = await this.prisma.verifiedQuestionGenerationTask.upsert({ where: { requestKey: key }, update: {}, create: {
       requestKey: key, userId: input.userId, pluginId: VERIFIED_MATH_PLUGIN_ID, input: json(input)
     } });
@@ -65,6 +68,18 @@ export class VerifiedQuestionSupplyService implements QuestionSupplyProductionAd
     if (!task) throw new NotFoundException('出题任务不存在。');
     return { id: task.id, pluginId: task.pluginId, state: task.state, publishedCount: Array.isArray(task.questionIds) ? task.questionIds.length : 0,
       errorCode: task.errorCode, createdAt: task.createdAt, updatedAt: task.updatedAt };
+  }
+  async prepareInitialDiagnostic(userId:number, requestKey:string, topics:AdaptivePlannedTopic[], selected:AdaptivePlannedQuestion[]) {
+    const available = new Map<string,number>();
+    for (const question of selected) { const key=question.topicId+':'+diagnosticDifficultyBand(question.questionDifficulty); available.set(key,(available.get(key)??0)+1); }
+    const excludedIds=selected.map(question=>question.questionId);
+    for (let index=0;index<topics.length;index++) {
+      const topic=topics[index],difficulty=diagnosticDifficultyBand(topic.targetDifficulty),key=topic.topicId+':'+difficulty;
+      if ((available.get(key)??0)>0) { available.set(key,available.get(key)!-1); continue; }
+      const dispatched=await this.dispatch({schemaVersion:'question-supply-plugin-v2',source:'student_initial_diagnostic',subjectCode:'math',requestKey:`${requestKey}:slot:${index}`,topicId:topic.topicId,topicCode:topic.code,difficulty,requestedCount:1,userId,excludedIds:[...excludedIds],sourcePolicy:'reviewed_published_only'});
+      if(dispatched.status!=='queued')throw new ServiceUnavailableException('MATH_DIAGNOSTIC_SUPPLY_REJECTED');
+      excludedIds.push(...await this.run(dispatched.externalRequestId));
+    }
   }
   private run(taskId: string): Promise<number[]> {
     const existing = this.running.get(taskId);
@@ -101,7 +116,8 @@ export class VerifiedQuestionSupplyService implements QuestionSupplyProductionAd
           try { output = await this.registry.generateVerifiedMath({ cellId: cell.id, scopeId: scope.id, seed: randomInt(verifiedMathSeedLimit(scope)) }); }
           catch { continue; }
           const question = await this.publication.publish(output, { topicId: input.topicId, topicCode: input.topicCode, difficulty: input.difficulty,
-            userId: input.userId, excludedIds: [...input.excludedIds, ...ids], taskId, leaseOwner: owner });
+            userId: input.userId, excludedIds: [...input.excludedIds, ...ids], taskId, leaseOwner: owner,
+            ...(input.source === 'student_initial_diagnostic' ? {purpose:'initial_diagnostic' as const} : {}) });
           if (!question) continue;
           ids.push(question.id); accepted = true;
           const saved = await this.prisma.verifiedQuestionGenerationTask.updateMany({ where: { id: taskId, state: 'running', leaseOwner: owner }, data: { questionIds: ids } });

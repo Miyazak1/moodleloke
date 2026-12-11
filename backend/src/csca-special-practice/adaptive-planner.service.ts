@@ -3,6 +3,8 @@ import { isStudentConsumableAiVersionStatus } from '../ai-questioning/question-v
 import { PrismaService } from '../prisma/prisma.service';
 import { ADAPTIVE_DIAGNOSTIC_ROUND_SIZE, ADAPTIVE_ROUND_SIZE, AdaptivePlannedTopic, AdaptiveVerificationRequest } from './csca-adaptive.types';
 import { SpecialPracticeSubject } from './csca-special-practice.types';
+import type { MathCell } from '../question-engine-plugin/verified-math143.adapter';
+import { buildMathInitialDiagnosticPlan } from './math-initial-diagnostic.policy';
 
 type TopicWithMastery = {
   id: number;
@@ -176,7 +178,7 @@ function plannedDiagnosticTopic(topic: TopicWithMastery, targetDifficulty: strin
 export class AdaptivePlannerService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async planDiagnosticRound(subject: SpecialPracticeSubject, limit = ADAPTIVE_DIAGNOSTIC_ROUND_SIZE) {
+  async planDiagnosticRound(subject: SpecialPracticeSubject, limit = ADAPTIVE_DIAGNOSTIC_ROUND_SIZE, mathCatalog?: MathCell[]) {
     const topics = await this.prisma.cscaExamTopic.findMany({
       where: { subject, status: 'published' },
       orderBy: [{ weight: 'desc' }, { id: 'asc' }]
@@ -190,6 +192,7 @@ export class AdaptivePlannerService {
       confidence: 0.2,
       lastPracticedAt: null
     }));
+    if (subject === 'math' && mathCatalog) return buildMathInitialDiagnosticPlan(topics, mathCatalog, limit);
     const difficultyMix = ['基础', '中等', '中等', '较难', '挑战'];
     const plannedTopics = Array.from({ length: limit }, (_, index) => {
       const topic = candidates[index % Math.max(candidates.length, 1)];

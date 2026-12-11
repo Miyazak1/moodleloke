@@ -1,5 +1,6 @@
 import { QuestionFigure } from '../QuestionFigure';
 import { StudentFeedbackForm } from '../StudentFeedbackForm';
+import { diagnosticCopy } from '../../content/diagnostic-copy';
 import '../../styles/student-question.css';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../Icon';
@@ -206,6 +207,7 @@ export function AgentAdaptiveResultMessage({
       </header>
 
       <div className="agent-report-object">
+        {report.diagnosticBasis?.kind === 'initial_learning_diagnostic' && <p role="note">{diagnosticCopy(locale).generatedBasis}</p>}
         {report.feedbackReference && <StudentFeedbackForm onNavigate={onNavigate} key={`report:${report.round.id}`} reference={report.feedbackReference} />}
         {isVerification ? <section className="agent-verification-result" data-verdict={verificationResult?.verdict ?? 'pending'}>
           <Icon name={verificationResult?.verdict === 'repaired' ? 'lucide:badge-check' : verificationResult?.verdict === 'insufficient_evidence' ? 'lucide:circle-help' : verificationResult?.currentRoundPassed ? 'lucide:calendar-clock' : 'lucide:refresh-cw'} />

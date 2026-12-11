@@ -72,7 +72,7 @@ export function DiagnosticPage(props: PublicLearningProps) {
       if (cause.code === 'QUESTION_TRANSLATION_UNAVAILABLE') return text.translation;
       if (cause.code === 'AGENT_PRACTICE_WRITE_DISABLED') return text.disabled;
       if (cause.status === 403 || cause.status === 404) return text.unavailable;
-      if (cause.code === 'ADAPTIVE_PRACTICE_POOL_EXHAUSTED' || cause.code === 'DIAGNOSTIC_SUPPLY_UNAVAILABLE' || cause.code === 'MATH_ENGINE_TOPIC_UNSUPPORTED') return text.noSupply;
+      if (['ADAPTIVE_PRACTICE_POOL_EXHAUSTED','DIAGNOSTIC_SUPPLY_UNAVAILABLE','MATH_ENGINE_TOPIC_UNSUPPORTED','MATH_DIAGNOSTIC_BLUEPRINT_UNAVAILABLE','MATH_DIAGNOSTIC_SCOPE_UNAVAILABLE','MATH_DIAGNOSTIC_SUPPLY_INCOMPLETE'].includes(cause.code ?? '')) return text.noSupply;
     }
     return text.failed;
   }
@@ -169,7 +169,7 @@ export function DiagnosticPage(props: PublicLearningProps) {
       const launch = await startAgentDiagnostic(intent);
       store(intentKey, { ...intent, launch }); if (mounted.current && window.location.pathname + window.location.search === location) { setIntentRevision(value => value + 1); props.onNavigate(diagnosticUrl(launch)); }
     } catch (cause) {
-      if (cause instanceof ApiError && cause.status < 500 && cause.code !== 'AGENT_FREE_PRACTICE_CREATE_IN_PROGRESS') { store(intentKey, null); setIntentRevision(value => value + 1); }
+      if (cause instanceof ApiError && (cause.status < 500 || cause.code === 'VERIFIED_MATH_TASK_FAILED') && cause.code !== 'AGENT_FREE_PRACTICE_CREATE_IN_PROGRESS') { store(intentKey, null); setIntentRevision(value => value + 1); }
       setError(explain(cause));
     } finally { busyRef.current = false; setBusy(false); }
   }
@@ -216,6 +216,7 @@ export function DiagnosticPage(props: PublicLearningProps) {
       <h2>{displayReport.weakTopics.length ? c.weak : c.moreEvidence}</h2><div className="diagnostic-tags">{displayReport.weakTopics.map(topic => <span key={topic.topicId}>{topic.title}</span>)}</div>
       {displayReport.diagnosticCoverage && <p>{c.coverage}: {displayReport.diagnosticCoverage.coveredCount}/{displayReport.diagnosticCoverage.totalCount}</p>}
       <p>{c.feedbackRule}</p>
+      {displayReport.diagnosticBasis?.kind === 'initial_learning_diagnostic' && <p role="note">{c.generatedBasis}</p>}
       {displayReport.feedbackReference && <StudentFeedbackForm onNavigate={props.onNavigate} key={`report:${displayReport.round.id}`} reference={displayReport.feedbackReference} />}
       <p role="status">{synced ? c.synced : syncError ? c.syncFailed : c.syncing}</p>
       {syncError && <button onClick={() => void syncReport(displayReport.round.id)}>{c.retry}</button>}

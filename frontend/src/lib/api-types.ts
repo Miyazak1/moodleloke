@@ -2630,6 +2630,7 @@ export type AdaptiveRoundDetail = {
 export type AdaptivePracticeCheckResult = SpecialPracticeCheckResult;
 
 export type AdaptiveRoundReport = {
+  diagnosticBasis?: { kind:string; policyVersion:string; pluginId:string; studentCalibrated:boolean; difficultyCounts:{basic:number;medium:number;hard:number}; topicCodes:string[] };
   feedbackReference?: string;
   session: AdaptiveSession;
   round: AdaptiveRound;

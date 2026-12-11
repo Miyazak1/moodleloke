@@ -13,6 +13,16 @@ async function boot(page: import('@playwright/test').Page, signedIn = true, loca
   return mockDiagnostic(page);
 }
 
+test('Math 1.43 known generation failure starts a fresh intent while network retries remain idempotent',async({page})=>{
+  const state=await boot(page);let failedRequest='';let failed=false;
+  await page.route('**/api/v1/agent/diagnostics/start',route=>{
+    if(!failed){failed=true;failedRequest=route.request().postDataJSON().clientRequestId;return route.fulfill({status:503,json:{errorCode:'VERIFIED_MATH_TASK_FAILED',message:'Local generation failure'}});}
+    return route.fallback();
+  });
+  await page.goto('/diagnostic');await page.getByRole('button',{name:'Start free diagnostic',exact:true}).click();await expect(page.getByRole('alert')).toBeVisible();
+  await page.getByRole('button',{name:'Start free diagnostic',exact:true}).click();await expect(page).toHaveURL(/roundId=81/);expect(state.starts[0].clientRequestId).not.toBe(failedRequest);
+});
+
 test('diagnostic entry puts distinct diagnostic and Agent actions in the first viewport', async ({ page }, testInfo) => {
   await boot(page, false); await page.goto('/');
   const hero = page.locator('[data-home-hero="diagnostic-and-agent"]');
