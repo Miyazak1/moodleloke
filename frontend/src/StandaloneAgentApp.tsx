@@ -3,7 +3,7 @@ import { AppLoadingState } from './components/AppLoadingState';
 import { ErrorBanner } from './components/ErrorBanner';
 import { Icon } from './components/Icon';
 import { LanguageSelector } from './components/LanguageSelector';
-import { SiteHeaderControls } from './components/SiteHeaderControls';
+import { PublicLearningHeader } from './components/PublicLearningHeader';
 import type { User } from './lib/api';
 import { buildAuthRedirectUrl, buildOnboardingUrl, safeAdminReturnPath, safeReturnPath } from './lib/app-navigation';
 import { createAgentHostBridge } from './lib/agent-host-bridge';
@@ -190,29 +190,8 @@ export default function StandaloneAgentApp() {
   });
   return (
     <div className={isAgent ? 'site-shell site-shell-agent' : 'site-shell'}>
-      {route === 'me' ? (
-        <header className="site-header site-header-home account-site-header">
-          <div className="site-header-inner">
-            <button type="button" className="site-brand" onClick={() => navigate(routes.home)}>
-              <img className="site-brand-logo" src="/logo-candidate-v2-csca.png" alt={t('homeNav.brand', 'CSCA 学习 Agent')} />
-            </button>
-            <nav className="site-nav" aria-label={t('nav.aria', '主导航')}>
-              <button type="button" className="site-link" onClick={() => navigate(routes.home)}>{t('nav.home', '首页')}</button>
-              <button type="button" className="site-link" onClick={() => navigate(routes.agent)}>{t('homeNav.practice', '做题训练')}</button>
-              <button type="button" className="site-link" onClick={() => navigate(`${routes.agent}?agentSection=weakness`)}>{t('homeNav.review', '错题复盘')}</button>
-            </nav>
-            <SiteHeaderControls
-              currentUser={currentUser}
-              isResolvingAuth={isResolvingAuth}
-              currentPath={window.location.pathname}
-              onNavigate={navigate}
-              onCurrentUserChange={setCurrentUser}
-              showLanguage={false}
-            />
-          </div>
-        </header>
-      ) : null}
-      {(route !== 'diagnostic' && route !== 'home' && route !== 'about' && route !== 'csca-prep' && route !== 'me' && (!isAgent || (!isResolvingAuth && !currentUser))) ? <div className="standalone-language-bar"><LanguageSelector compact /></div> : null}
+      {!isAgent && <PublicLearningHeader currentUser={currentUser} isResolvingAuth={isResolvingAuth} onNavigate={navigate} onCurrentUserChange={setCurrentUser} showLanguage={route !== 'me'} className={route === 'me' ? 'account-site-header' : undefined} />}
+      {isAgent && !isResolvingAuth && !currentUser ? <div className="standalone-language-bar"><LanguageSelector compact /></div> : null}
       <main className={mainClassName}>
         <ErrorBanner message={error} />
         <Suspense fallback={<AppLoadingState variant="page" />}>

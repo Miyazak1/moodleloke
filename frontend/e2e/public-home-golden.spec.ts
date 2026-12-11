@@ -123,3 +123,43 @@ test('keeps public navigation, languages and distinct learning intents consisten
   await expect(page.getByText('考试安排请在官方页面核实。')).toBeVisible();
   await expect.poll(() => page.locator('script#cscapilot-structured-data').textContent()).toContain('FAQPage');
 });
+
+test('keeps one shared navigation across public routes and browser history', async ({ page }) => {
+  await page.route('**/api/v1/**', route => json(route, {}, 404));
+  await mockPublicHome(page);
+  await page.goto('/');
+  const header = page.locator('.learning-header');
+  async function openMenu() {
+    const toggle = header.locator('.learning-menu-toggle');
+    if (await toggle.isVisible() && await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
+  }
+  async function checkHeader(active?: string) {
+    await expect(header).toHaveCount(1);
+    await expect(header.locator('.learning-agent-link')).toHaveAttribute('href', '/agent');
+    await expect(header.locator('.learning-agent-link')).toBeInViewport();
+    await openMenu();
+    await expect(header.locator('nav a')).toHaveText(['免费诊断', 'CSCA 考试介绍', '学习资源']);
+    expect(await header.locator('nav a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/diagnostic', '/csca-prep', '/agent?agentSection=resources']);
+    if (active) await expect(header.locator('nav a[aria-current="page"]')).toHaveAttribute('href', active);
+    else await expect(header.locator('nav a[aria-current="page"]')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+  await checkHeader();
+  await header.locator('a[href="/csca-prep"]').click();
+  await expect(page.locator('.csca-prep-main')).toBeVisible();
+  await checkHeader('/csca-prep');
+  await header.locator('a[href="/diagnostic"]').click();
+  await expect(page.locator('.diagnostic-page')).toBeVisible();
+  await checkHeader('/diagnostic');
+  await page.goBack();
+  await expect(page.locator('.csca-prep-main')).toBeVisible();
+  await checkHeader('/csca-prep');
+  await page.goto('/about');
+  await expect(page.locator('.public-about-main')).toBeVisible();
+  await checkHeader();
+  await header.locator('.learning-brand').click();
+  await expect(page.locator('[data-home-hero="diagnostic-and-agent"]')).toBeVisible();
+  await checkHeader();
+  await page.goto('/auth?mode=login&redirect=%2Fdiagnostic');
+  await checkHeader();
+});

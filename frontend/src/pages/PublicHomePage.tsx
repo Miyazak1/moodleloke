@@ -1,7 +1,6 @@
 import { diagnosticCopy } from '../content/diagnostic-copy';
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
-import { PublicLearningHeader } from '../components/PublicLearningHeader';
 import { getHomeCopy, mergeHomeCopyFromBlocks, type HomeCopy } from '../content/public-site';
 import { DEFAULT_CSCA_EXAM_SCHEDULE, mergeCscaExamScheduleFromBlocks, type CscaExamSchedule } from '../content/csca-exam';
 import { useI18n } from '../i18n/useI18n';
@@ -49,7 +48,6 @@ export function PublicHomePage({ currentUser, isResolvingAuth, onCurrentUserChan
 
   return (
     <>
-      <PublicLearningHeader currentUser={currentUser} isResolvingAuth={isResolvingAuth} onCurrentUserChange={onCurrentUserChange} onNavigate={onNavigate} />
       <HomePage
         copy={copy}
         featuredSchools={[]}

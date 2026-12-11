@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { PublicLearningHeader, type PublicLearningProps } from '../components/PublicLearningHeader';
+import type { PublicLearningProps } from '../components/PublicLearningHeader';
 import { useConfirmDialog } from '../components/ConfirmDialogProvider';
 import { MathContent } from '../components/MathContent';
 import { QuestionFigure } from '../components/QuestionFigure';
@@ -197,7 +197,7 @@ export function DiagnosticPage(props: PublicLearningProps) {
 
   const displayReport = report ? presentAdaptiveReport(report, locale) : null;
   const question = detail?.questions[index];
-  return <><PublicLearningHeader {...props} /><div className="diagnostic-page">
+  return <><div className="diagnostic-page">
     <div className="diagnostic-heading"><span>{c.diagnostic}</span><h1>{report ? c.report : roundId ? c.diagnostic : c.setupTitle}</h1><p>{report ? c.reportBody : detail && roundId ? `${c.subjects[detail.session.subject]} · ${detail.session.questionLanguage === 'zh' ? c.zh : c.en} · ${detail.questions.length} ${c.total}` : c.setupBody}</p></div>
     {error && <div className="diagnostic-notice" role="alert">{error}{roundId && <button type="button" disabled={saving || busy} onClick={() => { store(draftKey, null); setReload(value => value + 1); }}>{c.reload}</button>}</div>}
     {props.isResolvingAuth || loading ? <div role="status" className="diagnostic-card">{c.loading}</div> : !props.currentUser && roundId ? <section className="diagnostic-card"><p>{c.loginBody}</p><button className="primary" onClick={() => props.onNavigate(buildAuthRedirectUrl(rawId ? window.location.pathname + search : routeToSetup))}>{c.login}</button></section> : !roundId ? <section className="diagnostic-card diagnostic-setup">

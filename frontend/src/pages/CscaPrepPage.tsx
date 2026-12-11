@@ -1,7 +1,6 @@
 import { nextCscaWindow, examText, examSubject, verifiedExamDate, officialCscaUrl } from '../content/csca-exam-presentation';
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
-import { SiteHeaderControls } from '../components/SiteHeaderControls';
 import { DEFAULT_CSCA_EXAM_SCHEDULE, mergeCscaExamScheduleFromBlocks, type CscaExamSchedule } from '../content/csca-exam';
 import { useI18n } from '../i18n/useI18n';
 import type { User } from '../lib/api';
@@ -51,21 +50,6 @@ export function CscaPrepPage({ currentUser, isResolvingAuth, onCurrentUserChange
 
   return (
     <div className="csca-prep-shell">
-      <header className="site-header site-header-home public-home-header">
-        <div className="site-header-inner">
-          <button type="button" className="site-brand" onClick={() => onNavigate(routes.home)}>
-            <img className="site-brand-logo" src="/logo-candidate-v2-csca.png" alt="CSCAPilot" />
-            <span className="site-brand-parent">by Holalobe</span>
-          </button>
-          <nav className="site-nav" aria-label={t('nav.aria', '主导航')}>
-            <button type="button" className="site-link" onClick={() => onNavigate(routes.home)}>{t('nav.home', '首页')}</button>
-            <button type="button" className="site-link active" onClick={() => onNavigate(routes.cscaPrep)}>{t('homeNav.cscaPrep', 'CSCA 准备')}</button>
-            <button type="button" className="site-link" onClick={() => onNavigate(routes.agent)}>{t('homeNav.practice', '做题训练')}</button>
-            <button type="button" className="site-link" onClick={() => onNavigate(`${routes.agent}?agentSection=resources`)}>{t('homeNav.resources', '真题资料')}</button>
-          </nav>
-          <SiteHeaderControls currentUser={currentUser} isResolvingAuth={isResolvingAuth} currentPath={routes.cscaPrep} onNavigate={onNavigate} onCurrentUserChange={onCurrentUserChange} />
-        </div>
-      </header>
 
       <main className="csca-prep-main">
         <section className="csca-prep-hero">
