@@ -56,7 +56,8 @@
         "englishStructurePassed": true
       },
       "studentPublicationAllowed": false,
-      "status": "source_bound_revision_draft_pending_independent_review"
+      "status": "source_bound_revision_draft_pending_independent_review",
+      "technicalReviewRef": "nonmath-content-technical-review-20261212.json"
     },
     {
       "source": {
@@ -104,7 +105,8 @@
         "englishStructurePassed": true
       },
       "studentPublicationAllowed": false,
-      "status": "source_bound_revision_draft_pending_independent_review"
+      "status": "source_bound_revision_draft_pending_independent_review",
+      "technicalReviewRef": "nonmath-content-technical-review-20261212.json"
     },
     {
       "source": {
@@ -152,7 +154,8 @@
         "englishStructurePassed": true
       },
       "studentPublicationAllowed": false,
-      "status": "source_bound_revision_draft_pending_independent_review"
+      "status": "source_bound_revision_draft_pending_independent_review",
+      "technicalReviewRef": "nonmath-content-technical-review-20261212.json"
     },
     {
       "source": {
@@ -168,10 +171,10 @@
       "subject": "physics",
       "proposedTopicCode": "P-MODERN-001",
       "reason": "Retain photoelectric effect; review the conventional single-photon model.",
-      "revisionKind": "question_specific_explanation_and_topic_review",
+      "revisionKind": "explicit_question_scope_clarification",
       "targetLanguage": "en",
       "draft": {
-        "prompt": "In an experiment designed to study the photoelectric effect, it is observed that low-intensity visible light of wavelength 550 nm produced no photoelectrons. Which of the following best describes what would occur if the intensity of this light were increased dramatically?",
+        "prompt": "In the conventional single-photon photoelectric model, monochromatic light of wavelength 550 nm has a frequency below the metal's threshold frequency. What happens to photoelectron emission if the intensity is increased while the wavelength remains fixed?",
         "options": [
           {
             "id": "A",
@@ -193,14 +196,26 @@
         "correctAnswer": "D",
         "explanation": "In the conventional photoelectric model, one photon must supply at least the work function to release an electron. Increasing intensity at the same wavelength increases photon flux, but not the energy of each photon. The light remains below the threshold in this model, so no photoelectrons are emitted. Therefore D is correct."
       },
-      "draftContentSha256": "cba8da2d907ed9d3596c689f3bceacf018f17c565b590ef53088fe3b5b4199f7",
+      "draftContentSha256": "3665707519be9069e6c5b3c9a5c0e0341d90fc48901898fc9ce512c10c16919e",
       "checks": {
         "standardFourOptions": true,
         "answerPreserved": true,
         "englishStructurePassed": true
       },
       "studentPublicationAllowed": false,
-      "status": "source_bound_revision_draft_pending_independent_review"
+      "status": "source_bound_revision_draft_pending_independent_review",
+      "revisionHistory": [
+        {
+          "date": "2026-12-12",
+          "previousDraftContentSha256": "cba8da2d907ed9d3596c689f3bceacf018f17c565b590ef53088fe3b5b4199f7",
+          "previousPrompt": "In an experiment designed to study the photoelectric effect, it is observed that low-intensity visible light of wavelength 550 nm produced no photoelectrons. Which of the following best describes what would occur if the intensity of this light were increased dramatically?",
+          "change": "explicit_scope_clarification_in_unpublished_draft",
+          "reason": "The original observation at low intensity does not explicitly establish the threshold/model assumptions. Make the intended single-photon, below-threshold condition an explicit new draft revision.",
+          "originalSourceUnchanged": true
+        }
+      ],
+      "draftRevision": 2,
+      "technicalReviewRef": "nonmath-content-technical-review-20261212.json"
     },
     {
       "source": {
@@ -216,10 +231,10 @@
       "subject": "physics",
       "proposedTopicCode": "P-MODERN-002",
       "reason": "Use the actual atomic-transition item, not every item in the atomic directory.",
-      "revisionKind": "question_specific_explanation_and_topic_review",
+      "revisionKind": "explicit_question_scope_clarification",
       "targetLanguage": "en",
       "draft": {
-        "prompt": "When an atom transitions from a higher energy level to a lower one, it will ( ).",
+        "prompt": "When an atom makes a radiative transition from a higher energy level to a lower one, it will ( ).",
         "options": [
           {
             "id": "A",
@@ -241,14 +256,26 @@
         "correctAnswer": "C",
         "explanation": "When an atom makes a radiative transition from a higher to a lower energy level, it releases the energy difference as a photon: hν = E_high − E_low. The corresponding choice is C, emits a photon."
       },
-      "draftContentSha256": "2ae735f11689dbf843175684780b88e05b543e0b4e09db4e9464e797645eaaaf",
+      "draftContentSha256": "410cea34ceba48b67125400f8448a4fab5106d21f9641158d0993477ccc48518",
       "checks": {
         "standardFourOptions": true,
         "answerPreserved": true,
         "englishStructurePassed": true
       },
       "studentPublicationAllowed": false,
-      "status": "source_bound_revision_draft_pending_independent_review"
+      "status": "source_bound_revision_draft_pending_independent_review",
+      "revisionHistory": [
+        {
+          "date": "2026-12-12",
+          "previousDraftContentSha256": "2ae735f11689dbf843175684780b88e05b543e0b4e09db4e9464e797645eaaaf",
+          "previousPrompt": "When an atom transitions from a higher energy level to a lower one, it will ( ).",
+          "change": "explicit_scope_clarification_in_unpublished_draft",
+          "reason": "The generic original transition wording did not distinguish radiative from non-radiative de-excitation. This proposed revision explicitly states the radiative process.",
+          "originalSourceUnchanged": true
+        }
+      ],
+      "draftRevision": 2,
+      "technicalReviewRef": "nonmath-content-technical-review-20261212.json"
     },
     {
       "source": {
@@ -296,7 +323,8 @@
         "englishStructurePassed": true
       },
       "studentPublicationAllowed": false,
-      "status": "source_bound_revision_draft_pending_independent_review"
+      "status": "source_bound_revision_draft_pending_independent_review",
+      "technicalReviewRef": "nonmath-content-technical-review-20261212.json"
     },
     {
       "source": {
@@ -344,7 +372,8 @@
         "englishStructurePassed": true
       },
       "studentPublicationAllowed": false,
-      "status": "source_bound_revision_draft_pending_independent_review"
+      "status": "source_bound_revision_draft_pending_independent_review",
+      "technicalReviewRef": "nonmath-content-technical-review-20261212.json"
     }
   ],
   "limitations": [
@@ -352,5 +381,6 @@
     "Ordinary-practice-only external approvals have not been promoted to initial diagnostic admission.",
     "Historical archive IDs and current database IDs remain distinct.",
     "English revision and source scientific checks still require the existing independent review workflow."
-  ]
+  ],
+  "lastTechnicalReview": "2026-12-12"
 }

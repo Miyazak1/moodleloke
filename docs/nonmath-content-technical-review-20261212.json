@@ -1,0 +1,425 @@
+{
+  "schemaVersion": "cscapilot-nonmath-content-technical-review-v1",
+  "date": "2026-12-12",
+  "reviewKind": "ai_assisted_technical_review_with_reproducible_checks",
+  "humanReviewCompleted": false,
+  "reviewerRole": "automated_technical_auditor",
+  "reviewAttestation": null,
+  "studentPublicationAllowed": false,
+  "providerCalls": 0,
+  "costUsd": 0,
+  "qualification": "Technical findings and proposed new draft revisions; no independent-human approval or student publication.",
+  "items": [
+    {
+      "key": "r1155",
+      "sourceKind": "recovery_revision",
+      "sourceRef": "existing_local_cscalite_question_bank:1155",
+      "inputDraftSha256": "8414d5b982761354a70bb15f9c9052b40d2d7e4108dd5a27d170a3b4c5e4edd7",
+      "sourceContentSha256": "2761339efa816be61b08cc4cd23a8015131da3c33977d29ed64bc66ba463d291",
+      "proofKind": "molecular_equilibrium",
+      "expectedAnswerIds": [
+        "D"
+      ],
+      "proposedPrimaryTopicCode": "P-THERM-001",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "basic",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "The classical molecular model identifies collisions as the energy-transfer mechanism and thermal equilibrium as a common temperature.",
+        "A is a bulk-flow claim, B incorrectly retains higher average kinetic energy in one liquid, and C incorrectly equates the energy of every molecule.",
+        "D is the intended introductory-model answer; average translational energy language is a model statement, not a universal statement about all internal energy modes."
+      ],
+      "references": [
+        "https://openstax.org/books/college-physics/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature"
+      ],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "r1177",
+      "sourceKind": "recovery_revision",
+      "sourceRef": "existing_local_cscalite_question_bank:1177",
+      "inputDraftSha256": "7c04034b74cd6f73dbb4b63e47bf28d9860ebdb45a69493c3c50b481f79861df",
+      "sourceContentSha256": "13a8d6c840316e3c28b8559e9e8abae88e8b227d8eb470a2711c87887e48b718",
+      "proofKind": "isothermal_heat",
+      "expectedAnswerIds": [
+        "A"
+      ],
+      "proposedPrimaryTopicCode": "P-THERM-003",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "medium",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "For a fixed ideal gas, isothermal means ΔU=0. With work by the gas positive, Q=ΔU+W=150 J.",
+        "B reverses the heat direction; C/D double the magnitude without justification."
+      ],
+      "references": [
+        "https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics"
+      ],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "r1225",
+      "sourceKind": "recovery_revision",
+      "sourceRef": "existing_local_cscalite_question_bank:1225",
+      "inputDraftSha256": "090ba3c6bd98d50e1d1b2701f34904b91da3209143ee468483d59e5455fa02d3",
+      "sourceContentSha256": "a18c1da306f19c930eac3e5fe444125958b0dd20606f9ef23823dbe8c87a0e1b",
+      "proofKind": "double_slit",
+      "expectedAnswerIds": [
+        "C"
+      ],
+      "proposedPrimaryTopicCode": "P-OPT-002",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "basic",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "At fixed wavelength and screen distance in the usual far-field model, fringe spacing is λL/d.",
+        "A and B reduce spacing; C increases it by reducing slit separation; D does not provide the stated increase at fixed source frequency."
+      ],
+      "references": [
+        "https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference"
+      ],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "r1184",
+      "sourceKind": "recovery_revision",
+      "sourceRef": "existing_local_cscalite_question_bank:1184",
+      "inputDraftSha256": "3665707519be9069e6c5b3c9a5c0e0341d90fc48901898fc9ce512c10c16919e",
+      "sourceContentSha256": "29c442406fecf5cece0d3fa98c113ebe365da6dc1451fdad093ed59301b20005",
+      "proofKind": "photoelectric_threshold",
+      "expectedAnswerIds": [
+        "D"
+      ],
+      "proposedPrimaryTopicCode": "P-MODERN-001",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "basic",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "For the explicitly revised single-photon/below-threshold draft, increasing photon number does not raise individual photon energy.",
+        "A/B wrongly predict immediate emission; C proposes accumulation over seconds; D is the no-emission answer.",
+        "The original draft remains in revision history. The new condition must be reviewed as a changed question version, not certified as a verbatim source translation."
+      ],
+      "references": [
+        "https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect"
+      ],
+      "scopeRevisionRequired": true,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "r603",
+      "sourceKind": "recovery_revision",
+      "sourceRef": "local_offline_archive_special_practice:603",
+      "inputDraftSha256": "410cea34ceba48b67125400f8448a4fab5106d21f9641158d0993477ccc48518",
+      "sourceContentSha256": "718e5b1f7037eb40b3fed7e1d373b87a15ec63e0fa6b71ae4030807d6380bcd7",
+      "proofKind": "radiative_transition",
+      "expectedAnswerIds": [
+        "C"
+      ],
+      "proposedPrimaryTopicCode": "P-MODERN-002",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "basic",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "For an explicitly radiative downward transition, the energy difference is released as a photon: hν=E_high−E_low>0.",
+        "A describes absorption; B/D violate the stated atomic process.",
+        "The source is unchanged; the unpublished new draft adds the radiative qualifier."
+      ],
+      "references": [
+        "https://openstax.org/books/college-physics-ap-courses/pages/30-5-applications-of-atomic-excitations-and-de-excitations"
+      ],
+      "scopeRevisionRequired": true,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "r624",
+      "sourceKind": "recovery_revision",
+      "sourceRef": "local_offline_archive_special_practice:624",
+      "inputDraftSha256": "96b905d8c9c4bdf2af6f11d75bbc753e5fc876caa6019e9c5ccf6a36f6ea17a6",
+      "sourceContentSha256": "f96d7a5eb3338f2454b31ca071a1b0886b5678871032c9cfa86b4a451b1fe56c",
+      "proofKind": "half_life",
+      "expectedAnswerIds": [
+        "D"
+      ],
+      "proposedPrimaryTopicCode": "P-MODERN-003",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "basic",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "After n half-lives, remaining fraction is 2^(−n). For n=4 it is 1/16.",
+        "The other numerical options do not equal 1/16. Existing MathContent handles the legacy LaTeX escaping; option text and answer stay unchanged."
+      ],
+      "references": [
+        "https://openstax.org/books/university-physics-volume-3/pages/10-3-radioactive-decay"
+      ],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "r941",
+      "sourceKind": "recovery_revision",
+      "sourceRef": "existing_local_cscalite_question_bank:941",
+      "inputDraftSha256": "445fbc03e02c2e1132636f3ac85134125b779cc878968948a2b9046b98b57f60",
+      "sourceContentSha256": "d690ba54031ee0523e488f5cac17500605e414213b41f000f42dac1e8f928229",
+      "proofKind": "combined_gas_law",
+      "expectedAnswerIds": [
+        "B"
+      ],
+      "proposedPrimaryTopicCode": "C-BASIC-005",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "medium",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "For fixed n, PV/T is invariant. Convert Celsius to kelvin before using the temperature ratio.",
+        "Using either the original 273 approximation or 273.15, V2 rounds to 2.67 L; the other choices do not.",
+        "Source Chinese approval does not approve this new English translation."
+      ],
+      "references": [
+        "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+      ],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c19",
+      "sourceKind": "source_translation",
+      "sourceRef": "docs/csca-chemistry-past-paper-2026-03-zh-source.json#19",
+      "inputDraftSha256": "8a4d502952ef6658fef1cfac92c2447ba0d8e5a974346684e1607a98eefa1c3f",
+      "sourceContentSha256": "963ad399c052dd15ffabc912ecf07593c8325b47d943faf6f89c96935bdde48d",
+      "proofKind": "substance_uses",
+      "expectedAnswerIds": [
+        "C"
+      ],
+      "proposedPrimaryTopicCode": "C-MATTER-001",
+      "proposedSecondaryTopicCodes": [
+        "C-MATTER-002"
+      ],
+      "proposedDesignedDifficulty": "basic",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "The question tests safe/appropriate uses of named substances, not a physical-change/classification operation.",
+        "A, B and D are the intended textbook uses; the toxic formaldehyde food-preservation claim in C is the intended incorrect use.",
+        "This is assessment content, not medical instructions, dosage advice or a new regulatory claim. Preserve the original source meaning."
+      ],
+      "references": [],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c36",
+      "sourceKind": "source_translation",
+      "sourceRef": "docs/csca-chemistry-past-paper-2026-03-zh-source.json#36",
+      "inputDraftSha256": "e423a16f0e4adcba2309d02be4680d5d82fb43dbafe47e586b7069969feb2481",
+      "sourceContentSha256": "77ca1e89e8348de8ee80f8cfe83f79a3263a1af61a93bf0f81263007ae5594d7",
+      "proofKind": "sulfate_reagents",
+      "expectedAnswerIds": [
+        "A"
+      ],
+      "proposedPrimaryTopicCode": "C-MATTER-004",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "basic",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "Acidify with hydrochloric acid, then use barium chloride to form insoluble barium sulfate.",
+        "Sulfuric acid introduces the ion being tested; silver nitrate is not the intended sulfate test.",
+        "SO42− is inherited plain-text notation for sulfate. Keep it source-bound; a typeset notation revision needs a separate equivalence check."
+      ],
+      "references": [
+        "https://chemguide.co.uk/14to16/analysis/anions.html"
+      ],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": "sulfate-hcl-bacl2-reagent-identification",
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c38",
+      "sourceKind": "source_translation",
+      "sourceRef": "docs/csca-chemistry-past-paper-2026-03-zh-source.json#38",
+      "inputDraftSha256": "283507e29bb1b2872edd0aae3e7fc2619a347420f3f150fa3694b381e9a3d20e",
+      "sourceContentSha256": "3a81cbc47e5a46b11ee8ef7ec27e592ca293c6b934ca186c3b51ba3b8db173a1",
+      "proofKind": "addition_reaction",
+      "expectedAnswerIds": [
+        "C"
+      ],
+      "proposedPrimaryTopicCode": "C-MATTER-002",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "basic",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "Hydrogen chloride adds across the ethene double bond to give chloroethane.",
+        "A is radical substitution; B is aromatic substitution; D is oxidation. This is a one-step reaction classification, not justified as hard by page position."
+      ],
+      "references": [
+        "https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%253A_General_Chemistry_%28Petrucci_et_al.%29/27%253A_Reactions_of_Organic_Compounds/27.05%253A_Introduction_to_Addition_Reactions%253A_Reactions_of_Alkenes"
+      ],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c39",
+      "sourceKind": "source_translation",
+      "sourceRef": "docs/csca-chemistry-past-paper-2026-03-zh-source.json#39",
+      "inputDraftSha256": "a15aa48cd173add2dfb3b32f778415c85f53356aeb69346f90fdc7a02be27bfd",
+      "sourceContentSha256": "c3988118f73a362abb27b50febafd80b0619d1834db2044a39e8e94b3e8caae1",
+      "proofKind": "organic_definition",
+      "expectedAnswerIds": [
+        "B"
+      ],
+      "proposedPrimaryTopicCode": "C-MATTER-002",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "basic",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "Carbon is required for an organic compound, although not every carbon compound is organic.",
+        "A is disproved by soluble organics; C is too absolute, including ion-containing organic solutions; D is disproved by organic salts with ionic components.",
+        "These are qualitative counterexamples under the syllabus convention; no claim that all organic substances conduct electricity."
+      ],
+      "references": [
+        "https://pubchem.ncbi.nlm.nih.gov/compound/DTXSID2027044",
+        "https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding"
+      ],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c17",
+      "sourceKind": "source_translation",
+      "sourceRef": "docs/csca-chemistry-past-paper-2026-04-25-zh-source.json#17",
+      "inputDraftSha256": "5bb30848932a750e1a820aef89cdef9b95670d287879382cf5e51ffffcc38161",
+      "sourceContentSha256": "2ea9f1d837f6657714b7fc03c6dc07ef0cad318c9556bcb017d768ed78d09682",
+      "proofKind": "sulfate_reagents",
+      "expectedAnswerIds": [
+        "B"
+      ],
+      "proposedPrimaryTopicCode": "C-MATTER-004",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "basic",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "The valid pair is barium chloride and dilute hydrochloric acid; this is the same task as March Q36 with reordered distractors.",
+        "Keep source IDs and answers A/B distinct, but allow at most one of this equivalence group in a diagnostic review shortlist."
+      ],
+      "references": [
+        "https://chemguide.co.uk/14to16/analysis/anions.html"
+      ],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": "sulfate-hcl-bacl2-reagent-identification",
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c21",
+      "sourceKind": "source_translation",
+      "sourceRef": "docs/csca-chemistry-past-paper-2026-04-25-zh-source.json#21",
+      "inputDraftSha256": "e25f91bbb0ad74d8a6f3ccd91eaad09ae2fa5decbca06e2dde85dc21586a95e1",
+      "sourceContentSha256": "b8b8bc163df8b10312abb7d1ea22af3492fa0c7e6bdbba31afe76d2291288139",
+      "proofKind": "double_displacement",
+      "expectedAnswerIds": [
+        "D"
+      ],
+      "proposedPrimaryTopicCode": "C-MATTER-004",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "basic",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "Acid-base neutralization exchanges ions to form salt and water.",
+        "A is combination/combustion, B decomposition, C single displacement. D is the unique double-displacement option."
+      ],
+      "references": [],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c32",
+      "sourceKind": "source_translation",
+      "sourceRef": "docs/csca-chemistry-past-paper-2026-04-25-zh-source.json#32",
+      "inputDraftSha256": "050165a3ba75a56a260a63c47b45b975d479b3e7cc0a2ff7cc5496dc7e91b2bf",
+      "sourceContentSha256": "dbcce7b46838732bff7b2e3998ec48e1fa1e8cb02ec242a61e7a9263b33f7e83",
+      "proofKind": "drying_agent",
+      "expectedAnswerIds": [
+        "C"
+      ],
+      "proposedPrimaryTopicCode": "C-EXP-003",
+      "proposedSecondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "basic",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "The drying agent must remove water without consuming the target gas.",
+        "The basic drying agent is compatible with ammonia; carbon dioxide, sulfur dioxide and chlorine react with the alkaline components.",
+        "This is a reagent-compatibility reasoning check; no lab operation or experimental validation is claimed."
+      ],
+      "references": [],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c46",
+      "sourceKind": "source_translation",
+      "sourceRef": "docs/csca-chemistry-past-paper-2026-04-25-zh-source.json#46",
+      "inputDraftSha256": "d3b3888a1852e9cbe0241c78567dac1b630923713ddf6f760091fe1f4ab640aa",
+      "sourceContentSha256": "540277bb9ded27b8852a668d583d948f58fac0c09fd2ee20440302f8356ac9a1",
+      "proofKind": "element_constraints",
+      "expectedAnswerIds": [
+        "A"
+      ],
+      "proposedPrimaryTopicCode": "C-MATTER-001",
+      "proposedSecondaryTopicCodes": [
+        "C-MATTER-002"
+      ],
+      "proposedDesignedDifficulty": "medium",
+      "studentCalibrated": false,
+      "scientificReasoning": [
+        "The yellow-green diatomic gas gives Z=Cl; the acidic product UZ gives U=H.",
+        "The simplest organic compound VU4 must be methane, fixing V=C and U=H; combustion gives W=O.",
+        "The unique tuple is H,C,O,Cl. The primary task is common-substance property inference, with methane as a secondary organic clue, rather than an organic-reaction hard problem."
+      ],
+      "references": [],
+      "scopeRevisionRequired": false,
+      "semanticEquivalenceGroup": null,
+      "technicalVerdict": "ready_for_independent_content_review",
+      "humanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    }
+  ]
+}

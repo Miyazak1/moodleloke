@@ -1,5 +1,7 @@
 # 七个主题的英文修订审阅材料
 
+最近实质复核：2026-12-12，见 [十五份材料逐题结论](nonmath-content-review-20261212.md)。
+
 日期：2026-12-11。仅本地待审稿，未发布；不是二十题诊断验收。题源已找到，不需要另找开发团队。
 
 请由既有流程的独立审核人核对题意、答案、解析、知识点和难度。此文件没有签名或批准效力；审核意见需回到现有内容绑定流程。
@@ -66,7 +68,9 @@ For a double-slit experiment, the fringe spacing is proportional to the waveleng
 来源：existing_local_cscalite_question_bank；原题 1184，版本 1。原主题：P-MODERN-001。
 修订理由：Retain photoelectric effect; review the conventional single-photon model.
 
-In an experiment designed to study the photoelectric effect, it is observed that low-intensity visible light of wavelength 550 nm produced no photoelectrons. Which of the following best describes what would occur if the intensity of this light were increased dramatically?
+In the conventional single-photon photoelectric model, monochromatic light of wavelength 550 nm has a frequency below the metal's threshold frequency. What happens to photoelectron emission if the intensity is increased while the wavelength remains fixed?
+
+修订说明（2026-12-12）：这是新增明确条件的未发布草稿版本 2，原文和原答案未改，不作为原文忠实翻译。
 
 A. Almost immediately, photoelectrons would be produced with a kinetic energy equal to the energy of the incident photons.
 B. Almost immediately, photoelectrons would be produced with a kinetic energy equal to the energy of the incident photons minus the work function of the metal.
@@ -85,7 +89,9 @@ In the conventional photoelectric model, one photon must supply at least the wor
 来源：local_offline_archive_special_practice；原题 603，版本 1。原主题：physics-atomic。
 修订理由：Use the actual atomic-transition item, not every item in the atomic directory.
 
-When an atom transitions from a higher energy level to a lower one, it will ( ).
+When an atom makes a radiative transition from a higher energy level to a lower one, it will ( ).
+
+修订说明（2026-12-12）：这是新增明确条件的未发布草稿版本 2，原文和原答案未改，不作为原文忠实翻译。
 
 A. absorbs a photon
 B. mass becomes zero
