@@ -14,7 +14,10 @@ function looseOptionSignature(value: string) {
   return text(value)
     .toLowerCase()
     .replace(/\b(option|answer|choice)\b/g, '')
+    // Decimal points carry meaning: 1.5 and 15 are distinct answers.
+    .replace(/\.(?=\d)/g, '\uE000')
     .replace(/[（）(){}'"\s,.;:，。；：]+/g, '')
+    .replace(/\uE000/g, '.')
     .replace(/[−－]/g, '-')
     .replace(/[＝]/g, '=')
     .trim();
@@ -261,6 +264,13 @@ function hasStrictNumericAnswerOptions(candidate: GeneratedQuestionCandidate) {
 function resultNumericValuesFromExplanation(explanation: string) {
   const normalized = text(explanation).replace(/[−－]/g, '-').replace(/[，,](?=\d{3}\b)/g, '');
   const tail = normalized.slice(Math.max(0, normalized.length - 520));
+  // Prefer an explicitly named final result over unrelated intermediate quantities.
+  const conclusions = Array.from(tail.matchAll(/\b(?:giving|obtain|matching(?:\s+(?:the\s+)?listed)?)\s*([+-]?\d+(?:\.\d+)?)(\s*%)?(?![\d%]|\.\d|\s*[×x*^/+−-])/gi));
+  const conclusion = conclusions[conclusions.length - 1];
+  if (conclusion) {
+    const value = Number(conclusion[1]);
+    return [conclusion[2] ? value / 100 : value];
+  }
   const values: Array<{ index: number; value: number }> = [];
   const patterns = [
     /(?:≈|≃|≅|~=|约为|约等于|约|等于|为|得|可得|计算得|结果(?:是|为)?|therefore|hence|so|equals?|is)\s*([+-]?\d+(?:\.\d+)?(?:\s*\/\s*[+-]?\d+(?:\.\d+)?)?)/gi,
@@ -689,6 +699,9 @@ function unbalancedChemicalEquations(value: string) {
   return candidates.map((match) => ({ equation: match[0], index: match.index ?? 0 })).filter(({ equation, index }) => {
     if (isLikelyPropertyTrendArrow(source, equation, index)) return false;
     if (isLikelyEquilibriumVariableRelation(source, equation, index)) return false;
+    // A partial match across a gas-law fraction (T1=P2V2) is not a reaction.
+    if (/^T[12]=P[12]V[12]$/.test(equation.replace(/\s/g, ''))
+      && /P[12]\s*V[12]\s*\/\s*T[12]\s*=\s*P[12]\s*V[12]\s*\/\s*T[12]/.test(source.slice(Math.max(0, index - 30), index + equation.length + 30))) return false;
     const [left, right] = equation.split(/->|=|→/);
     const leftCounts = sideElementCounts(left ?? '');
     const rightCounts = sideElementCounts(right ?? '');

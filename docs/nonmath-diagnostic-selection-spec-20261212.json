@@ -1,0 +1,1183 @@
+{
+  "schemaVersion": "cscapilot-nonmath-candidate-selection-spec-v1",
+  "date": "2026-12-12",
+  "scope": "offline_review_candidates_not_published_questions",
+  "publicationAllowed": false,
+  "blueprintUnchanged": true,
+  "items": [
+    {
+      "key": "p01",
+      "source": "bank:1206",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 1,
+      "topicCode": "P-MECH-001",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": "With uniform acceleration, the average speed is (0+20.0)/2=10.0 m/s. Multiplying by 15.0 s gives 150 m. Choose A.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "uniform_distance",
+        "inputs": [
+          0,
+          20,
+          15
+        ],
+        "result": 150,
+        "unit": "m"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p02",
+      "source": "bank:927",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 2,
+      "topicCode": "P-MECH-002",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "The net force is 10−2=8 N, giving acceleration 8/2=4 m/s². From rest, v²=2as=2×4×4=32, so v=4√2 m/s. Choose C.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "force_then_speed",
+        "inputs": [
+          2,
+          10,
+          2,
+          4
+        ],
+        "result": 5.656854249492381,
+        "unit": "m/s"
+      },
+      "englishPrompt": "A 2 kg crate starts from rest and moves 4 m along a horizontal floor. A constant horizontal pull of 10 N acts while kinetic friction is 2 N. Find its final speed.",
+      "reviewNotes": [
+        "Primary Newton-law application with kinematics; work-energy is a secondary valid solution. The source previously used the work-energy topic."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p03",
+      "source": "bank:928",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 3,
+      "topicCode": "P-MECH-003",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "Neglect external impulse. The two carts stick together, so (2×6+1×0)=(2+1)v. Their common velocity is +4 m/s. Choose A.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "inelastic_velocity",
+        "inputs": [
+          2,
+          6,
+          1,
+          0
+        ],
+        "result": 4,
+        "unit": "m/s"
+      },
+      "englishPrompt": "On a horizontal straight track, a 2 kg cart moves right at 6 m/s toward a stationary 1 kg cart. They collide and stick together. Neglect external impulse and take right as positive. Find their common velocity.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p04",
+      "source": "paper:physics:2025-12:43",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 4,
+      "topicCode": "P-MECH-004",
+      "designedDifficulty": "hard",
+      "studentCalibrated": false,
+      "explanation": "Use the explicitly stated equal-work board model. Each board removes kinetic energy proportional to 700²−500². After two boards, v²=500²−(700²−500²)=10000, giving 100 m/s. Choose B.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "two_equal_work_boards",
+        "inputs": [
+          700,
+          500
+        ],
+        "result": 100,
+        "unit": "m/s"
+      },
+      "englishPrompt": "A bullet moving horizontally at 700 m/s passes through a fixed wooden board and slows to 500 m/s. It then passes through a second identical board. Assume that each board removes the same amount of kinetic energy. What is its speed after the second board?",
+      "reviewNotes": [
+        "Explicit unpublished equal-work scope clarification; original source remains unchanged. Multiple-stage energy accounting supports the proposed hard label."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p05",
+      "source": "bank:1265",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 5,
+      "topicCode": "P-MECH-005",
+      "designedDifficulty": "hard",
+      "studentCalibrated": false,
+      "explanation": "For objects orbiting the same central mass, T² is proportional to a³. Using the period approximation in the question, a/(1 AU)=(1/5)^(2/3)≈0.342, nearest to 1/3 AU. Choose D.",
+      "proof": {
+        "kind": "nearest_numeric",
+        "formula": "orbital_period_radius",
+        "inputs": [
+          0.2
+        ],
+        "result": 0.34199518933533946,
+        "unit": "AU"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [
+        "Use only the supplied approximate period, not a claim about a precise measured Mercury orbit. Derivation combines orbital dynamics, period and a fractional power."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p06",
+      "source": "bank:1201",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 6,
+      "topicCode": "P-MECH-006",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": "In the same air under unchanged conditions, the sound speed is set by the medium, not the frequency. The higher-frequency sound still travels at v. Choose B.",
+      "proof": {
+        "kind": "qualitative",
+        "answer": "B",
+        "reason": "Sound speed in the same approximately nondispersive medium is unchanged."
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p07",
+      "source": "bank:930",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 7,
+      "topicCode": "P-EM-001",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "Between the positive charges, their fields oppose. At distance x from q, q/x²=4q/(6−x)², so 6−x=2x and x=2 m. Choose A.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "field_zero_between",
+        "inputs": [
+          6,
+          1,
+          4
+        ],
+        "result": 2,
+        "unit": "m"
+      },
+      "englishPrompt": "Two positive point charges q and 4q are fixed 6 m apart on a line, with q on the left. Between them, how far from the left charge is the point where the net electric field is zero?",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p08",
+      "source": "bank:929",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 8,
+      "topicCode": "P-EM-002",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "The parallel pair has resistance (6×3)/(6+3)=2 Ω. In series with 4 Ω the total is 6 Ω, so the source current is 12/6=2 A. Choose C.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "parallel_then_series",
+        "inputs": [
+          6,
+          3,
+          4,
+          12
+        ],
+        "result": 2,
+        "unit": "A"
+      },
+      "englishPrompt": "Resistors R₁=6 Ω and R₂=3 Ω are connected in parallel. This pair is in series with R₃=4 Ω across an ideal 12 V source. Find the total current.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p09",
+      "source": "bank:935",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 9,
+      "topicCode": "P-EM-003",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "For perpendicular entry into a uniform magnetic field, |q|vB=mv²/r. Thus r=mv/(|q|B)=0.000002×6/(0.00004×0.5)=0.6 m. Choose C.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "magnetic_radius",
+        "inputs": [
+          0.000002,
+          6,
+          0.00004,
+          0.5
+        ],
+        "result": 0.6,
+        "unit": "m"
+      },
+      "englishPrompt": "A particle of mass 0.000002 kg and charge magnitude 0.00004 C enters a uniform 0.5 T magnetic field at 6 m/s, perpendicular to the field. Neglect gravity. Find the radius of its circular path.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p10",
+      "source": "paper:physics:2026-04:34",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 10,
+      "topicCode": "P-EM-004",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "The induced-emf magnitude is N|ΔΦ|/Δt=50×(0.6−0.2)/0.1=200 V. Choose A.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "faraday_emf",
+        "inputs": [
+          50,
+          0.2,
+          0.6,
+          0.1
+        ],
+        "result": 200,
+        "unit": "V"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p11",
+      "source": "recovery:1155",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 11,
+      "topicCode": "P-THERM-001",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": null,
+      "proof": {
+        "kind": "prior_technical_review",
+        "key": "r1155"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p12",
+      "source": "bank:1217",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 12,
+      "topicCode": "P-THERM-002",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "At fixed temperature and amount, P₁V₁=P₂V₂. The volume falls by a factor of four, so pressure rises by four: P₂=4×10^5 Pa. Choose C.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "isothermal_pressure",
+        "inputs": [
+          100000,
+          20,
+          5
+        ],
+        "result": 400000,
+        "unit": "Pa"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p13",
+      "source": "bank:934",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 13,
+      "topicCode": "P-THERM-003",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "The insulated system has no net heat exchange with the surroundings. Set 0.42×400×(80−T)=0.04×4200×(T−20). Both heat capacities are 168 J/℃, so T=50 ℃. Choose A.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "heat_equilibrium",
+        "inputs": [
+          0.42,
+          400,
+          80,
+          0.04,
+          4200,
+          20
+        ],
+        "result": 50,
+        "unit": "℃"
+      },
+      "englishPrompt": "A metal block of mass 0.42 kg, specific heat capacity 400 J/(kg·℃), initially at 80 ℃, is placed in 0.04 kg of water at 20 ℃. The specific heat capacity of water is 4200 J/(kg·℃). The container is insulated and no phase change occurs. Find the common final temperature.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p14",
+      "source": "bank:1220",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 14,
+      "topicCode": "P-OPT-001",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "Outside the focal length the image is real and inverted. As the lens moves inside the focal length the image becomes virtual and upright. Hence its orientation flips. Its size is not monotonic across the focal position. Choose D.",
+      "proof": {
+        "kind": "lens_crossing",
+        "inputs": [
+          0.2,
+          0.3,
+          0.1
+        ],
+        "answer": "D"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [
+        "The elementary real/virtual branch change is provisionally medium, not relabelled hard to satisfy a slot. At the focal position there is no finite image."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p15",
+      "source": "recovery:1225",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 15,
+      "topicCode": "P-OPT-002",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": null,
+      "proof": {
+        "kind": "prior_technical_review",
+        "key": "r1225"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p16",
+      "source": "recovery:1184",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 16,
+      "topicCode": "P-MODERN-001",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": null,
+      "proof": {
+        "kind": "prior_technical_review",
+        "key": "r1184"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p17",
+      "source": "recovery:603",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 17,
+      "topicCode": "P-MODERN-002",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": null,
+      "proof": {
+        "kind": "prior_technical_review",
+        "key": "r603"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p18",
+      "source": "recovery:624",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 18,
+      "topicCode": "P-MODERN-003",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": null,
+      "proof": {
+        "kind": "prior_technical_review",
+        "key": "r624"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p19",
+      "source": "bank:1207",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 19,
+      "topicCode": "P-MECH-001",
+      "designedDifficulty": "hard",
+      "studentCalibrated": false,
+      "explanation": "For an ideal projectile returning to launch height, R=v₀²sin(2θ)/g and H=v₀²sin²θ/(2g). Setting R=H gives 4cosθ=sinθ for a nonzero launch, so tanθ=4. Choose D.",
+      "proof": {
+        "kind": "qualitative",
+        "answer": "D",
+        "reason": "Eliminating launch speed between the range and height equations gives tan(theta)=4."
+      },
+      "englishPrompt": null,
+      "reviewNotes": [
+        "Conventional level-launch/landing range model; requires eliminating variables across two kinematic expressions."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p20",
+      "source": "bank:1214",
+      "subject": "physics",
+      "role": "primary_candidate",
+      "slot": 20,
+      "topicCode": "P-MECH-002",
+      "designedDifficulty": "hard",
+      "studentCalibrated": false,
+      "explanation": "For an ordinary incline with 0<θ<90°, the acceleration down the plane has magnitude g sinθ. Its component magnitudes are ax=g sinθ cosθ and ay=g sin²θ, both less than g. Choose C.",
+      "proof": {
+        "kind": "incline_components",
+        "answer": "C"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [
+        "Review the ordinary nonvertical incline model. Resolving the constrained acceleration into two axes is the reason for the provisional hard label."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p21",
+      "source": "bank:926",
+      "subject": "physics",
+      "role": "reserve",
+      "slot": null,
+      "topicCode": "P-MECH-001",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "The vertical impact speed satisfies vy²=2gh=2×10×20=400. The horizontal speed remains 10 m/s, so total speed is √(100+400)=10√5 m/s. Choose A.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "horizontal_projectile_impact",
+        "inputs": [
+          10,
+          10,
+          20
+        ],
+        "result": 22.360679774997898,
+        "unit": "m/s"
+      },
+      "englishPrompt": "Rescue supplies are launched horizontally at 10 m/s from a platform 20 m above level ground. Neglect air resistance and use g=10 m/s². Find their speed just before reaching the ground.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p22",
+      "source": "bank:932",
+      "subject": "physics",
+      "role": "reserve",
+      "slot": null,
+      "topicCode": "P-OPT-001",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "Using 1/f=1/u+1/v with f=10 cm and u=30 cm gives v=15 cm. The magnitude of linear magnification is |v/u|=0.5. Choose A.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "lens_magnification",
+        "inputs": [
+          10,
+          30
+        ],
+        "result": 0.5,
+        "unit": ""
+      },
+      "englishPrompt": "A thin converging lens has focal length 10 cm. An object perpendicular to the principal axis is placed 30 cm from the lens. Find the magnitude of the linear magnification using the thin-lens equation.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p23",
+      "source": "bank:933",
+      "subject": "physics",
+      "role": "reserve",
+      "slot": null,
+      "topicCode": "P-MECH-006",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "Three half-wavelengths fit the 1.2 m string, so λ=2×1.2/3=0.8 m. The wave speed is fλ=150×0.8=120 m/s. Choose C.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "standing_string",
+        "inputs": [
+          1.2,
+          3,
+          150
+        ],
+        "result": 120,
+        "unit": "m/s"
+      },
+      "englishPrompt": "A string 1.2 m long is fixed at both ends. A stable standing wave contains 3 half-wavelengths and has frequency 150 Hz. Find the wave speed on the string.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p24",
+      "source": "recovery:1177",
+      "subject": "physics",
+      "role": "reserve",
+      "slot": null,
+      "topicCode": "P-THERM-003",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": null,
+      "proof": {
+        "kind": "prior_technical_review",
+        "key": "r1177"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p25",
+      "source": "bank:1164",
+      "subject": "physics",
+      "role": "reserve",
+      "slot": null,
+      "topicCode": "P-EM-003",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "With the same perpendicular speed and magnetic field, radius is proportional to m/|q|. The ratios are 16/5, 17/4, 18/3 and 20/1; the largest is D. Charge sign changes direction, not radius magnitude.",
+      "proof": {
+        "kind": "max_mass_charge",
+        "answer": "D"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p26",
+      "source": "bank:1253",
+      "subject": "physics",
+      "role": "reserve",
+      "slot": null,
+      "topicCode": "P-THERM-002",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": "For fixed amount of ideal gas, P is proportional to T/V, with absolute temperature. The pressure ratio is 2/8=1/4, so it decreases by a factor of four. Choose B.",
+      "proof": {
+        "kind": "qualitative",
+        "answer": "B",
+        "reason": "Absolute-temperature and volume factors give a pressure factor of 1/4."
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c01",
+      "source": "paper:chemistry:2026-01:9",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 1,
+      "topicCode": "C-BASIC-001",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": "Copper is a single chemical element in this context. Medical alcohol, concrete and saline solution contain multiple substances. Choose C.",
+      "proof": {
+        "kind": "qualitative",
+        "answer": "C",
+        "reason": "Elemental copper is the pure-substance option."
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c02",
+      "source": "bank:1320",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 2,
+      "topicCode": "C-BASIC-002",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "Sulfur can form sulfur hexafluoride, SF6. Carbon normally has valence four in this setting, nitrogen is a second-period element, and neon is inert; the intended XF6 formula is therefore associated with sulfur. Choose D.",
+      "proof": {
+        "kind": "qualitative",
+        "answer": "D",
+        "reason": "The intended common hexafluoride is SF6; review valence/formula mapping."
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c03",
+      "source": "bank:943",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 3,
+      "topicCode": "C-BASIC-003",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "Take 1 L of solution. Its mass is 1000×1.2=1200 g; solute mass is 20% of this, 240 g. Dividing by 60 g/mol gives 4 mol, so concentration is 4 mol/L. Choose C.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "density_mass_fraction_molarity",
+        "inputs": [
+          1.2,
+          0.2,
+          60
+        ],
+        "result": 4,
+        "unit": "mol/L"
+      },
+      "englishPrompt": "A solution has density 1.2 g/mL, solute mass fraction 20%, and solute molar mass 60 g/mol. Find its molar concentration.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c04",
+      "source": "bank:945",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 4,
+      "topicCode": "C-BASIC-004",
+      "designedDifficulty": "hard",
+      "studentCalibrated": false,
+      "explanation": "Carbon amount is 8.8/44=0.2 mol and hydrogen amount is 2×5.4/18=0.6 mol. Their masses are 2.4 g and 0.6 g. Oxygen mass is 4.6−2.4−0.6=1.6 g, or 0.1 mol. The ratio C:H:O is 2:6:1, giving C₂H₆O. Choose A.",
+      "proof": {
+        "kind": "empirical_formula",
+        "inputs": [
+          4.6,
+          8.8,
+          5.4,
+          44,
+          18,
+          12,
+          1,
+          16
+        ],
+        "answer": "A"
+      },
+      "englishPrompt": "A 4.6 g organic sample containing only C, H and O burns completely to give 8.8 g CO₂ and 5.4 g H₂O. M(CO₂)=44 g/mol and M(H₂O)=18 g/mol; the relative atomic masses of C, H and O are 12, 1 and 16. Find its empirical formula.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c05",
+      "source": "recovery:941",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 5,
+      "topicCode": "C-BASIC-005",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": null,
+      "proof": {
+        "kind": "prior_technical_review",
+        "key": "r941"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c06",
+      "source": "translation:19",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 6,
+      "topicCode": "C-MATTER-001",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": null,
+      "proof": {
+        "kind": "prior_technical_review",
+        "key": "c19"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c07",
+      "source": "bank:942",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 7,
+      "topicCode": "C-MATTER-002",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "Per mole of hydrocarbon, combustion forms 0.3/0.1=3 mol CO₂ and 0.4/0.1=4 mol H₂O. Thus each molecule contains 3 C and 8 H atoms: C₃H₈. Choose A.",
+      "proof": {
+        "kind": "hydrocarbon_formula",
+        "inputs": [
+          0.1,
+          0.3,
+          0.4
+        ],
+        "answer": "A"
+      },
+      "englishPrompt": "Complete combustion of 0.1 mol of a hydrocarbon produces 0.3 mol CO₂ and 0.4 mol H₂O. Find the molecular formula of the hydrocarbon.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c08",
+      "source": "bank:937",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 8,
+      "topicCode": "C-MATTER-003",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "Each mole of MnO₄⁻ accepts 5 mol electrons. Thus 0.02 mol accepts 0.1 mol electrons. Each Fe²⁺ loses one electron to form Fe³⁺, so 0.1 mol Fe²⁺ was oxidized. Choose C.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "electron_balance",
+        "inputs": [
+          0.02,
+          5,
+          1
+        ],
+        "result": 0.1,
+        "unit": "mol"
+      },
+      "englishPrompt": "In acidic solution, 1 mol MnO₄⁻ accepts 5 mol electrons on complete reaction. Exactly 0.02 mol MnO₄⁻ oxidizes all the Fe²⁺ in a sample to Fe³⁺. Find the amount of Fe²⁺ oxidized.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c09",
+      "source": "paper:chemistry:2026-01:34",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 9,
+      "topicCode": "C-MATTER-004",
+      "designedDifficulty": "hard",
+      "studentCalibrated": false,
+      "explanation": "In A the stated ions do not produce the usual precipitate, gas or weak electrolyte with one another. B contains Ca²⁺ and CO₃²⁻, C contains carbonate and H⁺, and D contains hydroxide with Mg²⁺; these combinations react. Choose A.",
+      "proof": {
+        "kind": "ion_compatibility",
+        "answer": "A"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [
+        "Provisional hard label is based on checking precipitation, neutralization and gas formation across four ion sets, not on paper position."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c10",
+      "source": "paper:chemistry:2026-01:47",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 10,
+      "topicCode": "C-THEORY-001",
+      "designedDifficulty": "hard",
+      "studentCalibrated": false,
+      "explanation": "The shell constraints identify X as carbon, Y as silicon and Z as chlorine. Carbon tetrachloride is insoluble in water, all three elements are nonmetals, and C/Si share a group. Across period three, Si has a larger atomic radius than Cl, so statement D is incorrect.",
+      "proof": {
+        "kind": "periodic_constraints",
+        "answer": "D"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [
+        "Several element constraints must be combined before assessing the four statements."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c11",
+      "source": "paper:chemistry:2026-01:29",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 11,
+      "topicCode": "C-THEORY-002",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": "Na2O2 contains ionic attraction between Na+ and peroxide ions, and a covalent O−O bond within each peroxide ion. CO2 and H2O are molecular covalent substances; KCl has ionic bonding in this level of description. Choose A.",
+      "proof": {
+        "kind": "qualitative",
+        "answer": "A",
+        "reason": "Sodium peroxide has ionic and intraperoxide covalent bonding."
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c12",
+      "source": "bank:938",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 12,
+      "topicCode": "C-THEORY-003",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "At equilibrium, formation of 0.2 mol C consumes 0.2 mol of both A and B. In 1.0 L the concentrations are 0.3, 0.2 and 0.2 mol/L. Therefore Kc=0.2/(0.3×0.2)=10/3. Choose A.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "equilibrium_abc",
+        "inputs": [
+          0.5,
+          0.4,
+          0.2,
+          1
+        ],
+        "result": 3.3333333333333335,
+        "unit": ""
+      },
+      "englishPrompt": "The reaction A(g)+B(g)⇌C(g) takes place in a constant-volume 1.0 L vessel. Initially there are 0.5 mol A, 0.4 mol B and no C. At equilibrium there are 0.2 mol C. Find the concentration equilibrium constant Kc.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c13",
+      "source": "bank:1300",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 13,
+      "topicCode": "C-THEORY-004",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "pH 2.0 gives [H+]=0.010 M. For a monoprotic weak acid, [A−]=0.010 M and [HA]=0.060−0.010=0.050 M. Thus Ka=0.010²/0.050=2.0×10^-3. Choose A.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "weak_acid_ka",
+        "inputs": [
+          0.06,
+          2
+        ],
+        "result": 0.002,
+        "unit": ""
+      },
+      "englishPrompt": null,
+      "reviewNotes": [
+        "Proposed primary topic is electrolyte ionization equilibrium; not buffer theory."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c14",
+      "source": "paper:chemistry:2026-01:2",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 14,
+      "topicCode": "C-EXP-001",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": "Among these instruments, a measuring cylinder is graduated for measuring liquid volume. A balance measures mass, while a beaker and gas-collection bottle are not the intended volumetric measuring tools. Choose A.",
+      "proof": {
+        "kind": "qualitative",
+        "answer": "A",
+        "reason": "Only the measuring cylinder is the suitable graduated measuring instrument among these choices."
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c15",
+      "source": "paper:chemistry:2026-01:19",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 15,
+      "topicCode": "C-EXP-002",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "Under the intended school collection convention, hydrogen is much less dense than air and poorly soluble in water, making the stated collection methods suitable. Ammonia is very soluble; carbon dioxide does not fit the light-gas delivery method; nitrogen is close to air in density and is not the intended air-displacement choice. Choose C.",
+      "proof": {
+        "kind": "qualitative",
+        "answer": "C",
+        "reason": "Two properties are checked: density relative to air and water solubility."
+      },
+      "englishPrompt": null,
+      "reviewNotes": [
+        "Hold for collection-terminology/uniqueness review: the English phrase downward displacement of air must be interpreted explicitly, and similar-density nitrogen makes unqualified \"can\" wording imprecise."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c16",
+      "source": "translation:32",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 16,
+      "topicCode": "C-EXP-003",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": null,
+      "proof": {
+        "kind": "prior_technical_review",
+        "key": "c32"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c17",
+      "source": "paper:chemistry:2026-01:48",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 17,
+      "topicCode": "C-EXP-004",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "At the negative electrode, water reduction forms H2 and OH−; phenolphthalein near port a therefore turns red. Port b is the anode producing chlorine. One mole of electrons produces only 0.5 mol chlorine, or 11.2 L under the stated standard-condition convention. Choose A.",
+      "proof": {
+        "kind": "brine_electrolysis",
+        "answer": "A"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [
+        "The source refers to a U-tube diagram that has not been located. This candidate remains on figure hold. A separately reviewed text-only revision is possible because the source text names the electrode/port relation, but no missing drawing is fabricated."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c18",
+      "source": "paper:chemistry:2026-01:16",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 18,
+      "topicCode": "C-BASIC-001",
+      "designedDifficulty": "basic",
+      "studentCalibrated": false,
+      "explanation": "Allotropes are different elemental forms of the same element. Diamond and graphite are both carbon. The other choices are homologous compounds, isotopes, or different compounds rather than allotropes. Choose D.",
+      "proof": {
+        "kind": "qualitative",
+        "answer": "D",
+        "reason": "Diamond/graphite are elemental carbon allotropes; isotopes are not allotropes."
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c19",
+      "source": "bank:1344",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 19,
+      "topicCode": "C-BASIC-002",
+      "designedDifficulty": "hard",
+      "studentCalibrated": false,
+      "explanation": "Count each element on both sides of each option. Only C conserves Fe, Cl, H, K, Mn and O: 5 FeCl2 + 8 HCl + KMnO4 → 5 FeCl3 + MnCl2 + 4 H2O + KCl. A, B and D have unequal atom counts. Choose C.",
+      "proof": {
+        "kind": "existing_equation_validator",
+        "answer": "C"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [
+        "Provisional hard label reflects multiple-element and polyatomic-group conservation across several equations, pending independent difficulty review."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c20",
+      "source": "paper:chemistry:2026-01:44",
+      "subject": "chemistry",
+      "role": "primary_candidate",
+      "slot": 20,
+      "topicCode": "C-BASIC-003",
+      "designedDifficulty": "hard",
+      "studentCalibrated": false,
+      "explanation": "Use 2Na+2H2O→2NaOH+H2. Sodium amount 0.1 mol gives 4.0 g NaOH and 0.05 mol H2, which escapes as 0.10 g. Initial mass is 2.3+37.8=40.1 g; final solution mass is 40.0 g. Thus mass fraction is 4/40=10%. Choose B.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "sodium_solution_fraction",
+        "inputs": [
+          0.1,
+          37.8,
+          23,
+          40,
+          2
+        ],
+        "result": 10,
+        "unit": "%"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c21",
+      "source": "bank:936",
+      "subject": "chemistry",
+      "role": "reserve",
+      "slot": null,
+      "topicCode": "C-BASIC-004",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "The ratio 2H₂:O₂ is 2:1. Three moles of H₂ need only 1.5 mol O₂, so H₂ limits the reaction and produces 3 mol H₂O. The water mass is 3×18=54 g. Choose A.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "limiting_water",
+        "inputs": [
+          3,
+          2,
+          18
+        ],
+        "result": 54,
+        "unit": "g"
+      },
+      "englishPrompt": "A sealed reactor contains 3 mol H₂ and 2 mol O₂. After ignition the reaction 2H₂+O₂→2H₂O goes to completion, and all water is collected. M(H₂O)=18 g/mol. Find the mass of water.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c22",
+      "source": "bank:939",
+      "subject": "chemistry",
+      "role": "reserve",
+      "slot": null,
+      "topicCode": "C-EXP-003",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "At the higher temperature, 200 g water dissolves 160 g solute. At the lower temperature it retains only 60 g. With no water lost, 100 g crystallizes. Choose C.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "crystallization",
+        "inputs": [
+          200,
+          80,
+          30
+        ],
+        "result": 100,
+        "unit": "g"
+      },
+      "englishPrompt": "A solid has solubility 80 g per 100 g water at a higher temperature and 30 g per 100 g water at a lower temperature. Make a saturated solution with 200 g water at the higher temperature, then cool it. Neglect water evaporation. Find the mass of crystals formed.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c23",
+      "source": "bank:944",
+      "subject": "chemistry",
+      "role": "reserve",
+      "slot": null,
+      "topicCode": "C-BASIC-004",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "Calcium carbonate mass is 10×80%=8 g, or 8/100=0.08 mol. The CaCO₃:CO₂ ratio is 1:1, so CO₂ volume is 0.08×22.4=1.792 L at the stated standard conditions. Choose C.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "impure_carbonate_gas",
+        "inputs": [
+          10,
+          0.8,
+          100,
+          22.4
+        ],
+        "result": 1.792,
+        "unit": "L"
+      },
+      "englishPrompt": "A 10 g limestone sample contains 80% CaCO₃ by mass and inert impurities. Excess hydrochloric acid reacts completely: CaCO₃+2HCl→CaCl₂+H₂O+CO₂↑. M(CaCO₃)=100 g/mol and the gas molar volume at standard conditions is 22.4 L/mol. Find the CO₂ volume.",
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c24",
+      "source": "bank:1282",
+      "subject": "chemistry",
+      "role": "reserve",
+      "slot": null,
+      "topicCode": "C-BASIC-003",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "Neutralization is 1:1. HCl amount is 0.108×0.0426=0.0046008 mol, equal to the NaOH amount. Divide by 0.0400 L to obtain 0.11502 M, matching 0.115 M. Choose C.",
+      "proof": {
+        "kind": "numeric",
+        "formula": "titration",
+        "inputs": [
+          0.108,
+          42.6,
+          40
+        ],
+        "result": 0.11502,
+        "unit": "M"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c25",
+      "source": "bank:1348",
+      "subject": "chemistry",
+      "role": "reserve",
+      "slot": null,
+      "topicCode": "C-MATTER-004",
+      "designedDifficulty": "medium",
+      "studentCalibrated": false,
+      "explanation": "One mole of AgCl contains one mole Cl. Using usual relative atomic masses, the chloride mass is about 0.435×35.5/143.5≈0.108 g. Relative to 2.35 g sample this is about 4.58%, matching the listed 4.60%. Choose B.",
+      "proof": {
+        "kind": "nearest_numeric",
+        "formula": "chloride_gravimetry",
+        "inputs": [
+          0.435,
+          35.5,
+          143.5,
+          2.35
+        ],
+        "result": 4.579286826302913,
+        "unit": "%"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [
+        "Atomic masses are conventionally supplied by a periodic table; the option is rounded."
+      ],
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c26",
+      "source": "paper:chemistry:2026-01:40",
+      "subject": "chemistry",
+      "role": "reserve",
+      "slot": null,
+      "topicCode": "C-BASIC-004",
+      "designedDifficulty": "hard",
+      "studentCalibrated": false,
+      "explanation": "There is 1 mol carbon and 0.8 mol O₂. If all carbon becomes CO/CO₂, write x+y=1 and 0.5x+y=0.8. Then x=0.4 mol CO and y=0.6 mol CO₂, so both gases are present. Choose A.",
+      "proof": {
+        "kind": "carbon_oxygen_products",
+        "inputs": [
+          12,
+          12,
+          0.8
+        ],
+        "answer": "A"
+      },
+      "englishPrompt": null,
+      "reviewNotes": [
+        "Provisional hard reserve: coupled carbon/oxygen conservation and product-mixture inference; do not treat it as a calibrated band."
+      ],
+      "studentPublicationAllowed": false
+    }
+  ]
+}
