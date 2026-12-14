@@ -1337,7 +1337,8 @@ export async function previewAgentAttachment(attachment: AgentAttachment) {
 export function settleAgentPractice(roundId: string | number) {
   return requestJson<AgentTaskSettlement>(`/api/v1/agent/practice-rounds/${encodeURIComponent(String(roundId))}/settle`, {
     method: 'POST',
-    withAuth: true
+    withAuth: true,
+    coalesceInFlight: true
   });
 }
 

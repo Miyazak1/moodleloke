@@ -13,6 +13,8 @@ type JsonRequestOptions = RequestInit & {
   withAuth?: boolean;
   skipAuthRefresh?: boolean;
   preserveAuthOnUnauthorized?: boolean;
+  /** Opt in only for idempotent bodyless writes; shares in-flight work, not results. */
+  coalesceInFlight?: boolean;
 };
 
 type TokenPair = {
@@ -211,7 +213,7 @@ export async function refreshStoredAccessToken(options: { clearOnFailure?: boole
 
 function jsonRequestDedupeKey(path: string, options: JsonRequestOptions) {
   const method = (options.method ?? 'GET').toUpperCase();
-  if (method !== 'GET' || options.body) return null;
+  if ((method !== 'GET' && !(method === 'POST' && options.coalesceInFlight)) || options.body) return null;
   const token = options.withAuth ? readStoredToken() ?? '' : '';
   return [
     method,
@@ -238,7 +240,7 @@ export async function requestJson<T>(path: string, options: JsonRequestOptions =
 }
 
 async function requestJsonInternal<T>(path: string, options: JsonRequestOptions = {}, isRetry = false): Promise<T> {
-  const { withAuth, skipAuthRefresh, preserveAuthOnUnauthorized, headers, ...fetchOptions } = options;
+  const { withAuth, skipAuthRefresh, preserveAuthOnUnauthorized, coalesceInFlight: _coalesceInFlight, headers, ...fetchOptions } = options;
   let token = withAuth ? readStoredToken() : null;
   if (withAuth && !token && !skipAuthRefresh) {
     token = await refreshStoredAccessToken({ clearOnFailure: !preserveAuthOnUnauthorized });

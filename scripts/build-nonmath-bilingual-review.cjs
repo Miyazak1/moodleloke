@@ -71,6 +71,7 @@ function renderBilingualReview(pack,followup=[]){
  const lines=['# 物理、化学逐题中英审阅清单','','本材料是技术复核与工程验收稿，未获独立人工签署或正式发布资格。设计难度不是学生实测校准。',''];
  for(const subject of ['physics','chemistry']){lines.push('## '+(subject==='physics'?'物理':'化学'),'');for(const i of [...pack.items,...followup].filter(i=>i.subject===subject)){
   lines.push(`### ${i.key} · ${i.topicCode} · ${i.role} · 建议 ${i.designedDifficulty}`,'',`来源指纹：${i.source.sourceContentSha256}；当前英文指纹：${i.draftContentSha256}`,'');
+  if(i.source.kind==='editorial_followup_extension')lines.push('新编普通练习稿：在已绑定题源与大纲主题上扩写，不是原真题译文。',`父候选：${i.source.parentCandidateKey}；父内容指纹：${i.source.parentContentSha256}；技能：${i.skill}。`,i.difficultyRationale,'');
   if(i.difficultyReplacement)lines.push('原稿难度复核：中等；本题为另写的多步推理新稿，未把原稿改回较难。',i.difficultyReplacement.difficultyRationale,'');
   lines.push('中文题干：',i.localizations.zh.prompt,'',...i.localizations.zh.options.map(o=>o.id+'. '+o.text),'','English:',i.body.prompt,'',...i.body.options.map(o=>o.id+'. '+o.text),'',`答案 / Answer: ${i.body.correctAnswer}`,'','中文解析：',i.localizations.zh.explanation,'','English explanation:',i.body.explanation,'');
  }}return lines.join('\n')+'\n';

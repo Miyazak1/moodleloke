@@ -6,7 +6,7 @@ import {
 import { isStudentConsumableAiVersionStatus } from '../ai-questioning/question-version-governance';
 import { PrismaService } from '../prisma/prisma.service';
 import { ADAPTIVE_EXPOSURE_SOURCE, AdaptivePlannedQuestion, AdaptivePlannedTopic, IndependentVerificationQuestion } from './csca-adaptive.types';
-import { isIndependentVerificationQuestion, isStandardStudentChoiceQuestion } from './student-question-eligibility';
+import { isIndependentVerificationQuestion, isOrdinaryPracticeOnlyQuestion, isStandardStudentChoiceQuestion } from './student-question-eligibility';
 import { MATH_ENGINE_SOURCE, isReadyMathEngineQuestion, isReadyInitialDiagnosticMathQuestion, mathEngineIdentityKey } from './math-engine-question.policy';
 import { diagnosticDifficultyBand } from './math-initial-diagnostic.policy';
 
@@ -273,6 +273,7 @@ export class AdaptiveQuestionProviderService {
     }
     const directCurrentQuestions = directQuestions.filter((question) => (
       question.syllabusVersion === question.topic.syllabusVersion &&
+      (!options.initialDiagnostic || !isOrdinaryPracticeOnlyQuestion(question)) &&
       isFigureReadyForPractice(question) &&
       (question.sourceType !== MATH_ENGINE_SOURCE || isReadyMathEngineQuestion(question)) &&
       (!options.initialMathDiagnostic || (question.sourceType === MATH_ENGINE_SOURCE && isReadyInitialDiagnosticMathQuestion(question) && Boolean(mathEngineIdentityKey(question)) && isStandardStudentChoiceQuestion(question))) &&
@@ -313,6 +314,7 @@ export class AdaptiveQuestionProviderService {
       if (options.initialMathDiagnostic) continue;
       const question = questionMap.get(mapping.sourceId);
       if (!question) continue;
+      if (options.initialDiagnostic && isOrdinaryPracticeOnlyQuestion(question)) continue;
       const aiRows = aiRowsBySourceQuestionId.get(mapping.sourceId) ?? [];
       const subjectPracticeAiRows = aiRows.filter((row) => !isOnlineMockExamQuestion(row.generationMetadata, row.reviewMetadata) && !isFallbackOrSmokeQuestion(row.generationMetadata) && isUsableQuestionVersion(row.generationMetadata));
       if (aiRows.length && !subjectPracticeAiRows.some((row) => isFormalSubjectPracticeAiRow(row, mapping.topicId, mapping.topic.syllabusVersion))) {

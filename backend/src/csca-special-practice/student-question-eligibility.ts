@@ -7,6 +7,7 @@ export type StudentChoiceQuestion = {
 export type IndependentVerificationQuestionCandidate = StudentChoiceQuestion & {
   sourceType?: string | null;
   reviewMetadata?: unknown;
+  localizations?: unknown;
 };
 
 type ChoiceOption = { id: string; text: string };
@@ -39,6 +40,17 @@ function recordFrom(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
 }
 
+/** A negative purpose restriction, not a grant of publication or review approval.
+ * SpecialPractice preserves the existing external-import review envelope under
+ * localizations; direct CSCA questions already carry it in reviewMetadata.
+ */
+export function isOrdinaryPracticeOnlyQuestion(question: { reviewMetadata?: unknown; localizations?: unknown }) {
+  const direct = recordFrom(recordFrom(question.reviewMetadata).externalImport);
+  const localizedReview = recordFrom(recordFrom(question.localizations)._reviewMetadata);
+  const legacy = recordFrom(localizedReview.externalImport);
+  return [direct, legacy].some(review => review.publicationScope === 'ordinary_practice_only');
+}
+
 /**
  * Public OER may be suitable for ordinary practice after structural checks,
  * while still being too weak for post-intervention measurement. Independent
@@ -46,6 +58,7 @@ function recordFrom(value: unknown): Record<string, unknown> {
  * review instead of inferring trust from `approved` alone.
  */
 export function isIndependentVerificationQuestion(question: IndependentVerificationQuestionCandidate) {
+  if (isOrdinaryPracticeOnlyQuestion(question)) return false;
   if (['verified_math_engine', 'math_reading_pilot'].includes(question.sourceType ?? '')) return false;
   if (!isStandardStudentChoiceQuestion(question)) return false;
   if (question.sourceType !== 'external_oer') return true;
