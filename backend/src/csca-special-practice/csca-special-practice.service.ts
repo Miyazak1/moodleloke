@@ -1466,6 +1466,7 @@ export class CscaSpecialPracticeService {
         correctAnswer: existing.correctAnswer,
         explanation: existing.explanation,
         knowledgeTags: tagsFromJson(existing.knowledgeTags),
+        localizations: existing.localizations,
         status: existing.status,
         ...input
       }, (input.orderNumber ?? existing.orderNumber) - 1, errors);

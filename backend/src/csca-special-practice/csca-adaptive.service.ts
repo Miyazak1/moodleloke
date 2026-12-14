@@ -118,7 +118,10 @@ function hasHan(value: string) {
 }
 
 function fallbackDifficulty(value: string, language: string) {
-  if (language === 'zh') return value;
+  const key = value.trim().toLowerCase();
+  const normalized = key === 'basic' ? '基础' : key === 'medium' ? '中等' : key === 'hard' ? '较难' : value;
+  if (language === 'zh') return normalized;
+  value = normalized;
   if (language === 'vi') {
     if (value.includes('挑战')) return 'Thử thách';
     if (value.includes('较难') || value.includes('提高')) return 'Khó hơn';
@@ -616,7 +619,7 @@ export class CscaAdaptiveService {
     const plan = input.difficulty && !isDiagnostic && !verification ? { ...assistedPlan, requestedDifficulty: input.difficulty,
       plannedTopics: assistedPlan.plannedTopics.map(topic => ({ ...topic, targetDifficulty: input.difficulty === 'basic' ? '基础' : input.difficulty === 'medium' ? '中等' : '较难', targetDifficultyReason: 'student_selected_difficulty' })) } : assistedPlan;
     const generatedSupply = !isDiagnostic && !verification && session.subject === 'math' && this.questionSupply?.isEnabled();
-    const options = initialMathDiagnostic ? { initialMathDiagnostic:true, unseenOnly:true } : generatedSupply ? { unseenOnly: true } : { excludeGenerated: isDiagnostic || Boolean(verification), unseenOnly: Boolean(verification) };
+    const options = initialMathDiagnostic ? { initialMathDiagnostic:true, unseenOnly:true } : generatedSupply ? { unseenOnly: true } : { initialDiagnostic: isDiagnostic && session.subject !== 'math', excludeGenerated: isDiagnostic || Boolean(verification), unseenOnly: Boolean(verification) };
     let plannedQuestions = await this.questionProvider.pickQuestions(userId, plan.plannedTopics, roundSize, initialMathDiagnostic ? undefined : input.difficulty, options);
     if(initialMathDiagnostic && plannedQuestions.length<roundSize) {
       await this.questionSupply!.prepareInitialDiagnostic(userId,`initial-diagnostic:${session.id}`,plan.plannedTopics,plannedQuestions);

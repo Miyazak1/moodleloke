@@ -1,0 +1,794 @@
+{
+  "schemaVersion": "cscapilot-nonmath-agent-followup-review-v1",
+  "date": "2026-12-14",
+  "items": [
+    {
+      "key": "pf01",
+      "source": {
+        "kind": "historical_bank",
+        "id": 1141,
+        "version": 1,
+        "sourceContentSha256": "74b5e7f5ebbe36dcb219e00d26c730c5504b53c958e5d8c107500d4373ae0832",
+        "originalPrompt": "A car travelling at a speed of v0 applies its brakes, skidding to a stop over a distance of x m. Assuming that the deceleration due to the brakes is constant, what would be the skidding distance of the same car if it were traveling with twice the initial speed?",
+        "originalOptions": [
+          {
+            "id": "A",
+            "text": "2x m"
+          },
+          {
+            "id": "B",
+            "text": "3x m"
+          },
+          {
+            "id": "C",
+            "text": "4x m"
+          },
+          {
+            "id": "D",
+            "text": "8x m"
+          }
+        ],
+        "originalAnswer": "C"
+      },
+      "subject": "physics",
+      "topicCode": "P-MECH-001",
+      "designedDifficulty": "medium",
+      "englishFields": {
+        "prompt": "A car travelling at a speed of v0 applies its brakes, skidding to a stop over a distance of x m. Assuming that the deceleration due to the brakes is constant and has the same magnitude in both runs, what would be the skidding distance of the same car if it were traveling with twice the initial speed?",
+        "options": [
+          {
+            "id": "A",
+            "text": "2x m"
+          },
+          {
+            "id": "B",
+            "text": "3x m"
+          },
+          {
+            "id": "C",
+            "text": "4x m"
+          },
+          {
+            "id": "D",
+            "text": "8x m"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "For unchanged constant deceleration, stopping distance is proportional to initial speed squared. Doubling initial speed multiplies distance by 4, giving 4x m. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "汽车以初速度 v0 制动，恒定减速度下滑行 x m 后停止。若同一汽车初速度加倍且减速度不变，制动距离是多少？",
+        "options": [
+          {
+            "id": "A",
+            "text": "2x m"
+          },
+          {
+            "id": "B",
+            "text": "3x m"
+          },
+          {
+            "id": "C",
+            "text": "4x m"
+          },
+          {
+            "id": "D",
+            "text": "8x m"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "减速度不变时制动距离与初速度平方成正比。初速度加倍使距离乘以 4，得到 4x m，选 C。"
+      },
+      "englishContentSha256": "375a8fd88f3d79a1041ac7922160a2e9e370bdf42b1c78fcf9c195aba4a0c197",
+      "chineseContentSha256": "0565bfe965c135614ce0602cfbd1498b3ebe53d18bdc91236adc7b03c9945599",
+      "proof": {
+        "kind": "speed_squared_scaling",
+        "answer": "C"
+      },
+      "scope": "ordinary_practice_followup_review_material_not_diagnostic_or_independent_verification",
+      "formalPublicationAllowed": false,
+      "independentHumanApproved": false
+    },
+    {
+      "key": "pf02",
+      "source": {
+        "kind": "historical_bank",
+        "id": 1210,
+        "version": 1,
+        "sourceContentSha256": "3e5e462558e722d32c006e1065c4e1ad0ab9e63d249a2414674a9ada9eb93aa0",
+        "originalPrompt": "Which one of the following statements is true concerning the motion of an ideal projectile launched at an angle of 45° to the horizontal?",
+        "originalOptions": [
+          {
+            "id": "A",
+            "text": "The acceleration vector points opposite to the velocity vector on the way up and in the same direction as the velocity vector on the way down."
+          },
+          {
+            "id": "B",
+            "text": "The speed at the top of the trajectory is zero."
+          },
+          {
+            "id": "C",
+            "text": "The object's total speed remains constant during the entire flight."
+          },
+          {
+            "id": "D",
+            "text": "The vertical speed decreases on the way up and increases on the way down."
+          }
+        ],
+        "originalAnswer": "D"
+      },
+      "subject": "physics",
+      "topicCode": "P-MECH-001",
+      "designedDifficulty": "basic",
+      "englishFields": {
+        "prompt": "Which one of the following statements is true concerning the motion of an ideal projectile launched at an angle of 45° to the horizontal?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The acceleration vector points opposite to the velocity vector on the way up and in the same direction as the velocity vector on the way down."
+          },
+          {
+            "id": "B",
+            "text": "The speed at the top of the trajectory is zero."
+          },
+          {
+            "id": "C",
+            "text": "The object's total speed remains constant during the entire flight."
+          },
+          {
+            "id": "D",
+            "text": "The vertical speed decreases on the way up and increases on the way down."
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "The vertical velocity component approaches zero during ascent and grows in magnitude during descent. Gravity remains downward throughout; horizontal velocity does not vanish at the top. Choose D."
+      },
+      "chineseFields": {
+        "prompt": "理想抛体以 45° 角斜向上抛出，下列关于其运动的陈述哪项正确？",
+        "options": [
+          {
+            "id": "A",
+            "text": "上升时加速度与速度反向，下降时加速度与速度同向。"
+          },
+          {
+            "id": "B",
+            "text": "最高点的总速度为零。"
+          },
+          {
+            "id": "C",
+            "text": "整个飞行过程总速率保持不变。"
+          },
+          {
+            "id": "D",
+            "text": "竖直速度大小在上升时减小、下降时增大。"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "上升时竖直速度分量趋于零，下降时其大小增加。重力加速度始终向下，最高点水平速度并不为零，选 D。"
+      },
+      "englishContentSha256": "44b01bfc6f1e98ca274369b00b84453ef607fa5a6cea3c3ccf10d05bcccfabb2",
+      "chineseContentSha256": "c1a023ec63a9ef45328b6670e5af52819201d7e16f7674332297fe1a47cf0bd4",
+      "proof": {
+        "kind": "projectile_vertical_velocity",
+        "answer": "D"
+      },
+      "scope": "ordinary_practice_followup_review_material_not_diagnostic_or_independent_verification",
+      "formalPublicationAllowed": false,
+      "independentHumanApproved": false
+    },
+    {
+      "key": "pf03",
+      "source": {
+        "kind": "historical_bank",
+        "id": 1213,
+        "version": 1,
+        "sourceContentSha256": "aafc0097fcae65c5b25f57ebfd6e1b1c2efd979ced3885b01d8f6a5632c3ac5e",
+        "originalPrompt": "A rock is dropped off a cliff and strikes the ground with an impact velocity of 30 m/s. How high was the cliff?",
+        "originalOptions": [
+          {
+            "id": "A",
+            "text": "20 m"
+          },
+          {
+            "id": "B",
+            "text": "30 m"
+          },
+          {
+            "id": "C",
+            "text": "45 m"
+          },
+          {
+            "id": "D",
+            "text": "60 m"
+          }
+        ],
+        "originalAnswer": "C"
+      },
+      "subject": "physics",
+      "topicCode": "P-MECH-001",
+      "designedDifficulty": "basic",
+      "englishFields": {
+        "prompt": "A rock is dropped from rest off a cliff and reaches the ground at 30 m/s. Neglect air resistance and use g=10 m/s². What is the cliff height?",
+        "options": [
+          {
+            "id": "A",
+            "text": "20 m"
+          },
+          {
+            "id": "B",
+            "text": "30 m"
+          },
+          {
+            "id": "C",
+            "text": "45 m"
+          },
+          {
+            "id": "D",
+            "text": "60 m"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "From v²=2gh, h=30²/(2×10)=45 m. Choose C. The value of g and release from rest are explicit in this scoped draft."
+      },
+      "chineseFields": {
+        "prompt": "石块从悬崖边静止释放，落地速度为 30 m/s，忽略空气阻力，取 g=10 m/s²，求崖高。",
+        "options": [
+          {
+            "id": "A",
+            "text": "20 m"
+          },
+          {
+            "id": "B",
+            "text": "30 m"
+          },
+          {
+            "id": "C",
+            "text": "45 m"
+          },
+          {
+            "id": "D",
+            "text": "60 m"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "由 v²=2gh，h=30²/(2×10)=45 m，选 C。本修订明确了 g 和静止释放条件。"
+      },
+      "englishContentSha256": "82eb3701450cef935b59685fcd32fe6634a9ec1ae3a62a7b7f2fe86876364eac",
+      "chineseContentSha256": "c70926b6ef849a61123f95286066eac04f727e345b3d4ec00fbad99b5d82aae0",
+      "proof": {
+        "kind": "free_fall_height",
+        "speed": 30,
+        "g": 10,
+        "answer": "C"
+      },
+      "scope": "ordinary_practice_followup_review_material_not_diagnostic_or_independent_verification",
+      "formalPublicationAllowed": false,
+      "independentHumanApproved": false
+    },
+    {
+      "key": "pf04",
+      "source": {
+        "kind": "historical_bank",
+        "id": 1238,
+        "version": 1,
+        "sourceContentSha256": "4242525336a1f7a7a48d14a2ced57ee4d2056b935a349a56a7ac1db8a6330ca4",
+        "originalPrompt": "An object is released from rest and falls a distance h during the first second of time. How far will it fall during the next second of time?",
+        "originalOptions": [
+          {
+            "id": "A",
+            "text": "h"
+          },
+          {
+            "id": "B",
+            "text": "2h"
+          },
+          {
+            "id": "C",
+            "text": "3h"
+          },
+          {
+            "id": "D",
+            "text": "4h"
+          }
+        ],
+        "originalAnswer": "C"
+      },
+      "subject": "physics",
+      "topicCode": "P-MECH-001",
+      "designedDifficulty": "medium",
+      "englishFields": {
+        "prompt": "An object is released from rest and falls a distance h during the first second of time. How far will it fall during the next second of time? Assume uniform gravitational acceleration and negligible air resistance.",
+        "options": [
+          {
+            "id": "A",
+            "text": "h"
+          },
+          {
+            "id": "B",
+            "text": "2h"
+          },
+          {
+            "id": "C",
+            "text": "3h"
+          },
+          {
+            "id": "D",
+            "text": "4h"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "For release from rest, displacement is proportional to elapsed time squared. The total after two seconds is 4h, so the distance during the next second alone is 4h-h=3h. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "物体从静止自由下落，第一秒内下落 h。紧接着的第二秒内下落多少？忽略空气阻力，重力加速度不变。",
+        "options": [
+          {
+            "id": "A",
+            "text": "h"
+          },
+          {
+            "id": "B",
+            "text": "2h"
+          },
+          {
+            "id": "C",
+            "text": "3h"
+          },
+          {
+            "id": "D",
+            "text": "4h"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "静止下落的总位移与时间平方成正比，两秒总位移为 4h，所以仅第二秒位移为 4h-h=3h，选 C。"
+      },
+      "englishContentSha256": "ff98f1ecfad7eecf01c1b044d5b18b360527da255d9192159a254918377f9e07",
+      "chineseContentSha256": "ccd575cf12468e9d9d4e61b8976929e426dc70655c2095eebb50ec3b6eb95998",
+      "proof": {
+        "kind": "successive_free_fall_intervals",
+        "answer": "C"
+      },
+      "scope": "ordinary_practice_followup_review_material_not_diagnostic_or_independent_verification",
+      "formalPublicationAllowed": false,
+      "independentHumanApproved": false
+    },
+    {
+      "key": "cf01",
+      "source": {
+        "kind": "local_paper_source",
+        "file": "docs/csca-chemistry-past-paper-2026-03-zh-source.json",
+        "questionNumber": "1",
+        "sourceContentSha256": "b46889f3ab9de9bf4dbda13aece79a596edf1fddd539446f961d7551396ba750",
+        "originalPrompt": "下列生活现象中,发生了化学变化的是",
+        "originalOptions": [
+          {
+            "id": "A",
+            "text": "冰箱制冷"
+          },
+          {
+            "id": "B",
+            "text": "铁锅生锈"
+          },
+          {
+            "id": "C",
+            "text": "玻璃破碎"
+          },
+          {
+            "id": "D",
+            "text": "酒精挥发"
+          }
+        ],
+        "originalAnswer": "B"
+      },
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-001",
+      "designedDifficulty": "basic",
+      "englishFields": {
+        "prompt": "Which everyday event is a chemical change?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Refrigeration"
+          },
+          {
+            "id": "B",
+            "text": "An iron pot rusting"
+          },
+          {
+            "id": "C",
+            "text": "Glass breaking"
+          },
+          {
+            "id": "D",
+            "text": "Alcohol evaporating"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "Rusting produces new iron-containing substances. The other listed events are physical processes. Choose B."
+      },
+      "chineseFields": {
+        "prompt": "下列生活现象中哪项属于化学变化？",
+        "options": [
+          {
+            "id": "A",
+            "text": "冰箱制冷"
+          },
+          {
+            "id": "B",
+            "text": "铁锅生锈"
+          },
+          {
+            "id": "C",
+            "text": "玻璃破碎"
+          },
+          {
+            "id": "D",
+            "text": "酒精挥发"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "生锈产生新的含铁物质，其他所列过程为物理过程，选 B。"
+      },
+      "englishContentSha256": "f09ff929c1e0997c87adf35ec2466c3e1f5baa54876e07b4386157c45f38843a",
+      "chineseContentSha256": "1451c7db5e14074c80568cb449a6b181052606f40df3cbec4f2b7a3490745814",
+      "proof": {
+        "kind": "chemical_change_rusting",
+        "answer": "B"
+      },
+      "scope": "ordinary_practice_followup_review_material_not_diagnostic_or_independent_verification",
+      "formalPublicationAllowed": false,
+      "independentHumanApproved": false
+    },
+    {
+      "key": "cf02",
+      "source": {
+        "kind": "local_paper_source",
+        "file": "docs/csca-chemistry-past-paper-2026-03-zh-source.json",
+        "questionNumber": "5",
+        "sourceContentSha256": "2416362a1da66cf839863fc4948f2cca41720c49387125c56d4d3ff79c39e223",
+        "originalPrompt": "下列物质中,属于化合物的是",
+        "originalOptions": [
+          {
+            "id": "A",
+            "text": "液氧"
+          },
+          {
+            "id": "B",
+            "text": "水银"
+          },
+          {
+            "id": "C",
+            "text": "干冰"
+          },
+          {
+            "id": "D",
+            "text": "盐酸"
+          }
+        ],
+        "originalAnswer": "C"
+      },
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-001",
+      "designedDifficulty": "basic",
+      "englishFields": {
+        "prompt": "Which substance is a compound?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Liquid oxygen"
+          },
+          {
+            "id": "B",
+            "text": "Mercury"
+          },
+          {
+            "id": "C",
+            "text": "Dry ice"
+          },
+          {
+            "id": "D",
+            "text": "Hydrochloric acid solution"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Dry ice is solid CO2, a compound. Oxygen and mercury are elements; hydrochloric acid solution is a mixture. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "下列哪种物质属于化合物？",
+        "options": [
+          {
+            "id": "A",
+            "text": "液氧"
+          },
+          {
+            "id": "B",
+            "text": "水银"
+          },
+          {
+            "id": "C",
+            "text": "干冰"
+          },
+          {
+            "id": "D",
+            "text": "盐酸溶液"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "干冰是固态 CO2，属于化合物；液氧和水银为单质，盐酸溶液是混合物，选 C。"
+      },
+      "englishContentSha256": "64f20db75b3c818275f84c5d356dfb9275fcc31a53e00dd537e5939303e3eb61",
+      "chineseContentSha256": "09c2cc82ef0ae3cb139074988defe33a82caeb65c0529d841204f7c49e2be5b3",
+      "proof": {
+        "kind": "compound_dry_ice",
+        "answer": "C"
+      },
+      "scope": "ordinary_practice_followup_review_material_not_diagnostic_or_independent_verification",
+      "formalPublicationAllowed": false,
+      "independentHumanApproved": false
+    },
+    {
+      "key": "cf03",
+      "source": {
+        "kind": "local_paper_source",
+        "file": "docs/csca-chemistry-past-paper-2026-03-zh-source.json",
+        "questionNumber": "6",
+        "sourceContentSha256": "ee06078ba4744a1600aef9b8a1d275378063730747c683c3d04c1951ed7c39d6",
+        "originalPrompt": "下列各组物质中,互为同素异形体的是",
+        "originalOptions": [
+          {
+            "id": "A",
+            "text": "乙烷和乙烯"
+          },
+          {
+            "id": "B",
+            "text": "正戊烷和异戊烷"
+          },
+          {
+            "id": "C",
+            "text": "臭氧和氧气"
+          },
+          {
+            "id": "D",
+            "text": "氕和氘"
+          }
+        ],
+        "originalAnswer": "C"
+      },
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-001",
+      "designedDifficulty": "basic",
+      "englishFields": {
+        "prompt": "Which pair consists of allotropes?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Ethane and ethene"
+          },
+          {
+            "id": "B",
+            "text": "n-Pentane and isopentane"
+          },
+          {
+            "id": "C",
+            "text": "Ozone and oxygen"
+          },
+          {
+            "id": "D",
+            "text": "Protium and deuterium"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Ozone and oxygen are different elemental substances of the same element. The other pairs are different hydrocarbons, isomers or isotopes. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "下列哪组物质互为同素异形体？",
+        "options": [
+          {
+            "id": "A",
+            "text": "乙烷和乙烯"
+          },
+          {
+            "id": "B",
+            "text": "正戊烷和异戊烷"
+          },
+          {
+            "id": "C",
+            "text": "臭氧和氧气"
+          },
+          {
+            "id": "D",
+            "text": "氕和氘"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "臭氧和氧气是同种元素形成的不同单质；其他组合分别是不同烃、同分异构体或同位素，选 C。"
+      },
+      "englishContentSha256": "752472a2ad83a6df7c347fb75abaa0fcecbde98e495ad8cfd310ecefe4f99a82",
+      "chineseContentSha256": "6e071a17f338ef7428f67f8b558c85c52698617a0eb8e36a5a2137351907cf58",
+      "proof": {
+        "kind": "allotropes_oxygen",
+        "answer": "C"
+      },
+      "scope": "ordinary_practice_followup_review_material_not_diagnostic_or_independent_verification",
+      "formalPublicationAllowed": false,
+      "independentHumanApproved": false
+    },
+    {
+      "key": "cf04",
+      "source": {
+        "kind": "local_paper_source",
+        "file": "docs/csca-chemistry-past-paper-2026-04-25-zh-source.json",
+        "questionNumber": "1",
+        "sourceContentSha256": "3f4b2066d88704f7a5dc9bcaadf09a02fb40df73b2adcb6fc6adce2b2d6b36f1",
+        "originalPrompt": "下列变化中,属于化学变化的是( )。",
+        "originalOptions": [
+          {
+            "id": "A",
+            "text": "碳的完全燃烧"
+          },
+          {
+            "id": "B",
+            "text": "将纸压碎"
+          },
+          {
+            "id": "C",
+            "text": "水结冰"
+          },
+          {
+            "id": "D",
+            "text": "酒精挥发"
+          }
+        ],
+        "originalAnswer": "A"
+      },
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-001",
+      "designedDifficulty": "basic",
+      "englishFields": {
+        "prompt": "Which process is a chemical change?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Complete combustion of carbon"
+          },
+          {
+            "id": "B",
+            "text": "Crushing paper"
+          },
+          {
+            "id": "C",
+            "text": "Water freezing"
+          },
+          {
+            "id": "D",
+            "text": "Alcohol evaporating"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Carbon combustion creates a new substance. Crushing and the two state changes do not create new substances. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "下列哪个过程属于化学变化？",
+        "options": [
+          {
+            "id": "A",
+            "text": "碳完全燃烧"
+          },
+          {
+            "id": "B",
+            "text": "压碎纸张"
+          },
+          {
+            "id": "C",
+            "text": "水结冰"
+          },
+          {
+            "id": "D",
+            "text": "酒精挥发"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "碳燃烧产生新物质，压碎和两种状态变化不产生新物质，选 A。"
+      },
+      "englishContentSha256": "6b91e845d0c7c863116ee7fc5973928b84e11f8f54b17a82ea533691b1fb0c28",
+      "chineseContentSha256": "091e1495a0362ec21d8fc00b2188116d666adf1bbfbdf968ee2f981787068c2e",
+      "proof": {
+        "kind": "chemical_change_combustion",
+        "answer": "A"
+      },
+      "scope": "ordinary_practice_followup_review_material_not_diagnostic_or_independent_verification",
+      "formalPublicationAllowed": false,
+      "independentHumanApproved": false
+    },
+    {
+      "key": "cf05",
+      "source": {
+        "kind": "local_paper_source",
+        "file": "docs/csca-chemistry-past-paper-2026-01-en-source.json",
+        "questionNumber": "16",
+        "sourceContentSha256": "f1a6ef81e0aea5f93119f18b914186bd21ada9befead3c661569af056cb472b8",
+        "originalPrompt": "Which of the following groups consists of allotropes of the same element?",
+        "originalOptions": [
+          {
+            "id": "A",
+            "text": "CH4 and C3H8"
+          },
+          {
+            "id": "B",
+            "text": "12C and 14C"
+          },
+          {
+            "id": "C",
+            "text": "CO and CO2"
+          },
+          {
+            "id": "D",
+            "text": "Diamond and graphite"
+          }
+        ],
+        "originalAnswer": "D"
+      },
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-001",
+      "designedDifficulty": "basic",
+      "englishFields": {
+        "prompt": "Which of the following groups consists of allotropes of the same element?",
+        "options": [
+          {
+            "id": "A",
+            "text": "CH4 and C3H8"
+          },
+          {
+            "id": "B",
+            "text": "12C and 14C"
+          },
+          {
+            "id": "C",
+            "text": "CO and CO2"
+          },
+          {
+            "id": "D",
+            "text": "Diamond and graphite"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "Diamond and graphite are different elemental structures of carbon. The other pairs are different compounds or isotopes. Choose D."
+      },
+      "chineseFields": {
+        "prompt": "下列哪组是同一种元素的同素异形体？",
+        "options": [
+          {
+            "id": "A",
+            "text": "CH4 和 C3H8"
+          },
+          {
+            "id": "B",
+            "text": "12C 和 14C"
+          },
+          {
+            "id": "C",
+            "text": "CO 和 CO2"
+          },
+          {
+            "id": "D",
+            "text": "金刚石和石墨"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "金刚石和石墨是碳的不同单质结构，其他组合为不同化合物或同位素，选 D。"
+      },
+      "englishContentSha256": "cb4f7bbb098a2e102dcb7d847346c828602a798ba19ba71a977cff7dffb5acdd",
+      "chineseContentSha256": "9a426763388fb39b27b726250cae66355dfd7a94dfb06321c8bf771fd2959b53",
+      "proof": {
+        "kind": "allotropes_carbon",
+        "answer": "D"
+      },
+      "scope": "ordinary_practice_followup_review_material_not_diagnostic_or_independent_verification",
+      "formalPublicationAllowed": false,
+      "independentHumanApproved": false
+    }
+  ],
+  "formalPublicationAllowed": false,
+  "databaseWrites": 0,
+  "providerCalls": 0
+}

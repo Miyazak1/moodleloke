@@ -184,9 +184,12 @@ function buildDraftImportPayload(pack){
    const slug=`review-20261212-${subject}-${topic.code.toLowerCase()}`;
    const questions=items.map((item,index)=>{
     assert.equal(item.studentPublicationAllowed,false);assert.equal(item.technicalHolds.length,0,'Held material cannot enter this draft staging payload.');
-    const fields={prompt:item.body.prompt,options:item.body.options,correctAnswer:item.body.correctAnswer,explanation:item.body.explanation,knowledgeTags:[item.topicCode],difficulty:item.designedDifficulty};
-    bindings.push({topicSlug:slug,orderNumber:index+1,candidateKey:item.key,canonicalExamTopicCode:topic.code,source:item.source,draftContentSha256:item.draftContentSha256,editorialRewrite:Boolean(item.editorialRevision),studentPublicationAllowed:false});
-    return{orderNumber:index+1,questionType:'single-choice',...fields,localizations:{en:fields},status:'draft'};
+    // The existing special-practice store uses Chinese as its default body.
+    // English is a localization, even when editorial review started in English.
+    const defaultBody=item.localizations?.zh??item.body;
+    const fields={prompt:defaultBody.prompt,options:defaultBody.options,correctAnswer:defaultBody.correctAnswer,explanation:defaultBody.explanation,knowledgeTags:[item.topicCode],difficulty:item.designedDifficulty};
+    bindings.push({topicSlug:slug,orderNumber:index+1,candidateKey:item.key,canonicalExamTopicCode:topic.code,source:item.source,draftContentSha256:item.draftContentSha256,storedDefaultContentSha256:sha256(defaultBody),defaultLanguage:item.localizations?.zh?'zh':'en',editorialRewrite:Boolean(item.editorialRevision),studentPublicationAllowed:false});
+    return{orderNumber:index+1,questionType:'single-choice',...fields,localizations:item.localizations??{en:fields},status:'draft'};
    });
    topics.push({subject,module:topic.module,slug,title:topic.title,description:'Unpublished diagnostic review staging. Formal content review, topic mapping and admission are still required.',overview:topic.examScope,focusItems:topic.skills,studyAdvice:'Review the bound source and every option before any publication.',questionCount:questions.length,status:'draft',questions});
   }

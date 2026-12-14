@@ -187,7 +187,10 @@ export const CSCA_PRACTICE_TOPIC_LABELS: Partial<Record<CscaSecondaryLocale, Rec
     'chemistry-inorganic-properties': 'Properties of Common Inorganic Substances',
     'chemistry-organic-basic': 'Basic Organic Compounds',
     'chemistry-experiment-application': 'Chemistry Experiments and Applications',
-    'chemistry-industrial-process': 'Industrial Chemical Processes'
+    'chemistry-industrial-process': 'Industrial Chemical Processes',
+    'chemistry-laboratory-safety': 'Laboratory Safety and Apparatus',
+    'chemistry-gas-preparation': 'Gas Preparation and Testing',
+    'chemistry-separation-purification': 'Separation and Purification'
   },
   vi: {
     'math-function-basic': 'Hàm sơ cấp',
@@ -237,7 +240,10 @@ export const CSCA_PRACTICE_TOPIC_LABELS: Partial<Record<CscaSecondaryLocale, Rec
     'chemistry-inorganic-properties': 'Tính chất chất vô cơ thường gặp',
     'chemistry-organic-basic': 'Hợp chất hữu cơ cơ bản',
     'chemistry-experiment-application': 'Thí nghiệm và ứng dụng hóa học',
-    'chemistry-industrial-process': 'Quá trình hóa học công nghiệp'
+    'chemistry-industrial-process': 'Quá trình hóa học công nghiệp',
+    'chemistry-laboratory-safety': 'An toàn và dụng cụ phòng thí nghiệm',
+    'chemistry-gas-preparation': 'Điều chế và nhận biết khí',
+    'chemistry-separation-purification': 'Tách và tinh chế chất'
   }
 };
 

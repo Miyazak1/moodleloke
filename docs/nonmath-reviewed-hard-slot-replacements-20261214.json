@@ -1,0 +1,437 @@
+{
+  "schemaVersion": "cscapilot-nonmath-reviewed-hard-slot-replacements-v1",
+  "date": "2026-12-14",
+  "parentReviewSha256": "1e3fed23e7df0a17f99cd5ef4c65dc26497250ba2d3eb7240fb8ded6ca267d33",
+  "items": [
+    {
+      "key": "p05",
+      "parentReviewedEnglishSha256": "fbdf50b6b29fae0f627e9d5772d3fb4515b4ff07429cb0900dc9a9bc70640eb5",
+      "parentReviewedChineseSha256": "757feb4ec1339410e15717031ff6529881f7e82716021d96b123a6edd460ca02",
+      "priorDifficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "One supplied period ratio and one direct Kepler-law substitution; not enough to support a hard label.",
+        "disposition": "replace_for_hard_slot_or_confirm_with_independent_subject_reviewer"
+      },
+      "revisionKind": "new_multi_step_editorial_task_not_relabeling",
+      "englishFields": {
+        "prompt": "Two satellites follow coplanar circular orbits in the same direction about one central body. The outer orbital radius is k = 4.0 times the inner radius, and the inner period is T1 = 2.0 h. Initially the satellites and the central body lie on the same ray. Neglect their mutual gravity. Find the outer period T2 and the first positive time tc at which they again lie on the same ray.",
+        "options": [
+          {
+            "id": "A",
+            "text": "T2 = 4.0 h; tc = 4.0 h"
+          },
+          {
+            "id": "B",
+            "text": "T2 = 8.0 h; tc = 1.142857 h"
+          },
+          {
+            "id": "C",
+            "text": "T2 = 16.0 h; tc = 16.0 h"
+          },
+          {
+            "id": "D",
+            "text": "T2 = 16.0 h; tc = 2.285714 h"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "For the same central mass, gravitational circular motion gives T² proportional to r³. Thus T2/T1=k^(3/2)=8 and T2=16 h. Their relative angular speed is 2pi(1/T1-1/T2), so returning to the same ray requires tc=1/(1/2-1/16)=16/7 h, approximately 2.285714 h. Choose D. Opposite rays do not meet the stated same-ray condition."
+      },
+      "chineseFields": {
+        "prompt": "两颗卫星在同一平面内绕同一中心天体同向做圆周运动。外轨道半径为内轨道的 k = 4.0 倍，内轨道周期 T1 = 2.0 h。初始时两卫星和中心天体位于同一条射线上，忽略两卫星之间的引力。求外轨道周期 T2，以及它们第一次再次位于同一条射线上的正时间 tc。",
+        "options": [
+          {
+            "id": "A",
+            "text": "T2 = 4.0 h；tc = 4.0 h"
+          },
+          {
+            "id": "B",
+            "text": "T2 = 8.0 h；tc = 1.142857 h"
+          },
+          {
+            "id": "C",
+            "text": "T2 = 16.0 h；tc = 16.0 h"
+          },
+          {
+            "id": "D",
+            "text": "T2 = 16.0 h；tc = 2.285714 h"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "绕同一中心天体做引力圆周运动时 T²∝r³，因此 T2/T1=k^(3/2)=8，T2=16 h。相对角速度为 2pi(1/T1-1/T2)，再次同射线需 tc=1/(1/2-1/16)=16/7 h，约为 2.285714 h，选 D。位于相反射线不满足题设。"
+      },
+      "englishContentSha256": "817f2cde64b13596f14143a9c53771147bf238bc6734a5dc1575f991b7a6ffd6",
+      "chineseContentSha256": "055459313b7511a4c1f44c7b0511ba7a00ba0588b25d79528e17ef015d88a22d",
+      "primaryTopicCode": "P-MECH-005",
+      "secondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "hard",
+      "difficultyRationale": "Combine gravitational period scaling, relative angular velocity and the first same-ray event; unlike the parent, this is not one direct period-ratio substitution.",
+      "proofModel": "orbital_relative_period",
+      "reviewerRole": "automated_technical_auditor",
+      "independentHumanApproved": false,
+      "studentCalibrated": false,
+      "formalPublicationAllowed": false
+    },
+    {
+      "key": "p15",
+      "parentReviewedEnglishSha256": "15242d5d695732cae3aff480ee3139df8f41f73aa17819652cfdf3fe65629c90",
+      "parentReviewedChineseSha256": "efe4b251f756f11d232f758c33f080ca52edd797bc36cfb44700b07179c6d06d",
+      "priorDifficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "A combination of recall and elementary qualitative comparisons; claim count alone does not establish hard difficulty.",
+        "disposition": "replace_for_hard_slot_or_confirm_with_independent_subject_reviewer"
+      },
+      "revisionKind": "new_multi_step_editorial_task_not_relabeling",
+      "englishFields": {
+        "prompt": "Unpolarized light of intensity I0 passes through three ideal linear polarizers. The first and third transmission axes are fixed at 0 degrees and 90 degrees. The middle axis can rotate to an angle phi between them. Unpolarized light loses half its intensity at the first polarizer; for each later polarizer use I_out=I_in cos²(theta), where theta is the angle between its axis and the incident polarization. Which middle angle gives the maximum transmitted intensity, and what is that maximum as a fraction of I0?",
+        "options": [
+          {
+            "id": "A",
+            "text": "phi = 45 degrees; fraction = 0.125"
+          },
+          {
+            "id": "B",
+            "text": "phi = 45 degrees; fraction = 0.250"
+          },
+          {
+            "id": "C",
+            "text": "phi = 0 degrees; fraction = 0"
+          },
+          {
+            "id": "D",
+            "text": "phi = 90 degrees; fraction = 0.500"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "After the first polarizer the intensity is I0/2. The next two give I/I0=(1/2)cos²(phi)cos²(90 degrees-phi)=(1/8)sin²(2phi). This is largest at phi=45 degrees, with fraction 1/8=0.125. Choose A. Inserting a middle polarizer between crossed outer axes need not leave the transmitted intensity zero."
+      },
+      "chineseFields": {
+        "prompt": "强度为 I0 的非偏振光依次通过三个理想线偏振器。第一和第三个透振方向固定为 0 degrees 和 90 degrees，中间的透振方向可转到二者之间的 phi。非偏振光通过第一个后强度减半；此后每个偏振器使用 I_out=I_in cos²(theta)，theta 为其透振方向与入射偏振方向夹角。求使透射光强最大的中间角度，以及最大强度相对 I0 的比例。",
+        "options": [
+          {
+            "id": "A",
+            "text": "phi = 45 degrees；比例 = 0.125"
+          },
+          {
+            "id": "B",
+            "text": "phi = 45 degrees；比例 = 0.250"
+          },
+          {
+            "id": "C",
+            "text": "phi = 0 degrees；比例 = 0"
+          },
+          {
+            "id": "D",
+            "text": "phi = 90 degrees；比例 = 0.500"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "第一个偏振器后光强为 I0/2。随后两个给出 I/I0=(1/2)cos²(phi)cos²(90 degrees-phi)=(1/8)sin²(2phi)。当 phi=45 degrees 时最大，比例为 1/8=0.125，选 A。在正交的两个偏振器之间插入中间偏振器，透射强度不必仍为零。"
+      },
+      "englishContentSha256": "a5e8d13fd8537e66dffb3fed95331edb461a5fc71c9b267f340484e7e00f6680",
+      "chineseContentSha256": "e6f9635b1c9918ac0700b7af126636aef8990de5e419fb51a265ecf4ae4e55ad",
+      "primaryTopicCode": "P-OPT-002",
+      "secondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "hard",
+      "difficultyRationale": "Apply the supplied polarization law twice, track the unpolarized-input factor and infer the maximum; no Jones calculus or complex double-slit derivation.",
+      "proofModel": "three_polarizer_maximum",
+      "reviewerRole": "automated_technical_auditor",
+      "independentHumanApproved": false,
+      "studentCalibrated": false,
+      "formalPublicationAllowed": false
+    },
+    {
+      "key": "p20",
+      "parentReviewedEnglishSha256": "3a9e03b7f85c72f4cc3109b351dae4c0cf00debdbceb4e30d99a3755c4f32cfa",
+      "parentReviewedChineseSha256": "7db4830683f2bca7e72fa27dd6044e4b5e6bea92ab0de3fa83ff380b3ebf0d48",
+      "priorDifficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Resolve one acceleration along a stated incline into two components; medium is more defensible than hard.",
+        "disposition": "replace_for_hard_slot_or_confirm_with_independent_subject_reviewer"
+      },
+      "revisionKind": "new_multi_step_editorial_task_not_relabeling",
+      "englishFields": {
+        "prompt": "A block moves up a straight rough incline of angle theta = 30 degrees with initial speed v0 = 10.0 m/s. It stops after travelling s = 5.0 m along the incline. The kinetic-friction coefficient is constant while it moves upwards. Use g = 10.0 m/s², neglect air resistance and take the normal reaction perpendicular to the incline. Find the kinetic-friction coefficient mu and the magnitude ax of the horizontal acceleration during the upward motion.",
+        "options": [
+          {
+            "id": "A",
+            "text": "mu = 0; ax = 0 m/s²"
+          },
+          {
+            "id": "B",
+            "text": "mu = 0.577350; ax = 5.00 m/s²"
+          },
+          {
+            "id": "C",
+            "text": "mu = 0.577350; ax = 8.660254 m/s²"
+          },
+          {
+            "id": "D",
+            "text": "mu = 1.000000; ax = 8.660254 m/s²"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "The stopping data give acceleration magnitude a=v0²/(2s)=10 m/s² down the incline. Normal balance gives N=mg cos(theta), and the along-incline equation is a=g sin(theta)+mu g cos(theta). Therefore mu=(1-0.5)/(sqrt(3)/2)=1/sqrt(3), approximately 0.577350. The horizontal component magnitude is ax=a cos(theta)=8.660254 m/s². Choose C. No momentum or mechanical-energy conservation is assumed."
+      },
+      "chineseFields": {
+        "prompt": "物块以初速度 v0 = 10.0 m/s 沿倾角 theta = 30 degrees 的粗糙直斜面上滑，沿斜面运动 s = 5.0 m 后停止。上滑时动摩擦因数恒定，取 g = 10.0 m/s²，忽略空气阻力，支持力垂直斜面。求动摩擦因数 mu 和上滑过程水平加速度大小 ax。",
+        "options": [
+          {
+            "id": "A",
+            "text": "mu = 0；ax = 0 m/s²"
+          },
+          {
+            "id": "B",
+            "text": "mu = 0.577350；ax = 5.00 m/s²"
+          },
+          {
+            "id": "C",
+            "text": "mu = 0.577350；ax = 8.660254 m/s²"
+          },
+          {
+            "id": "D",
+            "text": "mu = 1.000000；ax = 8.660254 m/s²"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "由停止条件得沿斜面向下的加速度大小 a=v0²/(2s)=10 m/s²。法向平衡 N=mg cos(theta)，沿斜面有 a=g sin(theta)+mu g cos(theta)。于是 mu=(1-0.5)/(sqrt(3)/2)=1/sqrt(3)，约 0.577350；水平分量 ax=a cos(theta)=8.660254 m/s²，选 C。不使用动量或机械能守恒。"
+      },
+      "englishContentSha256": "12fb0c9fe41342585eccf4fcb0366696b6b0f856eb9e90fe97e99b736bb5e549",
+      "chineseContentSha256": "75ddc277d8fb307042396edf7035fe726e2cccd45528255be6d74cbc3b36ec53",
+      "primaryTopicCode": "P-MECH-002",
+      "secondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "hard",
+      "difficultyRationale": "Infer acceleration from motion, derive the friction coefficient using two force balances, then project acceleration; replaces a simple component comparison.",
+      "proofModel": "incline_inverse_friction",
+      "reviewerRole": "automated_technical_auditor",
+      "independentHumanApproved": false,
+      "studentCalibrated": false,
+      "formalPublicationAllowed": false
+    },
+    {
+      "key": "c09",
+      "parentReviewedEnglishSha256": "37eced6a5407b517d2d6cfe6db27e48f376e34994b0e990568568acae989c358",
+      "parentReviewedChineseSha256": "686065afb74c7e027e71d2e1a72e825393d920f9e6aae8b317701301acbe1a99",
+      "priorDifficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Routine elimination by precipitation/acid-carbonate rules, with no hidden concentration or redox constraint.",
+        "disposition": "replace_for_hard_slot_or_confirm_with_independent_subject_reviewer"
+      },
+      "revisionKind": "new_multi_step_editorial_task_not_relabeling",
+      "englishFields": {
+        "prompt": "An unknown aqueous sodium-salt solution may contain only Cl-, SO4^2-, CO3^2- and NO3- as anions. Excess dilute HCl added to a sample releases a gas that turns limewater cloudy. After the gas has been expelled and the sample is still acidic, adding BaCl2 gives a white acid-insoluble precipitate. After filtering, adding AgNO3 to the same filtrate gives a white precipitate. Which conclusion about the original solution is justified?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Carbonate and sulfate are established; the final test does not establish whether chloride was originally present."
+          },
+          {
+            "id": "B",
+            "text": "Carbonate and chloride are established; sulfate remains unestablished."
+          },
+          {
+            "id": "C",
+            "text": "Sulfate and chloride are established; carbonate remains unestablished."
+          },
+          {
+            "id": "D",
+            "text": "Carbonate, sulfate and chloride have all been independently established."
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Within the stated anion list, the acid-released CO2 identifies carbonate. Acid-insoluble BaSO4 after carbonate removal identifies sulfate. But HCl and BaCl2 have both introduced chloride, so the subsequent AgCl precipitate does not identify original chloride. A is the only justified conclusion. The same-filtrate sequence is essential; a fresh uncontaminated sample would be a different test."
+      },
+      "chineseFields": {
+        "prompt": "未知钠盐水溶液的阴离子只可能来自 Cl-、SO4^2-、CO3^2-、NO3-。向一份样品加入过量稀 HCl，放出的气体使澄清石灰水变浑浊。排尽气体且样品仍呈酸性时，加 BaCl2 产生不溶于酸的白色沉淀。过滤后向同一份滤液加 AgNO3，又出现白色沉淀。关于原溶液，哪项结论有充分依据？",
+        "options": [
+          {
+            "id": "A",
+            "text": "已证明有碳酸根和硫酸根；最后的检验不能证明原溶液是否含氯离子。"
+          },
+          {
+            "id": "B",
+            "text": "已证明有碳酸根和氯离子，硫酸根尚未证明。"
+          },
+          {
+            "id": "C",
+            "text": "已证明有硫酸根和氯离子，碳酸根尚未证明。"
+          },
+          {
+            "id": "D",
+            "text": "碳酸根、硫酸根和氯离子都已获得独立证明。"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "在题设阴离子范围内，酸产生的 CO2 可证明碳酸根。排除碳酸根后形成不溶于酸的 BaSO4，证明硫酸根。但 HCl 和 BaCl2 均已引入氯离子，后续 AgCl 不能证明原样是否有氯离子，故选 A。同一滤液的检验顺序是关键，不能当作取新样的独立检验。"
+      },
+      "englishContentSha256": "3e95b2d6684c5feb10c6c27ec4dc65be859f17442ee184ec0539b676acf70db8",
+      "chineseContentSha256": "ede2d2dc09f753a8265cc40a4ae850b063b4377a188aa054b11f2290d3507fc7",
+      "primaryTopicCode": "C-MATTER-004",
+      "secondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "hard",
+      "difficultyRationale": "Infer two anions, track reagents added across the same sample and reject contaminated evidence; this is a sequential inference rather than routine coexistence elimination.",
+      "proofModel": "sequential_ion_test_contamination",
+      "reviewerRole": "automated_technical_auditor",
+      "independentHumanApproved": false,
+      "studentCalibrated": false,
+      "formalPublicationAllowed": false
+    },
+    {
+      "key": "c14",
+      "parentReviewedEnglishSha256": "9a83a2ac5470c25588d4ee3283058338bdbe4bc43767ca55b94347a11acd176d",
+      "parentReviewedChineseSha256": "6234dd595f3227c1c011fd84dddbf5dca0506d992ce5539eee819ceb82ccd03f",
+      "priorDifficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Recognizing standard preparation operations does not itself establish hard difficulty.",
+        "disposition": "replace_for_hard_slot_or_confirm_with_independent_subject_reviewer"
+      },
+      "revisionKind": "new_multi_step_editorial_task_not_relabeling",
+      "englishFields": {
+        "prompt": "A burette and water are at their calibration temperature of 20 degrees C. Its delivery tip is initially empty. In a calibration trial, the change in scale reading is Vread1 = 24.60 mL and the receiving vessel gains mw = 23.952 g of water with density rho = 0.998 g/mL. Assume no leakage, evaporation or splashing; the only difference between scale change and delivered volume is liquid retained while the empty tip fills. In a second trial the same tip is again initially empty and the scale change is Vread2 = 18.75 mL. The filled-tip volume is unchanged. Which actual delivered volume and corrective procedure are consistent?",
+        "options": [
+          {
+            "id": "A",
+            "text": "18.15 mL; fill the tip before taking the initial reading."
+          },
+          {
+            "id": "B",
+            "text": "18.75 mL; fill the tip before taking the initial reading."
+          },
+          {
+            "id": "C",
+            "text": "18.15 mL; keep the tip empty when taking the initial reading."
+          },
+          {
+            "id": "D",
+            "text": "19.35 mL; treat liquid retained in the tip as extra liquid delivered."
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "The water delivered in calibration is mw/rho=23.952/0.998=24.00 mL. The filled tip retains 24.60-24.00=0.60 mL. In the second trial, actual delivery is 18.75-0.60=18.15 mL. Prime the tip and remove air before recording the initial reading, so its filling is not counted as liquid delivered to the receiver. Choose A. No solution-concentration calculation is required."
+      },
+      "chineseFields": {
+        "prompt": "滴定管和水均处于标定温度 20 degrees C，管尖初始为空。校核时读数变化 Vread1 = 24.60 mL，接收容器中水的增重 mw = 23.952 g，水密度 rho = 0.998 g/mL。没有泄漏、蒸发或飞溅；读数变化与实际交付体积的唯一差别，是初始空管尖充满后留下的液体。第二次实验中同一管尖再次初始为空，读数变化 Vread2 = 18.75 mL，充满管尖的体积不变。哪项实际交付体积和纠正操作相符？",
+        "options": [
+          {
+            "id": "A",
+            "text": "18.15 mL；初读数前先使管尖充满液体。"
+          },
+          {
+            "id": "B",
+            "text": "18.75 mL；初读数前先使管尖充满液体。"
+          },
+          {
+            "id": "C",
+            "text": "18.15 mL；初读数时仍应让管尖为空。"
+          },
+          {
+            "id": "D",
+            "text": "19.35 mL；把留在管尖的液体算成额外交付的液体。"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "校核时实际交付的水体积 mw/rho=23.952/0.998=24.00 mL，故管尖容积为 24.60-24.00=0.60 mL。第二次实际交付 18.75-0.60=18.15 mL。应先使管尖充满并排去空气，再记初读数，避免把填充管尖计为交付给接收器的液体，选 A。不需要计算溶液浓度。"
+      },
+      "englishContentSha256": "85b289413539394bcb95227ac8a77defab486da0ba58da64bc94ed84209fc12c",
+      "chineseContentSha256": "ad0d5679c85bddfd685018942ba32aa104c383cabcaf2d83a2034272f57e1f3d",
+      "primaryTopicCode": "C-EXP-001",
+      "secondaryTopicCodes": [],
+      "proposedDesignedDifficulty": "hard",
+      "difficultyRationale": "Infer delivered volume from mass and density, recover the hidden tip volume, transfer that calibration to a new trial and diagnose the corrective operation.",
+      "proofModel": "burette_dead_volume",
+      "reviewerRole": "automated_technical_auditor",
+      "independentHumanApproved": false,
+      "studentCalibrated": false,
+      "formalPublicationAllowed": false
+    },
+    {
+      "key": "c15",
+      "parentReviewedEnglishSha256": "d7f6a5cf9cdcf0eb1eda24117845d4f927888599e4b1ba7fabb606bc186dfcb6",
+      "parentReviewedChineseSha256": "edfe6fdee83fbd51c8928889d9c15f3fb83ab3ba6d3276ba57c8623d23482a3a",
+      "priorDifficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "The prompt supplies density, solubility and basicity; straightforward elimination is medium.",
+        "disposition": "replace_for_hard_slot_or_confirm_with_independent_subject_reviewer"
+      },
+      "revisionKind": "new_multi_step_editorial_task_not_relabeling",
+      "englishFields": {
+        "prompt": "A gas sample may contain only HCl, CO2 and water vapour. Two fresh portions are tested separately. Portion I is passed into water; this trapping solution is acidified with HNO3 and then gives a white precipitate with AgNO3. Portion II is passed through excess NaHCO3 solution, after which the outlet gas makes limewater cloudy. There is no chloride contamination in the apparatus or reagents of test I. Which conclusion about the original gas is justified?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Both HCl and CO2 have been established."
+          },
+          {
+            "id": "B",
+            "text": "CO2 is established; HCl remains unestablished."
+          },
+          {
+            "id": "C",
+            "text": "HCl is established; original CO2 remains unestablished."
+          },
+          {
+            "id": "D",
+            "text": "Neither HCl nor CO2 can have been present."
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "The acidified trapping-solution silver test identifies chloride, so HCl was in the original gas under the stated possible-component list. However, HCl itself reacts with the NaHCO3 wash to generate CO2. Thus cloudy limewater after that wash does not distinguish inlet CO2 from CO2 generated by the reagent. C is correct. The two portions are fresh and independent, but independence alone does not prevent a wash reagent from creating the gas being detected."
+      },
+      "chineseFields": {
+        "prompt": "某气体样品只可能含 HCl、CO2 和水蒸气，分取两份新样分别检验。I 份通入水，所得吸收液用 HNO3 酸化，再加 AgNO3 出现白色沉淀。II 份先通过过量 NaHCO3 溶液，出口气体使澄清石灰水变浑浊。I 检验的装置与试剂无外来氯离子污染。哪项关于原气体的结论有充分依据？",
+        "options": [
+          {
+            "id": "A",
+            "text": "HCl 和 CO2 均已证明。"
+          },
+          {
+            "id": "B",
+            "text": "CO2 已证明，HCl 尚未证明。"
+          },
+          {
+            "id": "C",
+            "text": "HCl 已证明，原气体中的 CO2 尚未证明。"
+          },
+          {
+            "id": "D",
+            "text": "HCl 和 CO2 都不可能存在。"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "吸收液经硝酸酸化后的银盐检验证明有氯离子，在题设可能组分范围内可确定原气体含 HCl。但 HCl 本身就会与 NaHCO3 洗液反应生成 CO2，因此洗气后石灰水浑浊不能区分原有 CO2 与试剂反应新生成的 CO2，选 C。两份取样虽独立，也不能避免洗液制造被检气体的干扰。"
+      },
+      "englishContentSha256": "42bb2247ae8088310a6ce41e6e5847f87dbc613c7d0113c61814e1056c7e54de",
+      "chineseContentSha256": "72618d703e3d7c9024da3dac6af35556d4811127714b3810f5a2a98ab5d5799b",
+      "primaryTopicCode": "C-EXP-002",
+      "secondaryTopicCodes": [
+        "C-MATTER-004"
+      ],
+      "proposedDesignedDifficulty": "hard",
+      "difficultyRationale": "Interpret an independent trapping test, track gas created by a wash reagent, and separate observed outlet-gas identity from original-gas composition.",
+      "proofModel": "gas_test_reagent_generated_signal",
+      "reviewerRole": "automated_technical_auditor",
+      "independentHumanApproved": false,
+      "studentCalibrated": false,
+      "formalPublicationAllowed": false
+    }
+  ],
+  "formalPublicationAllowed": false,
+  "independentHumanApproved": false
+}

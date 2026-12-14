@@ -195,7 +195,7 @@ export class AdaptiveQuestionProviderService {
       }));
   }
 
-  async pickQuestions(userId: number, plannedTopics: AdaptivePlannedTopic[], limit: number, difficulty?: 'basic' | 'medium' | 'hard', options: { unseenOnly?: boolean; excludeGenerated?: boolean; initialMathDiagnostic?: boolean } = {}): Promise<AdaptivePlannedQuestion[]> {
+  async pickQuestions(userId: number, plannedTopics: AdaptivePlannedTopic[], limit: number, difficulty?: 'basic' | 'medium' | 'hard', options: { unseenOnly?: boolean; excludeGenerated?: boolean; initialMathDiagnostic?: boolean; initialDiagnostic?: boolean } = {}): Promise<AdaptivePlannedQuestion[]> {
     const matchesDifficulty = (value: string) => !difficulty || (/难|提高|挑战|hard/.test(value) ? 'hard' : /中|medium/.test(value) ? 'medium' : 'basic') === difficulty;
     const topicIds = plannedTopics.map((topic) => topic.topicId);
     const directQuestions = await this.prisma.cscaQuestion.findMany({
@@ -298,7 +298,7 @@ export class AdaptiveQuestionProviderService {
       items.push({
         id: question.id,
         source: 'csca_question',
-        difficulty: !options.initialMathDiagnostic && question.empiricalDifficulty && (question.difficultyConfidence ?? 0) >= 0.35 ? question.empiricalDifficulty : question.designedDifficulty,
+        difficulty: !options.initialMathDiagnostic && !options.initialDiagnostic && question.empiricalDifficulty && (question.difficultyConfidence ?? 0) >= 0.35 ? question.empiricalDifficulty : question.designedDifficulty,
         mathIdentity: mathEngineIdentityKey(question) ?? undefined,
         exposurePenalty: exposurePenaltyFromGovernance(question.reviewMetadata),
         profilePriority: profilePriorityFromGenerationMetadata(question.generationMetadata),
@@ -350,6 +350,7 @@ export class AdaptiveQuestionProviderService {
       const candidates = (candidatesByTopic.get(plannedTopic.topicId) ?? [])
         .filter(candidate => matchesDifficulty(candidate.difficulty))
         .filter((candidate) => !selectedIds.has(candidate.id))
+        .filter(candidate => !options.initialDiagnostic || diagnosticDifficultyBand(candidate.difficulty) === diagnosticDifficultyBand(plannedTopic.targetDifficulty))
         .filter(candidate => !options.initialMathDiagnostic || (diagnosticDifficultyBand(candidate.difficulty) === diagnosticDifficultyBand(plannedTopic.targetDifficulty) && Boolean(candidate.mathIdentity) && !selectedIdentities.has(candidate.mathIdentity!)))
         .filter(candidate => !options.unseenOnly || !exposureMap.has(`${ADAPTIVE_EXPOSURE_SOURCE}:${candidate.source}:${candidate.id}`))
         .sort((a, b) => {
@@ -383,7 +384,7 @@ export class AdaptiveQuestionProviderService {
       if (selected.length >= limit) return selected;
     }
 
-    if (selected.length >= limit || options.initialMathDiagnostic) return selected;
+    if (selected.length >= limit || options.initialMathDiagnostic || options.initialDiagnostic) return selected;
 
     const fallbackCandidates = Array.from(candidatesByTopic.values()).flat()
       .filter(candidate => matchesDifficulty(candidate.difficulty))

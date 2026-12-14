@@ -4,7 +4,18 @@ import { CSCA_PRACTICE_TOPIC_LABELS } from '../content/localized/csca-subjects';
 const ALIASES: Record<string, string> = {
   'M-SET-001': 'math-set', 'M-INEQ-001': 'math-inequality', 'M-FUNC-001': 'math-function', 'M-FUNC-002': 'math-function-basic',
   'M-CALC-001': 'math-calculus', 'M-SEQ-001': 'math-sequence', 'M-GEO-001': 'math-plane-geometry', 'M-GEO-002': 'math-solid-geometry',
-  'M-PROB-001': 'math-probability'
+  'M-PROB-001': 'math-probability',
+  'P-MECH-001': 'physics-motion', 'P-MECH-002': 'physics-force', 'P-MECH-003': 'physics-momentum',
+  'P-MECH-004': 'physics-work-energy', 'P-MECH-005': 'physics-circular-gravity', 'P-MECH-006': 'physics-harmonic-wave',
+  'P-EM-001': 'physics-electrostatic-field', 'P-EM-002': 'physics-circuit', 'P-EM-003': 'physics-magnetic', 'P-EM-004': 'physics-electromagnetic-induction',
+  'P-THERM-001': 'physics-molecular-kinetic', 'P-THERM-002': 'physics-ideal-gas', 'P-THERM-003': 'physics-thermodynamics-first-law',
+  'P-OPT-001': 'physics-geometric-optics', 'P-OPT-002': 'physics-physical-optics',
+  'P-MODERN-001': 'physics-photoelectric-effect', 'P-MODERN-002': 'physics-atomic', 'P-MODERN-003': 'physics-nuclear',
+  'C-BASIC-001': 'chemistry-classification-state', 'C-BASIC-002': 'chemistry-notation-equation',
+  'C-BASIC-003': 'chemistry-concentration-ph', 'C-BASIC-004': 'chemistry-amount-calculation', 'C-BASIC-005': 'chemistry-ideal-gas',
+  'C-MATTER-001': 'chemistry-inorganic-properties', 'C-MATTER-002': 'chemistry-organic-basic', 'C-MATTER-003': 'chemistry-redox', 'C-MATTER-004': 'chemistry-ion',
+  'C-THEORY-001': 'chemistry-atomic-structure', 'C-THEORY-002': 'chemistry-chemical-bonding', 'C-THEORY-003': 'chemistry-equilibrium', 'C-THEORY-004': 'chemistry-electrolyte-solution',
+  'C-EXP-001': 'chemistry-laboratory-safety', 'C-EXP-002': 'chemistry-gas-preparation', 'C-EXP-003': 'chemistry-separation-purification', 'C-EXP-004': 'chemistry-industrial-process'
 };
 const CANONICAL: Record<string, [string, string]> = {
   'M-ALG-001': ['Vectors and complex numbers', 'Vectơ và số phức'],

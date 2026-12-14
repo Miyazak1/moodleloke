@@ -1,0 +1,4431 @@
+{
+  "schemaVersion": "cscapilot-nonmath-bilingual-content-review-v1",
+  "date": "2026-12-14",
+  "basePackContentSha256": "81a7dc14b037217cef51dfe5d3e5e1a7015a993662c311bb38f26b8aa80755ea",
+  "scope": "technical_content_bilingual_and_difficulty_review_not_formal_admission",
+  "items": [
+    {
+      "key": "p01",
+      "subject": "physics",
+      "topicCode": "P-MECH-001",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "f70cedbad150a8ed1030fd0911e02143e8be14bba042ead3c379b1e1d2e42962",
+      "englishFields": {
+        "prompt": "A car starts from rest and uniformly accelerates to a final speed of 20.0 m/s in a time of 15.0 s. How far does the car travel during this time?",
+        "options": [
+          {
+            "id": "A",
+            "text": "150 m"
+          },
+          {
+            "id": "B",
+            "text": "300 m"
+          },
+          {
+            "id": "C",
+            "text": "450 m"
+          },
+          {
+            "id": "D",
+            "text": "600 m"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "With uniform acceleration, the average speed is (0+20.0)/2=10.0 m/s. Multiplying by 15.0 s gives 150 m. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "一辆汽车从静止开始做匀加速直线运动，在 15.0 s 内速度达到 20.0 m/s。这段时间内行驶的距离是多少？",
+        "options": [
+          {
+            "id": "A",
+            "text": "150 m"
+          },
+          {
+            "id": "B",
+            "text": "300 m"
+          },
+          {
+            "id": "C",
+            "text": "450 m"
+          },
+          {
+            "id": "D",
+            "text": "600 m"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "匀加速运动的平均速度为 (0+20.0)/2=10.0 m/s，乘以 15.0 s 得位移 150 m，故选 A。"
+      },
+      "englishContentSha256": "f70cedbad150a8ed1030fd0911e02143e8be14bba042ead3c379b1e1d2e42962",
+      "chineseContentSha256": "0f34c6015cc7e80b5eed69374ee3ddf14ea978f155c03431f7b9410e63f6e8d1",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "basic",
+        "recommendedDifficulty": "basic",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Direct definition, recognition or one-step calculation supports basic design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p02",
+      "subject": "physics",
+      "topicCode": "P-MECH-002",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "eed92e6d4e26120d0178b0b5a78651757cd5fc0f78b63113ae3351217d568eb4",
+      "englishFields": {
+        "prompt": "A 2 kg crate starts from rest and moves 4 m along a horizontal floor. A constant horizontal pull of 10 N acts while kinetic friction is 2 N. Find its final speed.",
+        "options": [
+          {
+            "id": "A",
+            "text": "6.3246 m/s"
+          },
+          {
+            "id": "B",
+            "text": "16 m/s"
+          },
+          {
+            "id": "C",
+            "text": "4√2 m/s"
+          },
+          {
+            "id": "D",
+            "text": "4 m/s"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "The net force is 10−2=8 N, giving acceleration 8/2=4 m/s². From rest, v²=2as=2×4×4=32, so v=4√2 m/s. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "质量为 2 kg 的箱子从静止开始沿水平地面运动 4 m，始终受到 10 N 的水平拉力和 2 N 的滑动摩擦力。求末速度大小。",
+        "options": [
+          {
+            "id": "A",
+            "text": "6.3246 m/s"
+          },
+          {
+            "id": "B",
+            "text": "16 m/s"
+          },
+          {
+            "id": "C",
+            "text": "4√2 m/s"
+          },
+          {
+            "id": "D",
+            "text": "4 m/s"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "合力为 10−2=8 N，加速度为 8/2=4 m/s²。由静止出发，v²=2as=2×4×4=32，所以 v=4√2 m/s，选 C。"
+      },
+      "englishContentSha256": "eed92e6d4e26120d0178b0b5a78651757cd5fc0f78b63113ae3351217d568eb4",
+      "chineseContentSha256": "58f3b67706d190c1a9cfa16ebe68283fea010e9754f8fc139c56055d75ab701e",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p03",
+      "subject": "physics",
+      "topicCode": "P-MECH-003",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "5255a626f070e77a85e18fbfd1f2cb90c5cf81dac90ad33fababa334b97f5d16",
+      "englishFields": {
+        "prompt": "On a horizontal straight track, a 2 kg cart moves right at 6 m/s toward a stationary 1 kg cart. They collide and stick together. Neglect external impulse and take right as positive. Find their common velocity.",
+        "options": [
+          {
+            "id": "A",
+            "text": "4 m/s"
+          },
+          {
+            "id": "B",
+            "text": "3 m/s"
+          },
+          {
+            "id": "C",
+            "text": "12 m/s"
+          },
+          {
+            "id": "D",
+            "text": "5 m/s"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Neglect external impulse. The two carts stick together, so (2×6+1×0)=(2+1)v. Their common velocity is +4 m/s. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "在水平直轨道上，2 kg 小车以 6 m/s 向右运动，与静止的 1 kg 小车碰撞后粘在一起。忽略外力冲量，取向右为正，求共同速度。",
+        "options": [
+          {
+            "id": "A",
+            "text": "4 m/s"
+          },
+          {
+            "id": "B",
+            "text": "3 m/s"
+          },
+          {
+            "id": "C",
+            "text": "12 m/s"
+          },
+          {
+            "id": "D",
+            "text": "5 m/s"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "忽略外力冲量，碰撞前后动量守恒：(2×6+1×0)=(2+1)v，所以共同速度为 +4 m/s，选 A。"
+      },
+      "englishContentSha256": "5255a626f070e77a85e18fbfd1f2cb90c5cf81dac90ad33fababa334b97f5d16",
+      "chineseContentSha256": "50478b91cdf3401b0b707397e5ca4f0f37bc1395349801b86b04a43d4e055c63",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p04",
+      "subject": "physics",
+      "topicCode": "P-MECH-004",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "2bb1b3e9fb50c620873f65d63c84a8b3b26c5702c8dd9fd2622956685b73dbe1",
+      "englishFields": {
+        "prompt": "A bullet moving horizontally at 700 m/s passes through a fixed wooden board and slows to 500 m/s. It then passes through a second identical board. Assume that each board removes the same amount of kinetic energy. What is its speed after the second board?",
+        "options": [
+          {
+            "id": "A",
+            "text": "200 m/s"
+          },
+          {
+            "id": "B",
+            "text": "100 m/s"
+          },
+          {
+            "id": "C",
+            "text": "50 m/s"
+          },
+          {
+            "id": "D",
+            "text": "300 m/s"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "Use the explicitly stated equal-work board model. Each board removes kinetic energy proportional to 700²−500². After two boards, v²=500²−(700²−500²)=10000, giving 100 m/s. Choose B."
+      },
+      "chineseFields": {
+        "prompt": "一颗水平运动的子弹以 700 m/s 穿过固定木板后减速到 500 m/s，随后又穿过第二块相同木板。明确假设每块木板使子弹损失相同的动能，求穿过第二块木板后的速度。",
+        "options": [
+          {
+            "id": "A",
+            "text": "200 m/s"
+          },
+          {
+            "id": "B",
+            "text": "100 m/s"
+          },
+          {
+            "id": "C",
+            "text": "50 m/s"
+          },
+          {
+            "id": "D",
+            "text": "300 m/s"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "按题设的等动能损失模型，每块木板损失的动能与 700²−500² 成正比。穿过两块后 v²=500²−(700²−500²)=10000，因此速度为 100 m/s，选 B。"
+      },
+      "englishContentSha256": "2bb1b3e9fb50c620873f65d63c84a8b3b26c5702c8dd9fd2622956685b73dbe1",
+      "chineseContentSha256": "f23ba17dc31fb54fadd7f00c7384ba1d12f06861a83c09cf647d071d2cb55177",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "B",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "hard",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Multiple coupled model steps or constraints support a provisional hard design label; not empirically calibrated.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p05",
+      "subject": "physics",
+      "topicCode": "P-MECH-005",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "0b9150f32fc7dbb15f780a4a26c708e5bb020754a3ccd9067689fca3c3c130ee",
+      "englishFields": {
+        "prompt": "A hypothetical planet and Earth follow circular orbits about the same Sun. The planet has orbital period one-fifth of an Earth year. Take the Earth orbital radius as 1 AU. What is the approximate orbital radius of the hypothetical planet?",
+        "options": [
+          {
+            "id": "A",
+            "text": "(1/25) AU"
+          },
+          {
+            "id": "B",
+            "text": "(1/9) AU"
+          },
+          {
+            "id": "C",
+            "text": "(1/5) AU"
+          },
+          {
+            "id": "D",
+            "text": "(1/3) AU"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "For objects orbiting the same central mass, T² is proportional to a³. Using the period approximation in the question, a/(1 AU)=(1/5)^(2/3)≈0.342, nearest to 1/3 AU. Choose D."
+      },
+      "chineseFields": {
+        "prompt": "一颗假想行星和地球绕同一太阳做圆周运动。该行星的公转周期为地球年的五分之一，取地球轨道半径为 1 AU。该行星的轨道半径约为多少？",
+        "options": [
+          {
+            "id": "A",
+            "text": "(1/25) AU"
+          },
+          {
+            "id": "B",
+            "text": "(1/9) AU"
+          },
+          {
+            "id": "C",
+            "text": "(1/5) AU"
+          },
+          {
+            "id": "D",
+            "text": "(1/3) AU"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "绕同一中心天体运动满足 T²∝a³。由题设周期比得 a/(1 AU)=(1/5)^(2/3)≈0.342，最接近 1/3 AU，选 D。"
+      },
+      "englishContentSha256": "fbdf50b6b29fae0f627e9d5772d3fb4515b4ff07429cb0900dc9a9bc70640eb5",
+      "chineseContentSha256": "757feb4ec1339410e15717031ff6529881f7e82716021d96b123a6edd460ca02",
+      "sourceRevision": {
+        "kind": "unpublished_scientific_clarification",
+        "reason": "Make the supplied period a hypothetical circular-orbit model rather than an inaccurate statement about the measured Mercury period.",
+        "priorEnglishFields": {
+          "prompt": "Mercury orbits the sun in about one-fifth of an Earth year. If 1 AU is defined as the distance from the Earth to the sun, what is the approximate distance between Mercury and the sun?",
+          "options": [
+            {
+              "id": "A",
+              "text": "(1/25) AU"
+            },
+            {
+              "id": "B",
+              "text": "(1/9) AU"
+            },
+            {
+              "id": "C",
+              "text": "(1/5) AU"
+            },
+            {
+              "id": "D",
+              "text": "(1/3) AU"
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "For objects orbiting the same central mass, T² is proportional to a³. Using the period approximation in the question, a/(1 AU)=(1/5)^(2/3)≈0.342, nearest to 1/3 AU. Choose D."
+        }
+      },
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "D",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "This is a hypothetical-period model; it is not a measured Mercury-orbit fact.",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "One supplied period ratio and one direct Kepler-law substitution; not enough to support a hard label.",
+        "disposition": "replace_for_hard_slot_or_confirm_with_independent_subject_reviewer"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p06",
+      "subject": "physics",
+      "topicCode": "P-MECH-006",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "622e3446a945f154f0a013558ffe838bcbf82db27106820f1714488422a122df",
+      "englishFields": {
+        "prompt": "A sound wave with frequency f travels through air at speed v. With what speed will a sound wave with frequency 4f travel through the air?",
+        "options": [
+          {
+            "id": "A",
+            "text": "v/4"
+          },
+          {
+            "id": "B",
+            "text": "v"
+          },
+          {
+            "id": "C",
+            "text": "2v"
+          },
+          {
+            "id": "D",
+            "text": "4v"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "In the same air under unchanged conditions, the sound speed is set by the medium, not the frequency. The higher-frequency sound still travels at v. Choose B."
+      },
+      "chineseFields": {
+        "prompt": "频率为 f 的声波在空气中以速度 v 传播。在相同空气条件下，频率为 4f 的声波以多大速度传播？",
+        "options": [
+          {
+            "id": "A",
+            "text": "v/4"
+          },
+          {
+            "id": "B",
+            "text": "v"
+          },
+          {
+            "id": "C",
+            "text": "2v"
+          },
+          {
+            "id": "D",
+            "text": "4v"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "在介质和条件不变时，声速由介质决定而不是由频率决定，因此仍为 v，选 B。"
+      },
+      "englishContentSha256": "622e3446a945f154f0a013558ffe838bcbf82db27106820f1714488422a122df",
+      "chineseContentSha256": "cab6d686f3b07c293b1213e6dac4bdb0d5f582648b65fc257c51394a89284b2c",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "B",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "basic",
+        "recommendedDifficulty": "basic",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Direct definition, recognition or one-step calculation supports basic design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p07",
+      "subject": "physics",
+      "topicCode": "P-EM-001",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "a946ff6b3fc40350cb01225f019eba4dd6463a9e55ea97047b60b9debe7d0329",
+      "englishFields": {
+        "prompt": "Two positive point charges q and 4q are fixed 6 m apart on a line, with q on the left. Between them, how far from the left charge is the point where the net electric field is zero?",
+        "options": [
+          {
+            "id": "A",
+            "text": "2 m"
+          },
+          {
+            "id": "B",
+            "text": "4 m"
+          },
+          {
+            "id": "C",
+            "text": "1.2 m"
+          },
+          {
+            "id": "D",
+            "text": "3 m"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Between the positive charges, their fields oppose. At distance x from q, q/x²=4q/(6−x)², so 6−x=2x and x=2 m. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "两个正点电荷 q 和 4q 固定在同一直线上，相距 6 m，q 在左侧。两电荷之间合电场为零的位置距左侧电荷多远？",
+        "options": [
+          {
+            "id": "A",
+            "text": "2 m"
+          },
+          {
+            "id": "B",
+            "text": "4 m"
+          },
+          {
+            "id": "C",
+            "text": "1.2 m"
+          },
+          {
+            "id": "D",
+            "text": "3 m"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "两正电荷之间的电场方向相反。设距 q 为 x，则 q/x²=4q/(6−x)²，得 6−x=2x，所以 x=2 m，选 A。"
+      },
+      "englishContentSha256": "a946ff6b3fc40350cb01225f019eba4dd6463a9e55ea97047b60b9debe7d0329",
+      "chineseContentSha256": "cc2a3f3e6723faf5c8835d6969146711703ae46944a81739b49cecb7c1f4285c",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p08",
+      "subject": "physics",
+      "topicCode": "P-EM-002",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "2397287cfa3858aa7a2b300b98735b5fa214518c35bd6ac9395b5f9edd959c23",
+      "englishFields": {
+        "prompt": "Resistors R₁=6 Ω and R₂=3 Ω are connected in parallel. This pair is in series with R₃=4 Ω across an ideal 12 V source. Find the total current.",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.9231 A"
+          },
+          {
+            "id": "B",
+            "text": "6 A"
+          },
+          {
+            "id": "C",
+            "text": "2 A"
+          },
+          {
+            "id": "D",
+            "text": "3 A"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "The parallel pair has resistance (6×3)/(6+3)=2 Ω. In series with 4 Ω the total is 6 Ω, so the source current is 12/6=2 A. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "电阻 R₁=6 Ω 与 R₂=3 Ω 并联，再与 R₃=4 Ω 串联，接在理想 12 V 电源两端。求总电流。",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.9231 A"
+          },
+          {
+            "id": "B",
+            "text": "6 A"
+          },
+          {
+            "id": "C",
+            "text": "2 A"
+          },
+          {
+            "id": "D",
+            "text": "3 A"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "并联部分的电阻为 (6×3)/(6+3)=2 Ω，与 4 Ω 串联后总电阻为 6 Ω，总电流为 12/6=2 A，选 C。"
+      },
+      "englishContentSha256": "2397287cfa3858aa7a2b300b98735b5fa214518c35bd6ac9395b5f9edd959c23",
+      "chineseContentSha256": "d47e9eb045f4816b3806163e8a9c9a169bcb53fa0a2e7fa11b94f1d0f53cd20d",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p09",
+      "subject": "physics",
+      "topicCode": "P-EM-003",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "a0989ddbf2f59c5d9b700e631478692d4edc361ffe7c5cfa385b9622b5e9ed56",
+      "englishFields": {
+        "prompt": "A positive particle of mass m = 2.0e-6 kg and charge q = 4.0e-5 C enters the half-plane x > 0 at the origin. Its speed is v = 6.0 m/s and its initial velocity makes an angle alpha = 30 degrees from the negative y direction towards positive x. Only x > 0 contains a uniform magnetic field directed along positive z. The particle next crosses x = 0 at y = -0.600 m, so the distance along the boundary is d = 0.600 m. Neglect gravity and use nonrelativistic circular motion. What are the field magnitude B and time t spent in the field?",
+        "options": [
+          {
+            "id": "A",
+            "text": "B = 0.50 T; t = 0.105 s"
+          },
+          {
+            "id": "B",
+            "text": "B = 1.00 T; t = 0.105 s"
+          },
+          {
+            "id": "C",
+            "text": "B = 0.50 T; t = 0.524 s"
+          },
+          {
+            "id": "D",
+            "text": "B = 0.25 T; t = 0.209 s"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "The magnetic force curves the positive charge towards negative x and negative y. The chord joining the two boundary crossings has length d=2r sin(alpha), so r=0.600 m. Using qvB=mv²/r gives B=0.50 T. The orbit inside x>0 subtends 2alpha=60 degrees, not the complementary 300 degrees. Thus t=(pi/3)r/v=0.10472 s, matching A. This uses only magnetic circular motion and boundary geometry; no electric acceleration is assumed."
+      },
+      "chineseFields": {
+        "prompt": "正电粒子的质量 m = 2.0e-6 kg、电荷量 q = 4.0e-5 C，以 v = 6.0 m/s 从原点进入半平面 x > 0。初速度从 y 轴负方向向 x 轴正方向偏转 alpha = 30 degrees。仅 x > 0 区域内存在沿 z 轴正方向的匀强磁场。粒子再次穿过 x = 0 时位于 y = -0.600 m，因此边界上两交点的距离 d = 0.600 m。忽略重力，按非相对论圆周运动处理，求磁场大小 B 和场内运动时间 t。",
+        "options": [
+          {
+            "id": "A",
+            "text": "B = 0.50 T; t = 0.105 s"
+          },
+          {
+            "id": "B",
+            "text": "B = 1.00 T; t = 0.105 s"
+          },
+          {
+            "id": "C",
+            "text": "B = 0.50 T; t = 0.524 s"
+          },
+          {
+            "id": "D",
+            "text": "B = 0.25 T; t = 0.209 s"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "正电荷所受磁力使其向 x 负方向和 y 负方向偏转。边界两交点的弦长 d=2r sin(alpha)，故 r=0.600 m。由 qvB=mv²/r 得 B=0.50 T。场内（x>0）的圆弧对应 2alpha=60 degrees，而不是补足整圆的 300 degrees。于是 t=(pi/3)r/v=0.10472 s，选 A。这里仅使用磁场圆周运动与边界几何，没有假设电场加速。"
+      },
+      "englishContentSha256": "a0989ddbf2f59c5d9b700e631478692d4edc361ffe7c5cfa385b9622b5e9ed56",
+      "chineseContentSha256": "0ebc74560ae5a9630eb6344813da63353d3fb0af1f5f58fad33fdadd16dcca24",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "hard",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Multiple coupled model steps or constraints support a provisional hard design label; not empirically calibrated.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p10",
+      "subject": "physics",
+      "topicCode": "P-EM-004",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "8ad86f54ad9fee086f40da284229eb49bf4c10602b30e1c86b8e5f36747950a9",
+      "englishFields": {
+        "prompt": "A fixed coil has N = 200 turns, area A = 0.020 m² per turn and total circuit resistance R = 5.0 ohm. Its plane is perpendicular to a uniform external field. Choose a fixed positive normal. The signed field changes linearly from B1 = 0.50 T to B2 = -0.50 T during dt = 0.20 s. Ignore self-inductance and keep the resistance constant. What are the magnitude of charge Q passing a cross-section and the Joule heat H produced during this interval?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Q = 0.40 C; H = 4.0 J"
+          },
+          {
+            "id": "B",
+            "text": "Q = 0.80 C; H = 16.0 J"
+          },
+          {
+            "id": "C",
+            "text": "Q = 0 C; H = 0 J"
+          },
+          {
+            "id": "D",
+            "text": "Q = 4.0 C; H = 80.0 J"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "The signed field reverses, so the flux change per turn is A(B2-B1)=-0.020 Wb, not zero. Faraday law gives a constant EMF magnitude N A |B2-B1|/dt=20 V and current 20/5=4 A. Hence Q=I dt=0.80 C and H=I²R dt=16.0 J. The external field source supplies the energy. B is the only matching pair."
+      },
+      "chineseFields": {
+        "prompt": "固定线圈有 N = 200 匝，每匝面积 A = 0.020 m²，总电路电阻 R = 5.0 ohm。线圈平面垂直于匀强外磁场，选定正法线后，有符号磁场在 dt = 0.20 s 内从 B1 = 0.50 T 线性变为 B2 = -0.50 T。忽略自感，电阻保持不变。求这段时间通过横截面的电荷量大小 Q 和产生的焦耳热 H。",
+        "options": [
+          {
+            "id": "A",
+            "text": "Q = 0.40 C; H = 4.0 J"
+          },
+          {
+            "id": "B",
+            "text": "Q = 0.80 C; H = 16.0 J"
+          },
+          {
+            "id": "C",
+            "text": "Q = 0 C; H = 0 J"
+          },
+          {
+            "id": "D",
+            "text": "Q = 4.0 C; H = 80.0 J"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "磁场发生反向，每匝磁通量变化 A(B2-B1)=-0.020 Wb，不能按零处理。法拉第定律给出恒定感应电动势 EMF 大小 N A |B2-B1|/dt=20 V，电流为 20/5=4 A。因此 Q=I dt=0.80 C，H=I²R dt=16.0 J。能量由外磁场源提供，只有 B 的数值组合正确。"
+      },
+      "englishContentSha256": "8ad86f54ad9fee086f40da284229eb49bf4c10602b30e1c86b8e5f36747950a9",
+      "chineseContentSha256": "4eea0ffc7c226a297c184e45056324cd22c6d560b9587f6c6ec78a3bdb76f119",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "B",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "hard",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Multiple coupled model steps or constraints support a provisional hard design label; not empirically calibrated.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p11",
+      "subject": "physics",
+      "topicCode": "P-THERM-001",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "8414d5b982761354a70bb15f9c9052b40d2d7e4108dd5a27d170a3b4c5e4edd7",
+      "englishFields": {
+        "prompt": "When hot water is poured into a beaker containing cold alcohol, the temperature of the mixture will eventually reach the same temperature. Considering the scale of the size of the molecules of the fluids, which of the following is the primary reason for this phenomenon?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The high temperature water will rise to the top of the container until it has cooled and then mixes with the alcohol."
+          },
+          {
+            "id": "B",
+            "text": "The molecules of the water continue to have a higher kinetic energy than the molecules of the alcohol, but the two liquids mix until the energy is spread evenly throughout the container."
+          },
+          {
+            "id": "C",
+            "text": "The hot water produces thermal radiation that is absorbed by the cold alcohol until the kinetic energy of all the molecules is the same."
+          },
+          {
+            "id": "D",
+            "text": "The water molecules collide with the alcohol molecules, transferring energy until the average kinetic energy of both the water and alcohol molecules are the same."
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "Collisions transfer energy between the water and alcohol molecules until thermal equilibrium is reached. At equilibrium the liquids have the same temperature and the same average translational molecular kinetic energy. This is the microscopic energy-transfer description in D."
+      },
+      "chineseFields": {
+        "prompt": "将热水倒入装有冷酒精的烧杯，混合物最终达到共同温度。从分子尺度看，主要原因是什么？",
+        "options": [
+          {
+            "id": "A",
+            "text": "热水先上升到容器顶部，冷却后再与酒精混合。"
+          },
+          {
+            "id": "B",
+            "text": "水分子的动能始终比酒精分子高，只是混合使能量均匀分布。"
+          },
+          {
+            "id": "C",
+            "text": "热水的热辐射被酒精吸收，直至所有分子的动能相同。"
+          },
+          {
+            "id": "D",
+            "text": "水分子与酒精分子碰撞并交换能量，直至两类分子的平均动能相同。"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "分子碰撞使水与酒精之间交换能量，最终达到热平衡。平衡时温度相同，按本题入门模型，两类分子的平均平动动能相同。D 描述了这种微观能量传递；并非每个分子的动能都相同。"
+      },
+      "englishContentSha256": "8414d5b982761354a70bb15f9c9052b40d2d7e4108dd5a27d170a3b4c5e4edd7",
+      "chineseContentSha256": "96b295a31bd0ef84738242e971bc945382beaf5fcc44d01faaf211c2095259f2",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "D",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "basic",
+        "recommendedDifficulty": "basic",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Direct definition, recognition or one-step calculation supports basic design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p12",
+      "subject": "physics",
+      "topicCode": "P-THERM-002",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "f707d332454a92873f93ab7e640c5e32edc11f7708bc987547ba064355cd0648",
+      "englishFields": {
+        "prompt": "A sealed cylinder with a gas-tight movable piston contains a fixed amount of ideal gas at pressure P = 1 × 10^5 Pa, volume V = 20 cm^3, and temperature T = 273 K. The piston is moved downward in a slow steady fashion allowing heat to escape the gas and the temperature to remain constant. If the final volume of the gas is 5 cm^3, what will be the resulting pressure?",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.25 × 10^5 Pa"
+          },
+          {
+            "id": "B",
+            "text": "2 × 10^5 Pa"
+          },
+          {
+            "id": "C",
+            "text": "4 × 10^5 Pa"
+          },
+          {
+            "id": "D",
+            "text": "8 × 10^5 Pa"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "At fixed temperature and amount, P₁V₁=P₂V₂. The volume falls by a factor of four, so pressure rises by four: P₂=4×10^5 Pa. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "密闭气缸中装有一定量理想气体，活塞不漏气。气体初态压强 P = 1 × 10^5 Pa、体积 V = 20 cm^3、温度 T = 273 K。活塞缓慢下移，气体向外放热并保持温度不变。末态体积为 5 cm^3，求末态压强。",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.25 × 10^5 Pa"
+          },
+          {
+            "id": "B",
+            "text": "2 × 10^5 Pa"
+          },
+          {
+            "id": "C",
+            "text": "4 × 10^5 Pa"
+          },
+          {
+            "id": "D",
+            "text": "8 × 10^5 Pa"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "温度和气体物质的量不变时，P₁V₁=P₂V₂。体积缩小为原来的四分之一，压强增为四倍，因此 P₂=4×10^5 Pa，选 C。"
+      },
+      "englishContentSha256": "62429f569b28fa4523f3c46f2f96ff3c53610439be28628cd6ad9431582be79f",
+      "chineseContentSha256": "1568806435901efc769dc4850e21a92311535f2bbc109c9940f81b6dc88528e2",
+      "sourceRevision": {
+        "kind": "unpublished_scientific_clarification",
+        "reason": "Make ideal-gas and fixed-amount, no-leak assumptions explicit.",
+        "priorEnglishFields": {
+          "prompt": "A cylinder with a movable piston contains a gas at pressure P = 1 × 10^5 Pa, volume V = 20 cm^3, and temperature T = 273 K. The piston is moved downward in a slow steady fashion allowing heat to escape the gas and the temperature to remain constant. If the final volume of the gas is 5 cm^3, what will be the resulting pressure?",
+          "options": [
+            {
+              "id": "A",
+              "text": "0.25 × 10^5 Pa"
+            },
+            {
+              "id": "B",
+              "text": "2 × 10^5 Pa"
+            },
+            {
+              "id": "C",
+              "text": "4 × 10^5 Pa"
+            },
+            {
+              "id": "D",
+              "text": "8 × 10^5 Pa"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "At fixed temperature and amount, P₁V₁=P₂V₂. The volume falls by a factor of four, so pressure rises by four: P₂=4×10^5 Pa. Choose C."
+        }
+      },
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p13",
+      "subject": "physics",
+      "topicCode": "P-THERM-003",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "c6bceff9f3b98638ae0f930207929d67e5a734800df79476e1e11feb9a525932",
+      "englishFields": {
+        "prompt": "A metal block of mass 0.42 kg, specific heat capacity 400 J/(kg·℃), initially at 80 ℃, is placed in 0.04 kg of water at 20 ℃. The specific heat capacity of water is 4200 J/(kg·℃). The container is insulated and no phase change occurs. Neglect the heat capacity of the container. Find the common final temperature.",
+        "options": [
+          {
+            "id": "A",
+            "text": "50 ℃"
+          },
+          {
+            "id": "B",
+            "text": "60 ℃"
+          },
+          {
+            "id": "C",
+            "text": "40 ℃"
+          },
+          {
+            "id": "D",
+            "text": "51 ℃"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "The insulated system has no net heat exchange with the surroundings. Set 0.42×400×(80−T)=0.04×4200×(T−20). Both heat capacities are 168 J/℃, so T=50 ℃. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "质量 0.42 kg、比热容 400 J/(kg·℃)、初温 80 ℃ 的金属块放入质量 0.04 kg、初温 20 ℃ 的水中。水的比热容为 4200 J/(kg·℃)。容器绝热且其热容忽略不计，不发生相变，求共同末温。",
+        "options": [
+          {
+            "id": "A",
+            "text": "50 ℃"
+          },
+          {
+            "id": "B",
+            "text": "60 ℃"
+          },
+          {
+            "id": "C",
+            "text": "40 ℃"
+          },
+          {
+            "id": "D",
+            "text": "51 ℃"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "系统与外界没有净热量交换，列式 0.42×400×(80−T)=0.04×4200×(T−20)。两者热容均为 168 J/℃，故 T=50 ℃，选 A。"
+      },
+      "englishContentSha256": "711e2a6661470a3373328230a389b6194b2bb0c5caf4c73cf729d4e1bc314636",
+      "chineseContentSha256": "28868065110cd6a5b85b7127f3753be6672f30e3d6350a9e4be133b422d3e8d5",
+      "sourceRevision": {
+        "kind": "unpublished_scientific_clarification",
+        "reason": "Specify negligible container heat capacity; insulation alone is not enough.",
+        "priorEnglishFields": {
+          "prompt": "A metal block of mass 0.42 kg, specific heat capacity 400 J/(kg·℃), initially at 80 ℃, is placed in 0.04 kg of water at 20 ℃. The specific heat capacity of water is 4200 J/(kg·℃). The container is insulated and no phase change occurs. Find the common final temperature.",
+          "options": [
+            {
+              "id": "A",
+              "text": "50 ℃"
+            },
+            {
+              "id": "B",
+              "text": "60 ℃"
+            },
+            {
+              "id": "C",
+              "text": "40 ℃"
+            },
+            {
+              "id": "D",
+              "text": "51 ℃"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "The insulated system has no net heat exchange with the surroundings. Set 0.42×400×(80−T)=0.04×4200×(T−20). Both heat capacities are 168 J/℃, so T=50 ℃. Choose A."
+        }
+      },
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p14",
+      "subject": "physics",
+      "topicCode": "P-OPT-001",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "378893b198c2aa1326b576cca8a452baaf10a66135e246270bff94dd4d85f098",
+      "englishFields": {
+        "prompt": "A real object on the principal axis of one thin converging lens first forms a real inverted image with absolute magnification M1 = 2.0. The object is then moved du = 15.0 cm farther from the same fixed lens and forms another real inverted image with absolute magnification M2 = 0.50. Use the thin-lens approximation. Find the focal length f and the initial image distance v1, both in cm.",
+        "options": [
+          {
+            "id": "A",
+            "text": "f = 5.0 cm; v1 = 15.0 cm"
+          },
+          {
+            "id": "B",
+            "text": "f = 10.0 cm; v1 = 15.0 cm"
+          },
+          {
+            "id": "C",
+            "text": "f = 15.0 cm; v1 = 30.0 cm"
+          },
+          {
+            "id": "D",
+            "text": "f = 10.0 cm; v1 = 30.0 cm"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "Write the initial object distance as u. Since v1=2u, the lens formula gives f=2u/3. After the move, the object distance is u+15 and image distance is 0.5(u+15), giving f=(u+15)/3. Equating the same focal length yields u=15 cm, f=10 cm and v1=30 cm. Both object positions exceed f and therefore produce the real inverted images stated. Choose D."
+      },
+      "chineseFields": {
+        "prompt": "同一薄凸透镜前，主光轴上的实物首先形成倒立实像，线放大率绝对值 M1 = 2.0。将物体沿轴线向远离透镜方向移动 du = 15.0 cm，第二次仍形成倒立实像，线放大率绝对值 M2 = 0.50。按薄透镜近似，求焦距 f 和初始像距 v1，单位均为 cm。",
+        "options": [
+          {
+            "id": "A",
+            "text": "f = 5.0 cm; v1 = 15.0 cm"
+          },
+          {
+            "id": "B",
+            "text": "f = 10.0 cm; v1 = 15.0 cm"
+          },
+          {
+            "id": "C",
+            "text": "f = 15.0 cm; v1 = 30.0 cm"
+          },
+          {
+            "id": "D",
+            "text": "f = 10.0 cm; v1 = 30.0 cm"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "设初始物距为 u，由 v1=2u 和透镜公式得 f=2u/3。移动后物距为 u+15，像距为 0.5(u+15)，故 f=(u+15)/3。焦距相同，联立得 u=15 cm、f=10 cm、v1=30 cm。两次物距都大于焦距，符合倒立实像条件，选 D。"
+      },
+      "englishContentSha256": "378893b198c2aa1326b576cca8a452baaf10a66135e246270bff94dd4d85f098",
+      "chineseContentSha256": "ec7310afd2761ceee2ad40805b3af355f7a79d1522d268f7cb5b0bd0e1557b9b",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "D",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "hard",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Multiple coupled model steps or constraints support a provisional hard design label; not empirically calibrated.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p15",
+      "subject": "physics",
+      "topicCode": "P-OPT-002",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "15242d5d695732cae3aff480ee3139df8f41f73aa17819652cfdf3fe65629c90",
+      "englishFields": {
+        "prompt": "Consider these four statements about elementary optical experiments. I: In an otherwise unchanged coherent double-slit experiment, blocking one slit removes the two-slit interference fringes, but a single-slit diffraction pattern can remain. II: In a single-slit experiment with fixed wavelength and screen distance, widening the slit makes the central diffraction maximum narrower. III: An ideal rotating linear analyzer can completely extinguish incident linearly polarized light at a suitable angle. IV: Increasing only the light intensity in a fixed double-slit arrangement changes the spacing between adjacent bright fringes. Which set contains all and only the correct statements?",
+        "options": [
+          {
+            "id": "A",
+            "text": "I, II and III"
+          },
+          {
+            "id": "B",
+            "text": "I, II and IV"
+          },
+          {
+            "id": "C",
+            "text": "II, III and IV"
+          },
+          {
+            "id": "D",
+            "text": "I, III and IV"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "I is true because removing one path removes two-slit interference without removing single-slit diffraction. II is true because diffraction spreads more for a narrower aperture at fixed wavelength. III is true for perpendicular ideal transmission axes. IV is false: intensity changes brightness, while wavelength and geometry determine fringe spacing. Thus only I, II and III are correct, giving A. No quantitative double-slit derivation or quantum model is needed."
+      },
+      "chineseFields": {
+        "prompt": "判断下列基础光学实验陈述。I：相干双缝实验的其他条件不变时遮住一条缝，双缝干涉条纹消失，但仍可留下单缝衍射图样。II：单缝实验中波长与屏距不变，增大缝宽会使中央衍射亮纹变窄。III：理想线偏振检偏器转到合适角度时，可使入射线偏振光完全消光。IV：双缝装置固定，只提高光强会改变相邻亮条纹的间距。哪一组包含全部且仅包含正确陈述？",
+        "options": [
+          {
+            "id": "A",
+            "text": "I, II and III"
+          },
+          {
+            "id": "B",
+            "text": "I, II and IV"
+          },
+          {
+            "id": "C",
+            "text": "II, III and IV"
+          },
+          {
+            "id": "D",
+            "text": "I, III and IV"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "I 正确：去掉一条光路会去掉双缝干涉，但不会消除单缝衍射。II 正确：波长固定时，孔径越窄，衍射越明显。III 正确：理想偏振器的透振方向互相垂直时消光。IV 错误：光强改变亮度，波长与几何条件决定条纹间距。所以 I、II、III 正确，选 A；不涉及复杂双缝定量推导或量子模型。"
+      },
+      "englishContentSha256": "15242d5d695732cae3aff480ee3139df8f41f73aa17819652cfdf3fe65629c90",
+      "chineseContentSha256": "efe4b251f756f11d232f758c33f080ca52edd797bc36cfb44700b07179c6d06d",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "A combination of recall and elementary qualitative comparisons; claim count alone does not establish hard difficulty.",
+        "disposition": "replace_for_hard_slot_or_confirm_with_independent_subject_reviewer"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p16",
+      "subject": "physics",
+      "topicCode": "P-MODERN-001",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "3665707519be9069e6c5b3c9a5c0e0341d90fc48901898fc9ce512c10c16919e",
+      "englishFields": {
+        "prompt": "In the conventional single-photon photoelectric model, monochromatic light of wavelength 550 nm has a frequency below the metal's threshold frequency. What happens to photoelectron emission if the intensity is increased while the wavelength remains fixed?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Almost immediately, photoelectrons would be produced with a kinetic energy equal to the energy of the incident photons."
+          },
+          {
+            "id": "B",
+            "text": "Almost immediately, photoelectrons would be produced with a kinetic energy equal to the energy of the incident photons minus the work function of the metal."
+          },
+          {
+            "id": "C",
+            "text": "After several seconds, necessary for the electrons to absorb sufficient energy from the incident light, photoelectrons would be produced with a kinetic energy equal to the energy of the incident photons minus the work function of the metal."
+          },
+          {
+            "id": "D",
+            "text": "No photoelectrons are emitted under this model."
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "In the conventional photoelectric model, one photon must supply at least the work function to release an electron. Increasing intensity at the same wavelength increases photon flux, but not the energy of each photon. The light remains below the threshold in this model, so no photoelectrons are emitted. Therefore D is correct."
+      },
+      "chineseFields": {
+        "prompt": "在通常的单光子光电效应模型中，波长 550 nm 的单色光频率低于金属的截止频率。保持波长不变而增加光强，光电子发射会怎样？",
+        "options": [
+          {
+            "id": "A",
+            "text": "几乎立即产生光电子，其动能等于入射光子能量。"
+          },
+          {
+            "id": "B",
+            "text": "几乎立即产生光电子，其动能等于入射光子能量减去金属逸出功。"
+          },
+          {
+            "id": "C",
+            "text": "电子需要数秒积累足够能量后才发射，动能等于光子能量减去逸出功。"
+          },
+          {
+            "id": "D",
+            "text": "在该模型下，不会发射光电子。"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "通常的光电效应模型要求单个光子至少提供逸出功才能释放电子。同波长增加光强会增加光子通量，不会增加单个光子的能量。频率仍低于截止频率，因此不发射光电子，选 D。"
+      },
+      "englishContentSha256": "ad5b0ccdd4a99b412b5a44b5de2c9fb5e377fa2787ce823a82a61b6dc464f44d",
+      "chineseContentSha256": "61774de108cf18c076e2450d943096742b6f432da8dbb24a6ff79dc902bee630",
+      "sourceRevision": {
+        "kind": "unpublished_scientific_clarification",
+        "reason": "The conclusion concerns photoelectron emission only, not every possible effect of increased light intensity.",
+        "priorEnglishFields": {
+          "prompt": "In the conventional single-photon photoelectric model, monochromatic light of wavelength 550 nm has a frequency below the metal's threshold frequency. What happens to photoelectron emission if the intensity is increased while the wavelength remains fixed?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Almost immediately, photoelectrons would be produced with a kinetic energy equal to the energy of the incident photons."
+            },
+            {
+              "id": "B",
+              "text": "Almost immediately, photoelectrons would be produced with a kinetic energy equal to the energy of the incident photons minus the work function of the metal."
+            },
+            {
+              "id": "C",
+              "text": "After several seconds, necessary for the electrons to absorb sufficient energy from the incident light, photoelectrons would be produced with a kinetic energy equal to the energy of the incident photons minus the work function of the metal."
+            },
+            {
+              "id": "D",
+              "text": "Nothing would happen."
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "In the conventional photoelectric model, one photon must supply at least the work function to release an electron. Increasing intensity at the same wavelength increases photon flux, but not the energy of each photon. The light remains below the threshold in this model, so no photoelectrons are emitted. Therefore D is correct."
+        }
+      },
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "D",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "basic",
+        "recommendedDifficulty": "basic",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Direct definition, recognition or one-step calculation supports basic design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p17",
+      "subject": "physics",
+      "topicCode": "P-MODERN-002",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "cd2f4dbe8a10bf4c1f2657ff8e4bc212849682cc162ca66beef33237981507b7",
+      "englishFields": {
+        "prompt": "For a hydrogen atom use E_n = -K/n², with K = 13.6 eV. A photon is emitted in a direct radiative transition from n = 4 to n = 2. What is its energy, and is its wavelength longer or shorter than that of a direct transition from n = 3 to n = 2?",
+        "options": [
+          {
+            "id": "A",
+            "text": "2.55 eV; longer"
+          },
+          {
+            "id": "B",
+            "text": "1.89 eV; shorter"
+          },
+          {
+            "id": "C",
+            "text": "2.55 eV; shorter"
+          },
+          {
+            "id": "D",
+            "text": "10.2 eV; longer"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "For 4 to 2, the emitted energy is 13.6(1/2²-1/4²)=2.55 eV. For 3 to 2 it is 13.6(1/2²-1/3²)=1.8889 eV. Photon wavelength is inversely proportional to its energy, so the 4-to-2 photon has the shorter wavelength. C gives both the correct energy and comparison."
+      },
+      "chineseFields": {
+        "prompt": "氢原子能级按 E_n = -K/n² 计算，其中 K = 13.6 eV。电子从 n = 4 直接辐射跃迁到 n = 2，所发光子的能量是多少？其波长比从 n = 3 直接跃迁到 n = 2 的光子更长还是更短？",
+        "options": [
+          {
+            "id": "A",
+            "text": "2.55 eV；更长"
+          },
+          {
+            "id": "B",
+            "text": "1.89 eV；更短"
+          },
+          {
+            "id": "C",
+            "text": "2.55 eV；更短"
+          },
+          {
+            "id": "D",
+            "text": "10.2 eV；更长"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "4 到 2 的光子能量为 13.6(1/2²-1/4²)=2.55 eV；3 到 2 的光子能量为 13.6(1/2²-1/3²)=1.8889 eV。波长与光子能量成反比，因此 4 到 2 的光子波长更短，选 C。"
+      },
+      "englishContentSha256": "cd2f4dbe8a10bf4c1f2657ff8e4bc212849682cc162ca66beef33237981507b7",
+      "chineseContentSha256": "88455c5e9d5b1a78d4d914e277ec8763fddcead6bdc4e79b51b36d8f3d60ff5f",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p18",
+      "subject": "physics",
+      "topicCode": "P-MODERN-003",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "bbfacf32eb68dc35ea449db7aabc47d49d061b62796a05380914831e789d8213",
+      "englishFields": {
+        "prompt": "A single radioactive isotope has background-corrected activity A0 = 1600 counts/min initially and A1 = 200 counts/min after t1 = 9.0 h. Detection efficiency stays constant, and daughter activity is not counted. What fraction of the original parent nuclei remains after an additional t2 = 6.0 h?",
+        "options": [
+          {
+            "id": "A",
+            "text": "1/8"
+          },
+          {
+            "id": "B",
+            "text": "1/16"
+          },
+          {
+            "id": "C",
+            "text": "1/24"
+          },
+          {
+            "id": "D",
+            "text": "1/32"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "For one isotope the corrected activity is proportional to the number of undecayed parent nuclei. The fall from 1600 to 200 is a factor of 8, so 9 h contains three half-lives and the half-life is 3 h. The total elapsed time is 15 h, or five half-lives. The remaining fraction relative to the original sample is (1/2)^5=1/32. Choose D."
+      },
+      "chineseFields": {
+        "prompt": "单一放射性同位素扣除本底后的初始计数率 A0 = 1600 counts/min，经过 t1 = 9.0 h 后为 A1 = 200 counts/min。探测效率不变，不计子体活度。再经过 t2 = 6.0 h，未衰变母核数是初始母核数的多少？",
+        "options": [
+          {
+            "id": "A",
+            "text": "1/8"
+          },
+          {
+            "id": "B",
+            "text": "1/16"
+          },
+          {
+            "id": "C",
+            "text": "1/24"
+          },
+          {
+            "id": "D",
+            "text": "1/32"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "同一核素在给定条件下，扣本底计数率与未衰变母核数成正比。1600 到 200 即减小了 8 倍，说明 9 h 对应三个半衰期，半衰期为 3 h。总时间为 15 h，即五个半衰期，剩余 (1/2)^5=1/32，选 D。"
+      },
+      "englishContentSha256": "bbfacf32eb68dc35ea449db7aabc47d49d061b62796a05380914831e789d8213",
+      "chineseContentSha256": "3d977756e878b9732569b7feaa000625cea7d1a07a3ea1108bb090efa9e7db7f",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "D",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p19",
+      "subject": "physics",
+      "topicCode": "P-MECH-001",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "1bc4c0f0f7f023b82828bad6a344b407ac70c7ffdfb0b6d89fbb3c0bb0e752fc",
+      "englishFields": {
+        "prompt": "An ideal projectile is launched and lands at the same height, with no air resistance and a launch angle strictly between 0 and 90 degrees. At what angle to the horizontal is its horizontal range equal to its maximum height above launch level?",
+        "options": [
+          {
+            "id": "A",
+            "text": "sin–1 (1/g)"
+          },
+          {
+            "id": "B",
+            "text": "cos–1 (1/g)"
+          },
+          {
+            "id": "C",
+            "text": "45°"
+          },
+          {
+            "id": "D",
+            "text": "tan–1 4"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "For an ideal projectile returning to launch height, R=v₀²sin(2θ)/g and H=v₀²sin²θ/(2g). Setting R=H gives 4cosθ=sinθ for a nonzero launch, so tanθ=4. Choose D."
+      },
+      "chineseFields": {
+        "prompt": "理想抛体的发射点和落地点等高，不计空气阻力，发射角严格处于 0 与 90 degrees 之间。若水平射程等于相对发射点的最大上升高度，发射角应满足哪个选项？",
+        "options": [
+          {
+            "id": "A",
+            "text": "sin–1 (1/g)"
+          },
+          {
+            "id": "B",
+            "text": "cos–1 (1/g)"
+          },
+          {
+            "id": "C",
+            "text": "45°"
+          },
+          {
+            "id": "D",
+            "text": "tan–1 4"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "等高落地时 R=v₀²sin(2θ)/g，H=v₀²sin²θ/(2g)。对非零发射角令 R=H，化简为 4cosθ=sinθ，即 tanθ=4，选 D。"
+      },
+      "englishContentSha256": "eb698c813e92aa710ca25fd34e710ca1f427059bf5096321d3017167b5ef5e49",
+      "chineseContentSha256": "2f67b449b47853bdc1187ca47ac0ed32165cb13365d14e1f32d0729f24742a94",
+      "sourceRevision": {
+        "kind": "unpublished_scientific_clarification",
+        "reason": "Specify the nondegenerate return-to-launch-height projectile model used in the solution.",
+        "priorEnglishFields": {
+          "prompt": "At what angle to the horizontal should an ideal projectile be launched so that its horizontal displacement (the range) is equal to its maximum vertical displacement?",
+          "options": [
+            {
+              "id": "A",
+              "text": "sin–1 (1/g)"
+            },
+            {
+              "id": "B",
+              "text": "cos–1 (1/g)"
+            },
+            {
+              "id": "C",
+              "text": "45°"
+            },
+            {
+              "id": "D",
+              "text": "tan–1 4"
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "For an ideal projectile returning to launch height, R=v₀²sin(2θ)/g and H=v₀²sin²θ/(2g). Setting R=H gives 4cosθ=sinθ for a nonzero launch, so tanθ=4. Choose D."
+        }
+      },
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "D",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "hard",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Multiple coupled model steps or constraints support a provisional hard design label; not empirically calibrated.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p20",
+      "subject": "physics",
+      "topicCode": "P-MECH-002",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "6c8d0be3121999caeedcc0720bd05fb5d174a1a9fd3ec9144e4632baa747f8ae",
+      "englishFields": {
+        "prompt": "A car moving with speed v reaches the foot of an incline of angle θ, where 0<θ<90°. The car coasts up the incline without using the engine. Neglecting friction and air resistance, which of the following is correct about the magnitude of the car’s horizontal acceleration ax and vertical acceleration ay?",
+        "options": [
+          {
+            "id": "A",
+            "text": "ax = 0; ay < g"
+          },
+          {
+            "id": "B",
+            "text": "ax = 0; ay = g"
+          },
+          {
+            "id": "C",
+            "text": "ax < g; ay < g"
+          },
+          {
+            "id": "D",
+            "text": "ax < g; ay = g"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "For an ordinary incline with 0<θ<90°, the acceleration down the plane has magnitude g sinθ. Its component magnitudes are ax=g sinθ cosθ and ay=g sin²θ, both less than g. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "汽车以速度 v 到达斜面底端，斜面倾角 θ 满足 0<θ<90°。汽车关闭发动机后沿斜面向上滑行，不计摩擦和空气阻力。关于水平加速度大小 ax 和竖直加速度大小 ay，下列判断哪个正确？",
+        "options": [
+          {
+            "id": "A",
+            "text": "ax = 0; ay < g"
+          },
+          {
+            "id": "B",
+            "text": "ax = 0; ay = g"
+          },
+          {
+            "id": "C",
+            "text": "ax < g; ay < g"
+          },
+          {
+            "id": "D",
+            "text": "ax < g; ay = g"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "对 0<θ<90°，沿斜面向下的加速度大小为 g sinθ。其水平、竖直分量大小分别为 ax=g sinθ cosθ、ay=g sin²θ，二者均小于 g，选 C。"
+      },
+      "englishContentSha256": "3a9e03b7f85c72f4cc3109b351dae4c0cf00debdbceb4e30d99a3755c4f32cfa",
+      "chineseContentSha256": "7db4830683f2bca7e72fa27dd6044e4b5e6bea92ab0de3fa83ff380b3ebf0d48",
+      "sourceRevision": {
+        "kind": "unpublished_scientific_clarification",
+        "reason": "State the nonvertical incline domain required by the component inequalities.",
+        "priorEnglishFields": {
+          "prompt": "A car moving with speed v reaches the foot of an incline of angle θ. The car coasts up the incline without using the engine. Neglecting friction and air resistance, which of the following is correct about the magnitude of the car’s horizontal acceleration ax and vertical acceleration ay?",
+          "options": [
+            {
+              "id": "A",
+              "text": "ax = 0; ay < g"
+            },
+            {
+              "id": "B",
+              "text": "ax = 0; ay = g"
+            },
+            {
+              "id": "C",
+              "text": "ax < g; ay < g"
+            },
+            {
+              "id": "D",
+              "text": "ax < g; ay = g"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "For an ordinary incline with 0<θ<90°, the acceleration down the plane has magnitude g sinθ. Its component magnitudes are ax=g sinθ cosθ and ay=g sin²θ, both less than g. Choose C."
+        }
+      },
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Resolve one acceleration along a stated incline into two components; medium is more defensible than hard.",
+        "disposition": "replace_for_hard_slot_or_confirm_with_independent_subject_reviewer"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p21",
+      "subject": "physics",
+      "topicCode": "P-MECH-001",
+      "role": "reserve",
+      "baseDraftContentSha256": "596b01b367fb3185bc54f8945222e7d0adca75438c3a633f528f904f151fa409",
+      "englishFields": {
+        "prompt": "Rescue supplies are launched horizontally at 10 m/s from a platform 20 m above level ground. Neglect air resistance and use g=10 m/s². Find their speed just before reaching the ground.",
+        "options": [
+          {
+            "id": "A",
+            "text": "10√5 m/s"
+          },
+          {
+            "id": "B",
+            "text": "20 m/s"
+          },
+          {
+            "id": "C",
+            "text": "10 m/s"
+          },
+          {
+            "id": "D",
+            "text": "30 m/s"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "The vertical impact speed satisfies vy²=2gh=2×10×20=400. The horizontal speed remains 10 m/s, so total speed is √(100+400)=10√5 m/s. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "救援物资从高出水平地面 20 m 的平台以 10 m/s 水平抛出。忽略空气阻力，取 g=10 m/s²，求落地前瞬间的速度大小。",
+        "options": [
+          {
+            "id": "A",
+            "text": "10√5 m/s"
+          },
+          {
+            "id": "B",
+            "text": "20 m/s"
+          },
+          {
+            "id": "C",
+            "text": "10 m/s"
+          },
+          {
+            "id": "D",
+            "text": "30 m/s"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "竖直末速度满足 vy²=2gh=2×10×20=400，水平速度仍为 10 m/s。总速度为 √(100+400)=10√5 m/s，选 A。"
+      },
+      "englishContentSha256": "596b01b367fb3185bc54f8945222e7d0adca75438c3a633f528f904f151fa409",
+      "chineseContentSha256": "afe76483a1bc6c8ebb0f40716ce20412d16177a805de151e4fc426a85d17803b",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p22",
+      "subject": "physics",
+      "topicCode": "P-OPT-001",
+      "role": "reserve",
+      "baseDraftContentSha256": "b78dcfe9923165b2cd19225d192b1c911d319a5e102d1759100d6ce381946980",
+      "englishFields": {
+        "prompt": "A thin converging lens has focal length 10 cm. An object perpendicular to the principal axis is placed 30 cm from the lens. Find the magnitude of the linear magnification using the thin-lens equation.",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.5"
+          },
+          {
+            "id": "B",
+            "text": "15"
+          },
+          {
+            "id": "C",
+            "text": "3"
+          },
+          {
+            "id": "D",
+            "text": "1.5"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Using 1/f=1/u+1/v with f=10 cm and u=30 cm gives v=15 cm. The magnitude of linear magnification is |v/u|=0.5. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "薄凸透镜焦距为 10 cm，物体垂直主轴放在距透镜 30 cm 处。用薄透镜公式求线放大率的绝对值。",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.5"
+          },
+          {
+            "id": "B",
+            "text": "15"
+          },
+          {
+            "id": "C",
+            "text": "3"
+          },
+          {
+            "id": "D",
+            "text": "1.5"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "由 1/f=1/u+1/v，代入 f=10 cm、u=30 cm 得 v=15 cm。线放大率绝对值为 |v/u|=0.5，选 A。"
+      },
+      "englishContentSha256": "b78dcfe9923165b2cd19225d192b1c911d319a5e102d1759100d6ce381946980",
+      "chineseContentSha256": "c5bf292eedea0a7c88e688e58bbcf7ec3f1b6e50a0bd6eb0ca2a700cb3e93e40",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p23",
+      "subject": "physics",
+      "topicCode": "P-MECH-006",
+      "role": "reserve",
+      "baseDraftContentSha256": "146f677601661fa1609fb88f4cb666768d9cd22cd83e9a344b0ae37e34e52721",
+      "englishFields": {
+        "prompt": "A string 1.2 m long is fixed at both ends. A stable standing wave contains 3 half-wavelengths and has frequency 150 Hz. Find the wave speed on the string.",
+        "options": [
+          {
+            "id": "A",
+            "text": "60 m/s"
+          },
+          {
+            "id": "B",
+            "text": "360 m/s"
+          },
+          {
+            "id": "C",
+            "text": "120 m/s"
+          },
+          {
+            "id": "D",
+            "text": "187.5 m/s"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Three half-wavelengths fit the 1.2 m string, so λ=2×1.2/3=0.8 m. The wave speed is fλ=150×0.8=120 m/s. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "长 1.2 m 的弦两端固定，形成含 3 个半波长的稳定驻波，频率为 150 Hz。求弦上的波速。",
+        "options": [
+          {
+            "id": "A",
+            "text": "60 m/s"
+          },
+          {
+            "id": "B",
+            "text": "360 m/s"
+          },
+          {
+            "id": "C",
+            "text": "120 m/s"
+          },
+          {
+            "id": "D",
+            "text": "187.5 m/s"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "1.2 m 内有三个半波长，因此 λ=2×1.2/3=0.8 m，波速为 fλ=150×0.8=120 m/s，选 C。"
+      },
+      "englishContentSha256": "146f677601661fa1609fb88f4cb666768d9cd22cd83e9a344b0ae37e34e52721",
+      "chineseContentSha256": "9a5920dcc82894d6400702452fc0b0d4bcfecebc6af1d554f6b9b18f5e5e2b49",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p24",
+      "subject": "physics",
+      "topicCode": "P-THERM-003",
+      "role": "reserve",
+      "baseDraftContentSha256": "7c04034b74cd6f73dbb4b63e47bf28d9860ebdb45a69493c3c50b481f79861df",
+      "englishFields": {
+        "prompt": "During an isothermal expansion, a confined ideal gas does 150 J of work against its surroundings. Which of the following describes the heat transfer during this process?",
+        "options": [
+          {
+            "id": "A",
+            "text": "150 J of heat was added to the gas."
+          },
+          {
+            "id": "B",
+            "text": "150 J of heat was removed from the gas."
+          },
+          {
+            "id": "C",
+            "text": "300 J of heat was added to the gas."
+          },
+          {
+            "id": "D",
+            "text": "300 J of heat was removed from the gas."
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "The internal energy of an ideal gas depends only on temperature. The expansion is isothermal, so the internal energy change is zero. Using heat absorbed = change in internal energy + work done by the gas, the heat absorbed is 150 J. Therefore A is correct."
+      },
+      "chineseFields": {
+        "prompt": "一定量理想气体等温膨胀，对外界做功 150 J。热量传递情况是怎样的？",
+        "options": [
+          {
+            "id": "A",
+            "text": "气体吸收 150 J 热量。"
+          },
+          {
+            "id": "B",
+            "text": "气体放出 150 J 热量。"
+          },
+          {
+            "id": "C",
+            "text": "气体吸收 300 J 热量。"
+          },
+          {
+            "id": "D",
+            "text": "气体放出 300 J 热量。"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "理想气体的内能只与温度有关。等温过程内能变化为零，由吸热等于内能增加与对外做功之和，吸热为 150 J，选 A。"
+      },
+      "englishContentSha256": "7c04034b74cd6f73dbb4b63e47bf28d9860ebdb45a69493c3c50b481f79861df",
+      "chineseContentSha256": "539605d5cee193d767ab3704efa050307f57fb8426c19e1fb2a34458b6a036a5",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p25",
+      "subject": "physics",
+      "topicCode": "P-EM-003",
+      "role": "reserve",
+      "baseDraftContentSha256": "89426766efc9e4602453d618ecbfd1e79f366ab7a28e5cf766bcacd5441336ac",
+      "englishFields": {
+        "prompt": "Each of the following ionized isotopes is projected with the same speed into a uniform magnetic field B such that the isotope's initial velocity is perpendicular to B. Which combination of mass and charge would result in a circular path with the largest radius?",
+        "options": [
+          {
+            "id": "A",
+            "text": "m = 16 u, q = –5 e"
+          },
+          {
+            "id": "B",
+            "text": "m = 17 u, q = –4 e"
+          },
+          {
+            "id": "C",
+            "text": "m = 18 u, q = –3 e"
+          },
+          {
+            "id": "D",
+            "text": "m = 20 u, q = –1 e"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "With the same perpendicular speed and magnetic field, radius is proportional to m/|q|. The ratios are 16/5, 17/4, 18/3 and 20/1; the largest is D. Charge sign changes direction, not radius magnitude."
+      },
+      "chineseFields": {
+        "prompt": "以下不同电离同位素以相同速度垂直射入同一匀强磁场 B，哪一组质量和电荷量对应的圆周运动半径最大？",
+        "options": [
+          {
+            "id": "A",
+            "text": "m = 16 u, q = –5 e"
+          },
+          {
+            "id": "B",
+            "text": "m = 17 u, q = –4 e"
+          },
+          {
+            "id": "C",
+            "text": "m = 18 u, q = –3 e"
+          },
+          {
+            "id": "D",
+            "text": "m = 20 u, q = –1 e"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "速度和磁场相同时，半径正比于 m/|q|。四项比值分别为 16/5、17/4、18/3、20/1，最大者为 D。电荷正负影响偏转方向，不影响半径大小。"
+      },
+      "englishContentSha256": "89426766efc9e4602453d618ecbfd1e79f366ab7a28e5cf766bcacd5441336ac",
+      "chineseContentSha256": "fae4af78f58ea3f03296b1edabf375e82d1c39fd876ea081e8f03d8177487197",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "D",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "p26",
+      "subject": "physics",
+      "topicCode": "P-THERM-002",
+      "role": "reserve",
+      "baseDraftContentSha256": "b92087b28dc863f40bb8224837ef4952e1516fa9efe8deaae8524d6d6646eb7c",
+      "englishFields": {
+        "prompt": "What happens to the pressure, P, of a fixed amount of ideal gas if the absolute temperature is increased by a factor of 2 and the volume is increased by a factor of 8 ?",
+        "options": [
+          {
+            "id": "A",
+            "text": "P decreases by a factor of 16."
+          },
+          {
+            "id": "B",
+            "text": "P decreases by a factor of 4."
+          },
+          {
+            "id": "C",
+            "text": "P decreases by a factor of 2."
+          },
+          {
+            "id": "D",
+            "text": "P increases by a factor of 4."
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "For fixed amount of ideal gas, P is proportional to T/V, with absolute temperature. The pressure ratio is 2/8=1/4, so it decreases by a factor of four. Choose B."
+      },
+      "chineseFields": {
+        "prompt": "一定量理想气体的绝对温度增为原来的 2 倍，体积增为原来的 8 倍，压强 P 如何变化？",
+        "options": [
+          {
+            "id": "A",
+            "text": "压强变为原来的 16 分之一。"
+          },
+          {
+            "id": "B",
+            "text": "压强变为原来的 4 分之一。"
+          },
+          {
+            "id": "C",
+            "text": "压强变为原来的 2 分之一。"
+          },
+          {
+            "id": "D",
+            "text": "压强变为原来的 4 倍。"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "气体物质的量不变时，P∝T/V，T 必须是绝对温度。压强比为 2/8=1/4，所以减小到四分之一，选 B。"
+      },
+      "englishContentSha256": "d2f7c8f5a92ef1f584ca7d23bac1e60acff2b81cb4bbf1f40ad30d9928cd8b93",
+      "chineseContentSha256": "ee63de64ce361853435801b2c3b263efc23cf810b92882e68ea121204013cd32",
+      "sourceRevision": {
+        "kind": "unpublished_scientific_clarification",
+        "reason": "Specify a fixed amount and absolute temperature, matching the bilingual solution model.",
+        "priorEnglishFields": {
+          "prompt": "What happens to the pressure, P, of an ideal gas if the temperature is increased by a factor of 2 and the volume is increased by a factor of 8 ?",
+          "options": [
+            {
+              "id": "A",
+              "text": "P decreases by a factor of 16."
+            },
+            {
+              "id": "B",
+              "text": "P decreases by a factor of 4."
+            },
+            {
+              "id": "C",
+              "text": "P decreases by a factor of 2."
+            },
+            {
+              "id": "D",
+              "text": "P increases by a factor of 4."
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "For fixed amount of ideal gas, P is proportional to T/V, with absolute temperature. The pressure ratio is 2/8=1/4, so it decreases by a factor of four. Choose B."
+        }
+      },
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "B",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "basic",
+        "recommendedDifficulty": "basic",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Direct definition, recognition or one-step calculation supports basic design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c01",
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-001",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "0f35a3f26bce121588f3bbee94f32553570a2b8656054f9871748835362add27",
+      "englishFields": {
+        "prompt": "Which of the following substances is a pure substance?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Medical alcohol"
+          },
+          {
+            "id": "B",
+            "text": "Concrete"
+          },
+          {
+            "id": "C",
+            "text": "Copper"
+          },
+          {
+            "id": "D",
+            "text": "Saline solution"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Copper is a single chemical element in this context. Medical alcohol, concrete and saline solution contain multiple substances. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "下列哪种物质属于纯净物？",
+        "options": [
+          {
+            "id": "A",
+            "text": "医用酒精"
+          },
+          {
+            "id": "B",
+            "text": "混凝土"
+          },
+          {
+            "id": "C",
+            "text": "铜"
+          },
+          {
+            "id": "D",
+            "text": "盐水"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "本题语境中的铜为单一化学元素。医用酒精、混凝土和盐水都含有多种物质，选 C。"
+      },
+      "englishContentSha256": "0f35a3f26bce121588f3bbee94f32553570a2b8656054f9871748835362add27",
+      "chineseContentSha256": "0913171a91cb9bcb681052cf495546b30484c450b5f61579fa497ef5a56d8454",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "basic",
+        "recommendedDifficulty": "basic",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Direct definition, recognition or one-step calculation supports basic design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c02",
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-002",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "15d640b75d882da2e98f71c87e52b15c6b9e43f85a00eece34bf070b2b305a11",
+      "englishFields": {
+        "prompt": "Atoms of four elements are examined: carbon, nitrogen, neon, and sulfur. Atoms of which element are most likely to form a structure with the formula XF6 (where X is one of the four atoms)?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Carbon"
+          },
+          {
+            "id": "B",
+            "text": "Nitrogen"
+          },
+          {
+            "id": "C",
+            "text": "Neon"
+          },
+          {
+            "id": "D",
+            "text": "Sulfur"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "Sulfur can form sulfur hexafluoride, SF6. Carbon normally has valence four in this setting, nitrogen is a second-period element, and neon is inert; the intended XF6 formula is therefore associated with sulfur. Choose D."
+      },
+      "chineseFields": {
+        "prompt": "在碳、氮、氖和硫四种元素中，哪种元素的原子最可能形成 XF6 形式的结构，其中 X 为所列四种原子之一？",
+        "options": [
+          {
+            "id": "A",
+            "text": "碳"
+          },
+          {
+            "id": "B",
+            "text": "氮"
+          },
+          {
+            "id": "C",
+            "text": "氖"
+          },
+          {
+            "id": "D",
+            "text": "硫"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "硫能形成六氟化硫 SF6。该层次中碳通常呈四价，氮属于第二周期，氖是稀有气体；XF6 对应硫，选 D。"
+      },
+      "englishContentSha256": "15d640b75d882da2e98f71c87e52b15c6b9e43f85a00eece34bf070b2b305a11",
+      "chineseContentSha256": "2b06c45f6fb9bc8d60f2a45fca5fa98cbef2e2d663628cfeda652e34ee17854e",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "D",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c03",
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-003",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "4e3a6a7c92bbdfabe5412fff9384b60f4f0103890f3b64fcc059f9b75eadf48c",
+      "englishFields": {
+        "prompt": "A solution has density 1.2 g/mL, solute mass fraction 20%, and solute molar mass 60 g/mol. Find its molar concentration.",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.004 mol/L"
+          },
+          {
+            "id": "B",
+            "text": "40 mol/L"
+          },
+          {
+            "id": "C",
+            "text": "4 mol/L"
+          },
+          {
+            "id": "D",
+            "text": "5 mol/L"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Take 1 L of solution. Its mass is 1000×1.2=1200 g; solute mass is 20% of this, 240 g. Dividing by 60 g/mol gives 4 mol, so concentration is 4 mol/L. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "某溶液密度为 1.2 g/mL，溶质质量分数为 20%，溶质摩尔质量为 60 g/mol，求物质的量浓度。",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.004 mol/L"
+          },
+          {
+            "id": "B",
+            "text": "40 mol/L"
+          },
+          {
+            "id": "C",
+            "text": "4 mol/L"
+          },
+          {
+            "id": "D",
+            "text": "5 mol/L"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "取 1 L 溶液，质量为 1000×1.2=1200 g，其中溶质质量为 20% 的 240 g。溶质物质的量由除以 60 g/mol 得 4 mol，所以浓度为 4 mol/L，选 C。"
+      },
+      "englishContentSha256": "4e3a6a7c92bbdfabe5412fff9384b60f4f0103890f3b64fcc059f9b75eadf48c",
+      "chineseContentSha256": "fdab7a14afaa570d10015451624aa1c44f3186e5f68f693b1f958e494dedc904",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c04",
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-004",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "3963b0fcd181e97d0c711ac42c7b0d1843055540b79c7cbb0e10c953f78bfcf1",
+      "englishFields": {
+        "prompt": "A 4.6 g organic sample containing only C, H and O burns completely to give 8.8 g CO₂ and 5.4 g H₂O. M(CO₂)=44 g/mol and M(H₂O)=18 g/mol; the relative atomic masses of C, H and O are 12, 1 and 16. Find its empirical formula.",
+        "options": [
+          {
+            "id": "A",
+            "text": "C₂H₆O"
+          },
+          {
+            "id": "B",
+            "text": "CH₃O"
+          },
+          {
+            "id": "C",
+            "text": "CH₂"
+          },
+          {
+            "id": "D",
+            "text": "C₂H₆"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Carbon amount is 8.8/44=0.2 mol and hydrogen amount is 2×5.4/18=0.6 mol. Their masses are 2.4 g and 0.6 g. Oxygen mass is 4.6−2.4−0.6=1.6 g, or 0.1 mol. The ratio C:H:O is 2:6:1, giving C₂H₆O. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "仅含 C、H、O 的有机样品 4.6 g 完全燃烧，产生 8.8 g CO₂ 和 5.4 g H₂O。已知 M(CO₂)=44 g/mol、M(H₂O)=18 g/mol，C、H、O 的相对原子质量分别为 12、1、16。求实验式。",
+        "options": [
+          {
+            "id": "A",
+            "text": "C₂H₆O"
+          },
+          {
+            "id": "B",
+            "text": "CH₃O"
+          },
+          {
+            "id": "C",
+            "text": "CH₂"
+          },
+          {
+            "id": "D",
+            "text": "C₂H₆"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "碳为 8.8/44=0.2 mol，氢为 2×5.4/18=0.6 mol，其质量分别为 2.4 g 和 0.6 g。氧的质量为 4.6−2.4−0.6=1.6 g，即 0.1 mol。C:H:O=2:6:1，故实验式为 C₂H₆O，选 A。"
+      },
+      "englishContentSha256": "3963b0fcd181e97d0c711ac42c7b0d1843055540b79c7cbb0e10c953f78bfcf1",
+      "chineseContentSha256": "ae2b999d4130002b6dbd0ad42b591cc935d5225f1b06e6445ef2721a9ddf3772",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "hard",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Multiple coupled model steps or constraints support a provisional hard design label; not empirically calibrated.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c05",
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-005",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "b247bdd14b1b346133a71dd377d73f8c34b93376daf075270173461af028feb5",
+      "englishFields": {
+        "prompt": "An ideal gas initially has P1 = 100 kPa, V1 = 2.40 L and T1 = 300 K. Exactly dn = 0.0250 mol is withdrawn. The remaining gas is brought to T2 = 400 K and P2 = 120 kPa using a movable piston. No further gas enters or leaves, and no reaction occurs. Use R = 8.314 kPa L mol^-1 K^-1. What is the final volume?",
+        "options": [
+          {
+            "id": "A",
+            "text": "2.67 L"
+          },
+          {
+            "id": "B",
+            "text": "1.97 L"
+          },
+          {
+            "id": "C",
+            "text": "2.40 L"
+          },
+          {
+            "id": "D",
+            "text": "3.56 L"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "The initial amount is n1=P1V1/(RT1)=0.096223 mol. Withdrawal leaves n2=n1-0.0250=0.071223 mol. Apply the gas equation again: V2=n2RT2/P2=1.97383 L, matching 1.97 L in B. The constant-amount combined gas law alone would give 2.67 L and is not valid across the withdrawal."
+      },
+      "chineseFields": {
+        "prompt": "理想气体初态为 P1 = 100 kPa、V1 = 2.40 L、T1 = 300 K，准确取出 dn = 0.0250 mol 气体。剩余气体借助可移动活塞达到 T2 = 400 K、P2 = 120 kPa，此后不再进出气体，也不发生反应。取 R = 8.314 kPa L mol^-1 K^-1，求末态体积。",
+        "options": [
+          {
+            "id": "A",
+            "text": "2.67 L"
+          },
+          {
+            "id": "B",
+            "text": "1.97 L"
+          },
+          {
+            "id": "C",
+            "text": "2.40 L"
+          },
+          {
+            "id": "D",
+            "text": "3.56 L"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "初始物质的量 n1=P1V1/(RT1)=0.096223 mol，取出后 n2=n1-0.0250=0.071223 mol。再次用状态方程得 V2=n2RT2/P2=1.97383 L，最接近 B 的 1.97 L。跨越取气过程不能直接使用定量气体的综合气体定律，否则会误得 2.67 L。"
+      },
+      "englishContentSha256": "b247bdd14b1b346133a71dd377d73f8c34b93376daf075270173461af028feb5",
+      "chineseContentSha256": "f68ac0aa94c452a32eb312427d63d4c3eab355cf689d295fd4d90c76bdddbd98",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "B",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "hard",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Multiple coupled model steps or constraints support a provisional hard design label; not empirically calibrated.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c06",
+      "subject": "chemistry",
+      "topicCode": "C-MATTER-001",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "8a4d502952ef6658fef1cfac92c2447ba0d8e5a974346684e1607a98eefa1c3f",
+      "englishFields": {
+        "prompt": "Which of the following statements is incorrect?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Dry ice can be used for artificial rainmaking."
+          },
+          {
+            "id": "B",
+            "text": "Baking soda can be used to treat excess stomach acid."
+          },
+          {
+            "id": "C",
+            "text": "Formaldehyde can be used to soak seafood to keep it fresh."
+          },
+          {
+            "id": "D",
+            "text": "Nitrogen can be used in food packaging to prevent spoilage."
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Formaldehyde is toxic and must not be used to soak food. Therefore, choose C."
+      },
+      "chineseFields": {
+        "prompt": "下列说法哪一项错误？",
+        "options": [
+          {
+            "id": "A",
+            "text": "干冰可用于人工降雨。"
+          },
+          {
+            "id": "B",
+            "text": "小苏打可用于治疗胃酸过多。"
+          },
+          {
+            "id": "C",
+            "text": "甲醛可用于浸泡海产品保鲜。"
+          },
+          {
+            "id": "D",
+            "text": "氮气可用于食品包装防腐。"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "甲醛有毒，不能用于浸泡食品保鲜，因此选 C。"
+      },
+      "englishContentSha256": "8a4d502952ef6658fef1cfac92c2447ba0d8e5a974346684e1607a98eefa1c3f",
+      "chineseContentSha256": "b651ca430dada88bdd2926016611cb36f47b3f6038d83dba6f13eb026cccaad7",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "basic",
+        "recommendedDifficulty": "basic",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Direct definition, recognition or one-step calculation supports basic design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c07",
+      "subject": "chemistry",
+      "topicCode": "C-MATTER-002",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "ff03bfc53cf3de0a375920ffd745ddf72ca30aa066468950ec4d59634ffe5644",
+      "englishFields": {
+        "prompt": "Complete combustion of 0.1 mol of a hydrocarbon produces 0.3 mol CO₂ and 0.4 mol H₂O. Find the molecular formula of the hydrocarbon.",
+        "options": [
+          {
+            "id": "A",
+            "text": "C₃H₈"
+          },
+          {
+            "id": "B",
+            "text": "C3H4"
+          },
+          {
+            "id": "C",
+            "text": "C6H8"
+          },
+          {
+            "id": "D",
+            "text": "CH₄"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Per mole of hydrocarbon, combustion forms 0.3/0.1=3 mol CO₂ and 0.4/0.1=4 mol H₂O. Thus each molecule contains 3 C and 8 H atoms: C₃H₈. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "0.1 mol 某烃完全燃烧，产生 0.3 mol CO₂ 和 0.4 mol H₂O，求该烃的分子式。",
+        "options": [
+          {
+            "id": "A",
+            "text": "C₃H₈"
+          },
+          {
+            "id": "B",
+            "text": "C3H4"
+          },
+          {
+            "id": "C",
+            "text": "C6H8"
+          },
+          {
+            "id": "D",
+            "text": "CH₄"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "每摩尔烃产生 0.3/0.1=3 mol CO₂ 和 0.4/0.1=4 mol H₂O，因此每个分子含 3 个 C 和 8 个 H，为 C₃H₈，选 A。"
+      },
+      "englishContentSha256": "ff03bfc53cf3de0a375920ffd745ddf72ca30aa066468950ec4d59634ffe5644",
+      "chineseContentSha256": "d848b5f12c94b748332625a2a2d4b6d3c9886eb7bc9b48fc8df03aa4b700f034",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c08",
+      "subject": "chemistry",
+      "topicCode": "C-MATTER-003",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "22f5a9fbc846744b9fbbac5f080cc92d50ea0a0f02d12b552a9e41d4a49233d3",
+      "englishFields": {
+        "prompt": "In acidic solution, 1 mol MnO₄⁻ accepts 5 mol electrons on complete reaction. Exactly 0.02 mol MnO₄⁻ oxidizes all the Fe²⁺ in a sample to Fe³⁺. Find the amount of Fe²⁺ oxidized.",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.004 mol"
+          },
+          {
+            "id": "B",
+            "text": "0.02 mol"
+          },
+          {
+            "id": "C",
+            "text": "0.1 mol"
+          },
+          {
+            "id": "D",
+            "text": "0.5 mol"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Each mole of MnO₄⁻ accepts 5 mol electrons. Thus 0.02 mol accepts 0.1 mol electrons. Each Fe²⁺ loses one electron to form Fe³⁺, so 0.1 mol Fe²⁺ was oxidized. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "酸性溶液中，1 mol MnO₄⁻ 完全反应时接受 5 mol 电子。0.02 mol MnO₄⁻ 恰好将样品中全部 Fe²⁺ 氧化为 Fe³⁺，求被氧化的 Fe²⁺ 的物质的量。",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.004 mol"
+          },
+          {
+            "id": "B",
+            "text": "0.02 mol"
+          },
+          {
+            "id": "C",
+            "text": "0.1 mol"
+          },
+          {
+            "id": "D",
+            "text": "0.5 mol"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "每摩尔 MnO₄⁻ 接受 5 mol 电子，所以 0.02 mol 接受 0.1 mol 电子。每个 Fe²⁺ 变为 Fe³⁺ 失去一个电子，因此被氧化的 Fe²⁺ 为 0.1 mol，选 C。"
+      },
+      "englishContentSha256": "22f5a9fbc846744b9fbbac5f080cc92d50ea0a0f02d12b552a9e41d4a49233d3",
+      "chineseContentSha256": "4040ffe704c9372803d374eb0008d6e2f699d63b99489227279b9ced2f375e35",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c09",
+      "subject": "chemistry",
+      "topicCode": "C-MATTER-004",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "37eced6a5407b517d2d6cfe6db27e48f376e34994b0e990568568acae989c358",
+      "englishFields": {
+        "prompt": "Which of the following ions can coexist in large quantities in an aqueous solution?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Mg2+, Cl-, NH4+, SO4^2-"
+          },
+          {
+            "id": "B",
+            "text": "Ca2+, SO4^2-, CO3^2-, Na+"
+          },
+          {
+            "id": "C",
+            "text": "CO3^2-, Na+, SO4^2-, H+"
+          },
+          {
+            "id": "D",
+            "text": "OH-, Ca2+, Mg2+, NO3-"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "In A the stated ions do not produce the usual precipitate, gas or weak electrolyte with one another. B contains Ca²⁺ and CO₃²⁻, C contains carbonate and H⁺, and D contains hydroxide with Mg²⁺; these combinations react. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "下列哪一组离子能够在水溶液中大量共存？",
+        "options": [
+          {
+            "id": "A",
+            "text": "Mg2+, Cl-, NH4+, SO4^2-"
+          },
+          {
+            "id": "B",
+            "text": "Ca2+, SO4^2-, CO3^2-, Na+"
+          },
+          {
+            "id": "C",
+            "text": "CO3^2-, Na+, SO4^2-, H+"
+          },
+          {
+            "id": "D",
+            "text": "OH-, Ca2+, Mg2+, NO3-"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "A 中离子之间按通常条件不产生沉淀、气体或弱电解质。B 含 Ca²⁺ 和 CO₃²⁻，C 含碳酸根和 H⁺，D 含 OH⁻ 和 Mg²⁺，这些组合会反应，故选 A。"
+      },
+      "englishContentSha256": "37eced6a5407b517d2d6cfe6db27e48f376e34994b0e990568568acae989c358",
+      "chineseContentSha256": "686065afb74c7e027e71d2e1a72e825393d920f9e6aae8b317701301acbe1a99",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Routine elimination by precipitation/acid-carbonate rules, with no hidden concentration or redox constraint.",
+        "disposition": "replace_for_hard_slot_or_confirm_with_independent_subject_reviewer"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c10",
+      "subject": "chemistry",
+      "topicCode": "C-THEORY-001",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "6fd13db31e7c1cc329a8c040bc27c526a76e11167657a40df18381e421fdd364",
+      "englishFields": {
+        "prompt": "A new material contains three short-period elements X, Y and Z with increasing nuclear charges. The outermost electron number of X is twice its sub-outer layer. The M-shell electron number of Y is half its L-shell electron number. The sub-outer electron number of Z is one more than its outermost electron number. Which statement is incorrect?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The molecule XZ4 is insoluble in water"
+          },
+          {
+            "id": "B",
+            "text": "X and Z are nonmetals"
+          },
+          {
+            "id": "C",
+            "text": "X and Y belong to the same group"
+          },
+          {
+            "id": "D",
+            "text": "The atomic radius of Y is smaller than that of Z"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "The shell constraints identify X as carbon, Y as silicon and Z as chlorine. In the usual neutral binary-compound context, carbon tetrachloride is insoluble in water. Carbon and chlorine are nonmetals, and C/Si share a group. Across period three, Si has a larger atomic radius than Cl, so statement D is incorrect. The options do not classify silicon as a nonmetal."
+      },
+      "chineseFields": {
+        "prompt": "某材料含核电荷数依次增大的短周期元素 X、Y、Z。X 的最外层电子数为次外层的两倍，Y 的 M 层电子数为 L 层的一半，Z 的次外层电子数比最外层多一。下列说法哪项错误？",
+        "options": [
+          {
+            "id": "A",
+            "text": "XZ4 分子不溶于水。"
+          },
+          {
+            "id": "B",
+            "text": "X 和 Z 是非金属。"
+          },
+          {
+            "id": "C",
+            "text": "X 与 Y 位于同一族。"
+          },
+          {
+            "id": "D",
+            "text": "Y 的原子半径小于 Z。"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "电子层条件确定 X 为碳、Y 为硅、Z 为氯。在通常的中性二元化合物语境下，四氯化碳不溶于水；碳和氯是非金属，碳与硅同族。第三周期中硅的原子半径大于氯，所以 D 错误。修订后的选项不把硅归类为非金属。"
+      },
+      "englishContentSha256": "3f79d2b97f698247f675fcbadf71d8c767eb06ebc0e3d8e32d8b117a7836ea53",
+      "chineseContentSha256": "b16abf0493f799736f9cc3ab4fb7e6e8b4f8a5260b1b8facd8539ef38f2e84af",
+      "sourceRevision": {
+        "kind": "unpublished_scientific_clarification",
+        "reason": "Remove the cross-language ambiguity of classifying silicon as a nonmetal rather than a metalloid; the incorrect radius statement remains D.",
+        "priorEnglishFields": {
+          "prompt": "A new material contains three short-period elements X, Y and Z with increasing nuclear charges. The outermost electron number of X is twice its sub-outer layer. The M-shell electron number of Y is half its L-shell electron number. The sub-outer electron number of Z is one more than its outermost electron number. Which statement is incorrect?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The compound of X and Z is insoluble in water"
+            },
+            {
+              "id": "B",
+              "text": "All three elements are nonmetals"
+            },
+            {
+              "id": "C",
+              "text": "X and Y belong to the same group"
+            },
+            {
+              "id": "D",
+              "text": "The atomic radius of Y is smaller than that of Z"
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "The shell constraints identify X as carbon, Y as silicon and Z as chlorine. Carbon tetrachloride is insoluble in water, all three elements are nonmetals, and C/Si share a group. Across period three, Si has a larger atomic radius than Cl, so statement D is incorrect."
+        }
+      },
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "D",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "Original all-three-nonmetals option has been revised; independent bilingual approval remains required.",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "hard",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Multiple coupled model steps or constraints support a provisional hard design label; not empirically calibrated.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c11",
+      "subject": "chemistry",
+      "topicCode": "C-THEORY-002",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "7a7f2a2e37c0e3848b70185e2b4dbde5adcc4832d0494f0c97dccc58d95d08db",
+      "englishFields": {
+        "prompt": "Which of the following substances contains both ionic and covalent bonds?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Na2O2"
+          },
+          {
+            "id": "B",
+            "text": "CO2"
+          },
+          {
+            "id": "C",
+            "text": "H2O"
+          },
+          {
+            "id": "D",
+            "text": "KCl"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Na2O2 contains ionic attraction between Na+ and peroxide ions, and a covalent O−O bond within each peroxide ion. CO2 and H2O are molecular covalent substances; KCl has ionic bonding in this level of description. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "下列哪种物质同时含离子键和共价键？",
+        "options": [
+          {
+            "id": "A",
+            "text": "Na2O2"
+          },
+          {
+            "id": "B",
+            "text": "CO2"
+          },
+          {
+            "id": "C",
+            "text": "H2O"
+          },
+          {
+            "id": "D",
+            "text": "KCl"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Na2O2 中 Na+ 与过氧根离子之间有离子作用，过氧根内部有共价 O−O 键。CO2 和 H2O 属分子共价物质，KCl 在本题层次按离子化合物处理，故选 A。"
+      },
+      "englishContentSha256": "7a7f2a2e37c0e3848b70185e2b4dbde5adcc4832d0494f0c97dccc58d95d08db",
+      "chineseContentSha256": "843ba2cab53535b6a6984b2896206150f44fbaa4c78911ba1ecca07eb61a770d",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "basic",
+        "recommendedDifficulty": "basic",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Direct definition, recognition or one-step calculation supports basic design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c12",
+      "subject": "chemistry",
+      "topicCode": "C-THEORY-003",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "294db3c0939bc40024b1de2758e345653febf54c644daa2e598708c2366db1e9",
+      "englishFields": {
+        "prompt": "The reaction A(g)+B(g)⇌C(g) takes place in a constant-volume 1.0 L vessel. Initially there are 0.5 mol A, 0.4 mol B and no C. At equilibrium there are 0.2 mol C. Find the concentration equilibrium constant Kc.",
+        "options": [
+          {
+            "id": "A",
+            "text": "10/3"
+          },
+          {
+            "id": "B",
+            "text": "1"
+          },
+          {
+            "id": "C",
+            "text": "0.4"
+          },
+          {
+            "id": "D",
+            "text": "0.3"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "At equilibrium, formation of 0.2 mol C consumes 0.2 mol of both A and B. In 1.0 L the concentrations are 0.3, 0.2 and 0.2 mol/L. Therefore Kc=0.2/(0.3×0.2)=10/3. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "恒容 1.0 L 容器内发生 A(g)+B(g)⇌C(g)。初始有 A 0.5 mol、B 0.4 mol，没有 C。平衡时 C 为 0.2 mol，求浓度平衡常数 Kc。",
+        "options": [
+          {
+            "id": "A",
+            "text": "10/3"
+          },
+          {
+            "id": "B",
+            "text": "1"
+          },
+          {
+            "id": "C",
+            "text": "0.4"
+          },
+          {
+            "id": "D",
+            "text": "0.3"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "生成 0.2 mol C 同时消耗各 0.2 mol 的 A、B。在 1.0 L 中，A、B、C 的浓度分别为 0.3、0.2、0.2 mol/L，因此 Kc=0.2/(0.3×0.2)=10/3，选 A。"
+      },
+      "englishContentSha256": "294db3c0939bc40024b1de2758e345653febf54c644daa2e598708c2366db1e9",
+      "chineseContentSha256": "052b3cf43712369b3fe0fe9222ded44bf8973e6e69c37fa0a7c66c4fe81cfc9a",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c13",
+      "subject": "chemistry",
+      "topicCode": "C-THEORY-004",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "e4fb8acd16ebe3826ca59a6c96ddcc9ed93cbc0da7f573f540d0af72c5df6b22",
+      "englishFields": {
+        "prompt": "What is the ionization constant, Ka, for a weak monoprotic acid if a 0.060 molar solution has a pH of 2.0?",
+        "options": [
+          {
+            "id": "A",
+            "text": "2.0 × 10^-3"
+          },
+          {
+            "id": "B",
+            "text": "2.0 × 10^-1"
+          },
+          {
+            "id": "C",
+            "text": "1.7 × 10^-1"
+          },
+          {
+            "id": "D",
+            "text": "5.0 × 10^-3"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "pH 2.0 gives [H+]=0.010 M. For a monoprotic weak acid, [A−]=0.010 M and [HA]=0.060−0.010=0.050 M. Thus Ka=0.010²/0.050=2.0×10^-3. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "一元弱酸溶液的浓度为 0.060 M，pH 为 2.0，求电离常数 Ka。",
+        "options": [
+          {
+            "id": "A",
+            "text": "2.0 × 10^-3"
+          },
+          {
+            "id": "B",
+            "text": "2.0 × 10^-1"
+          },
+          {
+            "id": "C",
+            "text": "1.7 × 10^-1"
+          },
+          {
+            "id": "D",
+            "text": "5.0 × 10^-3"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "pH 2.0 给出 [H+]=0.010 M。一元弱酸有 [A−]=0.010 M、[HA]=0.060−0.010=0.050 M，故 Ka=0.010²/0.050=2.0×10^-3，选 A。"
+      },
+      "englishContentSha256": "e4fb8acd16ebe3826ca59a6c96ddcc9ed93cbc0da7f573f540d0af72c5df6b22",
+      "chineseContentSha256": "78761f0f1b8792e5ac6377c7089e7f554a678fc4a991e01fad380dd7341f8f01",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c14",
+      "subject": "chemistry",
+      "topicCode": "C-EXP-001",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "9a83a2ac5470c25588d4ee3283058338bdbe4bc43767ca55b94347a11acd176d",
+      "englishFields": {
+        "prompt": "A student must accurately prepare a diluted solution by transferring a 25.00 mL aliquot of aqueous stock into a 100.00 mL volumetric flask calibrated at 20 degrees C. Assume standard transfer-pipet and flask calibration. Which complete instrument-use procedure is correct?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Condition the pipet with stock, use a flask rinsed only with distilled water, bring the solution to 20 degrees C, add water until the bottom of the meniscus is at the mark at eye level, then stopper and invert repeatedly."
+          },
+          {
+            "id": "B",
+            "text": "Leave distilled-water droplets inside the pipet, condition the volumetric flask with stock and retain its wet residue, then fill to the mark at 20 degrees C and mix."
+          },
+          {
+            "id": "C",
+            "text": "Condition the pipet with stock and rinse the flask with distilled water, but fill a warm solution to the mark before it cools to 20 degrees C; then stopper and mix."
+          },
+          {
+            "id": "D",
+            "text": "Condition the pipet with stock, transfer the aliquot into a clean flask and then add exactly 100.00 mL of water, rather than making the final solution up to the calibration mark."
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "A is the only valid complete procedure. Conditioning the transfer pipet with stock prevents unintended dilution of the delivered aliquot. The volumetric flask may contain distilled water because only the final solution volume is fixed. Calibration-temperature equilibration and an eye-level meniscus reading are needed before final mixing. B changes the transferred amount in uncontrolled ways; C uses the mark at the wrong temperature; D confuses solvent volume with final solution volume. The task is about instrument use, not calculating a concentration."
+      },
+      "chineseFields": {
+        "prompt": "学生用标准移液管移取 25.00 mL 水溶液原液，加入在 20 degrees C 标定的 100.00 mL 容量瓶，以准确配制稀释溶液。以下完整仪器使用流程哪项正确？",
+        "options": [
+          {
+            "id": "A",
+            "text": "用原液润洗移液管，容量瓶仅用蒸馏水洗涤；使溶液达到 20 degrees C，在视线与刻度线等高时加水至弯月面最低点与刻度相切，塞好后反复倒转混匀。"
+          },
+          {
+            "id": "B",
+            "text": "移液管内留有蒸馏水滴，容量瓶用原液润洗并保留湿润残液，然后在 20 degrees C 加液至刻度并混匀。"
+          },
+          {
+            "id": "C",
+            "text": "移液管用原液润洗，容量瓶用蒸馏水洗涤，但热溶液尚未冷却到 20 degrees C 就定容，然后塞好混匀。"
+          },
+          {
+            "id": "D",
+            "text": "移液管用原液润洗，将原液移入干净容量瓶，再准确加入 100.00 mL 水，而不是将最终溶液定容到刻度。"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "只有 A 是完整正确流程。移液管用原液润洗可避免移取液被残水稀释。容量瓶可保留蒸馏水，因为确定的是最终溶液体积。定容前应达到标定温度，平视弯月面，最后混匀。B 会不确定地改变溶质转移量，C 的定容温度不对，D 混淆了溶剂体积与最终溶液体积。本题主线是仪器使用而非浓度计算。"
+      },
+      "englishContentSha256": "9a83a2ac5470c25588d4ee3283058338bdbe4bc43767ca55b94347a11acd176d",
+      "chineseContentSha256": "6234dd595f3227c1c011fd84dddbf5dca0506d992ce5539eee819ceb82ccd03f",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Recognizing standard preparation operations does not itself establish hard difficulty.",
+        "disposition": "replace_for_hard_slot_or_confirm_with_independent_subject_reviewer"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c15",
+      "subject": "chemistry",
+      "topicCode": "C-EXP-002",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "d7f6a5cf9cdcf0eb1eda24117845d4f927888599e4b1ba7fabb606bc186dfcb6",
+      "englishFields": {
+        "prompt": "This is a paper-based apparatus-selection task. Ammonia is to be generated from heated solid NH4Cl and Ca(OH)2, dried, and collected as a dry gas at room temperature. Which complete sequence is consistent with ammonia being less dense than air, highly soluble in water and basic? An inverted jar here means a dry jar with its mouth below its closed end, so entering ammonia rises and displaces air downwards.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Heat the stated solids; dry with concentrated H2SO4; collect in the inverted dry jar."
+          },
+          {
+            "id": "B",
+            "text": "Heat the stated solids; dry with CaO; collect over water."
+          },
+          {
+            "id": "C",
+            "text": "Heat the stated solids; dry with CaO; collect in the inverted dry jar, with air displaced downwards."
+          },
+          {
+            "id": "D",
+            "text": "Heat the stated solids; dry with CaO; collect in an upright open jar by displacing air upwards."
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "C has a consistent generation, drying and collection chain. The generation equation is 2NH4Cl + Ca(OH)2 = CaCl2 + 2NH3 + 2H2O. CaO removes moisture without the acid-base consumption that would occur with concentrated sulfuric acid. Ammonia cannot be collected effectively over water because it is highly soluble. Its lower density supports the explicitly described inverted dry jar. The orientation is stated physically instead of relying on an ambiguous translated displacement label."
+      },
+      "chineseFields": {
+        "prompt": "这是纸面装置选择题。加热固体 NH4Cl 和 Ca(OH)2 制备氨气，然后干燥并在室温收集干燥气体。氨气比空气轻、极易溶于水且呈碱性，哪条完整流程符合这些性质？题中倒置集气瓶指干燥瓶的瓶口低于封闭瓶底，进入的氨气向上运动并将空气向下排出。",
+        "options": [
+          {
+            "id": "A",
+            "text": "加热题述固体，用浓 H2SO4 干燥，以倒置干燥集气瓶收集。"
+          },
+          {
+            "id": "B",
+            "text": "加热题述固体，用 CaO 干燥，用排水法收集。"
+          },
+          {
+            "id": "C",
+            "text": "加热题述固体，用 CaO 干燥，以倒置干燥集气瓶收集，空气向下排出。"
+          },
+          {
+            "id": "D",
+            "text": "加热题述固体，用 CaO 干燥，以瓶口向上的直立开口集气瓶收集，空气向上排出。"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "C 的制气、干燥与收集方式一致。制气方程式为 2NH4Cl + Ca(OH)2 = CaCl2 + 2NH3 + 2H2O。CaO 可除去水分，浓硫酸则会与氨气发生酸碱反应。氨气极易溶于水，不能有效用排水法收集；密度小于空气，故采用明确描述的倒置干燥集气瓶。这里直接描述装置朝向，避免仅凭有歧义的排气法翻译判断。"
+      },
+      "englishContentSha256": "d7f6a5cf9cdcf0eb1eda24117845d4f927888599e4b1ba7fabb606bc186dfcb6",
+      "chineseContentSha256": "edfe6fdee83fbd51c8928889d9c15f3fb83ab3ba6d3276ba57c8623d23482a3a",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "The prompt supplies density, solubility and basicity; straightforward elimination is medium.",
+        "disposition": "replace_for_hard_slot_or_confirm_with_independent_subject_reviewer"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c16",
+      "subject": "chemistry",
+      "topicCode": "C-EXP-003",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "050165a3ba75a56a260a63c47b45b975d479b3e7cc0a2ff7cc5496dc7e91b2bf",
+      "englishFields": {
+        "prompt": "Which of the following gases can be dried with soda lime?",
+        "options": [
+          {
+            "id": "A",
+            "text": "CO2"
+          },
+          {
+            "id": "B",
+            "text": "SO2"
+          },
+          {
+            "id": "C",
+            "text": "NH3"
+          },
+          {
+            "id": "D",
+            "text": "Cl2"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "NH3 is a basic gas and can be dried with soda lime."
+      },
+      "chineseFields": {
+        "prompt": "下列哪种气体可以用碱石灰干燥？",
+        "options": [
+          {
+            "id": "A",
+            "text": "CO2"
+          },
+          {
+            "id": "B",
+            "text": "SO2"
+          },
+          {
+            "id": "C",
+            "text": "NH3"
+          },
+          {
+            "id": "D",
+            "text": "Cl2"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "NH3 是碱性气体，可以用碱石灰干燥，选 C。"
+      },
+      "englishContentSha256": "050165a3ba75a56a260a63c47b45b975d479b3e7cc0a2ff7cc5496dc7e91b2bf",
+      "chineseContentSha256": "4953b9bd85f068daf25fe9635f16db5a34aa42d6cd99ccae6054f7197dd75f14",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "basic",
+        "recommendedDifficulty": "basic",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Direct definition, recognition or one-step calculation supports basic design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c17",
+      "subject": "chemistry",
+      "topicCode": "C-EXP-004",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "96a017233a75ac8133a8da28bb43cf9d49c89d6e82b67a2856ab49098e5cfd1c",
+      "englishFields": {
+        "prompt": "In a membrane chlor-alkali process, purified concentrated brine is fed to the anode compartment and water is fed to the cathode compartment. A cation-exchange membrane permits sodium ions to pass while keeping the product streams largely separated. Which description of the products and purpose of separation is correct?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Chlorine leaves the anode, hydrogen leaves the cathode and sodium hydroxide forms in the catholyte; separation limits contact of chlorine with hydrogen and sodium hydroxide."
+          },
+          {
+            "id": "B",
+            "text": "Hydrogen leaves the anode and chlorine leaves the cathode; sodium ions cannot pass through the membrane."
+          },
+          {
+            "id": "C",
+            "text": "Both gases are deliberately mixed in one outlet, and sodium metal is recovered from the aqueous cathode compartment."
+          },
+          {
+            "id": "D",
+            "text": "Chlorine is mixed into the sodium hydroxide product to increase its purity, and no hydrogen is produced."
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Chloride is oxidized at the anode to chlorine. Water is reduced at the cathode to hydrogen and hydroxide; sodium ions crossing the membrane give a sodium hydroxide product stream. Separating the streams limits chlorine contact with hydrogen and avoids unwanted chlorine reaction with sodium hydroxide. A matches the process. This self-contained industrial-process draft uses no missing electrode diagram or original port labels."
+      },
+      "chineseFields": {
+        "prompt": "膜法氯碱工业中，净化后的浓盐水进入阳极室，水进入阴极室；阳离子交换膜允许钠离子通过，并使产品物流基本分开。下列关于产品与分隔目的的描述哪项正确？",
+        "options": [
+          {
+            "id": "A",
+            "text": "阳极产氯气，阴极产氢气，阴极液中形成氢氧化钠；分隔可减少氯气与氢气及氢氧化钠接触。"
+          },
+          {
+            "id": "B",
+            "text": "阳极产氢气，阴极产氯气；钠离子不能穿过膜。"
+          },
+          {
+            "id": "C",
+            "text": "两种气体有意共用出口混合，并从水溶液阴极室回收金属钠。"
+          },
+          {
+            "id": "D",
+            "text": "将氯气混入氢氧化钠产品可提高纯度，且该流程不产生氢气。"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "阳极上氯离子氧化生成氯气。阴极上水还原生成氢气和氢氧根，穿膜的钠离子使阴极形成氢氧化钠产品液。分隔物流可以减少氯气与氢气接触，并避免氯气消耗氢氧化钠，选 A。本自足流程题不依赖缺失的电极图或原端口标记。"
+      },
+      "englishContentSha256": "96a017233a75ac8133a8da28bb43cf9d49c89d6e82b67a2856ab49098e5cfd1c",
+      "chineseContentSha256": "b32dac07d643a34582880810e0c9bd5f1d417205e29ae11179679ecdd25499a3",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c18",
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-001",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "57cfff097143a0015e0e76e775be64a9cd10d0b98d851ff6c8439db376fcbafb",
+      "englishFields": {
+        "prompt": "Pure sodium chloride dissolves completely in pure water to give one uniform liquid phase. The water is then evaporated, condensed and collected separately, and dry sodium chloride is recovered. Assume these steps produce no new substances. Which complete classification is correct?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The initial solution is a pure compound; evaporation and condensation are physical changes; sodium chloride is a compound."
+          },
+          {
+            "id": "B",
+            "text": "The initial solution is a mixture; evaporation and condensation are chemical changes; sodium chloride is a compound."
+          },
+          {
+            "id": "C",
+            "text": "The initial solution is a mixture; evaporation and condensation are physical changes; sodium chloride is an element."
+          },
+          {
+            "id": "D",
+            "text": "The initial solution is a homogeneous mixture; evaporation and condensation are physical changes; sodium chloride is a compound."
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "A uniform phase does not by itself make a sample a pure substance: the initial solution contains water and dissolved sodium chloride and is a homogeneous mixture. Under the stated no-new-substance condition, evaporation and condensation change physical state. Sodium chloride contains sodium and chlorine chemically combined and is a compound, not an element. Only D gives all three classifications correctly."
+      },
+      "chineseFields": {
+        "prompt": "纯氯化钠完全溶于纯水，形成均一液相。随后使水蒸发、冷凝并单独收集，回收干燥氯化钠，假设全过程不生成新物质。哪一项完整分类正确？",
+        "options": [
+          {
+            "id": "A",
+            "text": "初始溶液是纯化合物，蒸发和冷凝是物理变化，氯化钠是化合物。"
+          },
+          {
+            "id": "B",
+            "text": "初始溶液是混合物，蒸发和冷凝是化学变化，氯化钠是化合物。"
+          },
+          {
+            "id": "C",
+            "text": "初始溶液是混合物，蒸发和冷凝是物理变化，氯化钠是单质。"
+          },
+          {
+            "id": "D",
+            "text": "初始溶液是均一混合物，蒸发和冷凝是物理变化，氯化钠是化合物。"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "均一液相不等于纯净物，初始溶液含水和氯化钠，属于均一混合物。在题设无新物质生成的条件下，蒸发和冷凝是状态改变。氯化钠中钠、氯化合，是化合物而非单质，只有 D 全部正确。"
+      },
+      "englishContentSha256": "57cfff097143a0015e0e76e775be64a9cd10d0b98d851ff6c8439db376fcbafb",
+      "chineseContentSha256": "300f495953b203cf452806291b04e6a2117a61dfd6ffb131ba0e48d1672cc9b6",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "D",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c19",
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-002",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "45d03d1d5afca4ca8e43cc9dacc06bab595366ae24045a2a49560b8c21da183b",
+      "englishFields": {
+        "prompt": "Which of the following is a balanced chemical reaction?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Na2SO4 + Ba(NO3)2 → BaSO4 + NaSO4"
+          },
+          {
+            "id": "B",
+            "text": "AgNO3 + K2CrO4 → Ag2CrO4 + 2 KNO3"
+          },
+          {
+            "id": "C",
+            "text": "5 FeCl2 + 8 HCl + KMnO4 → 5 FeCl3 + MnCl2 + 4 H2O + KCl"
+          },
+          {
+            "id": "D",
+            "text": "Al(NO3)3 + 3 KOH → Al(OH)3 + KNO3"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Count each element on both sides of each option. Only C conserves Fe, Cl, H, K, Mn and O: 5 FeCl2 + 8 HCl + KMnO4 → 5 FeCl3 + MnCl2 + 4 H2O + KCl. A, B and D have unequal atom counts. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "下列哪个化学反应方程式已经配平？",
+        "options": [
+          {
+            "id": "A",
+            "text": "Na2SO4 + Ba(NO3)2 → BaSO4 + NaSO4"
+          },
+          {
+            "id": "B",
+            "text": "AgNO3 + K2CrO4 → Ag2CrO4 + 2 KNO3"
+          },
+          {
+            "id": "C",
+            "text": "5 FeCl2 + 8 HCl + KMnO4 → 5 FeCl3 + MnCl2 + 4 H2O + KCl"
+          },
+          {
+            "id": "D",
+            "text": "Al(NO3)3 + 3 KOH → Al(OH)3 + KNO3"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "逐项核对各元素两侧原子数。只有 C 中 Fe、Cl、H、K、Mn、O 守恒：5 FeCl2 + 8 HCl + KMnO4 → 5 FeCl3 + MnCl2 + 4 H2O + KCl。A、B、D 均有原子数不等，选 C。"
+      },
+      "englishContentSha256": "45d03d1d5afca4ca8e43cc9dacc06bab595366ae24045a2a49560b8c21da183b",
+      "chineseContentSha256": "1d02b10409284a84339717659542e02acb50cf07cfa5b23c66b22cdde00001de",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "hard",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Multiple coupled model steps or constraints support a provisional hard design label; not empirically calibrated.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c20",
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-003",
+      "role": "primary_candidate",
+      "baseDraftContentSha256": "13f8993ed27a094b1299f59a16aabc90c82fb87370a9056eb333f8b19109d28c",
+      "englishFields": {
+        "prompt": "When 0.1 mol of Na reacts completely with 37.8 g of water, all hydrogen produced escapes and no water evaporates or splashes out. Use M(Na)=23 g/mol, M(NaOH)=40 g/mol and M(H2)=2 g/mol. What is the mass fraction of NaOH in the resulting solution?",
+        "options": [
+          {
+            "id": "A",
+            "text": "15%"
+          },
+          {
+            "id": "B",
+            "text": "10%"
+          },
+          {
+            "id": "C",
+            "text": "25%"
+          },
+          {
+            "id": "D",
+            "text": "20%"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "Use 2Na+2H2O→2NaOH+H2. Sodium amount 0.1 mol gives 4.0 g NaOH and 0.05 mol H2, which escapes as 0.10 g. Initial mass is 2.3+37.8=40.1 g; final solution mass is 40.0 g. Thus mass fraction is 4/40=10%. Choose B."
+      },
+      "chineseFields": {
+        "prompt": "0.1 mol Na 与 37.8 g 水完全反应，生成的氢气全部逸出，水不蒸发也不飞溅损失。取 M(Na)=23 g/mol、M(NaOH)=40 g/mol、M(H2)=2 g/mol，求最终溶液中 NaOH 的质量分数。",
+        "options": [
+          {
+            "id": "A",
+            "text": "15%"
+          },
+          {
+            "id": "B",
+            "text": "10%"
+          },
+          {
+            "id": "C",
+            "text": "25%"
+          },
+          {
+            "id": "D",
+            "text": "20%"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "由 2Na+2H2O→2NaOH+H2，0.1 mol Na 生成 4.0 g NaOH 和 0.05 mol H2，逸出氢气为 0.10 g。初始总质量 2.3+37.8=40.1 g，最终溶液质量 40.0 g，故质量分数为 4/40=10%，选 B。"
+      },
+      "englishContentSha256": "a6176e299b7feb312cf69ad72a5404e35f71ba7df505a3595fb961ac34bc351b",
+      "chineseContentSha256": "d023e4fbb510e7fee2570666902c9603956583acb319c0ee470d36233353c2c2",
+      "sourceRevision": {
+        "kind": "unpublished_scientific_clarification",
+        "reason": "State the gas-escape and no-other-mass-loss model, with the molar masses used by the solution.",
+        "priorEnglishFields": {
+          "prompt": "When 0.1 mol of Na reacts with 37.8 g of water, the mass fraction of the resulting NaOH solution is:",
+          "options": [
+            {
+              "id": "A",
+              "text": "15%"
+            },
+            {
+              "id": "B",
+              "text": "10%"
+            },
+            {
+              "id": "C",
+              "text": "25%"
+            },
+            {
+              "id": "D",
+              "text": "20%"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Use 2Na+2H2O→2NaOH+H2. Sodium amount 0.1 mol gives 4.0 g NaOH and 0.05 mol H2, which escapes as 0.10 g. Initial mass is 2.3+37.8=40.1 g; final solution mass is 40.0 g. Thus mass fraction is 4/40=10%. Choose B."
+        }
+      },
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "B",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "hard",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Multiple coupled model steps or constraints support a provisional hard design label; not empirically calibrated.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c21",
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-004",
+      "role": "reserve",
+      "baseDraftContentSha256": "d42cd6ded135664510df2c5f6e22016fd8a5a2f456b836b6af724e68f431ddc1",
+      "englishFields": {
+        "prompt": "A sealed reactor contains 3 mol H₂ and 2 mol O₂. After ignition the reaction 2H₂+O₂→2H₂O goes to completion, and all water is collected. M(H₂O)=18 g/mol. Find the mass of water.",
+        "options": [
+          {
+            "id": "A",
+            "text": "54 g"
+          },
+          {
+            "id": "B",
+            "text": "90 g"
+          },
+          {
+            "id": "C",
+            "text": "72 g"
+          },
+          {
+            "id": "D",
+            "text": "27 g"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "The ratio 2H₂:O₂ is 2:1. Three moles of H₂ need only 1.5 mol O₂, so H₂ limits the reaction and produces 3 mol H₂O. The water mass is 3×18=54 g. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "密闭反应器中有 3 mol H₂ 和 2 mol O₂，点燃后按 2H₂+O₂→2H₂O 完全反应，并收集全部水。M(H₂O)=18 g/mol，求水的质量。",
+        "options": [
+          {
+            "id": "A",
+            "text": "54 g"
+          },
+          {
+            "id": "B",
+            "text": "90 g"
+          },
+          {
+            "id": "C",
+            "text": "72 g"
+          },
+          {
+            "id": "D",
+            "text": "27 g"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "反应比例 2H₂:O₂ 为 2:1。三摩尔 H₂ 只需 1.5 mol O₂，因此 H₂ 为限量试剂，生成 3 mol H₂O，质量为 3×18=54 g，选 A。"
+      },
+      "englishContentSha256": "d42cd6ded135664510df2c5f6e22016fd8a5a2f456b836b6af724e68f431ddc1",
+      "chineseContentSha256": "5f70dd75e8df212ca16c1ba575f14ba5817c3250ebe03a943c2ee24ab79fa70f",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c22",
+      "subject": "chemistry",
+      "topicCode": "C-EXP-003",
+      "role": "reserve",
+      "baseDraftContentSha256": "939b50ae43b7b539cf32b4385394dc33f7d9b8e24b8167c0fda9746cae892539",
+      "englishFields": {
+        "prompt": "A solid has solubility 80 g per 100 g water at a higher temperature and 30 g per 100 g water at a lower temperature. Make a saturated solution with 200 g water at the higher temperature, then cool it. Neglect water evaporation. Find the mass of crystals formed. Assume the crystals contain no water of crystallization.",
+        "options": [
+          {
+            "id": "A",
+            "text": "60 g"
+          },
+          {
+            "id": "B",
+            "text": "125 g"
+          },
+          {
+            "id": "C",
+            "text": "100 g"
+          },
+          {
+            "id": "D",
+            "text": "160 g"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "At the higher temperature, 200 g water dissolves 160 g solute. At the lower temperature it retains only 60 g. With no water lost, 100 g crystallizes. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "某固体高温时溶解度为每 100 g 水溶解 80 g，低温时为每 100 g 水溶解 30 g。用 200 g 水配成高温饱和溶液并冷却，忽略水的蒸发，求析出晶体质量。假设析出晶体不含结晶水。",
+        "options": [
+          {
+            "id": "A",
+            "text": "60 g"
+          },
+          {
+            "id": "B",
+            "text": "125 g"
+          },
+          {
+            "id": "C",
+            "text": "100 g"
+          },
+          {
+            "id": "D",
+            "text": "160 g"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "高温时 200 g 水溶解 160 g 溶质，低温只能保留 60 g。水量不变，因此析出 100 g，选 C。"
+      },
+      "englishContentSha256": "f774e44cc6e24f7ecc4ffb6c018cb892d776aa00a7450cbdd9e907d85dc78c42",
+      "chineseContentSha256": "501b67ec598f62121287bb02368430672313c6cf790e1be439555ef39811d7b3",
+      "sourceRevision": {
+        "kind": "unpublished_scientific_clarification",
+        "reason": "Specify anhydrous crystals to make the solute/water mass balance unique.",
+        "priorEnglishFields": {
+          "prompt": "A solid has solubility 80 g per 100 g water at a higher temperature and 30 g per 100 g water at a lower temperature. Make a saturated solution with 200 g water at the higher temperature, then cool it. Neglect water evaporation. Find the mass of crystals formed.",
+          "options": [
+            {
+              "id": "A",
+              "text": "60 g"
+            },
+            {
+              "id": "B",
+              "text": "125 g"
+            },
+            {
+              "id": "C",
+              "text": "100 g"
+            },
+            {
+              "id": "D",
+              "text": "160 g"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "At the higher temperature, 200 g water dissolves 160 g solute. At the lower temperature it retains only 60 g. With no water lost, 100 g crystallizes. Choose C."
+        }
+      },
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c23",
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-004",
+      "role": "reserve",
+      "baseDraftContentSha256": "9effe5ebc7e1da453ecca10628a22fce0c2463caeec8e9c404ecd34056bee6a4",
+      "englishFields": {
+        "prompt": "A 10 g limestone sample contains 80% CaCO₃ by mass and inert impurities. Excess hydrochloric acid reacts completely: CaCO₃+2HCl→CaCl₂+H₂O+CO₂↑. M(CaCO₃)=100 g/mol and the gas molar volume at standard conditions is 22.4 L/mol. Find the CO₂ volume.",
+        "options": [
+          {
+            "id": "A",
+            "text": "2.24 L"
+          },
+          {
+            "id": "B",
+            "text": "4.0727 L"
+          },
+          {
+            "id": "C",
+            "text": "1.792 L"
+          },
+          {
+            "id": "D",
+            "text": "2.792 L"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Calcium carbonate mass is 10×80%=8 g, or 8/100=0.08 mol. The CaCO₃:CO₂ ratio is 1:1, so CO₂ volume is 0.08×22.4=1.792 L at the stated standard conditions. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "10 g 石灰石样品含 80% CaCO₃，其余杂质不反应。足量盐酸使 CaCO₃+2HCl→CaCl₂+H₂O+CO₂↑ 完全反应。M(CaCO₃)=100 g/mol，题设标准状况下气体摩尔体积为 22.4 L/mol，求 CO₂ 体积。",
+        "options": [
+          {
+            "id": "A",
+            "text": "2.24 L"
+          },
+          {
+            "id": "B",
+            "text": "4.0727 L"
+          },
+          {
+            "id": "C",
+            "text": "1.792 L"
+          },
+          {
+            "id": "D",
+            "text": "2.792 L"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "碳酸钙质量为 10×80%=8 g，即 8/100=0.08 mol。CaCO₃:CO₂=1:1，所以 CO₂ 体积为 0.08×22.4=1.792 L，选 C。"
+      },
+      "englishContentSha256": "9effe5ebc7e1da453ecca10628a22fce0c2463caeec8e9c404ecd34056bee6a4",
+      "chineseContentSha256": "a10edd71fb7661d424648ca6d0ddc99588166434c4f2aa5f91fe42a7dee49c76",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c24",
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-003",
+      "role": "reserve",
+      "baseDraftContentSha256": "3c76d4be33e0c222a790c4ce72a4a0f52e363711ea97d1c6aae4cdb83e6d312f",
+      "englishFields": {
+        "prompt": "What is the molarity of a sodium hydroxide solution that requires 42.6 mL of 0.108 M HCl to neutralize 40.0 mL of the base?",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.0641 M"
+          },
+          {
+            "id": "B",
+            "text": "1.64 M"
+          },
+          {
+            "id": "C",
+            "text": "0.115 M"
+          },
+          {
+            "id": "D",
+            "text": "0.400 mol/L"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Neutralization is 1:1. HCl amount is 0.108×0.0426=0.0046008 mol, equal to the NaOH amount. Divide by 0.0400 L to obtain 0.11502 M, matching 0.115 M. Choose C."
+      },
+      "chineseFields": {
+        "prompt": "40.0 mL 氢氧化钠 溶液恰需 42.6 mL、0.108 M 的 HCl 中和，求 氢氧化钠 溶液的摩尔浓度。",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.0641 M"
+          },
+          {
+            "id": "B",
+            "text": "1.64 M"
+          },
+          {
+            "id": "C",
+            "text": "0.115 M"
+          },
+          {
+            "id": "D",
+            "text": "0.400 mol/L"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "中和为 1:1。HCl 的量为 0.108×0.0426=0.0046008 mol，与 NaOH 的量相同。除以 0.0400 L，得 0.11502 M，匹配 0.115 M，选 C。"
+      },
+      "englishContentSha256": "3c76d4be33e0c222a790c4ce72a4a0f52e363711ea97d1c6aae4cdb83e6d312f",
+      "chineseContentSha256": "6f9081e4658ff1e744683553db2096950166af80028284fa194f7cdaa4dfe3f7",
+      "sourceRevision": null,
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "C",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c25",
+      "subject": "chemistry",
+      "topicCode": "C-MATTER-004",
+      "role": "reserve",
+      "baseDraftContentSha256": "8e59e6f442629fadf726df302415dd21afbdd3344fff1cdee36f2d93756db03c",
+      "englishFields": {
+        "prompt": "A 2.35-gram sample was dissolved in water, and the chloride ions were precipitated by adding silver nitrate (Ag+ + Cl- → AgCl). If 0.435 g of precipitate was obtained, which listed percentage of chlorine is closest? Assume the precipitate is pure AgCl and all chloride precipitates.",
+        "options": [
+          {
+            "id": "A",
+            "text": "10.80%"
+          },
+          {
+            "id": "B",
+            "text": "4.60%"
+          },
+          {
+            "id": "C",
+            "text": "43.50%"
+          },
+          {
+            "id": "D",
+            "text": "18%"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "One mole of AgCl contains one mole Cl. Using usual relative atomic masses, the chloride mass is about 0.435×35.5/143.5≈0.108 g. Relative to 2.35 g sample this is about 4.58%, matching the listed 4.60%. Choose B."
+      },
+      "chineseFields": {
+        "prompt": "将 2.35 g 样品溶于水，加入硝酸银使氯离子按 Ag+ + Cl- → AgCl 沉淀，获得 0.435 g 沉淀。样品中氯的质量百分数最接近多少？假设沉淀为纯 AgCl，且氯离子完全沉淀。",
+        "options": [
+          {
+            "id": "A",
+            "text": "10.80%"
+          },
+          {
+            "id": "B",
+            "text": "4.60%"
+          },
+          {
+            "id": "C",
+            "text": "43.50%"
+          },
+          {
+            "id": "D",
+            "text": "18%"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "每摩尔 AgCl 含一摩尔 Cl。取通常相对原子质量，氯质量约为 0.435×35.5/143.5≈0.108 g。相对于 2.35 g 样品约为 4.58%，最接近选项 4.60%，选 B。"
+      },
+      "englishContentSha256": "5e9578382e79691e2da71889d250da86bec45ea5b8e3267ede1c1bd87211895a",
+      "chineseContentSha256": "ef99e250c45ea9372f3ebcbe184ab3972e4bf40fe1da5dccec4a1b3f456d8e88",
+      "sourceRevision": {
+        "kind": "unpublished_scientific_clarification",
+        "reason": "Specify complete selective precipitation of pure AgCl and a nearest listed percentage.",
+        "priorEnglishFields": {
+          "prompt": "A 2.35-gram sample was dissolved in water, and the chloride ions were precipitated by adding silver nitrate (Ag+ + Cl- → AgCl). If 0.435 g of precipitate was obtained, what is the percentage of chlorine in the sample?",
+          "options": [
+            {
+              "id": "A",
+              "text": "10.80%"
+            },
+            {
+              "id": "B",
+              "text": "4.60%"
+            },
+            {
+              "id": "C",
+              "text": "43.50%"
+            },
+            {
+              "id": "D",
+              "text": "18%"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "One mole of AgCl contains one mole Cl. Using usual relative atomic masses, the chloride mass is about 0.435×35.5/143.5≈0.108 g. Relative to 2.35 g sample this is about 4.58%, matching the listed 4.60%. Choose B."
+        }
+      },
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "B",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "medium",
+        "recommendedDifficulty": "medium",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "An applied relation plus a second inference/conversion supports medium design difficulty.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    },
+    {
+      "key": "c26",
+      "subject": "chemistry",
+      "topicCode": "C-BASIC-004",
+      "role": "reserve",
+      "baseDraftContentSha256": "101d2f8a2ed3fe5d802d25fb407968bc530153c3324b26bc3f06d8484d711bfc",
+      "englishFields": {
+        "prompt": "In a closed idealized reaction, 12 g of carbon and 0.8 mol of oxygen are completely consumed. The only gaseous products are CO and CO2; use M(C)=12 g/mol. Which products are present?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Both CO and CO2"
+          },
+          {
+            "id": "B",
+            "text": "Only CO"
+          },
+          {
+            "id": "C",
+            "text": "CO2 and O2"
+          },
+          {
+            "id": "D",
+            "text": "Only CO2"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "There is 1 mol carbon and 0.8 mol O₂. If all carbon becomes CO/CO₂, write x+y=1 and 0.5x+y=0.8. Then x=0.4 mol CO and y=0.6 mol CO₂, so both gases are present. Choose A."
+      },
+      "chineseFields": {
+        "prompt": "在密闭理想化反应中，12 g 碳与 0.8 mol 氧气均完全消耗，气态产物仅有 CO 和 CO2，取 M(C)=12 g/mol。实际有哪些产物？",
+        "options": [
+          {
+            "id": "A",
+            "text": "CO 和 CO2 都有"
+          },
+          {
+            "id": "B",
+            "text": "只有 CO"
+          },
+          {
+            "id": "C",
+            "text": "CO2 和 O2"
+          },
+          {
+            "id": "D",
+            "text": "只有 CO2"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "碳为 1 mol，氧气为 0.8 mol。设 CO、CO₂ 分别为 x、y，有 x+y=1、0.5x+y=0.8，解得 x=0.4 mol CO、y=0.6 mol CO₂，故二者都有，选 A。"
+      },
+      "englishContentSha256": "e0b9ce3d075f9f86d529199e7e64e00851d6b3e9d778a6d47023425b0e896fff",
+      "chineseContentSha256": "efc6c49d46695c41196e7b8068f0a4801d11cf0bacfccc2fc7d32579ee9d7ebd",
+      "sourceRevision": {
+        "kind": "unpublished_scientific_clarification",
+        "reason": "State complete consumption of oxygen and the two specified gaseous carbon products; remove the weaker possibly wording.",
+        "priorEnglishFields": {
+          "prompt": "When 12 g of carbon powder burns in 0.8 mol of oxygen and all the carbon is consumed, the resulting gas contains:",
+          "options": [
+            {
+              "id": "A",
+              "text": "Possibly both CO and CO2"
+            },
+            {
+              "id": "B",
+              "text": "Only CO"
+            },
+            {
+              "id": "C",
+              "text": "CO2 and O2"
+            },
+            {
+              "id": "D",
+              "text": "Only CO2"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "There is 1 mol carbon and 0.8 mol O₂. If all carbon becomes CO/CO₂, write x+y=1 and 0.5x+y=0.8. Then x=0.4 mol CO and y=0.6 mol CO₂, so both gases are present. Choose A."
+        }
+      },
+      "contentReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "answer": "A",
+        "scope": "content_bound_technical_review_not_independent_human_approval",
+        "notes": "",
+        "englishToChineseAnswerBinding": true
+      },
+      "difficultyReview": {
+        "priorDesignedDifficulty": "hard",
+        "recommendedDifficulty": "hard",
+        "studentCalibrated": false,
+        "independentHumanConfirmed": false,
+        "reason": "Multiple coupled model steps or constraints support a provisional hard design label; not empirically calibrated.",
+        "disposition": "technical_recommendation_pending_independent_confirmation"
+      },
+      "formalPublicationAllowed": false,
+      "bilingualReview": {
+        "reviewerRole": "automated_technical_auditor",
+        "sourceLanguage": "en",
+        "targetLanguage": "zh",
+        "translationType": "content_bound_unapproved_draft",
+        "independentHumanApproved": false
+      }
+    }
+  ],
+  "formalPublicationAllowed": false,
+  "databaseWrites": 0,
+  "providerCalls": 0
+}
