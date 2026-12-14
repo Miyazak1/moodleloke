@@ -53,6 +53,11 @@ async function main() {
   assert.ok(codes(candidate(['10.80%', '4.60%', '21.60%', '9.20%'], 'The final fraction is obtained by calculation, matching listed 10.80%.', 'B', 'chemistry')).includes('answer_explanation_numeric_mismatch'));
   assert.ok(!codes(candidate(['1', '2', '3', '4'], 'Use P₁V₁/T₁=P₂V₂/T₂ for the gas.', 'A', 'chemistry')).includes('chemistry_unbalanced_equation'));
   assert.ok(codes(candidate(['1', '2', '3', '4'], 'The reaction is H2 + O2 = H2O.', 'A', 'chemistry')).includes('chemistry_unbalanced_equation'));
+  const renderedFields = renderPackFields(pack);
+  assert.equal(renderedFields, 312);
+  console.log(JSON.stringify({ status: 'pass', candidates: 52, primary: 40, reserve: 12, strictMatches: [14, 15], renderedFields, formalPublicationAllowed: false }));
+}
+function renderPackFields(pack) {
   // Render the actual application component, without copying its parser or writing frontend build files.
   const fs = require('node:fs'), path = require('node:path'), Module = require('node:module');
   const ts = require('../backend/node_modules/typescript');
@@ -78,7 +83,7 @@ async function main() {
       renderedFields++;
     }
   }
-  assert.equal(renderedFields, 312);
-  console.log(JSON.stringify({ status: 'pass', candidates: 52, primary: 40, reserve: 12, strictMatches: [14, 15], renderedFields, formalPublicationAllowed: false }));
+  return renderedFields;
 }
-main().catch(error => { console.error(error); process.exitCode = 1; });
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = { renderPackFields };

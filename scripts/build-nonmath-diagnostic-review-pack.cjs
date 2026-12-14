@@ -7,6 +7,8 @@ const {localRecordsFromWorkspace}=require('./csca-subject-practice-source-corpus
 const {inferAnswer}=require('./nonmath-content-technical-review-test.cjs');
 const {AdaptivePlannerService}=require('../backend/src/csca-special-practice/adaptive-planner.service');
 const {QuestionValidatorService}=require('../backend/src/ai-questioning/question-validator.service');
+const {checkRevisionModel}=require('./nonmath-diagnostic-gap-models.cjs');
+const {buildSubjectPracticeStructuredSourceQuestionRevision,subjectPracticeStructuredSourceQuestionRevisionValid}=require('../backend/src/ai-questioning/subject-practice-candidate-output-novelty-policy');
 const repo=path.resolve(__dirname,'..'),read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const normalized=value=>String(value).normalize('NFKC').replace(/\s+/g,' ').trim();
 const band=value=>/难|挑战|hard/.test(value)?'hard':/中|medium/.test(value)?'medium':'basic';
@@ -57,6 +59,11 @@ function numericProof(formula,a){
 function validatorCandidate(item,explanation=item.body.explanation){return{subject:item.subject,topicId:1,blueprintId:0,sourceType:item.source.sourceType,designedDifficulty:item.designedDifficulty,questionType:'single-choice',prompt:item.body.prompt,options:item.body.options,correctAnswer:item.body.correctAnswer,explanation,knowledgeTags:[item.topicCode],optionMetadata:[],syllabusVersion:'2025'};}
 function verifyItem(item,technical,validator){
  const p=item.proof,q=item.body;
+ if(p.kind==='gap_revision_model'){
+  assert.ok(item.editorialRevision,'Editorial models require a bound revision.');
+  assert.equal(sha256(q),item.editorialRevision.draftContentSha256,'Editorial content changed after technical review.');
+  return checkRevisionModel(p.model,q);
+ }
  if(['numeric','nearest_numeric'].includes(p.kind)){
   const result=numericProof(p.formula,p.inputs);assert.ok(Number.isFinite(result));assert.ok(Math.abs(result-p.result)<Math.max(1e-8,Math.abs(result)*1e-10));
   return{kind:'bounded_numeric_recomputation',answer:numericAnswer(q,result,p.kind==='nearest_numeric'),result,unit:p.unit,formula:p.formula,inputs:p.inputs};
@@ -91,10 +98,12 @@ function verifyItem(item,technical,validator){
  if(p.kind==='incline_components')return{kind:'bounded_symbolic_argument',answer:'C',argument:'For 0<theta<pi/2, sin(theta)*cos(theta)<=1/2 and sin(theta)^2<1.'};
  return{kind:'qualitative_technical_review',answer:p.answer,reason:p.reason??item.explanation,limitations:['No generic deterministic scientific solver or independent-human review is claimed.']};
 }
-async function buildPack({sourceBank,specFile=path.join(repo,'docs/nonmath-diagnostic-selection-spec-20261212.json')}){
+async function buildPack({sourceBank,specFile=path.join(repo,'docs/nonmath-diagnostic-selection-spec-20261212.json'),revisionsFile}){
  const bank=read(sourceBank);assert.equal(bank.scope,'existing_local_cscalite_readonly_not_current_moodlelike');assert.equal(bank.databaseWrites,0);
  const spec=read(specFile),recovery=read(path.join(repo,'docs/nonmath-diagnostic-source-recovery-candidates-20261211.json')),translations=read(path.join(repo,'docs/csca-chemistry-english-diagnostic-review-drafts-20261211.json')),technical=read(path.join(repo,'docs/nonmath-content-technical-review-20261212.json'));
  const localSource=localRecordsFromWorkspace(repo).records,validator=new QuestionValidatorService();
+ const revisions=revisionsFile?read(revisionsFile):null;
+ if(revisions){assert.equal(revisions.schemaVersion,'cscapilot-nonmath-diagnostic-editorial-revisions-v1');assert.equal(revisions.studentPublicationAllowed,false);assert.equal(revisions.independentHumanReviewCompleted,false);assert.equal(revisions.items.length,11);assert.equal(new Set(revisions.items.map(i=>i.key)).size,11);assert.ok(revisions.items.every(i=>spec.items.some(d=>d.key===i.key)));}
  function loadSource(key){
   const parts=key.split(':');
   if(parts[0]==='bank'){
@@ -115,16 +124,36 @@ async function buildPack({sourceBank,specFile=path.join(repo,'docs/nonmath-diagn
   }
   throw Error('unknown source kind');
  }
- const items=spec.items.map(def=>{
-  const resolved=loadSource(def.source),body={...structuredClone(resolved.body),prompt:def.englishPrompt??resolved.body.prompt,explanation:def.explanation??resolved.body.explanation};
-  assert.deepEqual(body.options.map(o=>o.id),['A','B','C','D']);assert.equal(body.correctAnswer,resolved.source.originalAnswer);
+ const items=spec.items.map(originalDef=>{
+  let def=originalDef;
+  const resolved=loadSource(def.source),baseBody={...structuredClone(resolved.body),prompt:def.englishPrompt??resolved.body.prompt,explanation:def.explanation??resolved.body.explanation};
+  let body=baseBody;
+  const revision=revisions?.items.find(i=>i.key===def.key);
+  if(revision){
+   assert.equal(revision.revisionKind,'source_based_editorial_rewrite_not_translation');
+   assert.equal(revision.studentPublicationAllowed,false);assert.equal(revision.independentHumanReviewCompleted,false);
+   assert.equal(revision.baseSourceKey,def.source);assert.equal(revision.baseSourceContentSha256,resolved.source.sourceContentSha256,'Source changed after editorial binding.');
+   assert.equal(revision.baseDraftContentSha256,sha256(baseBody),'Base draft changed after editorial binding.');
+   assert.deepEqual(revision.originalDraft,baseBody);assert.equal(revision.draftContentSha256,sha256(revision.draft));
+   assert.ok(revision.revisionReason&&revision.difficultyRationale&&revision.references.length);
+   body=structuredClone(revision.draft);
+   def={...def,designedDifficulty:revision.designedDifficulty,proof:revision.proof,reviewNotes:[...def.reviewNotes,revision.revisionReason,'New editorial rewrite, not a faithful translation or a formally approved question.']};
+  }
+  assert.deepEqual(body.options.map(o=>o.id),['A','B','C','D']);assert.ok(['A','B','C','D'].includes(body.correctAnswer));
+  if(!revision)assert.equal(body.correctAnswer,resolved.source.originalAnswer);
   const english=auditQuestion({id:def.key,language:'en',fields:{...body,answer:body.correctAnswer}});assert.equal(english.structuralEnglishComplete,true,def.key+' English incomplete');
   assert.ok(body.options.every(o=>!/(?:\d+:\d+\s*[AP]M|translation pending)/i.test(o.text)),'corrupt option');
-  const item={...def,source:resolved.source,body,draftContentSha256:sha256(body),figureRequired:resolved.figureRequired,figureStatus:resolved.figureRequired?'hold_required_original_figure_missing':'no_figure_required',humanReviewCompleted:false,studentPublicationAllowed:false};
+  const figureRequired=revision?false:resolved.figureRequired;
+  const item={...def,source:resolved.source,body,draftContentSha256:sha256(body),figureRequired,figureStatus:figureRequired?'hold_required_original_figure_missing':revision?'new_self_contained_text_task_original_source_not_repaired':'no_figure_required',humanReviewCompleted:false,studentPublicationAllowed:false};
+  if(revision){
+   item.editorialRevision={...revision,originalFigureRequired:resolved.figureRequired,originalSourceBody:resolved.body,originalCandidateStillHeld:['c15','c17'].includes(def.key)};
+   item.structuredSourceRevision=buildSubjectPracticeStructuredSourceQuestionRevision({sourceSystem:'local_file',documentId:'unpublished-nonmath-editorial-20261212',questionOrdinal:def.key,subject:def.subject,language:'en',prompt:body.prompt,options:body.options,answer:body.correctAnswer,explanation:body.explanation});
+   assert.ok(subjectPracticeStructuredSourceQuestionRevisionValid(item.structuredSourceRevision));
+  }
   item.semanticIdentity=sha256([normalized(body.prompt).toLowerCase(),body.options.map(o=>normalized(o.text).toLowerCase()).sort(),normalized(body.options.find(o=>o.id===body.correctAnswer).text).toLowerCase()]);
   item.verification=verifyItem(item,technical,validator);assert.equal(item.verification.answer,body.correctAnswer,def.key+' recomputed answer conflict');
   const review=validator.review(validatorCandidate(item));item.existingValidator={status:review.status,issues:review.issues,dimensions:review.dimensions};
-  const holds=[];if(item.figureRequired)holds.push('required_source_figure_missing');if(def.key==='c15')holds.push('collection_terminology_and_uniqueness_review');
+  const holds=[];if(item.figureRequired)holds.push('required_source_figure_missing');if(def.key==='c15'&&!revision)holds.push('collection_terminology_and_uniqueness_review');
   if(review.issues.some(i=>i.severity==='error'))holds.push('existing_validator_error_requires_review');
   item.technicalHolds=holds;item.technicalStatus=holds.length?'held_for_specific_review':'technically_reviewable_not_formally_approved';return item;
  });
@@ -140,13 +169,35 @@ async function buildPack({sourceBank,specFile=path.join(repo,'docs/nonmath-diagn
    blueprintOrigin:'existing AdaptivePlannerService.planDiagnosticRound, canonical syllabus input, no runtime changes',blueprintCaveat:'Preview uses canonical syllabus order; production published topic IDs/legacy aliases must be checked separately.',targetDifficultyCounts:{basic:4,medium:8,hard:8},strictMatchedSlots:strict.filter(s=>s.questionId).length,
    strictSlotPreview:strict,unfilledStrictSlots:strict.filter(s=>!s.questionId),technicalHolds:pool.filter(i=>i.technicalHolds.length).map(i=>({key:i.key,reasons:i.technicalHolds})),readyForFormalTwentyQuestionDiagnostic:false});
  }
- return{schemaVersion:'cscapilot-nonmath-diagnostic-review-pack-v1',scope:'offline_source_bound_review_materials',date:'2026-12-12',specSha256:sha256(spec),sourceBankSha256:sha256(bank),subjects,items,
+ return{schemaVersion:'cscapilot-nonmath-diagnostic-review-pack-v1',scope:'offline_source_bound_review_materials',date:'2026-12-12',specSha256:sha256(spec),sourceBankSha256:sha256(bank),editorialRevisionsSha256:revisions?sha256(revisions):null,subjects,items,
   sourceExclusions:[{source:'bank:1128',reason:'Clock-formatted corrupt options and unstated photon-to-electron efficiency.'},{source:'bank:1208',reason:'Given moving-launcher model optimizes near 43 degrees, not the stored 49-degree answer; cannot preserve answer as a verified candidate.'},{source:'bank:1247',reason:'Halving one mass requires halving one charge, matching B rather than stored D.'},{source:'bank:1233',reason:'Cycle heat/work sign convention is ambiguous; stored opposite-sign statement is unsafe without a scoped revision.'},{source:'bank:2492',reason:'Damaged unit in an option and positronium reduced-mass content beyond this basic atomic-topic review.'},{source:'paper:physics:2026-04:9',reason:'Watermark residue in an option; choose a clean source rather than silently edit the original.'}],
   studentPublicationAllowed:false,independentHumanReviewCompleted:false,completeTwentyQuestionDiagnosticReady:false,databaseWrites:0,providerCalls:0,limitations:['Candidate count and topic-label coverage do not prove the required difficulty mix.','Technical holds remain excluded from strict matching.','All new English solutions, mapping and difficulty suggestions require the existing formal review/admission workflow.','No archived approval, manual Chinese approval or ordinary-practice scope is promoted to new diagnostic approval.']};
 }
-async function main(){const args=Object.fromEntries(process.argv.slice(2).map(a=>a.replace(/^--/,'').split(/=(.*)/s).slice(0,2)));if(!args['source-bank']||!args['out-dir'])throw Error('Use --source-bank=<explicit readonly export> --out-dir=<new local directory>');const pack=await buildPack({sourceBank:args['source-bank']});fs.mkdirSync(args['out-dir'],{recursive:true});fs.writeFileSync(path.join(args['out-dir'],'review-pack.json'),JSON.stringify(pack,null,2),{flag:'wx'});
+function buildDraftImportPayload(pack){
+ assert.equal(pack.studentPublicationAllowed,false);
+ const topics=[],bindings=[];
+ for(const subject of ['physics','chemistry']){
+  const syllabus=read(path.join(repo,`docs/csca-${subject}-syllabus-2025.json`));
+  for(const topic of syllabus.topics){
+   const items=pack.items.filter(i=>i.subject===subject&&i.topicCode===topic.code);
+   if(!items.length)continue;
+   const slug=`review-20261212-${subject}-${topic.code.toLowerCase()}`;
+   const questions=items.map((item,index)=>{
+    assert.equal(item.studentPublicationAllowed,false);assert.equal(item.technicalHolds.length,0,'Held material cannot enter this draft staging payload.');
+    const fields={prompt:item.body.prompt,options:item.body.options,correctAnswer:item.body.correctAnswer,explanation:item.body.explanation,knowledgeTags:[item.topicCode],difficulty:item.designedDifficulty};
+    bindings.push({topicSlug:slug,orderNumber:index+1,candidateKey:item.key,canonicalExamTopicCode:topic.code,source:item.source,draftContentSha256:item.draftContentSha256,editorialRewrite:Boolean(item.editorialRevision),studentPublicationAllowed:false});
+    return{orderNumber:index+1,questionType:'single-choice',...fields,localizations:{en:fields},status:'draft'};
+   });
+   topics.push({subject,module:topic.module,slug,title:topic.title,description:'Unpublished diagnostic review staging. Formal content review, topic mapping and admission are still required.',overview:topic.examScope,focusItems:topic.skills,studyAdvice:'Review the bound source and every option before any publication.',questionCount:questions.length,status:'draft',questions});
+  }
+ }
+ assert.equal(bindings.length,pack.items.length);
+ return{payload:{topics},manifest:{scope:'draft_import_preparation_only_not_executed',existingImportRoute:'/api/v1/admin/special-practice/import',legacyApprovalRouteRetired:true,canonicalMappingApplied:false,bindings,studentPublicationAllowed:false,databaseWrites:0}};
+}
+async function main(){const args=Object.fromEntries(process.argv.slice(2).map(a=>a.replace(/^--/,'').split(/=(.*)/s).slice(0,2)));if(!args['source-bank']||!args['out-dir'])throw Error('Use --source-bank=<explicit readonly export> [--revisions=<bound editorial revisions>] --out-dir=<new local directory>');const pack=await buildPack({sourceBank:args['source-bank'],revisionsFile:args.revisions});fs.mkdirSync(args['out-dir'],{recursive:true});fs.writeFileSync(path.join(args['out-dir'],'review-pack.json'),JSON.stringify(pack,null,2),{flag:'wx'});
+ if(args.revisions){const staging=buildDraftImportPayload(pack);for(const[name,value]of[['draft-import-payload',staging.payload],['draft-import-bindings',staging.manifest]])fs.writeFileSync(path.join(args['out-dir'],name+'.json'),JSON.stringify(value,null,2),{flag:'wx'});}
  const lines=['# 物理、化学二十题候选与备用题审阅包','','仅本地待审材料：两科各20道主候选、6道备用题。不是已发布诊断，严格配比和图示缺项见下表。',''];
- for(const s of pack.subjects){lines.push(`## ${s.subject}：主候选20题、备用6题`,'',`大纲主题：${s.syllabusTopicCount}；严格蓝图匹配：${s.strictMatchedSlots}/20；未补齐题位：${s.unfilledStrictSlots.map(x=>x.slot+' '+x.topicCode+' '+x.difficulty).join('；')}`,'');for(const i of pack.items.filter(i=>i.subject===s.subject)){lines.push(`### ${i.key} · ${i.role} · ${i.topicCode} · 建议 ${i.designedDifficulty}`,'',`来源：${i.source.key}；源指纹 ${i.source.sourceContentSha256}。`,`技术状态：${i.technicalStatus}；${i.technicalHolds.join(', ')||'仍需正式内容审核'}`,'',i.body.prompt,'',...i.body.options.map(o=>o.id+'. '+o.text),'',`原答案（未更改）：${i.body.correctAnswer}`,'',i.body.explanation,'',...i.reviewNotes.map(n=>'审查备注：'+n),'');}}
+ for(const s of pack.subjects){lines.push(`## ${s.subject}：主候选20题、备用6题`,'',`大纲主题：${s.syllabusTopicCount}；按建议难度的严格蓝图匹配：${s.strictMatchedSlots}/20；未补齐题位：${s.unfilledStrictSlots.map(x=>x.slot+' '+x.topicCode+' '+x.difficulty).join('；')||'无（仍需正式审核）'}`,'');for(const i of pack.items.filter(i=>i.subject===s.subject)){lines.push(`### ${i.key} · ${i.role} · ${i.topicCode} · 建议 ${i.designedDifficulty}`,'',`来源：${i.source.key}；源指纹 ${i.source.sourceContentSha256}。`,`技术状态：${i.technicalStatus}；${i.technicalHolds.join(', ')||'仍需正式内容审核'}`,'',i.body.prompt,'',...i.body.options.map(o=>o.id+'. '+o.text),'',`${i.editorialRevision?'新改编稿答案':'原答案（未更改）'}：${i.body.correctAnswer}`,'',i.body.explanation,'',...i.reviewNotes.map(n=>'审查备注：'+n),'');if(i.editorialRevision){const r=i.editorialRevision;lines.push('原候选稿（保留以供差异审核）：','',r.originalDraft.prompt,'',...r.originalDraft.options.map(o=>o.id+'. '+o.text),'',`原候选答案：${r.originalDraft.correctAnswer}；原稿指纹 ${r.baseDraftContentSha256}`,'',...r.references.map(url=>'核对参考：'+url),'');}}}
  fs.writeFileSync(path.join(args['out-dir'],'review-pack.md'),lines.join('\n')+'\n',{flag:'wx'});console.log(JSON.stringify({candidateCount:pack.items.length,subjects:pack.subjects.map(s=>({subject:s.subject,primary:s.primaryCandidateCount,reserve:s.reserveCount,strictMatchedSlots:s.strictMatchedSlots,unfilled:s.unfilledStrictSlots,holds:s.technicalHolds})),publicationAllowed:false},null,2));}
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});
-module.exports={buildPack,numericValue,numericProof,verifyItem};
+module.exports={buildPack,numericValue,numericProof,verifyItem,buildDraftImportPayload};

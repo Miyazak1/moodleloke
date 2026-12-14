@@ -1,5 +1,7 @@
 # 物理、化学诊断候选题与备用题
 
+后续更新（2026-12-14）：本记录保留原候选包的 14/20、15/20 结果；新的 11 份明确标记的待审改编稿将候选设计匹配补至两科各 20/20，不代表正式准入或运行中诊断可用。见 [补齐记录、原题处理与既有草稿路径](nonmath-diagnostic-gap-closure-20261214.md)。
+
 2026-12-12，本地整理与技术检查完成。两科各准备 **20 道主候选和 6 道备用题，共 52 道**。原答案保留，新增英文题意、解析、映射和难度建议均属于待审材料，没有发布或写入数据库，没有调用付费模型，没有连接线上或 test。
 
 完整逐题材料：[审阅包 Markdown](E:/CodexData/build/moodlelike/nonmath-diagnostic-candidate-sets-20261212/pack-verified/review-pack.md)、[机器可读材料与校验结果](E:/CodexData/build/moodlelike/nonmath-diagnostic-candidate-sets-20261212/pack-verified/review-pack.json)。仓库保留选题定义 `nonmath-diagnostic-selection-spec-20261212.json` 和可重放的构建、测试脚本。

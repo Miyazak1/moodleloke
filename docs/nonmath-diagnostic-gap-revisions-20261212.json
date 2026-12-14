@@ -1,0 +1,772 @@
+{
+  "schemaVersion": "cscapilot-nonmath-diagnostic-editorial-revisions-v1",
+  "date": "2026-12-12",
+  "scope": "eleven_source_bound_unpublished_editorial_rewrites",
+  "items": [
+    {
+      "key": "p09",
+      "baseSourceKey": "bank:935",
+      "baseSourceContentSha256": "f1f88af59ecff2a63b1321382ab7d982aae9b75a3372c4ba7b30a86b35701550",
+      "baseDraftContentSha256": "9934f193b09f5d6fd76b4e8674c5e8cc5661f4cab04314b0efa724388cc555a6",
+      "revisionKind": "source_based_editorial_rewrite_not_translation",
+      "originalDraft": {
+        "prompt": "A particle of mass 0.000002 kg and charge magnitude 0.00004 C enters a uniform 0.5 T magnetic field at 6 m/s, perpendicular to the field. Neglect gravity. Find the radius of its circular path.",
+        "options": [
+          {
+            "id": "A",
+            "text": "0.15 m"
+          },
+          {
+            "id": "B",
+            "text": "1.6667 m"
+          },
+          {
+            "id": "C",
+            "text": "0.6 m"
+          },
+          {
+            "id": "D",
+            "text": "0.0167 m"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "For perpendicular entry into a uniform magnetic field, |q|vB=mv²/r. Thus r=mv/(|q|B)=0.000002×6/(0.00004×0.5)=0.6 m. Choose C."
+      },
+      "revisionReason": "Infer radius from a boundary chord, select the physically traversed arc from the force direction, and combine circular motion with flight time; proposed hard, not student calibrated.",
+      "draft": {
+        "prompt": "A positive particle of mass m = 2.0e-6 kg and charge q = 4.0e-5 C enters the half-plane x > 0 at the origin. Its speed is v = 6.0 m/s and its initial velocity makes an angle alpha = 30 degrees from the negative y direction towards positive x. Only x > 0 contains a uniform magnetic field directed along positive z. The particle next crosses x = 0 at y = -0.600 m, so the distance along the boundary is d = 0.600 m. Neglect gravity and use nonrelativistic circular motion. What are the field magnitude B and time t spent in the field?",
+        "options": [
+          {
+            "id": "A",
+            "text": "B = 0.50 T; t = 0.105 s"
+          },
+          {
+            "id": "B",
+            "text": "B = 1.00 T; t = 0.105 s"
+          },
+          {
+            "id": "C",
+            "text": "B = 0.50 T; t = 0.524 s"
+          },
+          {
+            "id": "D",
+            "text": "B = 0.25 T; t = 0.209 s"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "The magnetic force curves the positive charge towards negative x and negative y. The chord joining the two boundary crossings has length d=2r sin(alpha), so r=0.600 m. Using qvB=mv²/r gives B=0.50 T. The orbit inside x>0 subtends 2alpha=60 degrees, not the complementary 300 degrees. Thus t=(pi/3)r/v=0.10472 s, matching A. This uses only magnetic circular motion and boundary geometry; no electric acceleration is assumed."
+      },
+      "draftContentSha256": "a0989ddbf2f59c5d9b700e631478692d4edc361ffe7c5cfa385b9622b5e9ed56",
+      "designedDifficulty": "hard",
+      "difficultyRationale": "Infer radius from a boundary chord, select the physically traversed arc from the force direction, and combine circular motion with flight time; proposed hard, not student calibrated.",
+      "syllabusBoundary": "Proposed within the existing topic scope; no change to the syllabus or blueprint. Requires subject review.",
+      "proof": {
+        "kind": "gap_revision_model",
+        "model": "magnetic_boundary_arc"
+      },
+      "references": [
+        "https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field"
+      ],
+      "formalReviewRoute": "existing_subject_content_review_and_admission_not_translation_attestation",
+      "studentCalibrated": false,
+      "independentHumanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p10",
+      "baseSourceKey": "paper:physics:2026-04:34",
+      "baseSourceContentSha256": "e82095051019d8606234ad46c861dd74e5d81c286fbe80eb957e97e29d841d23",
+      "baseDraftContentSha256": "b824a7699b749b4101f1bcf25e5441d8f88f7d4e91a299919713e317a02f09b6",
+      "revisionKind": "source_based_editorial_rewrite_not_translation",
+      "originalDraft": {
+        "prompt": "In a 50-turn coil, the magnetic flux changes uniformly from 0.2 Wb to 0.6 Wb in 0.1 s. The induced EMF is",
+        "options": [
+          {
+            "id": "A",
+            "text": "200 V"
+          },
+          {
+            "id": "B",
+            "text": "20 V"
+          },
+          {
+            "id": "C",
+            "text": "100 V"
+          },
+          {
+            "id": "D",
+            "text": "50 V"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "The induced-emf magnitude is N|ΔΦ|/Δt=50×(0.6−0.2)/0.1=200 V. Choose A."
+      },
+      "revisionReason": "Track signed flux reversal and integrate the induced current and energy under the stated linear-field, negligible-inductance model; proposed hard. Circuit laws are secondary to induction.",
+      "draft": {
+        "prompt": "A fixed coil has N = 200 turns, area A = 0.020 m² per turn and total circuit resistance R = 5.0 ohm. Its plane is perpendicular to a uniform external field. Choose a fixed positive normal. The signed field changes linearly from B1 = 0.50 T to B2 = -0.50 T during dt = 0.20 s. Ignore self-inductance and keep the resistance constant. What are the magnitude of charge Q passing a cross-section and the Joule heat H produced during this interval?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Q = 0.40 C; H = 4.0 J"
+          },
+          {
+            "id": "B",
+            "text": "Q = 0.80 C; H = 16.0 J"
+          },
+          {
+            "id": "C",
+            "text": "Q = 0 C; H = 0 J"
+          },
+          {
+            "id": "D",
+            "text": "Q = 4.0 C; H = 80.0 J"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "The signed field reverses, so the flux change per turn is A(B2-B1)=-0.020 Wb, not zero. Faraday law gives a constant EMF magnitude N A |B2-B1|/dt=20 V and current 20/5=4 A. Hence Q=I dt=0.80 C and H=I²R dt=16.0 J. The external field source supplies the energy. B is the only matching pair."
+      },
+      "draftContentSha256": "8ad86f54ad9fee086f40da284229eb49bf4c10602b30e1c86b8e5f36747950a9",
+      "designedDifficulty": "hard",
+      "difficultyRationale": "Track signed flux reversal and integrate the induced current and energy under the stated linear-field, negligible-inductance model; proposed hard. Circuit laws are secondary to induction.",
+      "syllabusBoundary": "Proposed within the existing topic scope; no change to the syllabus or blueprint. Requires subject review.",
+      "proof": {
+        "kind": "gap_revision_model",
+        "model": "induction_reversal_charge_heat"
+      },
+      "references": [
+        "https://openstax.org/books/university-physics-volume-2/pages/13-2-faradays-law"
+      ],
+      "formalReviewRoute": "existing_subject_content_review_and_admission_not_translation_attestation",
+      "studentCalibrated": false,
+      "independentHumanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p14",
+      "baseSourceKey": "bank:1220",
+      "baseSourceContentSha256": "2678786e6cacb427a2c54b2edbf8097bfd08236c47370b92e981a067d13e5c2e",
+      "baseDraftContentSha256": "69507665f4f5933a6aa0a166e0cbb5019a880253d49fdbe92802f6567a7b4373",
+      "revisionKind": "source_based_editorial_rewrite_not_translation",
+      "originalDraft": {
+        "prompt": "A convex lens of focal length f = 0.2 m is used to examine a small coin lying on a table. During the examination, the lens is held a distance 0.3 m above the coin and is moved slowly to a distance of 0.1 m above the coin. During this process, what happens to the image of the coin?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The image continually increases in size."
+          },
+          {
+            "id": "B",
+            "text": "The image continually decreases in size."
+          },
+          {
+            "id": "C",
+            "text": "The image gets smaller at first and then bigger in size."
+          },
+          {
+            "id": "D",
+            "text": "The image flips over."
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "Outside the focal length the image is real and inverted. As the lens moves inside the focal length the image becomes virtual and upright. Hence its orientation flips. Its size is not monotonic across the focal position. Choose D."
+      },
+      "revisionReason": "Infer one focal length from two magnification states using two simultaneous lens equations and check the real-image branches; proposed hard. No multiple-lens instrument is introduced.",
+      "draft": {
+        "prompt": "A real object on the principal axis of one thin converging lens first forms a real inverted image with absolute magnification M1 = 2.0. The object is then moved du = 15.0 cm farther from the same fixed lens and forms another real inverted image with absolute magnification M2 = 0.50. Use the thin-lens approximation. Find the focal length f and the initial image distance v1, both in cm.",
+        "options": [
+          {
+            "id": "A",
+            "text": "f = 5.0 cm; v1 = 15.0 cm"
+          },
+          {
+            "id": "B",
+            "text": "f = 10.0 cm; v1 = 15.0 cm"
+          },
+          {
+            "id": "C",
+            "text": "f = 15.0 cm; v1 = 30.0 cm"
+          },
+          {
+            "id": "D",
+            "text": "f = 10.0 cm; v1 = 30.0 cm"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "Write the initial object distance as u. Since v1=2u, the lens formula gives f=2u/3. After the move, the object distance is u+15 and image distance is 0.5(u+15), giving f=(u+15)/3. Equating the same focal length yields u=15 cm, f=10 cm and v1=30 cm. Both object positions exceed f and therefore produce the real inverted images stated. Choose D."
+      },
+      "draftContentSha256": "378893b198c2aa1326b576cca8a452baaf10a66135e246270bff94dd4d85f098",
+      "designedDifficulty": "hard",
+      "difficultyRationale": "Infer one focal length from two magnification states using two simultaneous lens equations and check the real-image branches; proposed hard. No multiple-lens instrument is introduced.",
+      "syllabusBoundary": "Proposed within the existing topic scope; no change to the syllabus or blueprint. Requires subject review.",
+      "proof": {
+        "kind": "gap_revision_model",
+        "model": "single_lens_inverse"
+      },
+      "references": [
+        "https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses"
+      ],
+      "formalReviewRoute": "existing_subject_content_review_and_admission_not_translation_attestation",
+      "studentCalibrated": false,
+      "independentHumanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p15",
+      "baseSourceKey": "recovery:1225",
+      "baseSourceContentSha256": "a18c1da306f19c930eac3e5fe444125958b0dd20606f9ef23823dbe8c87a0e1b",
+      "baseDraftContentSha256": "090ba3c6bd98d50e1d1b2701f34904b91da3209143ee468483d59e5455fa02d3",
+      "revisionKind": "source_based_editorial_rewrite_not_translation",
+      "originalDraft": {
+        "prompt": "Which of the following changes to a double-slit interference experiment would increase the widths of the fringes in the interference pattern that appears on the screen?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Use light of a shorter wavelength."
+          },
+          {
+            "id": "B",
+            "text": "Move the screen closer to the slits."
+          },
+          {
+            "id": "C",
+            "text": "Move the slits closer together."
+          },
+          {
+            "id": "D",
+            "text": "Use light with a lower wave speed."
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "For a double-slit experiment, the fringe spacing is proportional to the wavelength and screen distance, and inversely proportional to slit separation: Δx = λL/d. Bringing the slits closer reduces d and increases the fringe spacing. Therefore C is correct."
+      },
+      "revisionReason": "Separate interference from diffraction, compare aperture effects, recognize polarization extinction and reject an intensity/spacing confusion in one multi-claim task; proposed hard, pending subject review.",
+      "draft": {
+        "prompt": "Consider these four statements about elementary optical experiments. I: In an otherwise unchanged coherent double-slit experiment, blocking one slit removes the two-slit interference fringes, but a single-slit diffraction pattern can remain. II: In a single-slit experiment with fixed wavelength and screen distance, widening the slit makes the central diffraction maximum narrower. III: An ideal rotating linear analyzer can completely extinguish incident linearly polarized light at a suitable angle. IV: Increasing only the light intensity in a fixed double-slit arrangement changes the spacing between adjacent bright fringes. Which set contains all and only the correct statements?",
+        "options": [
+          {
+            "id": "A",
+            "text": "I, II and III"
+          },
+          {
+            "id": "B",
+            "text": "I, II and IV"
+          },
+          {
+            "id": "C",
+            "text": "II, III and IV"
+          },
+          {
+            "id": "D",
+            "text": "I, III and IV"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "I is true because removing one path removes two-slit interference without removing single-slit diffraction. II is true because diffraction spreads more for a narrower aperture at fixed wavelength. III is true for perpendicular ideal transmission axes. IV is false: intensity changes brightness, while wavelength and geometry determine fringe spacing. Thus only I, II and III are correct, giving A. No quantitative double-slit derivation or quantum model is needed."
+      },
+      "draftContentSha256": "15242d5d695732cae3aff480ee3139df8f41f73aa17819652cfdf3fe65629c90",
+      "designedDifficulty": "hard",
+      "difficultyRationale": "Separate interference from diffraction, compare aperture effects, recognize polarization extinction and reject an intensity/spacing confusion in one multi-claim task; proposed hard, pending subject review.",
+      "syllabusBoundary": "Proposed within the existing topic scope; no change to the syllabus or blueprint. Requires subject review.",
+      "proof": {
+        "kind": "gap_revision_model",
+        "model": "optical_experiment_claims"
+      },
+      "references": [
+        "https://openstax.org/books/college-physics-2e/pages/27-3-youngs-double-slit-experiment",
+        "https://openstax.org/books/college-physics-2e/pages/27-5-single-slit-diffraction",
+        "https://openstax.org/books/college-physics-2e/pages/27-8-polarization"
+      ],
+      "formalReviewRoute": "existing_subject_content_review_and_admission_not_translation_attestation",
+      "studentCalibrated": false,
+      "independentHumanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p17",
+      "baseSourceKey": "recovery:603",
+      "baseSourceContentSha256": "718e5b1f7037eb40b3fed7e1d373b87a15ec63e0fa6b71ae4030807d6380bcd7",
+      "baseDraftContentSha256": "410cea34ceba48b67125400f8448a4fab5106d21f9641158d0993477ccc48518",
+      "revisionKind": "source_based_editorial_rewrite_not_translation",
+      "originalDraft": {
+        "prompt": "When an atom makes a radiative transition from a higher energy level to a lower one, it will ( ).",
+        "options": [
+          {
+            "id": "A",
+            "text": "absorbs a photon"
+          },
+          {
+            "id": "B",
+            "text": "mass becomes zero"
+          },
+          {
+            "id": "C",
+            "text": "emits a photon"
+          },
+          {
+            "id": "D",
+            "text": "charge disappears"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "When an atom makes a radiative transition from a higher to a lower energy level, it releases the energy difference as a photon: hν = E_high − E_low. The corresponding choice is C, emits a photon."
+      },
+      "revisionReason": "Compute two energy gaps and use the inverse energy/wavelength relation; proposed medium within the elementary Bohr model.",
+      "draft": {
+        "prompt": "For a hydrogen atom use E_n = -K/n², with K = 13.6 eV. A photon is emitted in a direct radiative transition from n = 4 to n = 2. What is its energy, and is its wavelength longer or shorter than that of a direct transition from n = 3 to n = 2?",
+        "options": [
+          {
+            "id": "A",
+            "text": "2.55 eV; longer"
+          },
+          {
+            "id": "B",
+            "text": "1.89 eV; shorter"
+          },
+          {
+            "id": "C",
+            "text": "2.55 eV; shorter"
+          },
+          {
+            "id": "D",
+            "text": "10.2 eV; longer"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "For 4 to 2, the emitted energy is 13.6(1/2²-1/4²)=2.55 eV. For 3 to 2 it is 13.6(1/2²-1/3²)=1.8889 eV. Photon wavelength is inversely proportional to its energy, so the 4-to-2 photon has the shorter wavelength. C gives both the correct energy and comparison."
+      },
+      "draftContentSha256": "cd2f4dbe8a10bf4c1f2657ff8e4bc212849682cc162ca66beef33237981507b7",
+      "designedDifficulty": "medium",
+      "difficultyRationale": "Compute two energy gaps and use the inverse energy/wavelength relation; proposed medium within the elementary Bohr model.",
+      "syllabusBoundary": "Proposed within the existing topic scope; no change to the syllabus or blueprint. Requires subject review.",
+      "proof": {
+        "kind": "gap_revision_model",
+        "model": "hydrogen_transition_comparison"
+      },
+      "references": [
+        "https://openstax.org/books/college-physics-2e/pages/30-3-bohrs-theory-of-the-hydrogen-atom"
+      ],
+      "formalReviewRoute": "existing_subject_content_review_and_admission_not_translation_attestation",
+      "studentCalibrated": false,
+      "independentHumanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "p18",
+      "baseSourceKey": "recovery:624",
+      "baseSourceContentSha256": "f96d7a5eb3338f2454b31ca071a1b0886b5678871032c9cfa86b4a451b1fe56c",
+      "baseDraftContentSha256": "96b905d8c9c4bdf2af6f11d75bbc753e5fc876caa6019e9c5ccf6a36f6ea17a6",
+      "revisionKind": "source_based_editorial_rewrite_not_translation",
+      "originalDraft": {
+        "prompt": "After a radioactive element goes through 4 half-lives, the remaining amount is ( ) of the original amount.",
+        "options": [
+          {
+            "id": "A",
+            "text": "$\\frac{4}{2}$"
+          },
+          {
+            "id": "B",
+            "text": "$\\frac{1}{4}$"
+          },
+          {
+            "id": "C",
+            "text": "$0$"
+          },
+          {
+            "id": "D",
+            "text": "$\\frac{1}{16}$"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "After each half-life, half of the radioactive sample remains. After four half-lives the remaining fraction is (1/2)^4 = 1/16. This is option D."
+      },
+      "revisionReason": "Infer the half-life from the activity ratio, include the additional time and distinguish initial from current parent amount; proposed medium, without dose or decay-chain calculations.",
+      "draft": {
+        "prompt": "A single radioactive isotope has background-corrected activity A0 = 1600 counts/min initially and A1 = 200 counts/min after t1 = 9.0 h. Detection efficiency stays constant, and daughter activity is not counted. What fraction of the original parent nuclei remains after an additional t2 = 6.0 h?",
+        "options": [
+          {
+            "id": "A",
+            "text": "1/8"
+          },
+          {
+            "id": "B",
+            "text": "1/16"
+          },
+          {
+            "id": "C",
+            "text": "1/24"
+          },
+          {
+            "id": "D",
+            "text": "1/32"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "For one isotope the corrected activity is proportional to the number of undecayed parent nuclei. The fall from 1600 to 200 is a factor of 8, so 9 h contains three half-lives and the half-life is 3 h. The total elapsed time is 15 h, or five half-lives. The remaining fraction relative to the original sample is (1/2)^5=1/32. Choose D."
+      },
+      "draftContentSha256": "bbfacf32eb68dc35ea449db7aabc47d49d061b62796a05380914831e789d8213",
+      "designedDifficulty": "medium",
+      "difficultyRationale": "Infer the half-life from the activity ratio, include the additional time and distinguish initial from current parent amount; proposed medium, without dose or decay-chain calculations.",
+      "syllabusBoundary": "Proposed within the existing topic scope; no change to the syllabus or blueprint. Requires subject review.",
+      "proof": {
+        "kind": "gap_revision_model",
+        "model": "activity_then_remaining_fraction"
+      },
+      "references": [
+        "https://openstax.org/books/college-physics-ap-courses-2e/pages/31-5-half-life-and-activity"
+      ],
+      "formalReviewRoute": "existing_subject_content_review_and_admission_not_translation_attestation",
+      "studentCalibrated": false,
+      "independentHumanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c05",
+      "baseSourceKey": "recovery:941",
+      "baseSourceContentSha256": "d690ba54031ee0523e488f5cac17500605e414213b41f000f42dac1e8f928229",
+      "baseDraftContentSha256": "445fbc03e02c2e1132636f3ac85134125b779cc878968948a2b9046b98b57f60",
+      "revisionKind": "source_based_editorial_rewrite_not_translation",
+      "originalDraft": {
+        "prompt": "A sealed, graduated cylinder with a movable piston contains a fixed amount of gas. Initially, the pressure is 100 kPa, the volume is 2.40 L and the temperature is 27 ℃. After a slow adjustment, the pressure is 120 kPa and the temperature is 127 ℃. Treat the gas as ideal, with a constant amount of substance and thermal equilibrium at each state. Find the final volume.",
+        "options": [
+          {
+            "id": "A",
+            "text": "2.00 L"
+          },
+          {
+            "id": "B",
+            "text": "2.67 L"
+          },
+          {
+            "id": "C",
+            "text": "3.20 L"
+          },
+          {
+            "id": "D",
+            "text": "1.50 L"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "Convert temperatures to kelvin using the original approximation: T₁=27+273=300 K and T₂=127+273=400 K. For a fixed amount of ideal gas, P₁V₁/T₁=P₂V₂/T₂, so V₂=2.40×(400/300)×(100/120)=2.67 L. Therefore B is correct."
+      },
+      "revisionReason": "Determine the initially unknown amount, subtract the explicitly withdrawn amount and compute a new state. Three coupled gas-law steps support the proposed hard label; no gas mixture or real-gas model.",
+      "draft": {
+        "prompt": "An ideal gas initially has P1 = 100 kPa, V1 = 2.40 L and T1 = 300 K. Exactly dn = 0.0250 mol is withdrawn. The remaining gas is brought to T2 = 400 K and P2 = 120 kPa using a movable piston. No further gas enters or leaves, and no reaction occurs. Use R = 8.314 kPa L mol^-1 K^-1. What is the final volume?",
+        "options": [
+          {
+            "id": "A",
+            "text": "2.67 L"
+          },
+          {
+            "id": "B",
+            "text": "1.97 L"
+          },
+          {
+            "id": "C",
+            "text": "2.40 L"
+          },
+          {
+            "id": "D",
+            "text": "3.56 L"
+          }
+        ],
+        "correctAnswer": "B",
+        "explanation": "The initial amount is n1=P1V1/(RT1)=0.096223 mol. Withdrawal leaves n2=n1-0.0250=0.071223 mol. Apply the gas equation again: V2=n2RT2/P2=1.97383 L, matching 1.97 L in B. The constant-amount combined gas law alone would give 2.67 L and is not valid across the withdrawal."
+      },
+      "draftContentSha256": "b247bdd14b1b346133a71dd377d73f8c34b93376daf075270173461af028feb5",
+      "designedDifficulty": "hard",
+      "difficultyRationale": "Determine the initially unknown amount, subtract the explicitly withdrawn amount and compute a new state. Three coupled gas-law steps support the proposed hard label; no gas mixture or real-gas model.",
+      "syllabusBoundary": "Proposed within the existing topic scope; no change to the syllabus or blueprint. Requires subject review.",
+      "proof": {
+        "kind": "gap_revision_model",
+        "model": "gas_amount_withdrawal"
+      },
+      "references": [
+        "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+      ],
+      "formalReviewRoute": "existing_subject_content_review_and_admission_not_translation_attestation",
+      "studentCalibrated": false,
+      "independentHumanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c14",
+      "baseSourceKey": "paper:chemistry:2026-01:2",
+      "baseSourceContentSha256": "3227f5f8027424e07036ff189aa39c7eeafa8bb4bffd950802ec820e825b1458",
+      "baseDraftContentSha256": "da22504e28b9c2e0ca1114c9b07b5fd89278b480fb3fdd8a336672aa652642af",
+      "revisionKind": "source_based_editorial_rewrite_not_translation",
+      "originalDraft": {
+        "prompt": "Which of the following instruments is used for accurately measuring liquid volume?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Measuring cylinder"
+          },
+          {
+            "id": "B",
+            "text": "Beaker"
+          },
+          {
+            "id": "C",
+            "text": "Balance"
+          },
+          {
+            "id": "D",
+            "text": "Gas collection bottle"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Among these instruments, a measuring cylinder is graduated for measuring liquid volume. A balance measures mass, while a beaker and gas-collection bottle are not the intended volumetric measuring tools. Choose A."
+      },
+      "revisionReason": "Evaluate pipet conditioning, flask rinsing, temperature calibration, meniscus reading and final-volume interpretation together; proposed hard as a complete-procedure judgment, pending independent subject difficulty review.",
+      "draft": {
+        "prompt": "A student must accurately prepare a diluted solution by transferring a 25.00 mL aliquot of aqueous stock into a 100.00 mL volumetric flask calibrated at 20 degrees C. Assume standard transfer-pipet and flask calibration. Which complete instrument-use procedure is correct?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Condition the pipet with stock, use a flask rinsed only with distilled water, bring the solution to 20 degrees C, add water until the bottom of the meniscus is at the mark at eye level, then stopper and invert repeatedly."
+          },
+          {
+            "id": "B",
+            "text": "Leave distilled-water droplets inside the pipet, condition the volumetric flask with stock and retain its wet residue, then fill to the mark at 20 degrees C and mix."
+          },
+          {
+            "id": "C",
+            "text": "Condition the pipet with stock and rinse the flask with distilled water, but fill a warm solution to the mark before it cools to 20 degrees C; then stopper and mix."
+          },
+          {
+            "id": "D",
+            "text": "Condition the pipet with stock, transfer the aliquot into a clean flask and then add exactly 100.00 mL of water, rather than making the final solution up to the calibration mark."
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "A is the only valid complete procedure. Conditioning the transfer pipet with stock prevents unintended dilution of the delivered aliquot. The volumetric flask may contain distilled water because only the final solution volume is fixed. Calibration-temperature equilibration and an eye-level meniscus reading are needed before final mixing. B changes the transferred amount in uncontrolled ways; C uses the mark at the wrong temperature; D confuses solvent volume with final solution volume. The task is about instrument use, not calculating a concentration."
+      },
+      "draftContentSha256": "9a83a2ac5470c25588d4ee3283058338bdbe4bc43767ca55b94347a11acd176d",
+      "designedDifficulty": "hard",
+      "difficultyRationale": "Evaluate pipet conditioning, flask rinsing, temperature calibration, meniscus reading and final-volume interpretation together; proposed hard as a complete-procedure judgment, pending independent subject difficulty review.",
+      "syllabusBoundary": "Proposed within the existing topic scope; no change to the syllabus or blueprint. Requires subject review.",
+      "proof": {
+        "kind": "gap_revision_model",
+        "model": "volumetric_procedure"
+      },
+      "references": [
+        "https://chemtl.york.ac.uk/techniques/quantification/volumetrics/preparing-solutions-via-dilution",
+        "https://chem.libretexts.org/Courses/Duke_University/CHEM_401L%3A_Analytical_Chemistry_Lab/06%3A_Instrument_Facilities_for_CHEM401L/01%3A_Analytical_Equiptment_and_Methods_for_Calibration/1.02%3A_Preparing_Solutions"
+      ],
+      "formalReviewRoute": "existing_subject_content_review_and_admission_not_translation_attestation",
+      "studentCalibrated": false,
+      "independentHumanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c15",
+      "baseSourceKey": "paper:chemistry:2026-01:19",
+      "baseSourceContentSha256": "0c2413d6b7edd02cbcda8e5ab5c41040e563423713b8a400677a952a001fefe8",
+      "baseDraftContentSha256": "a4a441648217138f88c46a92ed7656574b654dd99ec43ed6733aca6740e476e4",
+      "revisionKind": "source_based_editorial_rewrite_not_translation",
+      "originalDraft": {
+        "prompt": "Which of the following gases can be collected using both downward displacement of air and water displacement?",
+        "options": [
+          {
+            "id": "A",
+            "text": "CO2"
+          },
+          {
+            "id": "B",
+            "text": "N2"
+          },
+          {
+            "id": "C",
+            "text": "H2"
+          },
+          {
+            "id": "D",
+            "text": "NH3"
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "Under the intended school collection convention, hydrogen is much less dense than air and poorly soluble in water, making the stated collection methods suitable. Ammonia is very soluble; carbon dioxide does not fit the light-gas delivery method; nitrogen is close to air in density and is not the intended air-displacement choice. Choose C."
+      },
+      "revisionReason": "Integrate the generation reaction, drying-agent compatibility, water solubility and physical collection orientation; proposed hard. This replaces the ambiguous multi-gas question with an explicitly new draft and does not reinterpret its original options.",
+      "draft": {
+        "prompt": "This is a paper-based apparatus-selection task. Ammonia is to be generated from heated solid NH4Cl and Ca(OH)2, dried, and collected as a dry gas at room temperature. Which complete sequence is consistent with ammonia being less dense than air, highly soluble in water and basic? An inverted jar here means a dry jar with its mouth below its closed end, so entering ammonia rises and displaces air downwards.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Heat the stated solids; dry with concentrated H2SO4; collect in the inverted dry jar."
+          },
+          {
+            "id": "B",
+            "text": "Heat the stated solids; dry with CaO; collect over water."
+          },
+          {
+            "id": "C",
+            "text": "Heat the stated solids; dry with CaO; collect in the inverted dry jar, with air displaced downwards."
+          },
+          {
+            "id": "D",
+            "text": "Heat the stated solids; dry with CaO; collect in an upright open jar by displacing air upwards."
+          }
+        ],
+        "correctAnswer": "C",
+        "explanation": "C has a consistent generation, drying and collection chain. The generation equation is 2NH4Cl + Ca(OH)2 = CaCl2 + 2NH3 + 2H2O. CaO removes moisture without the acid-base consumption that would occur with concentrated sulfuric acid. Ammonia cannot be collected effectively over water because it is highly soluble. Its lower density supports the explicitly described inverted dry jar. The orientation is stated physically instead of relying on an ambiguous translated displacement label."
+      },
+      "draftContentSha256": "d7f6a5cf9cdcf0eb1eda24117845d4f927888599e4b1ba7fabb606bc186dfcb6",
+      "designedDifficulty": "hard",
+      "difficultyRationale": "Integrate the generation reaction, drying-agent compatibility, water solubility and physical collection orientation; proposed hard. This replaces the ambiguous multi-gas question with an explicitly new draft and does not reinterpret its original options.",
+      "syllabusBoundary": "Proposed within the existing topic scope; no change to the syllabus or blueprint. Requires subject review.",
+      "proof": {
+        "kind": "gap_revision_model",
+        "model": "ammonia_preparation_collection"
+      },
+      "references": [
+        "https://edu.rsc.org/experiments/making-and-testing-ammonia/433.article"
+      ],
+      "formalReviewRoute": "existing_subject_content_review_and_admission_not_translation_attestation",
+      "studentCalibrated": false,
+      "independentHumanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c17",
+      "baseSourceKey": "paper:chemistry:2026-01:48",
+      "baseSourceContentSha256": "2b029240d58e9cf9bfb8050a1f42b2fe799180f43eb8ed6fff67591bb22c8051",
+      "baseDraftContentSha256": "c90c3bd3f48b05559edcaea2f552c5afabac9973601209019d43f5c91e4ea53f",
+      "revisionKind": "source_based_editorial_rewrite_not_translation",
+      "originalDraft": {
+        "prompt": "The laboratory electrolysis of brine is shown in the diagram: direct current power supply, inert electrodes, saturated brine, port a near the negative electrode and port b near the positive electrode. Which statement is correct?",
+        "options": [
+          {
+            "id": "A",
+            "text": "After adding phenolphthalein to the U-tube, the solution near port a turns red over time"
+          },
+          {
+            "id": "B",
+            "text": "The gas released at port a turns moist litmus paper red"
+          },
+          {
+            "id": "C",
+            "text": "The gas released at port b burns with a blue flame"
+          },
+          {
+            "id": "D",
+            "text": "For every 1 mole of electrons transferred in the circuit, the volume of gas released at port b is 22.4 L under standard conditions"
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "At the negative electrode, water reduction forms H2 and OH−; phenolphthalein near port a therefore turns red. Port b is the anode producing chlorine. One mole of electrons produces only 0.5 mol chlorine, or 11.2 L under the stated standard-condition convention. Choose A."
+      },
+      "revisionReason": "Trace feed, membrane transport, two electrode products and separated industrial output streams; proposed medium. A new text-only process task replaces, but does not repair or approve, the missing-figure source.",
+      "draft": {
+        "prompt": "In a membrane chlor-alkali process, purified concentrated brine is fed to the anode compartment and water is fed to the cathode compartment. A cation-exchange membrane permits sodium ions to pass while keeping the product streams largely separated. Which description of the products and purpose of separation is correct?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Chlorine leaves the anode, hydrogen leaves the cathode and sodium hydroxide forms in the catholyte; separation limits contact of chlorine with hydrogen and sodium hydroxide."
+          },
+          {
+            "id": "B",
+            "text": "Hydrogen leaves the anode and chlorine leaves the cathode; sodium ions cannot pass through the membrane."
+          },
+          {
+            "id": "C",
+            "text": "Both gases are deliberately mixed in one outlet, and sodium metal is recovered from the aqueous cathode compartment."
+          },
+          {
+            "id": "D",
+            "text": "Chlorine is mixed into the sodium hydroxide product to increase its purity, and no hydrogen is produced."
+          }
+        ],
+        "correctAnswer": "A",
+        "explanation": "Chloride is oxidized at the anode to chlorine. Water is reduced at the cathode to hydrogen and hydroxide; sodium ions crossing the membrane give a sodium hydroxide product stream. Separating the streams limits chlorine contact with hydrogen and avoids unwanted chlorine reaction with sodium hydroxide. A matches the process. This self-contained industrial-process draft uses no missing electrode diagram or original port labels."
+      },
+      "draftContentSha256": "96a017233a75ac8133a8da28bb43cf9d49c89d6e82b67a2856ab49098e5cfd1c",
+      "designedDifficulty": "medium",
+      "difficultyRationale": "Trace feed, membrane transport, two electrode products and separated industrial output streams; proposed medium. A new text-only process task replaces, but does not repair or approve, the missing-figure source.",
+      "syllabusBoundary": "Proposed within the existing topic scope; no change to the syllabus or blueprint. Requires subject review.",
+      "proof": {
+        "kind": "gap_revision_model",
+        "model": "chloralkali_process"
+      },
+      "references": [
+        "https://www.chemguide.co.uk/inorganic/group7/diaphragmcell.html"
+      ],
+      "formalReviewRoute": "existing_subject_content_review_and_admission_not_translation_attestation",
+      "studentCalibrated": false,
+      "independentHumanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    },
+    {
+      "key": "c18",
+      "baseSourceKey": "paper:chemistry:2026-01:16",
+      "baseSourceContentSha256": "f1a6ef81e0aea5f93119f18b914186bd21ada9befead3c661569af056cb472b8",
+      "baseDraftContentSha256": "a15c86ae6a5531f3516bfd55bf898867019a14c0e58c1b90e90e79578f57e688",
+      "revisionKind": "source_based_editorial_rewrite_not_translation",
+      "originalDraft": {
+        "prompt": "Which of the following groups consists of allotropes of the same element?",
+        "options": [
+          {
+            "id": "A",
+            "text": "CH4 and C3H8"
+          },
+          {
+            "id": "B",
+            "text": "12C and 14C"
+          },
+          {
+            "id": "C",
+            "text": "CO and CO2"
+          },
+          {
+            "id": "D",
+            "text": "Diamond and graphite"
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "Allotropes are different elemental forms of the same element. Diamond and graphite are both carbon. The other choices are homologous compounds, isotopes, or different compounds rather than allotropes. Choose D."
+      },
+      "revisionReason": "Combine mixture/purity, physical state change and element/compound classification without importing stoichiometry or industrial-process content; proposed medium.",
+      "draft": {
+        "prompt": "Pure sodium chloride dissolves completely in pure water to give one uniform liquid phase. The water is then evaporated, condensed and collected separately, and dry sodium chloride is recovered. Assume these steps produce no new substances. Which complete classification is correct?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The initial solution is a pure compound; evaporation and condensation are physical changes; sodium chloride is a compound."
+          },
+          {
+            "id": "B",
+            "text": "The initial solution is a mixture; evaporation and condensation are chemical changes; sodium chloride is a compound."
+          },
+          {
+            "id": "C",
+            "text": "The initial solution is a mixture; evaporation and condensation are physical changes; sodium chloride is an element."
+          },
+          {
+            "id": "D",
+            "text": "The initial solution is a homogeneous mixture; evaporation and condensation are physical changes; sodium chloride is a compound."
+          }
+        ],
+        "correctAnswer": "D",
+        "explanation": "A uniform phase does not by itself make a sample a pure substance: the initial solution contains water and dissolved sodium chloride and is a homogeneous mixture. Under the stated no-new-substance condition, evaporation and condensation change physical state. Sodium chloride contains sodium and chlorine chemically combined and is a compound, not an element. Only D gives all three classifications correctly."
+      },
+      "draftContentSha256": "57cfff097143a0015e0e76e775be64a9cd10d0b98d851ff6c8439db376fcbafb",
+      "designedDifficulty": "medium",
+      "difficultyRationale": "Combine mixture/purity, physical state change and element/compound classification without importing stoichiometry or industrial-process content; proposed medium.",
+      "syllabusBoundary": "Proposed within the existing topic scope; no change to the syllabus or blueprint. Requires subject review.",
+      "proof": {
+        "kind": "gap_revision_model",
+        "model": "classification_sequence"
+      },
+      "references": [
+        "https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter"
+      ],
+      "formalReviewRoute": "existing_subject_content_review_and_admission_not_translation_attestation",
+      "studentCalibrated": false,
+      "independentHumanReviewCompleted": false,
+      "studentPublicationAllowed": false
+    }
+  ],
+  "originalSourceModified": false,
+  "studentPublicationAllowed": false,
+  "independentHumanReviewCompleted": false
+}
