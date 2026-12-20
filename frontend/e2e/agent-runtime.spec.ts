@@ -1031,7 +1031,8 @@ test('restores a verification report and shows the durable learning verdict', as
   await expect(result).not.toContainText('该薄弱点已修复');
   if (testInfo.project.name === 'desktop') {
     const reportRail = page.getByRole('complementary', { name: '本轮结果与下一步' });
-    await expect(reportRail).toContainText('本轮通过，待间隔验证');
+    await expect(reportRail).toContainText('本轮通过，仍需间隔验证');
+    await expect(reportRail).toContainText('1/2 次连续通过');
   } else {
     await expect(result).toContainText('下次验证：2026/9/26');
   }
@@ -1756,8 +1757,8 @@ test('keeps free-practice defaults separate and preserves the current batch when
   await page.goto(`/agent?agentContextId=${conversationId}&agentArtifactId=free-task-1&agentRoundId=81&agentView=report&agentTaskType=free_practice&agentSubject=math`);
 
   const reportError = page.getByRole('alert').filter({ hasText: '本轮结果暂时无法加载' });
-  await expect(reportError).toContainText('学习结果还没有载入');
-  await page.getByRole('button', { name: '重试加载' }).click();
+  await expect(reportError).toContainText('报告暂不可用');
+  await reportError.getByRole('button', { name: '重试读取', exact: true }).click();
   await expect(page.getByLabel('本轮学习报告')).toBeVisible();
   await expect(page.getByText('结果、学习证据与下一步')).toBeVisible();
   await expect(page.getByLabel('本轮学习报告').getByRole('heading', { name: '先修复本轮暴露的薄弱点' })).toBeVisible();
