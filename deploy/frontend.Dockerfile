@@ -20,12 +20,19 @@ COPY frontend/package*.json ./frontend/
 RUN npm ci && npm --prefix frontend ci
 
 COPY frontend ./frontend
-RUN npm --prefix frontend run build
+# Vite preserves public/ file modes. A private checkout (umask 077) leaves
+# copied PNGs and metadata readable only by root. Normalize only built assets.
+RUN npm --prefix frontend run build \
+  && find frontend/dist -type d -exec chmod 0755 {} + \
+  && find frontend/dist -type f -exec chmod 0644 {} +
 
 FROM nginx:1.27-alpine
 
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/frontend/dist /usr/share/nginx/html
+USER nginx
+RUN cd /usr/share/nginx/html && test -s logo-candidate-v2-csca.png && test -r logo-candidate-v2-csca.png
+USER root
 RUN nginx -t
 
 EXPOSE 80

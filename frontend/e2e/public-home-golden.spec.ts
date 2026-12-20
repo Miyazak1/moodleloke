@@ -141,6 +141,11 @@ test('keeps one shared navigation across public routes and browser history', asy
   }
   async function checkHeader(active?: string) {
     await expect(header).toHaveCount(1);
+    const logo = header.locator('.learning-brand img');
+    await expect(logo).toBeInViewport();
+    await expect.poll(() => logo.evaluate((img: HTMLImageElement) =>
+      img.complete && img.naturalWidth > 0 && img.naturalHeight > 0
+    )).toBe(true);
     await expect(header.locator('.learning-agent-link')).toHaveAttribute('href', '/agent');
     await expect(header.locator('.learning-agent-link')).toBeInViewport();
     await openMenu();

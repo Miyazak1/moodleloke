@@ -237,6 +237,11 @@ verify() {
   done
   ready candidate
   pages
+  # A successful HTML response does not prove that Nginx can read public files.
+  for asset in logo-candidate-v2-csca.png favicon.svg og-cscapilot.png robots.txt sitemap.xml site.webmanifest; do
+    curl --noproxy '*' -fsS --max-time 8 -H 'Host: www.cscapilot.com' "http://127.0.0.1:18081/$asset" |
+      cmp - "frontend/public/$asset" || fail "Public file unavailable or changed: $asset"
+  done
   echo VERIFY_OK
 }
 rollback() {
