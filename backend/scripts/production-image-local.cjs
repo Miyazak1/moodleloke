@@ -101,9 +101,10 @@ function render(bank=false){
   c.services.frontend.mem_limit='128m';
   c.services.migrate.mem_limit='1g';
   if(bank){
-    // Previous acceptance networks may be retained for rollback evidence.
-    // Let the local daemon allocate a free subnet on this internal network.
-    delete c.networks.offline.ipam;
+    // Explicit, private /28 even if Docker has exhausted its automatic pools.
+    const subnet=process.env.MATH143_LOCAL_SUBNET ?? '10.252.215.0/28';
+    assert.match(subnet,/^10\.252\.(?:[1-9]?\d|1\d\d|2[0-4]\d|25[0-5])\.0\/28$/);
+    c.networks.offline.ipam.config[0].subnet=subnet;
     c.services.db.healthcheck.start_period='180s';
     Object.assign(b,{MATH143_INVENTORY_ENABLED:'false',MATH143_REFILL_WINDOW:'02:00-06:00',
       MATH143_INVENTORY_BATCHES:'20',MATH143_DIAGNOSTIC_SETS:'10',MATH143_LOW_WATER:'30'});

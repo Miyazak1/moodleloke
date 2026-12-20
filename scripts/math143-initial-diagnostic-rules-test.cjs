@@ -20,7 +20,17 @@ async function main(){
  assert.deepEqual(plan.plannedTopics.reduce((r,t)=>(r[diagnosticDifficultyBand(t.targetDifficulty)]++,r),{basic:0,medium:0,hard:0}),{basic:6,medium:10,hard:4});
  assert.throws(()=>buildMathInitialDiagnosticPlan(topics.slice(1),catalog,20));assert.throws(()=>buildMathInitialDiagnosticPlan(topics,catalog,5));
  let rows=plan.plannedTopics.map((slot,i)=>{const q={id:i+1,version:1,sourceType:'verified_math_engine',topicId:slot.topicId,questionType:'single-choice',prompt:`Find ${i}+1.`,options:['A','B','C','D'].map((id,j)=>({id,text:String(j)})),correctAnswer:'A',explanation:'Use addition.',designedDifficulty:slot.targetDifficulty,syllabusVersion:'2025',topic:{...topics.find(t=>t.id===slot.topicId),syllabusVersion:'2025'},generationMetadata:{scopeId:'scope',mathIdentityHash:'identity-'+i,hostTopicCode:slot.code},reviewMetadata:{publication:{state:'published',pluginId:'verified-math-1.43',scope:'ordinary_practice_only'}}};const hash=mathEngineContentHash(q);q.generationMetadata.practiceAdmission={version:'verified-math-practice-v1',state:'ready',scope:'ordinary_practice_only',contentHash:hash};q.generationMetadata.initialDiagnosticAdmission={policyVersion:'math143-initial-diagnostic-v1',state:'ready',contentHash:hash,studentCalibrated:false,topicId:slot.topicId,topicCode:slot.code,difficulty:diagnosticDifficultyBand(slot.targetDifficulty)};q.reviewMetadata.initialDiagnosticPublication={policyVersion:'math143-initial-diagnostic-v1',state:'published',contentHash:hash};return q;});
- const db={cscaQuestion:{findMany:async args=>args.where.sourceType==='ai'?[]:rows},cscaTopicMapping:{findMany:async()=>[]},specialPracticeQuestion:{findMany:async()=>[]},cscaQuestionExposure:{findMany:async()=>[]},cscaAdaptiveInventoryEvent:{createMany:async()=>assert.fail('unexpected figure hold')}};
+ const db={
+   $queryRaw:async(sql,topicIds)=>{
+     if(sql.join('?').includes('FROM csca_question_exposures')) return [];
+     assert.match(sql.join('?'),/initialDiagnosticPublication,state/);
+     return rows.filter(q=>topicIds.includes(q.topicId)&&q.reviewMetadata.initialDiagnosticPublication?.state==='published')
+       .map(({id,topicId,designedDifficulty})=>({id,topicId,designedDifficulty,empiricalDifficulty:null,difficultyConfidence:null}));
+   },
+   cscaQuestion:{findMany:async({where})=>where.sourceType==='ai'?[]:rows.filter(q=>where.id.in.includes(q.id))},
+   cscaTopicMapping:{findMany:async()=>[]},specialPracticeQuestion:{findMany:async()=>[]},
+   cscaQuestionExposure:{findMany:async()=>[]},cscaAdaptiveInventoryEvent:{createMany:async()=>assert.fail('unexpected figure hold')}
+ };
  const provider=new AdaptiveQuestionProviderService(db),pick=()=>provider.pickQuestions(1,plan.plannedTopics,20,undefined,{initialMathDiagnostic:true,unseenOnly:true});
  const selected=await pick();assert.equal(selected.length,20);selected.forEach((q,i)=>assert.equal(q.questionDifficulty,plan.plannedTopics[i].targetDifficulty));assert.ok(rows.every(q=>!isIndependentVerificationQuestion(q)));
  const originalRows=structuredClone(rows);
