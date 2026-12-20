@@ -142,4 +142,3 @@ D. 1.50 L
 Convert temperatures to kelvin using the original approximation: T₁=27+273=300 K and T₂=127+273=400 K. For a fixed amount of ideal gas, P₁V₁/T₁=P₂V₂/T₂, so V₂=2.40×(400/300)×(100/120)=2.67 L. Therefore B is correct.
 
 审核状态：待独立审核。难度及完整诊断配比未批准。
-

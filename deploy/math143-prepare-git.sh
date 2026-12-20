@@ -11,6 +11,7 @@ test "$(uname -m)" = x86_64
 test "$(git -C "$SOURCE" rev-parse HEAD)" = "$EXPECTED"
 git -C "$SOURCE" diff --quiet
 git -C "$SOURCE" diff --cached --quiet
+test -z "$(git -C "$SOURCE" status --porcelain --untracked-files=all --ignored)"
 test -f "$APP/.env"
 test -f "$APP/deploy/docker-compose.prod.yml"
 test ! -e "$REL/release.env"
@@ -46,4 +47,4 @@ printf '%s\n' "$EXPECTED" > "$REL/source-commit.txt"
 printf 'CSRF cookie: %s\nCSRF header: %s\n' "$COOKIE" "$HEADER" > "$REL/frontend-build-settings.txt"
 echo "Candidate images built from $EXPECTED. Existing application and DB were not changed."
 echo "Release files: $REL"
-echo "Continue with docs/math143-github-deployment.md and the backup/restore gate."
+echo "For the bank-first release, follow docs/math143-bank-release.md."

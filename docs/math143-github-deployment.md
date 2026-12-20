@@ -1,5 +1,7 @@
 # 从 GitHub 固定提交发布到正式 Moodlelike
 
+> 以下为历史 0098 → 0101 手册。已运行 0101 的站点请使用[数学预备题库版升级及回退](math143-bank-release.md)，不要重跑本页的旧版发布步骤。
+
 本流程替代手工上传镜像包。正式目标为 `moodlelike-next`、18081、`/www/wwwroot/moodlelike-next`、数据库 `moodlelike` 和既有卷 `moodlelike-next_moodlelike-postgres-data`。不操作 18080 的旧项目、test 站点或独立 Math Lab。
 
 发布分支：`codex/math143-student-release`，仓库：`https://github.com/Miyazak1/moodleloke.git`。具体完整 SHA 由发布消息给出。不要使用变化中的 `main` 或在正式目录直接 `git pull` 后默认启动。
