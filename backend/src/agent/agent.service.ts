@@ -9,6 +9,8 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { ordinaryQuestionWhere } from '../csca-special-practice/verification-stock.filter';
+import { WRONG_PATTERN_MINIMUM_TARGET_ITEMS } from '../csca-learning/wrong-pattern-verification.policy';
 import { AgentEventService } from './agent-event.service';
 import { AgentRunnerService } from './agent-runner.service';
 import { publicAgentAttachment } from './agent-attachment.service';
@@ -305,6 +307,21 @@ export class AgentService {
       .filter((item, index, items) => items.findIndex((candidate) => candidate.id === item.id) === index)
       .slice(0, 12);
     const primaryTask = currentPrescription?.tasks.slice().sort((left, right) => left.priority - right.priority)[0] ?? null;
+    const verificationSupply = async (topicId: number) => {
+      const requestedCount = WRONG_PATTERN_MINIMUM_TARGET_ITEMS;
+      const unknown = { status: 'unknown' as const, requestedCount, availableCount: null };
+      if (!this.adaptiveQuestionProvider || !topicId) return unknown;
+      try {
+        const selected = await this.adaptiveQuestionProvider.pickIndependentVerificationQuestions(userId, topicId, requestedCount);
+        const availableCount = selected.length;
+        return {
+          status: availableCount >= requestedCount ? 'sufficient' as const : availableCount ? 'limited' as const : 'empty' as const,
+          requestedCount, availableCount
+        };
+      } catch {
+        return unknown;
+      }
+    };
     const baseSupply = primaryTask?.type === 'intervention_verification'
       ? {
           // The verification service owns eligibility, exclusions and delayed-phase
@@ -314,7 +331,9 @@ export class AgentService {
           requestedCount: primaryTask.questionCount ?? 3,
           availableCount: null
         }
-      : primaryTask && ['diagnostic', 'review', 'targeted_practice'].includes(primaryTask.type)
+      : primaryTask?.type === 'review'
+        ? await verificationSupply(primaryTask.topicIds[0])
+      : primaryTask && ['diagnostic', 'targeted_practice'].includes(primaryTask.type)
         ? await this.learningRead.getQuestionSupplyStatus({
           subject: primaryTask.subject,
           // Diagnostic rounds are assembled across the published subject pool.
@@ -330,7 +349,7 @@ export class AgentService {
         where: { status: 'published', subjectCode: primaryTask!.subject, topics: { some: { topicId: { in: contentTopicIds }, relationship: 'primary' } }, versions: { some: { status: 'published' } } }
       }) ?? Promise.resolve(0),
       this.prisma.cscaConceptCard?.count({ where: { topicId: { in: contentTopicIds }, status: 'published' } }) ?? Promise.resolve(0),
-      this.prisma.cscaQuestion?.count({ where: { topicId: { in: contentTopicIds }, status: { in: ['approved', 'published'] }, explanation: { not: '' } } }) ?? Promise.resolve(0)
+      this.prisma.cscaQuestion?.count({ where: { ...ordinaryQuestionWhere, topicId: { in: contentTopicIds }, status: { in: ['approved', 'published'] }, explanation: { not: '' } } }) ?? Promise.resolve(0)
     ]).then(([teachingAssetCount, conceptCardCount, explainedQuestionCount]) => ({ teachingAssetCount, conceptCardCount, explainedQuestionCount })).catch(() => ({ teachingAssetCount: 0, conceptCardCount: 0, explainedQuestionCount: 0 })) : null;
     const supply = baseSupply ? { ...baseSupply, ...(contentSupply ?? {}) } : null;
     const checkpointBySubject = new Map(checkpoints.map((item) => [item.subjectCode, item.lastEventSequence]));
@@ -466,45 +485,10 @@ export class AgentService {
     const reviewTaskSupply = Object.fromEntries(await Promise.all(dueReviewQueue.map(async (item) => {
       const reviewItemId = Number(item.reviewItemId);
       const topicId = Number(item.topicId);
-      const requestedCount = 3;
       if (!Number.isInteger(reviewItemId) || reviewItemId <= 0 || !Number.isInteger(topicId) || topicId <= 0) {
-        return [String(item.reviewItemId), { status: 'empty' as const, requestedCount, availableCount: 0 }] as const;
+        return [String(item.reviewItemId), { status: 'empty' as const, requestedCount: WRONG_PATTERN_MINIMUM_TARGET_ITEMS, availableCount: 0 }] as const;
       }
-      try {
-        if (this.adaptiveQuestionProvider) {
-          const plannedTopic = {
-            topicId,
-            code: '',
-            title: item.title,
-            module: null,
-            targetDifficulty: 'standard',
-            reason: 'daily_plan_supply_preflight'
-          };
-          const selected = await this.adaptiveQuestionProvider.pickQuestions(
-            userId,
-            Array.from({ length: requestedCount }, () => ({ ...plannedTopic })),
-            requestedCount
-          );
-          const availableCount = selected.length;
-          return [String(reviewItemId), {
-            status: availableCount >= requestedCount ? 'sufficient' as const : availableCount > 0 ? 'limited' as const : 'empty' as const,
-            requestedCount,
-            availableCount
-          }] as const;
-        }
-        const status = await this.learningRead!.getQuestionSupplyStatus({
-          subject: item.subject as 'math' | 'physics' | 'chemistry',
-          topicIds: [topicId],
-          requestedCount
-        });
-        return [String(reviewItemId), {
-          status: status.status,
-          requestedCount,
-          availableCount: status.availableCount
-        }] as const;
-      } catch {
-        return [String(reviewItemId), { status: 'unknown' as const, requestedCount, availableCount: null }] as const;
-      }
+      return [String(reviewItemId), await verificationSupply(topicId)] as const;
     })));
     const prescriptionTaskSupply = baseSupply ? {
       status: baseSupply.status,

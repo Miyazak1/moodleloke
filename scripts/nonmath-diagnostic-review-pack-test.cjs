@@ -51,6 +51,16 @@ async function main() {
   assert.ok(!codes(candidate(['2', '200', '250', '300'], 'The calculation is complete, giving 2×10^2 m/s.', 'B')).includes('answer_explanation_numeric_mismatch'));
   assert.ok(!codes(candidate(['10.80%', '4.60%', '21.60%', '9.20%'], 'The chloride mass is 0.108 g, matching listed 4.60%.', 'B', 'chemistry')).includes('answer_explanation_numeric_mismatch'));
   assert.ok(codes(candidate(['10.80%', '4.60%', '21.60%', '9.20%'], 'The final fraction is obtained by calculation, matching listed 10.80%.', 'B', 'chemistry')).includes('answer_explanation_numeric_mismatch'));
+  const mismatch = (values, explanation, key) =>
+    codes(candidate(values, explanation, key, 'chemistry')).includes('answer_explanation_numeric_mismatch');
+  const fractions = ['30%', '70%', '42.9%', '50%'];
+  assert.equal(mismatch(fractions, '氦所占比例为 3 ÷ (3 + 7) = 30%。选 A。', 'A'), false);
+  assert.equal(mismatch(fractions, '氦所占比例为 3 ÷ (3 + 7) = 30%。选 B。', 'B'), true);
+  assert.equal(mismatch(fractions, 'The fraction is 3 ÷ (3 + 7) = 30%. Choose B.', 'B'), true);
+  assert.equal(mismatch(['0.5%', '50%', '25%', '10%'], '质量分数为 0.5％。选 A。', 'A'), false);
+  assert.equal(mismatch(['0.5%', '50%', '25%', '10%'], '质量分数为 0.5％。选 B。', 'B'), true);
+  assert.equal(mismatch(fractions, 'An intermediate fraction is 70%. The final fraction is 30%.', 'B'), true);
+  assert.equal(mismatch(fractions, 'A first value is 70%, giving 0.30.', 'A'), false);
   assert.ok(!codes(candidate(['1', '2', '3', '4'], 'Use P₁V₁/T₁=P₂V₂/T₂ for the gas.', 'A', 'chemistry')).includes('chemistry_unbalanced_equation'));
   assert.ok(codes(candidate(['1', '2', '3', '4'], 'The reaction is H2 + O2 = H2O.', 'A', 'chemistry')).includes('chemistry_unbalanced_equation'));
   const renderedFields = renderPackFields(pack);

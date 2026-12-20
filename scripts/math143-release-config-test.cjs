@@ -8,7 +8,9 @@ const root = path.resolve(__dirname, '..');
 const directory = path.join(root, process.argv.includes('--layout') ? '.local/math143-layout-release' : process.argv.includes('--figures') ? '.local/math143-figures-release' : '.local/math143-release');
 const rehearsal = JSON.parse(fs.readFileSync(path.join(directory, 'production-rehearsal-evidence.json'), 'utf8'));
 assert.equal(rehearsal.status, 'pass');
-const emptyEnv = path.join(directory, 'render-only.empty.env');
+const outArg = process.argv.find(arg => arg.startsWith('--out-dir='));
+const output = outArg ? path.resolve(outArg.slice('--out-dir='.length)) : directory;
+const emptyEnv = path.join(output, 'render-only.empty.env');
 fs.writeFileSync(emptyEnv, '# Render-only; no credentials.\n');
 const env = { ...process.env };
 for (const key of Object.keys(env)) if (/^COMPOSE_|^MATH143_/.test(key)) delete env[key];
@@ -36,6 +38,11 @@ for (const config of [disabled, enabled]) {
     assert.equal(config.services.backend.environment[key], baseline.services.backend.environment[key], key + ' changed');
   }
   assert.equal(config.services.backend.image, rehearsal.images.backend);
+  assert.equal(config.services.backend.environment.MATH143_REALTIME_ENABLED, 'false');
+  assert.equal(config.services.backend.environment.MATH143_INVENTORY_ENABLED, 'false');
+  assert.equal(config.services.backend.environment.MATH143_INVENTORY_BATCHES, '20');
+  assert.equal(config.services.backend.environment.MATH143_DIAGNOSTIC_SETS, '10');
+  assert.equal(config.services.backend.environment.MATH143_REFILL_WINDOW, '02:00-06:00');
   assert.equal(config.services.frontend.image, rehearsal.images.frontend);
   assert.equal(config.services.migrate.image, rehearsal.images.migrate);
   assert.equal(config.services.backend.environment.MOODLELIKE_READING_PILOTS_ENABLED, 'false');
@@ -49,7 +56,7 @@ assert.equal(disabled.services.backend.environment.MOODLELIKE_MATH_ENGINE_ENABLE
 assert.equal(enabled.services.backend.environment.QUESTION_ENGINE_PLUGIN_ENABLED, 'true');
 assert.equal(enabled.services.backend.environment.MOODLELIKE_MATH_ENGINE_ENABLED, 'true');
 assert.equal(enabled.services.backend.environment.QUESTION_ENGINE_PLUGIN_ID, 'verified-math-1.43');
-fs.writeFileSync(path.join(directory, 'release-config-evidence.json'), JSON.stringify({ status: 'pass', checkedAt: new Date().toISOString(),
+fs.writeFileSync(path.join(output, 'release-config-evidence.json'), JSON.stringify({ status: 'pass', checkedAt: new Date().toISOString(),
   renderOnly: true, realEnvRead: false, images: rehearsal.images,
   checks: ['default_generation_disabled', 'explicit_math_only_enablement', 'legacy_flags_disabled', 'schema_only_migration', 'existing_database_network_volumes_and_other_env_preserved'] }, null, 2) + '\n');
 console.log('MATH143_RELEASE_CONFIG_OK: default off, explicit math-only activation, schema-only migration, resource identity preserved.');

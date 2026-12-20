@@ -184,7 +184,7 @@ function formatAgentUserError(error: unknown, locale: string, fallback: string) 
         verificationSupply: '合格的独立验证题暂时不足，复盘记录已保留。可以先练同知识点新题；普通练习不计为独立验证。',
         translation: '所选题目语言暂缺审核通过的题干或选项翻译。请选择其他知识点或切换题目语言后重试。',
         limited: '操作过于频繁，请稍后再试。',
-        supply: '当前科目暂时没有可用题目，你的选择已保留。',
+        supply: '符合当前条件的新题暂时不足。可以换个知识点、调整难度，或先复习错题。',
         scope: '该知识点尚未纳入数学1.43正式出题范围，现有题库不足以组成所选批次。请选择其他知识点或减少题量。'
       }
     : locale === 'vi'
@@ -201,7 +201,7 @@ function formatAgentUserError(error: unknown, locale: string, fallback: string) 
           verificationSupply: 'Chưa đủ câu hỏi xác minh độc lập đạt yêu cầu. Phần ôn tập được giữ lại. Bạn có thể luyện câu mới cùng chủ đề; luyện tập thường không được tính là xác minh độc lập.',
           translation: 'Chưa có bản dịch đề hoặc lựa chọn đã duyệt cho ngôn ngữ này. Hãy chọn chủ đề khác hoặc đổi ngôn ngữ câu hỏi.',
           limited: 'Bạn thao tác quá nhanh. Hãy thử lại sau.',
-          supply: 'Hiện chưa có câu hỏi phù hợp cho môn này. Lựa chọn của bạn đã được giữ lại.',
+          supply: 'Chưa đủ câu hỏi mới phù hợp. Hãy đổi chủ đề, điều chỉnh độ khó hoặc ôn lại các câu đã làm sai.',
           scope: 'Chủ đề này chưa có trong bộ tạo Toán 1.43 và ngân hàng hiện tại không đủ câu hỏi. Hãy chọn chủ đề khác hoặc giảm số câu.'
         }
       : {
@@ -217,7 +217,7 @@ function formatAgentUserError(error: unknown, locale: string, fallback: string) 
           verificationSupply: 'Not enough qualified independent-verification questions are available. Your review is saved. You can practise new questions on this topic; ordinary practice does not count as independent verification.',
           translation: 'Approved question or option translations are not available in this language. Choose another topic or change the question language and try again.',
           limited: 'Too many attempts. Please try again shortly.',
-          supply: 'No questions are currently available for this subject. Your selection has been saved.',
+          supply: 'There aren’t enough new questions for this selection. Choose another topic or difficulty, or review your mistakes.',
           scope: 'Math 1.43 does not yet generate this topic, and the existing bank cannot fill this batch. Choose another topic or fewer questions.'
         };
   if (isAgentConnectionError(error)) return copy.network;

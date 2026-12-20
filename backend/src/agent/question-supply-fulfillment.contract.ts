@@ -47,11 +47,15 @@ export type QuestionSupplyDemandV1 = z.infer<typeof QuestionSupplyDemandV1Schema
 
 export const VerifiedMathSupplyDemandSchema = z.object({
   schemaVersion: z.literal('question-supply-plugin-v2'), requestKey: z.string().min(1).max(240),
-  source: z.enum(['student_free_practice', 'student_initial_diagnostic']), subjectCode: z.literal('math'), topicId: z.number().int().positive(),
+  source: z.enum(['student_free_practice', 'student_initial_diagnostic', 'inventory_practice', 'inventory_initial_diagnostic']),
+  // Keep the canonical publication topic when refilling one of its narrower legacy scopes.
+  scopeTopicCode: z.enum(['math-solid-vector', 'math-complex']).optional(),
+  subjectCode: z.literal('math'), topicId: z.number().int().positive(),
   topicCode: z.string().min(1).max(140), difficulty: z.enum(['basic', 'medium', 'hard']),
   requestedCount: z.number().int().min(1).max(10), userId: z.number().int().positive().optional(),
   excludedIds: z.array(z.number().int().positive()).max(100).default([]), sourcePolicy: z.literal('reviewed_published_only')
-}).strict();
+}).strict().refine(demand => !demand.source.startsWith('inventory_') || demand.userId === undefined)
+  .refine(demand => !demand.scopeTopicCode || (demand.source === 'inventory_practice' && demand.topicCode === 'M-ALG-001'));
 export type VerifiedMathSupplyDemand = z.infer<typeof VerifiedMathSupplyDemandSchema>;
 
 export type QuestionSupplyDispatchResult = {

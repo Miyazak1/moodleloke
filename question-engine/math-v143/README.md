@@ -34,6 +34,23 @@ host foreign keys. Unsupported topics and a disabled supplier retain the normal
 bank route. An enabled supported supplier that cannot qualify enough questions
 returns a recoverable shortage; it never serves rejected output.
 
+When selected and enabled, Nest prepares a single isolated worker before serving
+requests. Every new worker verifies the archive, pinned file list and all 1,152
+files before loading bundle code. The host reuses frozen catalogue metadata
+for status and scope checks. A forced runtime check starts a fresh worker.
+After 15 minutes the next health probe refreshes in the background and the next
+generation requires a new check. A failed integrity check blocks generation.
+The worker retires after 120 seconds idle, 128 jobs or a failed exchange.
+Only one job runs at once, with at most 16 jobs including queued requests.
+Each generation still uses the frozen production entry and fresh admission
+evidence. No answer or student history is cached.
+
+The host coordinates refills for equivalent topic and difficulty plans in a
+single Nest process. Each student reads eligible inventory with their own
+history. Diagnostic slots for up to four distinct topics overlap database work.
+Slots for the same topic are sequential. Across hosts, the existing durable
+request key, lease and publication identity checks remain authoritative.
+
 Workers are isolated processes with a bounded queue, timeout, memory limit, no
 host Provider/database credentials and disabled outbound HTTP transports. Provider
 production flags remain off. Mathematical facts, native source, hints, identity

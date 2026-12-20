@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { trustedQuestionTransferSignature } from '../csca-special-practice/adaptive-question-provider.service';
-import { isIndependentVerificationQuestion } from '../csca-special-practice/student-question-eligibility';
+import { eligibleVerificationRow, trustedQuestionTransferSignature } from '../csca-special-practice/adaptive-question-provider.service';
+import { isReservedForVerification } from '../csca-special-practice/student-question-eligibility';
 
 const SUBJECTS = ['math', 'physics', 'chemistry'] as const;
 const PRACTICE_BATCH_SIZE = 5;
@@ -57,11 +57,11 @@ export function buildQuestionSupplyCoverage(input: {
   }
   const topics = input.topics.map((topic) => {
     const questions = questionsByTopic.get(topic.id) ?? [];
-    const clean = questions.filter((question) => !question.qualityMetric?.needsReview);
-    const verification = clean.filter((question) => question.status === 'approved'
+    const clean = questions.filter((question) => !question.qualityMetric?.needsReview && !isReservedForVerification(question));
+    const verification = questions.filter((question) => question.status === 'approved'
       && question.sourceType !== 'ai'
       && question.sourceQuestionId === null
-      && isIndependentVerificationQuestion(question));
+      && eligibleVerificationRow(question));
     const transferFamilies = new Set(verification.map(trustedQuestionTransferSignature).filter(Boolean));
     const difficulty: Record<string, number> = {};
     const questionTypes: Record<string, number> = {};
@@ -149,6 +149,7 @@ export class QuestionSupplyCoverageService {
         where: { topicId: { in: topicIds }, status: { in: ['approved', 'published'] } },
         select: {
           id: true, topicId: true, status: true, sourceType: true, sourceQuestionId: true, version: true,
+          prompt: true, syllabusVersion: true, topic: { select: { syllabusVersion: true } },
           designedDifficulty: true, empiricalDifficulty: true, difficultyConfidence: true,
           questionType: true, explanation: true, options: true, correctAnswer: true, knowledgeTags: true,
           generationMetadata: true, reviewMetadata: true,

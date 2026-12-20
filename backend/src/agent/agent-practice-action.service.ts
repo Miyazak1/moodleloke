@@ -3,6 +3,7 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
+  Logger,
   NotFoundException,
   Optional,
   ServiceUnavailableException
@@ -59,6 +60,7 @@ function positiveInteger(value: unknown): number | undefined {
 
 @Injectable()
 export class AgentPracticeActionService {
+  private readonly logger = new Logger(AgentPracticeActionService.name);
   constructor(
     private readonly prisma: PrismaService,
     private readonly adaptive: CscaAdaptiveService,
@@ -235,10 +237,14 @@ export class AgentPracticeActionService {
           select: { id: true, topicId: true, patternType: true, status: true, nextReviewAt: true }
         })
       : null;
-    if (input.reviewItemId && (!requestedReview || requestedReview.patternType !== input.patternType)) {
+    if (input.reviewItemId && (!requestedReview?.topicId || requestedReview.patternType !== input.patternType
+      || (input.focusTopicId && input.focusTopicId !== requestedReview.topicId))) {
       throw new ConflictException({ code: 'AGENT_REVIEW_ITEM_UNAVAILABLE', message: '这项错题复习已经完成或发生变化，请刷新薄弱点后重试。' });
     }
     if (requestedReview) {
+      // Review batches match the dedicated three-question action, independent
+      // of the student's ordinary batch-size preference.
+      input.questionCount = WRONG_PATTERN_MINIMUM_TARGET_ITEMS;
       const availability = getWrongPatternVerificationAvailability(requestedReview);
       if (!availability.allowed) {
         throw new ConflictException({
@@ -284,7 +290,7 @@ export class AgentPracticeActionService {
         }
       });
       return { run, call };
-    }).catch(async (error) => {
+    }, { maxWait: 10000, timeout: 30000 }).catch(async (error) => {
       if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002') throw error;
       const raced = await this.prisma.agentToolCall.findFirst({
         where: { userId, toolName, toolVersion: TOOL_VERSION, idempotencyKeyHash: keyHash }
@@ -294,6 +300,8 @@ export class AgentPracticeActionService {
     });
     if ('output' in reserved) return reserved.output;
 
+    const launchStarted = Date.now();
+    let launchStage = 'session';
     try {
       const journeyId = randomUUID();
       const session = await this.adaptive.createSession(userId, {
@@ -302,6 +310,7 @@ export class AgentPracticeActionService {
         questionLanguage: input.questionLanguage
       }, { studentInitiatedPractice: !requestedReview, independentReviewVerification: Boolean(requestedReview), explicitDiagnostic: diagnostic });
       const focusTopicId = requestedReview?.topicId ?? input.focusTopicId;
+      launchStage = 'round';
       const round = await this.adaptive.createRound(userId, String(session.id), diagnostic ? {} : requestedReview
         ? {
             questionCount: input.questionCount,
@@ -315,6 +324,7 @@ export class AgentPracticeActionService {
         : focusTopicId
           ? { questionCount: input.questionCount, focusTopicId, topicMode: input.practiceMode, ...(input.difficulty ? { difficulty: input.difficulty } : {}) }
           : { questionCount: input.questionCount, ...(input.difficulty ? { difficulty: input.difficulty } : {}) });
+      launchStage = 'artifact';
       const practiceKind = diagnostic ? 'diagnostic' : requestedReview ? 'review' : focusTopicId ? 'targeted_practice' : 'free_practice';
       const title = input.questionLanguage === 'zh'
         ? `${input.subject === 'math' ? '数学' : input.subject === 'physics' ? '物理' : '化学'}${diagnostic ? '学习诊断' : requestedReview ? '错题复习' : focusTopicId ? '薄弱点训练' : '自由练习'}`
@@ -356,6 +366,7 @@ export class AgentPracticeActionService {
           objective: requestedReview ? '修复重复错因并完成验证' : focusTopicId ? '针对当前薄弱知识点训练' : null
         }
       };
+      launchStage = 'finalize';
       await this.prisma.$transaction(async (tx) => {
         await tx.agentArtifact.update({ where: { id: artifact.id }, data: { snapshot: { ...objectValue(artifact.snapshot), launch: output } as Prisma.InputJsonValue } });
         await tx.agentToolCall.update({ where: { id: reserved.call.id }, data: { status: 'completed', output, completedAt: new Date() } });
@@ -377,7 +388,7 @@ export class AgentPracticeActionService {
           eventKey: `practice:${artifact.id}:started`, eventType: 'practice.started',
           data: { artifactId: artifact.id, sessionId: round.session.id, roundId: round.round.id, subject: input.subject, source: 'student_initiated', practiceKind, focusTopicId: focusTopicId ?? null, reviewItemId: requestedReview?.id ?? null }
         });
-      });
+      }, { maxWait: 10000, timeout: 30000 });
       await this.dailyTaskExecutions?.started(userId, input.dailyPlanContext, {
         topicId: focusTopicId ?? null,
         artifactId: artifact.id,
@@ -388,19 +399,36 @@ export class AgentPracticeActionService {
       }).catch(() => undefined);
       return output;
     } catch (error) {
+      const errorCode = error instanceof Prisma.PrismaClientKnownRequestError ? error.code
+        : error instanceof Error ? error.name.slice(0, 80) : 'AGENT_FREE_PRACTICE_CREATE_FAILED';
+      if (error instanceof Prisma.PrismaClientKnownRequestError) {
+        this.logger.error({ event: 'practice_launch_database_failure', stage: launchStage,
+          runId: reserved.run.id, subject: input.subject, taskType, code: errorCode, elapsedMs: Date.now() - launchStarted });
+      }
       await this.prisma.$transaction([
-        this.prisma.agentToolCall.updateMany({ where: { id: reserved.call.id }, data: { status: 'failed', errorCode: error instanceof Error ? error.name.slice(0, 80) : 'AGENT_FREE_PRACTICE_CREATE_FAILED', completedAt: new Date() } }),
+        this.prisma.agentToolCall.updateMany({ where: { id: reserved.call.id }, data: { status: 'failed', errorCode, completedAt: new Date() } }),
         this.prisma.agentRun.updateMany({ where: { id: reserved.run.id }, data: { status: 'failed', errorCode: 'AGENT_FREE_PRACTICE_CREATE_FAILED', completedAt: new Date() } })
       ]);
       throw error;
     }
   }
 
+  private readonly continuations = new Map<string, Promise<unknown>>();
+
   async continueFree(userId: number, artifactId: string, body: unknown) {
+    const input = ContinueAgentFreePracticeInputSchema.parse(body);
+    const key = JSON.stringify([userId, artifactId, { ...input, clientRequestId: undefined }]);
+    const current = this.continuations.get(key);
+    if (current) return current;
+    const work = this.createSuccessor(userId, artifactId, input).finally(() => this.continuations.delete(key));
+    this.continuations.set(key, work);
+    return work;
+  }
+
+  private async createSuccessor(userId: number, artifactId: string, input: ReturnType<typeof ContinueAgentFreePracticeInputSchema.parse>) {
     if (!this.flags.isWebEnabled() || !this.flags.isPracticeWriteEnabled()) {
       throw new ServiceUnavailableException({ code: 'AGENT_PRACTICE_WRITE_DISABLED', message: 'Agent 练习创建能力暂未开放。' });
     }
-    const input = ContinueAgentFreePracticeInputSchema.parse(body);
     const previous = await this.prisma.agentArtifact.findFirst({
       where: { id: artifactId, userId, type: 'learning_task' }
     });
@@ -431,10 +459,10 @@ export class AgentPracticeActionService {
     }
 
     const toolName = 'continue_student_initiated_practice';
-    const keyHash = idempotencyHash(userId, toolName, input.clientRequestId);
+    // One successor per predecessor, even across instances and different click IDs.
+    const keyHash = idempotencyHash(userId, toolName, 'successor:' + previous.id);
     const existing = await this.prisma.agentToolCall.findFirst({ where: { userId, toolName, toolVersion: TOOL_VERSION, idempotencyKeyHash: keyHash } });
     if (existing?.status === 'completed' && existing.output) return existing.output;
-    if (existing) throw new ConflictException({ code: 'AGENT_FREE_PRACTICE_END_IN_PROGRESS', message: '自由练习正在结束，请稍后重试。' });
     if (existing) throw new ConflictException({ code: 'AGENT_FREE_PRACTICE_CREATE_IN_PROGRESS', message: '下一批自由练习正在创建，请稍后重试。' });
     const reserved = await this.prisma.$transaction(async (tx) => {
       const run = await tx.agentRun.create({ data: {
@@ -446,7 +474,13 @@ export class AgentPracticeActionService {
         runId: run.id, userId, toolName, toolVersion: TOOL_VERSION, status: 'running', idempotencyKeyHash: keyHash, input
       } });
       return { run, call };
+    }, { maxWait: 10000, timeout: 30000 }).catch(async error => {
+      if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002') throw error;
+      const raced = await this.prisma.agentToolCall.findFirst({ where: { userId, toolName, toolVersion: TOOL_VERSION, idempotencyKeyHash: keyHash } });
+      if (raced?.status === 'completed' && raced.output) return { output: raced.output } as const;
+      throw new ConflictException({ code: 'AGENT_FREE_PRACTICE_CREATE_IN_PROGRESS', message: '下一批自由练习正在创建，请稍后重试。' });
     });
+    if ('output' in reserved) return reserved.output;
     try {
       const session = await this.adaptive.createSession(userId, { subject: input.subject, mode: 'practice', questionLanguage: input.questionLanguage }, { studentInitiatedPractice: true });
       const round = await this.adaptive.createRound(userId, String(session.id), {
@@ -499,11 +533,11 @@ export class AgentPracticeActionService {
         } });
         await tx.agentConversation.update({ where: { id: previous.conversationId }, data: { lastMessageAt: new Date() } });
         await this.events.append(tx, { runId: reserved.run.id, conversationId: previous.conversationId, eventKey: `free-practice:${artifact.id}:continued`, eventType: 'free_practice.continued', data: { artifactId: artifact.id, previousArtifactId: previous.id, journeyId, batchIndex } });
-      });
+      }, { maxWait: 10000, timeout: 30000 });
       return output;
     } catch (error) {
       await this.prisma.$transaction([
-        this.prisma.agentToolCall.updateMany({ where: { id: reserved.call.id }, data: { status: 'failed', errorCode: 'AGENT_FREE_PRACTICE_CONTINUE_FAILED', completedAt: new Date() } }),
+        this.prisma.agentToolCall.updateMany({ where: { id: reserved.call.id, status: 'running' }, data: { status: 'failed', idempotencyKeyHash: null, errorCode: 'AGENT_FREE_PRACTICE_CONTINUE_FAILED', completedAt: new Date() } }),
         this.prisma.agentRun.updateMany({ where: { id: reserved.run.id }, data: { status: 'failed', errorCode: 'AGENT_FREE_PRACTICE_CONTINUE_FAILED', completedAt: new Date() } })
       ]);
       throw error;
@@ -764,8 +798,8 @@ export class AgentPracticeActionService {
         return output;
       }
       const requestedMode = taskType === 'diagnostic' ? 'diagnostic' : 'practice';
-      const session = await this.adaptive.createSession(userId, { subject, mode: requestedMode, questionLanguage });
-      const questionCount = positiveInteger(snapshot.task?.questionCount) ?? 5;
+      const session = await this.adaptive.createSession(userId, { subject, mode: requestedMode, questionLanguage }, verifiedReview ? { independentReviewVerification: true } : undefined);
+      const questionCount = verifiedReview ? WRONG_PATTERN_MINIMUM_TARGET_ITEMS : positiveInteger(snapshot.task?.questionCount) ?? 5;
       const topicIds = Array.isArray(task.topicIds) ? task.topicIds : [];
       const focusTopicId = taskType === 'diagnostic' ? undefined : verifiedReview?.topicId ?? positiveInteger(topicIds[0]);
       const roundInput = verifiedReview
@@ -951,8 +985,7 @@ export class AgentPracticeActionService {
       }
     }
     if (!call) throw new ConflictException('Unable to reserve Agent task settlement.');
-    const claimed = await this.prisma.agentToolCall.updateMany({ where: { id: call.id, status: { in: ['pending', 'failed'] } }, data: { status: 'running', errorCode: null, completedAt: null } });
-    if (claimed.count !== 1) throw new ConflictException({ code: 'AGENT_TASK_SETTLEMENT_IN_PROGRESS', message: '任务正在结算，请稍后重试。' });
+    const callId = call.id;
 
     const artifactSnapshot = objectValue(artifact.snapshot);
     const artifactTask = artifactSnapshot.task && typeof artifactSnapshot.task === 'object' && !Array.isArray(artifactSnapshot.task)
@@ -976,6 +1009,13 @@ export class AgentPracticeActionService {
       ...(freePractice ? { freePractice } : {})
     };
     await this.prisma.$transaction(async (tx) => {
+      // Roll the claim back with the report. Otherwise a transient write failure
+      // leaves the submitted round permanently stuck in "running".
+      const claimed = await tx.agentToolCall.updateMany({
+        where: { id: callId, status: { in: ['pending', 'failed'] } },
+        data: { status: 'running', errorCode: null, completedAt: null }
+      });
+      if (claimed.count !== 1) throw new ConflictException({ code: 'AGENT_TASK_SETTLEMENT_IN_PROGRESS', message: '任务正在结算，请稍后重试。' });
       const prior = accepted ? await tx.learningPrescriptionOutcome.findFirst({
         where: { prescriptionId: accepted.prescriptionId, userId, domainEntityType: 'csca_adaptive_round', domainEntityId: String(roundId), decision: { in: TERMINAL_DECISIONS } }
       }) : null;
@@ -995,7 +1035,7 @@ export class AgentPracticeActionService {
           ...(isFreePractice ? { snapshot: { ...artifactSnapshot, settlement: output } as Prisma.InputJsonValue } : {})
         }
       });
-      await tx.agentToolCall.update({ where: { id: call!.id }, data: { status: 'completed', output, completedAt: new Date(), errorCode: null } });
+      await tx.agentToolCall.update({ where: { id: callId }, data: { status: 'completed', output, completedAt: new Date(), errorCode: null } });
       if (isFreePractice) {
         await tx.agentMessage.create({ data: {
           conversationId: artifact.conversationId,
@@ -1016,7 +1056,7 @@ export class AgentPracticeActionService {
         runId: artifact.runId, conversationId: artifact.conversationId,
         eventKey: `practice:${artifact.id}:settled`, eventType: 'practice.settled', data: output
       });
-    });
+    }, { maxWait: 10_000, timeout: 30_000 });
     await this.dailyTaskExecutions?.completed(userId, artifactSnapshot.dailyPlanContext, {
       positiveOutcome: decision === 'completed' && targetAccuracy >= 0.8,
       topicId: focusTopicId ?? null,

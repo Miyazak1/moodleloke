@@ -63,4 +63,8 @@ function figure(artifact,phase='question',language='zh'){
   const caption=language==='zh'?zh:en;
   return {caption,svg:render(scene(key,artifact.facts),caption)};
 }
-module.exports={policies,specs,registry,verifyLocal,figure};
+function hasQuestionFigure(scopeId) {
+  const key = scopes.get(scopeId);
+  return Boolean(key && policies.get(key)?.timing === 'aux' && (specs[key] || registry[key]));
+}
+module.exports={policies,specs,registry,verifyLocal,figure,hasQuestionFigure};

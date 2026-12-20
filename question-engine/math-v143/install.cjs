@@ -14,20 +14,48 @@ function verifyArchive() {
   return archive;
 }
 
-function verifyRuntime(directory = runtimeDirectory) {
+function releaseFiles(directory) {
   const release = fs.readFileSync(path.join(directory, 'RELEASE-FILES.sha256'));
   if (sha(release) !== manifest.releaseManifestSha256) throw Error('math_lab_release_manifest_digest_mismatch');
   const lines = release.toString('utf8').trim().split(/\r?\n/);
-  for (const line of lines) {
+  return lines.map(line => {
     const match = /^([a-f0-9]{64})\s+\*?(.+)$/.exec(line);
     if (!match) throw Error('math_lab_release_manifest_invalid');
     const target = path.resolve(directory, match[2]);
     if (!target.startsWith(path.resolve(directory) + path.sep)) throw Error('math_lab_release_path_invalid');
-    if (sha(fs.readFileSync(target)) !== match[1]) throw Error('math_lab_runtime_digest_mismatch:' + match[2]);
-  }
+    return { target, expected: match[1], name: match[2] };
+  });
+}
+
+function checkFile(bytes, file) {
+  if (sha(bytes) !== file.expected) throw Error('math_lab_runtime_digest_mismatch:' + file.name);
+}
+
+function verifiedVersion(directory, verifiedFiles) {
   const pkg = JSON.parse(fs.readFileSync(path.join(directory, 'package.json'), 'utf8'));
   if (pkg.version !== manifest.applicationVersion) throw Error('math_lab_version_mismatch');
-  return { version: pkg.version, verifiedFiles: lines.length, archiveSha256: manifest.archiveSha256 };
+  return { version: pkg.version, verifiedFiles, archiveSha256: manifest.archiveSha256 };
+}
+
+function verifyRuntime(directory = runtimeDirectory) {
+  const files = releaseFiles(directory);
+  for (const file of files) checkFile(fs.readFileSync(file.target), file);
+  return verifiedVersion(directory, files.length);
+}
+
+// Overlap a bounded number of small reads on high-latency disks. Use the
+// same signed-off release list and byte-for-byte checks as the installer.
+async function verifyRuntimeAsync(directory = runtimeDirectory) {
+  const files = releaseFiles(directory);
+  let next = 0;
+  async function checkNext() {
+    while (next < files.length) {
+      const file = files[next++];
+      checkFile(await fs.promises.readFile(file.target), file);
+    }
+  }
+  await Promise.all(Array.from({ length: 4 }, checkNext));
+  return verifiedVersion(directory, files.length);
 }
 
 function run(executable, args, options = {}) {
@@ -60,4 +88,4 @@ if (require.main === module) {
   try { console.log(JSON.stringify(install({ dependencies: !process.argv.includes('--no-dependencies') }))); }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }
-module.exports = { root, runtimeDirectory, verifyArchive, verifyRuntime, install };
+module.exports = { root, runtimeDirectory, verifyArchive, verifyRuntime, verifyRuntimeAsync, install };

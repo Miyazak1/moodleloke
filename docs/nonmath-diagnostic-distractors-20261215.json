@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "diagnostic-distractors-v1",
+  "formalPublicationAllowed": false,
+  "items": [
+    {
+      "key": "p02",
+      "bilingualContentSha256": "ba869c13c5fdeaa8b9aa507b4ac7692a8faa465a40ed8a67d16dc3242513f0c2",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略滑动摩擦力",
+        "B": "用加速度乘位移代替末速",
+        "D": "混淆加速度数值和速度大小"
+      }
+    },
+    {
+      "key": "p03",
+      "bilingualContentSha256": "887fbf2c1dc702706bcd1542d363887b0d6277a1935bd6a161d46b95fe7404c1",
+      "answer": "A",
+      "misconceptions": {
+        "B": "取两车速率的算术平均",
+        "C": "把总动量的数值当成速度",
+        "D": "共同速度过大，代回后总动量超出碰撞前的动量"
+      }
+    },
+    {
+      "key": "p07",
+      "bilingualContentSha256": "267e80dde44f0818c956f7d8bad392185f531dbb9a234e2da53ecbd2ef4d74ec",
+      "answer": "A",
+      "misconceptions": {
+        "B": "求成零场点距较大电荷的距离",
+        "C": "将距离平方反比错写成一次反比",
+        "D": "忽略电荷量不同，直接取中点"
+      }
+    },
+    {
+      "key": "p08",
+      "bilingualContentSha256": "335fffc132f592fcb82f1826af11e759062921471c4bb7579c69ad713ad0c128",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把三个电阻全按串联处理",
+        "B": "忽略串联部分的电阻",
+        "D": "只用串联支路的单个电阻计算总电流"
+      }
+    },
+    {
+      "key": "p13",
+      "bilingualContentSha256": "730264cd334d208c6f87ba8bf1f3d73e49b6d29877dd5151a092a51338bd735a",
+      "answer": "A",
+      "misconceptions": {
+        "B": "高估金属相对于水的热容",
+        "C": "高估水相对于金属的热容",
+        "D": "把相等的热容误判为略有差异"
+      }
+    },
+    {
+      "key": "p17",
+      "bilingualContentSha256": "5688594cb8530056c1201d475ede1ddaf82f8063d407b9f2f03ce3654de97381",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把光子能量和波长看成正比",
+        "B": "使用对照跃迁的能量",
+        "D": "混入激发态到基态的能差并误判波长"
+      }
+    },
+    {
+      "key": "p18",
+      "bilingualContentSha256": "2d4e394afb4f40431f24ccd9f00e476bb63a24836f8cfab85236a2f32a39331b",
+      "answer": "D",
+      "misconceptions": {
+        "A": "停在首段计数率的比值",
+        "B": "后续时间只计入一个半衰期",
+        "C": "把指数衰减误作按时间比例分摊"
+      }
+    },
+    {
+      "key": "p22",
+      "bilingualContentSha256": "aa1200e65f0649ebf5669d9fb2f5d8243d95fd084ccb0feb39fc1b4f468ca503",
+      "answer": "A",
+      "misconceptions": {
+        "B": "只求了像距的数值",
+        "C": "将物距与焦距之比当成放大率",
+        "D": "将像距与焦距之比当成放大率"
+      }
+    },
+    {
+      "key": "c03",
+      "bilingualContentSha256": "ef4bcbaf0d4e22e668567f36f10260e6f793b9d5d2c6e2fece81be4e6c6abefb",
+      "answer": "C",
+      "misconceptions": {
+        "A": "毫升换升时少乘一千",
+        "B": "百分数换成小数时错一位",
+        "D": "用溶质与溶剂的质量比代替质量分数"
+      }
+    },
+    {
+      "key": "c04",
+      "bilingualContentSha256": "5abdbcc843d6adbae39437c4650247222c694aef2e1a1b6e79efcd23fe9cf03f",
+      "answer": "A",
+      "misconceptions": {
+        "B": "只约简部分元素的原子数比",
+        "C": "遗漏氧且误算氢碳比",
+        "D": "未按差量计算氧元素"
+      }
+    },
+    {
+      "key": "c05",
+      "bilingualContentSha256": "895a089da9c83dc373306b7f4cfe77fecb60ae98f61f25666f141ca6f16d9d16",
+      "answer": "B",
+      "misconceptions": {
+        "A": "忽略中途取走的气体",
+        "C": "默认气体体积固定",
+        "D": "漏算取气且多乘一次末温与初温之比"
+      }
+    },
+    {
+      "key": "c08",
+      "bilingualContentSha256": "6e54107d5e2511bfc3d4871163c45c4f59b62d701705285419efa273ffb025a7",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把每摩尔得电子数作为除数",
+        "B": "将氧化剂和还原剂按等物质的量处理",
+        "D": "重复使用五倍电子转移关系"
+      }
+    },
+    {
+      "key": "c21",
+      "bilingualContentSha256": "a435276a8d3bcd43767f0cb52bb6aa82212d86526db5f7d4fe057fe3ebfca901",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把两种反应物物质的量相加当成水的物质的量",
+        "C": "用过量氧气计算产物",
+        "D": "误用氢气和水的系数比"
+      }
+    },
+    {
+      "key": "c22",
+      "bilingualContentSha256": "3398ecef4b64715c57339c9546734cf103b23e943c63a7175ce3473d8475d42c",
+      "answer": "C",
+      "misconceptions": {
+        "A": "误答低温溶解量",
+        "B": "错误地将溶解度差当作溶液总质量的比例",
+        "D": "误答初始溶解量"
+      }
+    },
+    {
+      "key": "c23",
+      "bilingualContentSha256": "9f3369acb64680b38ec345e6272b49f5999b23d4bbe839671012a87a1306aa66",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略样品纯度",
+        "B": "用二氧化碳摩尔质量换算碳酸钙的物质的量",
+        "D": "将不反应杂质错误计入气体体积"
+      }
+    }
+  ]
+}

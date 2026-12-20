@@ -1,0 +1,3583 @@
+{
+  "schemaVersion": "nonmath-practice-distractors-v1",
+  "date": "2026-12-15",
+  "formalPublicationAllowed": false,
+  "humanReviewCompleted": false,
+  "items": [
+    {
+      "key": "pf01",
+      "topicCode": "P-MECH-001",
+      "bilingualContentSha256": "d64fbe564eca444a7856051906ba133cb8d33e23f91bfb9a83525f9a3a7c39b7",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把制动距离当成与初速成正比",
+        "B": "把增加量3x误当成新距离",
+        "D": "把速度翻倍按立方放大"
+      }
+    },
+    {
+      "key": "pf03",
+      "topicCode": "P-MECH-001",
+      "bilingualContentSha256": "56fcb49e7c0e1db74b9b6d06a57e816003ca04a9d93cebcfae89ce3f76f89419",
+      "answer": "C",
+      "misconceptions": {
+        "A": "只计下落前两秒的距离",
+        "B": "把末速数值直接当高度",
+        "D": "由末速估算高度时高估平均速率"
+      }
+    },
+    {
+      "key": "pf04",
+      "topicCode": "P-MECH-001",
+      "bilingualContentSha256": "38754ab92874f57168ec533a2b47d2a895d2d3d3574b412bf58a88319dbd22c1",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把自由落体当匀速运动",
+        "B": "认为每秒位移按秒数成正比",
+        "D": "把前两秒总位移当成第二秒位移"
+      }
+    },
+    {
+      "key": "c-basic-001-followup-01",
+      "topicCode": "C-BASIC-001",
+      "bilingualContentSha256": "8933949ad4534084a434d3e7cac0b86e8d1bf8e42af6ae39166f891ce14c6271",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略盐和水是两种物质",
+        "B": "把溶解当成生成单一新物质",
+        "D": "把含多种成分误判为分布不均"
+      }
+    },
+    {
+      "key": "c-basic-001-followup-02",
+      "topicCode": "C-BASIC-001",
+      "bilingualContentSha256": "df79809291fd220e980767ce49c545b000ae2c2f8cac9c6cce8f71f70f1acb93",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把氮分子看成阴阳离子组合",
+        "C": "把两个氮原子当成两种元素",
+        "D": "把同种分子内多个原子当成多种物质"
+      }
+    },
+    {
+      "key": "c-basic-001-followup-03",
+      "topicCode": "C-BASIC-001",
+      "bilingualContentSha256": "06cb03fc8751842a632db202cfe1a6f7f101fcc7003865671efc1f1992625c20",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把固液相变当成生成新物质",
+        "B": "误以为晶体溶解就发生化学反应",
+        "D": "把银的形状变化当作成分改变"
+      }
+    },
+    {
+      "key": "c-basic-001-followup-04",
+      "topicCode": "C-BASIC-001",
+      "bilingualContentSha256": "96b7ce0c18fbd01a062ff9ffa2dbded440a1440c6208522a585d57f8c9d96f60",
+      "answer": "A",
+      "misconceptions": {
+        "B": "颠倒失电子后的电荷符号",
+        "C": "误认为失电子会改变质子数",
+        "D": "忽略失电子后的净电荷且混淆原子和分子"
+      }
+    },
+    {
+      "key": "c-basic-001-followup-05",
+      "topicCode": "C-BASIC-001",
+      "bilingualContentSha256": "d7594e526445369cc6bc5ec4d07adbacc53bce7d415c63c1f8a5b91dafd7c9f5",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把液滴形成当成水分子分解",
+        "B": "误以为降温会改变原子核",
+        "C": "把液化放热等同于燃烧"
+      }
+    },
+    {
+      "key": "c-basic-002-followup-01",
+      "topicCode": "C-BASIC-002",
+      "bilingualContentSha256": "1c30f0f1630f453515141b31fc13d5fec2051d2df63d8cf24238a5cc731d06c1",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把镁离子电荷数写成镁的下标",
+        "B": "忽略一对离子仍带一个单位正电荷",
+        "C": "未检查两个镁离子与三个氯离子电荷不平衡"
+      }
+    },
+    {
+      "key": "c-basic-002-followup-02",
+      "topicCode": "C-BASIC-002",
+      "bilingualContentSha256": "3dc8b2c0425d2eb697c0ffc5a14a1cf94dec749b6de9ae09470915546f87ebc4",
+      "answer": "D",
+      "misconceptions": {
+        "A": "对调氧气和水的系数，氢氧均不守恒",
+        "B": "只配平氢而忽略氧气是双原子分子",
+        "C": "增加氧气系数使氧原子过量"
+      }
+    },
+    {
+      "key": "c-basic-002-followup-03",
+      "topicCode": "C-BASIC-002",
+      "bilingualContentSha256": "d1abc1b63bb5293ff83398f6b62d6b77f158647e44791328823d75f678feb74d",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把离子电荷数写成原子个数",
+        "C": "漏写铝离子的电荷数3",
+        "D": "把铝失电子的电荷符号写反"
+      }
+    },
+    {
+      "key": "c-basic-002-followup-04",
+      "topicCode": "C-BASIC-002",
+      "bilingualContentSha256": "e22853070c8355e30b320d65a35fc1d3d147b36961c591c315ac0ee49798d03f",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把分子个数当作单个分子的碳下标",
+        "B": "混淆化学计量数与离子电荷",
+        "D": "用前置系数替代氧原子下标2"
+      }
+    },
+    {
+      "key": "c-basic-002-followup-05",
+      "topicCode": "C-BASIC-002",
+      "bilingualContentSha256": "9c158c1fb9c54a7931d7a9001b09845d163ac82281f1c6a9e85f0ddfeb6ed4ae",
+      "answer": "D",
+      "misconceptions": {
+        "A": "钙离子数量多了一倍，正电荷过量",
+        "B": "多配一个碳酸根，负电荷过量",
+        "C": "改变了碳酸根内部氧原子数"
+      }
+    },
+    {
+      "key": "c-basic-002-followup-06",
+      "topicCode": "C-BASIC-002",
+      "bilingualContentSha256": "290f5d0d6b55ab6c0b5315bc2fbe30f8a91df9e98995d63d24d6443c5539e72a",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把氧气与氧化铁的配平系数互换",
+        "C": "只配平铁，左侧少一个氧原子",
+        "D": "只配平氧，左侧铁原子不足"
+      }
+    },
+    {
+      "key": "c-basic-002-followup-07",
+      "topicCode": "C-BASIC-002",
+      "bilingualContentSha256": "89bf5cb0d7e8e180cff3915a91bfd237e3ce8b95a6fd65181c8d6636d91eedd5",
+      "answer": "C",
+      "misconceptions": {
+        "A": "将括号内外下标相加",
+        "B": "只数硫酸根个数",
+        "D": "只数一个硫酸根中的氧"
+      }
+    },
+    {
+      "key": "c-basic-002-followup-08",
+      "topicCode": "C-BASIC-002",
+      "bilingualContentSha256": "b3ca1f74a02261cbac6540535a0f08a911943e5a388f4d63ae8eab387619f7b0",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把氢氧根误认成氯离子",
+        "C": "混淆氢氧化物与碳酸盐",
+        "D": "混淆氢氧化物与硫酸盐"
+      }
+    },
+    {
+      "key": "c-basic-002-followup-09",
+      "topicCode": "C-BASIC-002",
+      "bilingualContentSha256": "3b00bbfdd9d0297f6db9c8328482da9355c54f1a07564ddea76b3b1dc124eb98",
+      "answer": "A",
+      "misconceptions": {
+        "B": "只计算生成二氧化碳所需的氧",
+        "C": "把产物分子总数当成所需氧分子数",
+        "D": "把所需氧原子个数当作氧分子个数"
+      }
+    },
+    {
+      "key": "c-basic-002-followup-10",
+      "topicCode": "C-BASIC-002",
+      "bilingualContentSha256": "1ea7f457697a7199deb8ecb79f85b26b6297f435cdbb705f47e77783b347aa96",
+      "answer": "A",
+      "misconceptions": {
+        "B": "误以为反应前后物质种类数不变",
+        "C": "把原子守恒扩大到分子总数",
+        "D": "把气体计量系数之和当成守恒量"
+      }
+    },
+    {
+      "key": "c-basic-003-followup-01",
+      "topicCode": "C-BASIC-003",
+      "bilingualContentSha256": "8edb3c93a9348f178232a7498a5fa435810e0b8d8cdce6d7ba10f27dbb5c10c5",
+      "answer": "B",
+      "misconceptions": {
+        "A": "将物质的量与体积相乘",
+        "C": "把浓度算成单位物质的量所占体积",
+        "D": "直接相加不同量纲的数值"
+      }
+    },
+    {
+      "key": "c-basic-003-followup-02",
+      "topicCode": "C-BASIC-003",
+      "bilingualContentSha256": "5978e7f7f3ac4e294e9eaa9cff7c5b0eafd9b7bed475f353fca5c2544b5a6d23",
+      "answer": "A",
+      "misconceptions": {
+        "B": "只算体积比，漏乘初始浓度",
+        "C": "把稀释后的体积倍数乘到浓度上",
+        "D": "误把四倍稀释当成两倍稀释"
+      }
+    },
+    {
+      "key": "c-basic-003-followup-03",
+      "topicCode": "C-BASIC-003",
+      "bilingualContentSha256": "3edebd4c66db453855890767356e16e007b57cde4bd121b7c0883eb31e62748e",
+      "answer": "C",
+      "misconceptions": {
+        "A": "求成水的质量分数",
+        "B": "换算百分数时少乘十倍",
+        "D": "用溶剂质量作分母"
+      }
+    },
+    {
+      "key": "c-basic-003-followup-04",
+      "topicCode": "C-BASIC-003",
+      "bilingualContentSha256": "355205ef54f19713b030ca51c508a37582f2053daf4d550dee709de1fe643a58",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把0.001误读成十分之一",
+        "B": "用氢离子浓度求出pOH后当作pH",
+        "D": "把强酸判为强碱且错读浓度指数"
+      }
+    },
+    {
+      "key": "c-basic-003-followup-05",
+      "topicCode": "C-BASIC-003",
+      "bilingualContentSha256": "1d63943ff966d8c8ae75bfc8ef774f9285701c9edf5b2c386a2ae74875c49e74",
+      "answer": "D",
+      "misconceptions": {
+        "A": "求出pOH后未换算为pH",
+        "B": "把稀碱当成中性水",
+        "C": "认为强碱的pH必为14"
+      }
+    },
+    {
+      "key": "c-basic-003-followup-06",
+      "topicCode": "C-BASIC-003",
+      "bilingualContentSha256": "f5f83b16e1461fd65b5500d715040c274aa1d6fdaebb91e01a6ca7bd53330d92",
+      "answer": "B",
+      "misconceptions": {
+        "A": "忽略低浓度溶液的稀释作用",
+        "C": "直接将两份浓度相加",
+        "D": "只计算较浓一份贡献的溶质"
+      }
+    },
+    {
+      "key": "c-basic-003-followup-07",
+      "topicCode": "C-BASIC-003",
+      "bilingualContentSha256": "de631a54b7d5f4ebf6cacd220052a5132378bde4bb1d0e5cc6bb5b288616034e",
+      "answer": "D",
+      "misconceptions": {
+        "A": "只看混合前的碱液",
+        "B": "误认为等量中和仍有明显余酸",
+        "C": "直接采用混合前盐酸的pH"
+      }
+    },
+    {
+      "key": "c-basic-003-followup-08",
+      "topicCode": "C-BASIC-003",
+      "bilingualContentSha256": "7f35682307657d684dbad10cca7a4e25639b1db95e60928a0e35f5db4ba65d91",
+      "answer": "A",
+      "misconceptions": {
+        "B": "直接相减浓度，忽略总体积翻倍",
+        "C": "把酸和碱的物质的量相加",
+        "D": "算剩余氢离子浓度时低估五倍"
+      }
+    },
+    {
+      "key": "c-basic-003-followup-09",
+      "topicCode": "C-BASIC-003",
+      "bilingualContentSha256": "4dffa90ae41a55c5e09a8ffab5e2906f47af0480391224a402cd74bb8bc732eb",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把250毫升按250升代入",
+        "C": "将体积除以浓度",
+        "D": "将浓度除以体积"
+      }
+    },
+    {
+      "key": "c-basic-004-followup-01",
+      "topicCode": "C-BASIC-004",
+      "bilingualContentSha256": "48de083a0eafb2d97586e679fd3989c96d47c1e49a688863a43faea7d0e5c73b",
+      "answer": "C",
+      "misconceptions": {
+        "A": "直接把克数当成摩尔数",
+        "B": "把恰好一摩尔的水只计作半摩尔",
+        "D": "将质量乘以摩尔质量"
+      }
+    },
+    {
+      "key": "c-basic-004-followup-02",
+      "topicCode": "C-BASIC-004",
+      "bilingualContentSha256": "ebb8f9b4c20e57f6eeeba48fdf20cfbd3fd1d3b426f9506bdaf1c635f207c50c",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把物质的量除以摩尔质量",
+        "C": "把摩尔质量除以物质的量",
+        "D": "按整整一摩尔取质量"
+      }
+    },
+    {
+      "key": "c-basic-004-followup-03",
+      "topicCode": "C-BASIC-004",
+      "bilingualContentSha256": "4b33685e09824091b86a7bef78640a4faa465d1a0f3f2bfa277aea4ce441c2df",
+      "answer": "A",
+      "misconceptions": {
+        "B": "用阿伏伽德罗常量除以物质的量",
+        "C": "直接把摩尔数当成分子个数",
+        "D": "按一摩尔分子计数"
+      }
+    },
+    {
+      "key": "c-basic-004-followup-04",
+      "topicCode": "C-BASIC-004",
+      "bilingualContentSha256": "d48f1b9f5ee2675239ab1100859480ab2d695cfe869d46b07e8c30de659bc0f0",
+      "answer": "D",
+      "misconceptions": {
+        "A": "误按两个碳和五个氢计量，漏计其余原子",
+        "B": "少计一个碳原子的质量",
+        "C": "多计了一个亚甲基的质量"
+      }
+    },
+    {
+      "key": "c-basic-004-followup-05",
+      "topicCode": "C-BASIC-004",
+      "bilingualContentSha256": "8041355bb1f4cd074ae18731caf8aa4fc22345c3f368ee6f7ab3cab5ce94f397",
+      "answer": "A",
+      "misconceptions": {
+        "B": "用过量氢气推算产量",
+        "C": "直接相加两种反应物的物质的量",
+        "D": "把氧气和水的计量比当成一比一"
+      }
+    },
+    {
+      "key": "c-basic-004-followup-06",
+      "topicCode": "C-BASIC-004",
+      "bilingualContentSha256": "a52cdf5970b50a995970267c58c466b2b32bb7ef26235eb167dc49e3698d689a",
+      "answer": "C",
+      "misconceptions": {
+        "A": "误用二比一的分解计量比",
+        "B": "把碳酸钙的质量全部归给气体",
+        "D": "按整整一摩尔二氧化碳计算"
+      }
+    },
+    {
+      "key": "c-basic-004-followup-07",
+      "topicCode": "C-BASIC-004",
+      "bilingualContentSha256": "ed7c755e580159978ea8f0f5c1242dd72b80d505a8993c0379cc190065c1d596",
+      "answer": "D",
+      "misconceptions": {
+        "A": "将分子物质的量除以氧下标",
+        "B": "算成全部原子的物质的量",
+        "C": "漏乘每个分子中的两个氧原子"
+      }
+    },
+    {
+      "key": "c-basic-004-followup-08",
+      "topicCode": "C-BASIC-004",
+      "bilingualContentSha256": "b0f8d7d1eccfc29bf17aa8a1ac40e995481f848868e209b35563464f9d97ca71",
+      "answer": "B",
+      "misconceptions": {
+        "A": "直接套用一摩尔气体的体积",
+        "C": "把摩尔数的数值当作升数",
+        "D": "用摩尔体积除以物质的量"
+      }
+    },
+    {
+      "key": "c-basic-004-followup-09",
+      "topicCode": "C-BASIC-004",
+      "bilingualContentSha256": "d55a477d03961e8876a8b3bacd811b9d8101b01665ecb9f5e749f211382deda5",
+      "answer": "D",
+      "misconceptions": {
+        "A": "只计入一份结晶水",
+        "B": "把水的系数误用到无水盐上",
+        "C": "从无水盐质量中扣去两份水"
+      }
+    },
+    {
+      "key": "c-basic-004-followup-10",
+      "topicCode": "C-BASIC-004",
+      "bilingualContentSha256": "e542ea6d89d70ce4cc2f18433922648ca4b566b3ebe9ef7c835d729439b7858f",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将少收的克数当成百分产率",
+        "C": "将理论质量除以实际质量",
+        "D": "求成损失的百分比"
+      }
+    },
+    {
+      "key": "c-basic-005-followup-01",
+      "topicCode": "C-BASIC-005",
+      "bilingualContentSha256": "2106f8a9646a50bdc0776287b2c36148b41db499ce4eaf5986a29ada2327e324",
+      "answer": "B",
+      "misconceptions": {
+        "A": "按一摩尔气体计算",
+        "C": "将半摩尔的系数重复乘入",
+        "D": "除以压强时漏掉一个十倍因子"
+      }
+    },
+    {
+      "key": "c-basic-005-followup-02",
+      "topicCode": "C-BASIC-005",
+      "bilingualContentSha256": "451db815895d6e1e2ada44bbbe5be1897ed3f313847317e52872d6991f7cc3ad",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把摄氏零度的绝对温度当成给定温度",
+        "B": "未做摄氏到开尔文换算",
+        "C": "把摄氏度数从偏移量中减去"
+      }
+    },
+    {
+      "key": "c-basic-005-followup-03",
+      "topicCode": "C-BASIC-005",
+      "bilingualContentSha256": "4eedf7726c55e0da7ff24730e129c4347935de3402b526794009024355e79a40",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把分子数相同推成分子尺寸相同",
+        "C": "认为相同气体状态决定摩尔质量",
+        "D": "忽略不同气体的摩尔质量可以不同"
+      }
+    },
+    {
+      "key": "c-basic-005-followup-04",
+      "topicCode": "C-BASIC-005",
+      "bilingualContentSha256": "78ab3e2690358496150a949197b4ac0a0ec81be9980083854b702a8832a055b1",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将等温压强与体积按正比变化",
+        "C": "把恒温误当恒压",
+        "D": "算出初态压强体积乘积后未除末体积"
+      }
+    },
+    {
+      "key": "c-basic-005-followup-05",
+      "topicCode": "C-BASIC-005",
+      "bilingualContentSha256": "e45f9d6e7693a3fbc1075a174ca3c5ee5c6970aa1d8decde02d1e93109b613f0",
+      "answer": "D",
+      "misconceptions": {
+        "A": "将压强与热力学温度按反比处理",
+        "B": "认为刚性容器内压强也不变",
+        "C": "把温度加倍误按平方放大"
+      }
+    },
+    {
+      "key": "c-basic-005-followup-06",
+      "topicCode": "C-BASIC-005",
+      "bilingualContentSha256": "d2556e1268a8b61a498611e0c32469f6cff4bf0e56fe856780489c43d667a14e",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把密度比按摩尔质量比的平方计算",
+        "C": "颠倒两种气体的密度比",
+        "D": "由摩尔体积相同推断密度相同"
+      }
+    },
+    {
+      "key": "c-basic-005-followup-07",
+      "topicCode": "C-BASIC-005",
+      "bilingualContentSha256": "f1fde93eae5f4a6afe4a88164a707b7fe138f6fdfeb70e360c0a42c666e3f663",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把状态条件的限制归咎于物质的量单位",
+        "B": "混淆忽略分子自身体积与气体没有体积",
+        "D": "把特定状态的摩尔体积当成普适常量"
+      }
+    },
+    {
+      "key": "c-basic-005-followup-08",
+      "topicCode": "C-BASIC-005",
+      "bilingualContentSha256": "02fd88861b25a662af0119a523ecac4cb7aefebb3fa8e842843efc81e5e01592",
+      "answer": "A",
+      "misconceptions": {
+        "B": "误用体积与温度成反比",
+        "C": "将恒压条件误读为恒容",
+        "D": "误判绝对温度加倍"
+      }
+    },
+    {
+      "key": "c-basic-005-followup-09",
+      "topicCode": "C-BASIC-005",
+      "bilingualContentSha256": "5b7cc118c6019920dd9a2a2ff8c83773551d514e643973eee0fb0e93aa411552",
+      "answer": "B",
+      "misconceptions": {
+        "A": "用RT除以PV，颠倒状态方程的比值",
+        "C": "默认所有气体样品都是一摩尔",
+        "D": "将PV与RT的比值重复相乘"
+      }
+    },
+    {
+      "key": "c-basic-005-followup-10",
+      "topicCode": "C-BASIC-005",
+      "bilingualContentSha256": "662de01f0b71cfefbb6e72d1e876a7b14b14731963fd6f3f117023fe243440fe",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把新增的两摩尔当成末态总量",
+        "B": "将体积和物质的量按反比变化",
+        "D": "忽略活塞可以移动"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-01",
+      "topicCode": "C-MATTER-001",
+      "bilingualContentSha256": "b5d45ee3068ff0bc420d79c20c453e6117573acc0707f580088a54cc72a8c71e",
+      "answer": "B",
+      "misconceptions": {
+        "A": "套用活泼金属与酸反应的产物",
+        "C": "认为碳酸盐含氧就会生成氧气",
+        "D": "忽略反应物中没有氮元素"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-02",
+      "topicCode": "C-MATTER-001",
+      "bilingualContentSha256": "1be03c83f6a7518651b8039ba168b7a77d614083b9dd379963a8a2ee55689ef8",
+      "answer": "D",
+      "misconceptions": {
+        "A": "以为反应物可溶就不会产生沉淀",
+        "B": "误把离子交换当成铜离子被还原",
+        "C": "用普通白色沉淀替代铜离子的特征颜色"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-03",
+      "topicCode": "C-MATTER-001",
+      "bilingualContentSha256": "a5a9d721a4cf7a33b340c82d8eb21cc39ffac6dcba8f133fba4a962081951af4",
+      "answer": "B",
+      "misconceptions": {
+        "A": "将铵盐与碱的反应当作含氧物质分解",
+        "C": "假定所有铵盐含氯并会放出氯气",
+        "D": "将铵盐遇碱与碳酸盐遇酸混淆"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-04",
+      "topicCode": "C-MATTER-001",
+      "bilingualContentSha256": "dd73c2014b993832f1fc65257dd69036e4bffc934fdcd74cdac89f5003599bff",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将铜离子的溶液颜色套给金属铜",
+        "C": "套用铁与酸反应的放气现象",
+        "D": "把铜离子消耗误判为浓度上升"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-05",
+      "topicCode": "C-MATTER-001",
+      "bilingualContentSha256": "97d11f01d0953bd8d0e67cc083f09dd7a36ca515d53d28b0c8f233d2c35981f5",
+      "answer": "A",
+      "misconceptions": {
+        "B": "未检查一氧化碳不含硫",
+        "C": "将生成氢氧化钠的氧化物当作酸酐",
+        "D": "把碱性氧化镁当作硫酸的酸酐"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-06",
+      "topicCode": "C-MATTER-001",
+      "bilingualContentSha256": "dd55a883192129bde2b21e79e696d78642a0a96b30a294a6af18ef04f7efb73d",
+      "answer": "D",
+      "misconceptions": {
+        "A": "将不成盐氧化物列为碱性氧化物",
+        "B": "混淆碳酸和氢氧化物的生成",
+        "C": "把二氧化硫的酸性误判为碱性"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-07",
+      "topicCode": "C-MATTER-001",
+      "bilingualContentSha256": "90b8f5f33bbaf472367108890273242eb88d9000cc68d835c7f48af3ed1a6ce6",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把能与酸碱反应理解为呈中性",
+        "B": "忽略两次溶解都是反应证据",
+        "D": "只考虑与碱的反应"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-08",
+      "topicCode": "C-MATTER-001",
+      "bilingualContentSha256": "24731b053d980cc58f007c74a7def669557dffd10db8356b255914bc7fbf285a",
+      "answer": "D",
+      "misconceptions": {
+        "A": "认为所有金属都能从稀盐酸置换氢",
+        "B": "忽略体系没有生成氧气的相应反应",
+        "C": "忽略题目排除了能氧化铜的物质"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-09",
+      "topicCode": "C-MATTER-001",
+      "bilingualContentSha256": "69c7200197c91bd657c8b3d1c829bc1431af258a7822e7ac1e2dc23297ebe224",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把碳酸盐受热分解误作还原成金属",
+        "B": "产物引入了原料没有的氯",
+        "D": "把氧化钙遇水后的产物提前列出"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-10",
+      "topicCode": "C-MATTER-001",
+      "bilingualContentSha256": "8a1390efc81efc009cabf867291af17f3c354db438760f2be6db5602d8058b67",
+      "answer": "A",
+      "misconceptions": {
+        "B": "误判金属铜的颜色为白色",
+        "C": "把氧化与还原的观察顺序颠倒",
+        "D": "将水合铜离子颜色套给固态铜"
+      }
+    },
+    {
+      "key": "c-matter-002-followup-01",
+      "topicCode": "C-MATTER-002",
+      "bilingualContentSha256": "985f1ddb5c830385713b0b2ac60bbd34bfdd5c6bbf358a5a4ebca39ee183ae38",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略三碳链状饱和烃需八个氢",
+        "B": "混入缺四个氢的不饱和烃",
+        "D": "忽略含羟基的物质已不属于烃"
+      }
+    },
+    {
+      "key": "c-matter-002-followup-02",
+      "topicCode": "C-MATTER-002",
+      "bilingualContentSha256": "7181b3129bd4ad0d60cfc885e61e5da93c3344103bb6c0139ba28e68ebee8564",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把分子中的共价结构当作离子晶格",
+        "B": "把加成后的单键当作原有特征",
+        "C": "误认为只含碳氢的乙烯具有羧基"
+      }
+    },
+    {
+      "key": "c-matter-002-followup-03",
+      "topicCode": "C-MATTER-002",
+      "bilingualContentSha256": "08883dd68f1cbecbd97f7e9f9d27631d39d7567c4be0b7c7ba4f5ae8c9d7bbe3",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将醛基中的氢看成羟基氢",
+        "C": "认为酯基含有游离羟基",
+        "D": "把羧基内的羟基归为醇羟基"
+      }
+    },
+    {
+      "key": "c-matter-002-followup-04",
+      "topicCode": "C-MATTER-002",
+      "bilingualContentSha256": "a2e05edafdbee71af9036ce734ef162814cdac625e97f6d2d474658c7b93bbd7",
+      "answer": "D",
+      "misconceptions": {
+        "A": "误以为乙酸含有碳碳三键",
+        "B": "凭空引入卤素并归因于其酸性",
+        "C": "混淆羧基与醚键"
+      }
+    },
+    {
+      "key": "c-matter-002-followup-05",
+      "topicCode": "C-MATTER-002",
+      "bilingualContentSha256": "51aa93ae9fd0902bd6926d1c148d6a4b0a96f0524bde44102aaeb7d2ab6914b0",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把酯化与醇和活泼金属的反应混淆",
+        "B": "把含氧基团的变化当成放出氧气",
+        "D": "套用盐酸与氢氧化钠的中和产物"
+      }
+    },
+    {
+      "key": "c-matter-002-followup-06",
+      "topicCode": "C-MATTER-002",
+      "bilingualContentSha256": "314bd6adb620dbab4f13310cf0d717fd4320f5b1ba00d37119f52406d58f333e",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把共价键变化看成离子形成沉淀",
+        "C": "忽略甲烷中没有双键",
+        "D": "误以为发生了酸碱中和"
+      }
+    },
+    {
+      "key": "c-matter-002-followup-07",
+      "topicCode": "C-MATTER-002",
+      "bilingualContentSha256": "f0c8f69ba0628e68a5c3ed14efcb69b56021f1bfca54f564fddd113dd2ee3035",
+      "answer": "B",
+      "misconceptions": {
+        "A": "只比较碳原子数，忽略甲醇含氧",
+        "C": "将乙烯和乙炔视为同系列烷烃",
+        "D": "把少两个氢当成相差一个亚甲基"
+      }
+    },
+    {
+      "key": "c-matter-002-followup-08",
+      "topicCode": "C-MATTER-002",
+      "bilingualContentSha256": "98d0a0b12de0362609f974c0bae42866aa66d8862551d08606363c90dac62d29",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把不完全氧化产物当成充分燃烧产物",
+        "B": "误认为足氧燃烧只把碳和氢分离",
+        "D": "将烃和氧气当作燃烧生成物"
+      }
+    },
+    {
+      "key": "c-matter-002-followup-09",
+      "topicCode": "C-MATTER-002",
+      "bilingualContentSha256": "e8d5c015a48648eb6be8d068862f2fb72c3f8200f188b596cd055918860d9026",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把加氢当作提高不饱和程度",
+        "C": "假定加氢造成碳链断裂",
+        "D": "忽略加氢不引入新的碳原子"
+      }
+    },
+    {
+      "key": "c-matter-002-followup-10",
+      "topicCode": "C-MATTER-002",
+      "bilingualContentSha256": "02e418a55dd423bcac12d536897f09ec69b6ee3f03923778e4f8d8923594a202",
+      "answer": "A",
+      "misconceptions": {
+        "B": "未检查反应物中没有氯",
+        "C": "把醇与钠反应当成含碳物质燃烧",
+        "D": "将羟基中的氧误判为生成氧气"
+      }
+    },
+    {
+      "key": "c-matter-003-followup-01",
+      "topicCode": "C-MATTER-003",
+      "bilingualContentSha256": "58d48fa1344712d46ee2ae07e48363f27fddf119c0b7816ed6d935a9932e0362",
+      "answer": "B",
+      "misconceptions": {
+        "A": "颠倒氧化与还原的电子得失",
+        "C": "误认为氧化时电子数不变",
+        "D": "把物态变化当成电子转移"
+      }
+    },
+    {
+      "key": "c-matter-003-followup-02",
+      "topicCode": "C-MATTER-003",
+      "bilingualContentSha256": "38ad877a7ec87fe0f109ebeed7822787319a97f5e0190a8efa3609523b2d29af",
+      "answer": "B",
+      "misconceptions": {
+        "A": "将核外电子变化当成原子核变化",
+        "C": "把得电子当作氧化",
+        "D": "忽略铁的氧化数从正三降到正二"
+      }
+    },
+    {
+      "key": "c-matter-003-followup-03",
+      "topicCode": "C-MATTER-003",
+      "bilingualContentSha256": "2ae74a7bd7858a9cd7165514d6963cabf6ef2056521785280e68a6a9f1ef9d7b",
+      "answer": "C",
+      "misconceptions": {
+        "A": "选择了还原产物而非得电子的反应物",
+        "B": "将未变价的硫酸根当成氧化剂",
+        "D": "把提供电子的锌当成氧化剂"
+      }
+    },
+    {
+      "key": "c-matter-003-followup-04",
+      "topicCode": "C-MATTER-003",
+      "bilingualContentSha256": "68986a55e2f414c98307239569b7ca96e1665d495569754762a48b900c309282",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把接受电子的氧化铜当成还原剂",
+        "B": "把还原剂被氧化后的产物当成还原剂",
+        "D": "误选被还原形成的金属铜"
+      }
+    },
+    {
+      "key": "c-matter-003-followup-05",
+      "topicCode": "C-MATTER-003",
+      "bilingualContentSha256": "d7c3dec52f1e1de4b003bed0bfa84ddba4d61085016a9e79f85aa0aa9596f9c3",
+      "answer": "D",
+      "misconceptions": {
+        "A": "按亚硫酸的氧原子数计算",
+        "B": "把氧的氧化数套给硫",
+        "C": "认为中性分子的各元素氧化数都为零"
+      }
+    },
+    {
+      "key": "c-matter-003-followup-06",
+      "topicCode": "C-MATTER-003",
+      "bilingualContentSha256": "92b98bb1f91603db24625f1f07c97fe0fbe01e5d6bd5b454efcfb45280de553a",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将氢的氧化数直接套给氧",
+        "C": "忽略过氧化物是氧常见价态的例外",
+        "D": "混淆过氧化物和氧气单质"
+      }
+    },
+    {
+      "key": "c-matter-003-followup-07",
+      "topicCode": "C-MATTER-003",
+      "bilingualContentSha256": "b38025445db10fac5832b0893a9d5cdc450747fc0c87db332e2068fc33b893d6",
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略铁从单质转化为含铁化合物时变价",
+        "C": "忽略锌和铜在置换过程中均变价",
+        "D": "忽略镁燃烧时电子转移"
+      }
+    },
+    {
+      "key": "c-matter-003-followup-08",
+      "topicCode": "C-MATTER-003",
+      "bilingualContentSha256": "dbe6736edf76fe29c840675d87f50193a273f241661fae2b4988136c5e2cc314",
+      "answer": "C",
+      "misconceptions": {
+        "A": "只数一个镁原子，漏掉两个单位的价态变化",
+        "B": "误按三价金属计算失电子数",
+        "D": "把初始零价当成失电子数"
+      }
+    },
+    {
+      "key": "c-matter-003-followup-09",
+      "topicCode": "C-MATTER-003",
+      "bilingualContentSha256": "ef5d20b13e03263db24a2e80b1f2e8061edc7294ab66e8820e6cf4ea64fe7e7c",
+      "answer": "B",
+      "misconceptions": {
+        "A": "只追踪氯由零价升为正一价",
+        "C": "只追踪氯由零价降为负一价",
+        "D": "用平均氧化数掩盖两种相反的变化"
+      }
+    },
+    {
+      "key": "c-matter-003-followup-10",
+      "topicCode": "C-MATTER-003",
+      "bilingualContentSha256": "f7a6a6bb2406c263235fc4c6195bdfedaaa2bf9a7838d41a35aa290e72aabba1",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把双原子分子的下标当作正氧化数",
+        "B": "套用普通氧化物中氧的价态",
+        "C": "套用过氧化物中氧的价态"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-02",
+      "topicCode": "C-MATTER-004",
+      "bilingualContentSha256": "d4cbdf3e04ed9628fe92c2a764f5424a1ca04658a7e6a33ea5c4e5b14d18fdce",
+      "answer": "A",
+      "misconceptions": {
+        "B": "误认为硝酸钡难溶",
+        "C": "忽略碳酸钡遇稀酸会溶解",
+        "D": "忽略氯化钡本身可溶"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-04",
+      "topicCode": "C-MATTER-004",
+      "bilingualContentSha256": "d1992351f637b3c6aa73fbdf299be2bad2d39106ea048eb9431323d1e902a8f2",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把实际生成水的氢离子列为旁观离子",
+        "C": "忽略氢氧根在中和中被消耗",
+        "D": "误认为盐的所有离子也参与了净反应"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-05",
+      "topicCode": "C-MATTER-004",
+      "bilingualContentSha256": "7e3c3a8eccf101877b322009f52d36aaf0ba1ecb050c0189a270ffa8ed11421b",
+      "answer": "C",
+      "misconceptions": {
+        "A": "将可溶性硝酸钠误判为沉淀",
+        "B": "把氯化钾与难溶的氯化银混淆",
+        "D": "以为所有氢氧化物都难溶"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-06",
+      "topicCode": "C-MATTER-004",
+      "bilingualContentSha256": "5866ed3461be8813db32085a56822b7633355217aa3259160eda3bbaf734d8a0",
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略生成氢气需要还原过程",
+        "C": "把水中可溶的氯化钠写成固体",
+        "D": "把旁观离子也从溶液中消去"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-07",
+      "topicCode": "C-MATTER-004",
+      "bilingualContentSha256": "6f9f07e5ed2b4c279ce4d0ace1d16e00d8f07c91fb2df11456bec2d6b0a59da0",
+      "answer": "B",
+      "misconceptions": {
+        "A": "混入银离子与氯离子的反应",
+        "C": "把生成氢氧化物误作析出硫单质",
+        "D": "把铁离子的特征沉淀与铜离子混淆"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-08",
+      "topicCode": "C-MATTER-004",
+      "bilingualContentSha256": "3dabb3c3375131ebfb63d095ec9c63ad4173a2e16acf0bd72b57fcbf723b5739",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把酸化误解为氯离子完全逸出",
+        "B": "误以为氯化银在稀盐酸中不会形成",
+        "D": "将引入氯离子的问题扩大到所有酸"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-09",
+      "topicCode": "C-MATTER-004",
+      "bilingualContentSha256": "d92ec17e0287d55b8cebf3efed7dd241f06c3b652de4cfdab28572cdfa03160f",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略离子方程式还须保持净电荷相等",
+        "B": "混淆整体电中性和单个离子的电荷",
+        "D": "把异号电荷抵消当成总电荷不守恒"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-10",
+      "topicCode": "C-MATTER-004",
+      "bilingualContentSha256": "6ab5a6a634342ef087eb5944c6601112670b0af7e7871a6e00ea45cf9a21acdb",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把可溶性硝酸钠的离子当成中和粒子",
+        "B": "混淆中和后的旁观离子与生成水的离子",
+        "C": "误认为钾盐中两个离子相遇会生成水"
+      }
+    },
+    {
+      "key": "c-theory-001-followup-01",
+      "topicCode": "C-THEORY-001",
+      "bilingualContentSha256": "2fed140ee1a6b8df99b749819193f03505fb60c294bb524875f944fd24571a6e",
+      "answer": "A",
+      "misconceptions": {
+        "B": "混淆区分同位素和确定元素的依据",
+        "C": "忽略不同元素的离子可以有相同电子数",
+        "D": "把样品数量当作原子核的特征"
+      }
+    },
+    {
+      "key": "c-theory-001-followup-02",
+      "topicCode": "C-THEORY-001",
+      "bilingualContentSha256": "9413a51730952fcd482ebd0ffb35531d01cecba903a7aa363382d72068f4093e",
+      "answer": "C",
+      "misconceptions": {
+        "A": "将核内质子数与核外电子数相加",
+        "B": "按多一个电子的阴离子计数",
+        "D": "按少一个电子的阳离子计数"
+      }
+    },
+    {
+      "key": "c-theory-001-followup-03",
+      "topicCode": "C-THEORY-001",
+      "bilingualContentSha256": "a2e94fdae51a0b84446773e82267df536b9472f097d4c4e819aa6df8da91dd47",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把质量数直接当作中子数",
+        "C": "将质量数与质子数相加",
+        "D": "假定中子数必与质子数相等"
+      }
+    },
+    {
+      "key": "c-theory-001-followup-04",
+      "topicCode": "C-THEORY-001",
+      "bilingualContentSha256": "378615f254267bd214fba08f48098f0dcfbc6db855cf8d8f55f5a295eb4c6642",
+      "answer": "C",
+      "misconceptions": {
+        "A": "使用中性镁原子的电子数",
+        "B": "把失去两个电子算成得到两个",
+        "D": "把电荷数当成剩余电子数"
+      }
+    },
+    {
+      "key": "c-theory-001-followup-05",
+      "topicCode": "C-THEORY-001",
+      "bilingualContentSha256": "c107398a73ad5a59a2acd0c91d587a99ae013e8388a8520274e41d2abb34b7f1",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把已填满的内层误当作最外层",
+        "C": "只考虑填满外层而忽略失去一个电子更容易",
+        "D": "漏掉第三层的一个价电子"
+      }
+    },
+    {
+      "key": "c-theory-001-followup-06",
+      "topicCode": "C-THEORY-001",
+      "bilingualContentSha256": "e2bac6ab1f40e2611251384f841fa66ff503c10cc26006e415582b389c5d8937",
+      "answer": "B",
+      "misconceptions": {
+        "A": "将周期位置与核内粒子总数混淆",
+        "C": "相同质子数指向同一元素而非同周期",
+        "D": "混淆同周期和同主族"
+      }
+    },
+    {
+      "key": "c-theory-001-followup-07",
+      "topicCode": "C-THEORY-001",
+      "bilingualContentSha256": "65205b7bc3dfb40c0fb6a978710dffcc515b9b25d0a5523a246705da63a80d1d",
+      "answer": "B",
+      "misconceptions": {
+        "A": "将同周期半径递减趋势颠倒",
+        "C": "由电子层数相同推断半径相等",
+        "D": "忽略镁比钠多一个质子导致核吸引增强"
+      }
+    },
+    {
+      "key": "c-theory-001-followup-08",
+      "topicCode": "C-THEORY-001",
+      "bilingualContentSha256": "6609b7f6b147356c99b754b63c4070d0b1271f544d1ddc8d2cb2eb0d721c01d0",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将同族向下失电子倾向判断反了",
+        "C": "误认为价电子数相同就没有性质差异",
+        "D": "把族内递变误判为金属类别发生改变"
+      }
+    },
+    {
+      "key": "c-theory-001-followup-09",
+      "topicCode": "C-THEORY-001",
+      "bilingualContentSha256": "35d1ab95eb8f9b9006dfce775d066f12ff247aa1e2ffc82f945bf7dfc414add9",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把碱金属的价电子特征用于稀有气体",
+        "B": "以为同族原子有相同核电荷数",
+        "C": "误把满壳层稳定性归因于易得电子"
+      }
+    },
+    {
+      "key": "c-theory-001-followup-10",
+      "topicCode": "C-THEORY-001",
+      "bilingualContentSha256": "a879211b6cf5a8decb70483838a371711b822a520280521ac5bfe8fafc038b0b",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把化学性质相近扩大到原子核稳定性",
+        "B": "把中子数不同当作元素种类不同",
+        "C": "误以为中子数能改变元素的周期表分区"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-01",
+      "topicCode": "C-THEORY-002",
+      "bilingualContentSha256": "92b1fc4b68118ccb84a811cc421df3e0792dfbb2f63eb315a2e14514eb513379",
+      "answer": "C",
+      "misconceptions": {
+        "A": "用共价分子内部的键解释离子晶体",
+        "B": "把分子间氢键当成离子晶格的主要作用",
+        "D": "套用金属键的离域电子模型"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-02",
+      "topicCode": "C-THEORY-002",
+      "bilingualContentSha256": "bd469a96b40ce9ca259801bd70db13904dd2b6452e43e5b6ff36e333eb735156",
+      "answer": "B",
+      "misconceptions": {
+        "A": "用离子键的静电吸引描述共价键",
+        "C": "混淆电子共用与电子完全转移",
+        "D": "用金属晶格中电子离域描述局部共价键"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-03",
+      "topicCode": "C-THEORY-002",
+      "bilingualContentSha256": "481abbb387f2f93233278da37303e22ab05df59c0dc3df5918610c4cde440545",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略氧和氢的电负性差异",
+        "B": "把离子对的整体电中性误作非极性共价键",
+        "D": "忽略氯比氢更强地吸引共用电子"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-04",
+      "topicCode": "C-THEORY-002",
+      "bilingualContentSha256": "216f5fe5011e50bd7fb514bab43d0d007d235e78364dff0944f1565bf1824d89",
+      "answer": "D",
+      "misconceptions": {
+        "A": "误认为共用电子必然平均分配",
+        "B": "把氢和氯的电负性顺序颠倒",
+        "C": "把极性共价键误判为完全离子化"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-05",
+      "topicCode": "C-THEORY-002",
+      "bilingualContentSha256": "9e7aa6d119e101d33047256e9526402c97c78185940ab8b45154ae63996082f7",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把极性水分子当成阴阳离子",
+        "C": "将汽化当成分子内部化学键断裂",
+        "D": "给分子液体套用金属晶格模型"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-06",
+      "topicCode": "C-THEORY-002",
+      "bilingualContentSha256": "458b45f47d200840602b4c738805943561b5b9b8d97e1dfa8555347adc21c0c2",
+      "answer": "C",
+      "misconceptions": {
+        "A": "混淆金属整体电中性和不存在带电粒子",
+        "B": "把电荷输运归为铜原子核定向移动",
+        "D": "混淆固态金属导电与熔盐导电"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-07",
+      "topicCode": "C-THEORY-002",
+      "bilingualContentSha256": "dac2a6188df6daac3dd6be412c26ab09cb5d73b7489b6003483de6426c03b13f",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把离子位置受限当作不存在离子",
+        "C": "误认为熔化导致氯化钠分解成金属",
+        "D": "用金属的电子导电模型解释熔体导电"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-08",
+      "topicCode": "C-THEORY-002",
+      "bilingualContentSha256": "b4a9adf28cb354c61432ad9f88150fa1fd668dbbaa527df21e56793800e4bc6a",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把共价网络晶体误认成分子晶体",
+        "B": "把单质碳看成异号离子晶格",
+        "C": "将石墨的层状结构移用于金刚石"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-09",
+      "topicCode": "C-THEORY-002",
+      "bilingualContentSha256": "c26b921407ed58b9e0c33c89d3af2a9293a404877702286382929e1d1fe02360",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把沸腾等同于甲烷分子解离",
+        "C": "误把液态甲烷看成离子晶体",
+        "D": "认为分子含氢就一定形成氢键"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-10",
+      "topicCode": "C-THEORY-002",
+      "bilingualContentSha256": "75a4535e645b0a6ab4a641f895a336933f16a746b83e51cbfda58590d910cef7",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把钾离子和溴离子的组合视为独立分子",
+        "C": "把氯化钠化学式单位误当成离散分子",
+        "D": "忽略氧化镁由镁离子和氧离子构成"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-01",
+      "topicCode": "C-THEORY-003",
+      "bilingualContentSha256": "ebe0bae0123c7a19032e139ac56fd690d62a69abdc0555ca581f00be30d72fce",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把正逆速率相等理解为都等于零",
+        "B": "把速率相等理解为各物质的量相等",
+        "C": "由宏观组成不变推断微观反应停止"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-02",
+      "topicCode": "C-THEORY-003",
+      "bilingualContentSha256": "2e87550f2205e88045cad5dc385c6421fdaf555c65ddd44b275383f5163be171",
+      "answer": "B",
+      "misconceptions": {
+        "A": "混淆活化能变化与反应焓变",
+        "C": "认为催化剂能使反应完全转化",
+        "D": "忽略催化剂也加快逆反应"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-03",
+      "topicCode": "C-THEORY-003",
+      "bilingualContentSha256": "44f2fe0d942bc36d98bcb02ddc7a6c25b4f8c7158122c5cc20c9d75ffd230790",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将平衡当作不再响应外界改变的终点",
+        "C": "把平衡移动等同于失去可逆性",
+        "D": "把增加反应物浓度后的移动方向判反"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-04",
+      "topicCode": "C-THEORY-003",
+      "bilingualContentSha256": "24cae8509ff145d8a9b565e93eaa1984bd0c353da8aaadc593601854a22ed2bb",
+      "answer": "A",
+      "misconceptions": {
+        "B": "误以为压缩有利于气体分子数增多",
+        "C": "忽略两侧气体系数之和不同",
+        "D": "把气体物质的量减少误解为必然析出固体"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-05",
+      "topicCode": "C-THEORY-003",
+      "bilingualContentSha256": "8712acc2dc20d9d437d4d7880be9b5e40deb7bf170cfc73a19b30f5e6aed614d",
+      "answer": "C",
+      "misconceptions": {
+        "A": "混淆升温加快速率与平衡偏向放热方向",
+        "B": "误将升温理解为立即完全转化",
+        "D": "忽略温度对放热平衡的影响"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-06",
+      "topicCode": "C-THEORY-003",
+      "bilingualContentSha256": "9309360382eb9f027e66b1db2bb50f5c647aed12a8e9cabd14b1334688618458",
+      "answer": "C",
+      "misconceptions": {
+        "A": "认为颗粒变小会降低摩尔质量",
+        "B": "混淆固体表面积增大与液相浓度改变",
+        "D": "把形态变化当成反应计量关系变化"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-07",
+      "topicCode": "C-THEORY-003",
+      "bilingualContentSha256": "d5153bab14a24ae27adfb9ca5d0fabed366051bc2865640b2748fdfc88eeae91",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把升温误解为反应物身份改变",
+        "B": "认为加热能消除活化能垒",
+        "C": "将有效碰撞比例增加夸大为全部有效"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-08",
+      "topicCode": "C-THEORY-003",
+      "bilingualContentSha256": "26167e7b585446be1bc57f9c63c31b7acccce08b2b20a0eb41e83e222b0aba69",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把移走产物后的补偿方向判反",
+        "C": "忽略移走产物会打破原平衡",
+        "D": "误认为恒温改变组成能改变平衡常数"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-09",
+      "topicCode": "C-THEORY-003",
+      "bilingualContentSha256": "8bd5b1d91094a087df4718e90dd70103c71b2d31ba822c9efc07b640707ba14c",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把封闭误当成停止微观反应",
+        "B": "混淆封闭体系与孤立体系",
+        "D": "误以为挥发导致分子消失"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-10",
+      "topicCode": "C-THEORY-003",
+      "bilingualContentSha256": "1dbefb3e145ad57a19cb959cdc4804331a2fae4e7948cc2ac99211dc38ca4499",
+      "answer": "B",
+      "misconceptions": {
+        "A": "将更快达到平衡误作反应不可逆",
+        "C": "将反应速率变化误作平衡常数变化",
+        "D": "误认为催化剂靠持续消耗某一组分起作用"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-01",
+      "topicCode": "C-THEORY-004",
+      "bilingualContentSha256": "6f1e4aadb4cae63be367686f0232d13cdccb4b7cfe9fb2014047c775240fdb18",
+      "answer": "C",
+      "misconceptions": {
+        "A": "将金属的电子导电纳入电解质定义",
+        "B": "混淆溶解和产生离子",
+        "D": "只看固态导电性，忽略水溶液和熔体"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-02",
+      "topicCode": "C-THEORY-004",
+      "bilingualContentSha256": "968ceb4aa2e8bfa632e4b8bf1f737a753b229a041a8f5ff7b302e3cccd9ec94c",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略氢氧化钠溶解时解离出离子",
+        "B": "把可溶性离子化合物当作不电离的分子",
+        "D": "误认为氯化氢以分子存在就不会在水中电离"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-03",
+      "topicCode": "C-THEORY-004",
+      "bilingualContentSha256": "13b7c600a1860bde4fbaaf210dd94406c539a33447553eac1788043969c6708a",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把电离强弱与难溶性混为一谈",
+        "B": "根据化学式中原子数量判断电离能力",
+        "C": "混淆电离程度与配制浓度"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-04",
+      "topicCode": "C-THEORY-004",
+      "bilingualContentSha256": "32d5b06e2b17b30806d129ac83b9ff87bd344ba3a7bffb5863a2869c5c501f9a",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把弱酸当作完全电离的强酸",
+        "C": "把部分电离理解为完全不电离",
+        "D": "忽略乙酸是具有确定组成的化合物"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-05",
+      "topicCode": "C-THEORY-004",
+      "bilingualContentSha256": "ad04a471ae10456c64b9ccf7b341b656abf51e39f61773e78d8b795bb5cca73a",
+      "answer": "A",
+      "misconceptions": {
+        "B": "误认为中性水分子的移动传递净电荷",
+        "C": "照搬金属导线中的载流子模型",
+        "D": "把静止晶格当作溶液中的载流粒子"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-06",
+      "topicCode": "C-THEORY-004",
+      "bilingualContentSha256": "910740e6f05e9c27b10a554c8f4c3fc84ae17329497f4e89f9e97ef5dc3758fa",
+      "answer": "D",
+      "misconceptions": {
+        "A": "未识别盐酸在水中高度电离",
+        "B": "把部分电离的乙酸判为强酸",
+        "C": "将碳酸可分步给出质子等同于完全电离"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-07",
+      "topicCode": "C-THEORY-004",
+      "bilingualContentSha256": "810f1cb49b3e6bd123dee43564a68341682eb6a9e2f9219891f5b6202714f67f",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把氨的可逆反应当作完全转化",
+        "B": "误以为溶剂水全部转为氢氧根",
+        "C": "把弱碱性等同于完全不与水反应"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-08",
+      "topicCode": "C-THEORY-004",
+      "bilingualContentSha256": "ee89ac37a23cef16b84cf058efc054263bfe09c9143ae244e875fd88140baf99",
+      "answer": "A",
+      "misconceptions": {
+        "B": "只凭干燥固体不导电判定非电解质",
+        "C": "混淆晶格中离子不能自由移动与没有离子",
+        "D": "结论相同但将氯化钠误分类为金属"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-09",
+      "topicCode": "C-THEORY-004",
+      "bilingualContentSha256": "8eb31e2b38a1043977fbac97087f0c3196bcb3af56ff36b791e58c07bc625dfc",
+      "answer": "C",
+      "misconceptions": {
+        "A": "将离子浓度降低等同于电离比例下降",
+        "B": "把稀释当成消除电离",
+        "D": "把促进电离夸大为完全电离"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-10",
+      "topicCode": "C-THEORY-004",
+      "bilingualContentSha256": "5d8a1db03184735bf46b87f2003e51ea0aecc8ffb37c079495748d3d81f33f01",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把弱酸给出质子的倾向较弱理解为零",
+        "C": "用浓度高低代替酸本身强弱",
+        "D": "把离子浓度低误判为不存在离子"
+      }
+    },
+    {
+      "key": "c-exp-001-followup-02",
+      "topicCode": "C-EXP-001",
+      "bilingualContentSha256": "5e33786ab4524698faf81c8eb5fa8419f560cbb91e92f0588f4a6ff59347d719",
+      "answer": "D",
+      "misconceptions": {
+        "A": "混用凹液面底部与边缘的读数基准",
+        "B": "俯视刻度产生偏高的视差",
+        "C": "仰视刻度产生偏低的视差"
+      }
+    },
+    {
+      "key": "c-exp-001-followup-03",
+      "topicCode": "C-EXP-001",
+      "bilingualContentSha256": "1ce364ed2dcea44fe36a3b88a63a73d7fe3c72e27b79c67f40e670795cc20375",
+      "answer": "C",
+      "misconceptions": {
+        "A": "将向试剂瓶加压误作移液管吸液",
+        "B": "把密闭加热误作安全的移液方法",
+        "D": "忽略口吸造成的直接暴露风险"
+      }
+    },
+    {
+      "key": "c-exp-001-followup-04",
+      "topicCode": "C-EXP-001",
+      "bilingualContentSha256": "4426876c462946032dc4e3972dc407736bf44ce25b730dcace83ac07bfb1c1dc",
+      "answer": "B",
+      "misconceptions": {
+        "A": "忽略管口喷溅对观察者眼睛的风险",
+        "C": "只避开自己而忽略周围人员",
+        "D": "忽略密闭加热时压力积聚的风险"
+      }
+    },
+    {
+      "key": "c-exp-001-followup-05",
+      "topicCode": "C-EXP-001",
+      "bilingualContentSha256": "fb70c1ab7365b32643b20e0ab25835999ddd64d6d7229bca8152823de7b55121",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把烧杯的粗略刻度当成定容标线",
+        "B": "混淆蒸发浓缩和准确定容",
+        "D": "把少量反应容器当成精密量器"
+      }
+    },
+    {
+      "key": "c-exp-001-followup-06",
+      "topicCode": "C-EXP-001",
+      "bilingualContentSha256": "9e62e4021e004f62178f433aab8ee580e2cca2cd5e1f1916bba773f8276d2f4a",
+      "answer": "A",
+      "misconceptions": {
+        "B": "混淆排除气泡与改变仪器标定温度",
+        "C": "把尖嘴空隙造成的误差当作视线误差",
+        "D": "误以为排气泡能代替终点体积读数"
+      }
+    },
+    {
+      "key": "c-exp-001-followup-07",
+      "topicCode": "C-EXP-001",
+      "bilingualContentSha256": "b03b02443362f1dcb61d019115f7f84067b6f2c5b1b2fb1c5c9a1e5441540f3a",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把温度稳定与扣除容器质量混淆",
+        "B": "将冷却作用夸大为隔绝水分",
+        "D": "没有区分读数受扰和实际质量变化"
+      }
+    },
+    {
+      "key": "c-exp-001-followup-08",
+      "topicCode": "C-EXP-001",
+      "bilingualContentSha256": "568e94893a618424b25255ae91e7099b682803237af3cb8f98b8e41bcdfc5dba",
+      "answer": "B",
+      "misconceptions": {
+        "A": "忽略取出后可能污染整瓶试剂",
+        "C": "忽略不同废液间的相容性",
+        "D": "把味觉当成实验室试剂鉴别手段"
+      }
+    },
+    {
+      "key": "c-exp-002-followup-01",
+      "topicCode": "C-EXP-002",
+      "bilingualContentSha256": "ab13065c41cc7a009a66a19643649dfd46d5fae546559bf9d122530f3de2c8f5",
+      "answer": "B",
+      "misconceptions": {
+        "A": "选择只形成盐溶液且不含碳的组合",
+        "C": "忽略铜与稀盐酸组合不含碳源",
+        "D": "忽略纯水不能提供碳元素"
+      }
+    },
+    {
+      "key": "c-exp-002-followup-02",
+      "topicCode": "C-EXP-002",
+      "bilingualContentSha256": "bcb8af4d2d0e7ea7967f4078e9989be05ca2ea31b49dac07759d6958fa4d867a",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把液氧的颜色套给常温氧气",
+        "C": "误用碱性气体的石蕊检验现象",
+        "D": "将二氧化碳的特征现象用于氧气"
+      }
+    },
+    {
+      "key": "c-exp-002-followup-03",
+      "topicCode": "C-EXP-002",
+      "bilingualContentSha256": "841b48aabbba3d4b09f39d0ff7fd9de5266c6b3a132d9bb2b8ebb72d42572040",
+      "answer": "D",
+      "misconceptions": {
+        "A": "将氧气的助燃检验用于氨气",
+        "B": "把氨气与二氧化碳的检验混淆",
+        "C": "颠倒碱性气体对湿润石蕊的作用"
+      }
+    },
+    {
+      "key": "c-exp-002-followup-04",
+      "topicCode": "C-EXP-002",
+      "bilingualContentSha256": "d73b6f7b33ea322d98efb3b21a02dcc22e7837b5c8a68655acc973e23c9eff37",
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略易溶气体会进入水相",
+        "C": "忽略气体与水反应会改变样品",
+        "D": "未区分待收集的气体和室温液体"
+      }
+    },
+    {
+      "key": "c-exp-002-followup-07",
+      "topicCode": "C-EXP-002",
+      "bilingualContentSha256": "80db5eb7ce2bec09e3c77a2119b5b12f49eb537aa609aee289784915eb5f6ff8",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把防止泄漏误作气体定量分析",
+        "B": "混淆气密性与气体外观检验",
+        "D": "把防漏当成除去水蒸气"
+      }
+    },
+    {
+      "key": "c-exp-002-followup-08",
+      "topicCode": "C-EXP-002",
+      "bilingualContentSha256": "c5e6a03447be2a42303c7e2bea2ae1afe78eaae2947ea611ac01abd1e8e376f2",
+      "answer": "C",
+      "misconceptions": {
+        "A": "误以为催化剂提供产物中的全部氧",
+        "B": "混淆加快反应和除去水分",
+        "D": "把催化剂视为按计量消耗的反应物"
+      }
+    },
+    {
+      "key": "c-exp-002-followup-09",
+      "topicCode": "C-EXP-002",
+      "bilingualContentSha256": "fb7815f8e89ee650d668ddd667d6cbcbefd0cb13829b572a5b31a084ffdbb4e6",
+      "answer": "A",
+      "misconceptions": {
+        "B": "提出的难溶产物无法解释沉淀消失",
+        "C": "将固体溶解误判为挥发",
+        "D": "把溶质转化误判成溶剂被移除"
+      }
+    },
+    {
+      "key": "c-exp-002-followup-10",
+      "topicCode": "C-EXP-002",
+      "bilingualContentSha256": "c791ffd9a1a13cfcbef6c97e6fa872ef638d882a423bdd7ad805a99bee8b1d2b",
+      "answer": "B",
+      "misconceptions": {
+        "A": "误把干燥当成元素种类改变",
+        "C": "忽略干燥过程须保留目标气体",
+        "D": "把引入水分当成除水前提"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-01",
+      "topicCode": "C-EXP-003",
+      "bilingualContentSha256": "8ef3c4a48aa586d7e8a741697ecb53b9ef624b8212ad106ee95cec7a32a0e1d8",
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略题设不蒸发水且沙不溶",
+        "B": "未利用沙粒与液体的颗粒尺寸差异",
+        "C": "误以为稀释就能分离不溶固体"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-02",
+      "topicCode": "C-EXP-003",
+      "bilingualContentSha256": "79d7f77bb7c417da735c84feb0e32c34074c307e320a21b95502e92913fff536",
+      "answer": "A",
+      "misconceptions": {
+        "B": "颠倒滤材对液体和颗粒的通透性",
+        "C": "假定过滤会让盐离子发生化学转化",
+        "D": "混淆机械过滤与挥发分离"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-03",
+      "topicCode": "C-EXP-003",
+      "bilingualContentSha256": "1bc179bf0ef069a07de1eb85588dd5f2383087d1184119ff762f25dd84204ee8",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把均一盐溶液当成分层液体",
+        "C": "假定盐晶体可以从溶液中被磁力分出",
+        "D": "忽略过滤不能截留溶解态盐"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-04",
+      "topicCode": "C-EXP-003",
+      "bilingualContentSha256": "93081ac73e1e8b9507c29d47a4f953229c321141391a50d099404952c3b56dc2",
+      "answer": "B",
+      "misconceptions": {
+        "A": "误以为普通滤纸可以截留盐离子",
+        "C": "把回收目标由水换成盐",
+        "D": "将均一盐水当成不相溶的液层"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-05",
+      "topicCode": "C-EXP-003",
+      "bilingualContentSha256": "42d152fb242548a35ec81ee814ffe6b9cda134c96a5205def5f7fe8dbd1afee2",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把不相溶液体分层当成固液过滤",
+        "B": "将高温处理固体的容器用作分液器",
+        "D": "把定量移取工具当成过滤工具"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-06",
+      "topicCode": "C-EXP-003",
+      "bilingualContentSha256": "637c6d6f8b0f6df61aa5dbe27f8536e89846419510018798c3a7db934c038a86",
+      "answer": "B",
+      "misconceptions": {
+        "A": "忽略水相中的水是液态且目标是转移溶质",
+        "C": "把溶解分子当作可机械截留的颗粒",
+        "D": "假设溶解度差异能用磁性分选"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-07",
+      "topicCode": "C-EXP-003",
+      "bilingualContentSha256": "2f256e2471e2e347d4dd0fbbf1beb61d9bd0a592ce23a48ba94ff12a280d0512",
+      "answer": "B",
+      "misconceptions": {
+        "A": "忽略热饱和溶液中的溶质仍为溶解态",
+        "C": "忽略加入热水会稀释原来的饱和溶液",
+        "D": "未利用降温会使溶解度减小的条件"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-08",
+      "topicCode": "C-EXP-003",
+      "bilingualContentSha256": "b1aae39915c36c79e8ca83f574c738e22873401474b8729fe1ce7b8dedce26a6",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把互溶液体的分离当作固液分离",
+        "C": "忽略互溶液体不会静置分层",
+        "D": "将挥发性差异当成磁性差异"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-09",
+      "topicCode": "C-EXP-003",
+      "bilingualContentSha256": "70a05552c91af0dc0b268f2aa27a3ca95da9b45fd3069d971cc693ae608137e3",
+      "answer": "C",
+      "misconceptions": {
+        "A": "误认为干燥固体可依靠液体过滤分开",
+        "B": "把两种固体当作分层液体",
+        "D": "忽略干混合物没有溶剂"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-10",
+      "topicCode": "C-EXP-003",
+      "bilingualContentSha256": "53416a7bb8dba6cb62864c5230a206a05c9d851c7d375c2cbfb53293fc7c2672",
+      "answer": "D",
+      "misconceptions": {
+        "A": "以外观代替反应选择性判断",
+        "B": "只考虑除杂而忽略目标产物损失",
+        "C": "忽略引入难除新杂质会降低纯度"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-01",
+      "topicCode": "C-EXP-004",
+      "bilingualContentSha256": "655617b59c599e53ffedf63a55c55cc63e4eb82db84524b9e7b110ec72179fa8",
+      "answer": "C",
+      "misconceptions": {
+        "A": "误认为循环物流能改变同温平衡常数",
+        "B": "忽略转化为产品的原料仍需补充",
+        "D": "把总利用率提高等同于单程完全转化"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-02",
+      "topicCode": "C-EXP-004",
+      "bilingualContentSha256": "745e16e813d6cae203cdc90e776c6ace3ba8c143f75ee27ca3c8c2a1bc7d35e5",
+      "answer": "D",
+      "misconceptions": {
+        "A": "颠倒氢气和氨的冷凝先后",
+        "B": "忽略不同组分的冷凝条件不同",
+        "C": "将目标液相和未反应气相对调"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-03",
+      "topicCode": "C-EXP-004",
+      "bilingualContentSha256": "cb01bf838ba18dd8918696ebf699bf1343249f0c31b45f183fb12b86c75ba3cf",
+      "answer": "D",
+      "misconceptions": {
+        "A": "混淆催化剂与含氮原料",
+        "B": "误认为催化剂能消除可逆性",
+        "C": "忽略正反应放热时升温不利于平衡产率"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-04",
+      "topicCode": "C-EXP-004",
+      "bilingualContentSha256": "b86218a3130a6798f8d588783a173140c2d155d0f7cefd7b06739440fcfbae8e",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将促进反应的物质当成含硫产品",
+        "C": "把催化作用当作按计量提供氧",
+        "D": "混淆促进氧化与脱除硫元素"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-05",
+      "topicCode": "C-EXP-004",
+      "bilingualContentSha256": "67e3a784fa8f38870555fc0a463083570dd6e676ebe7ab25b34bf20f250d64f3",
+      "answer": "C",
+      "misconceptions": {
+        "A": "混淆会发生反应与适合直接吸收",
+        "B": "将水合反应当成还原过程",
+        "D": "把气体吸收误作固体过滤"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-06",
+      "topicCode": "C-EXP-004",
+      "bilingualContentSha256": "470ec9dbf801817e747d53bf58e59526cd6786c963b1f6ebe8a86483d5ea6563",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把防止副反应理解成消耗目标碱",
+        "B": "误把隔离不同产物当成改变它们的种类",
+        "C": "忽略隔开产物区仍须维持电荷传递"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-07",
+      "topicCode": "C-EXP-004",
+      "bilingualContentSha256": "102c113d3dcb279581f0a4d8e60a077af2278bed771cd2056dbbcfab0d28f365",
+      "answer": "B",
+      "misconceptions": {
+        "A": "混淆除去钙镁与阻断钠离子迁移",
+        "C": "把保护膜当成阻止目标电极反应",
+        "D": "将去除杂质离子扩大到去除原料离子"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-08",
+      "topicCode": "C-EXP-004",
+      "bilingualContentSha256": "839c540de83cc0f30f6266ab952bebad1ae3e863c2e3665138f1be871d4b30a5",
+      "answer": "A",
+      "misconceptions": {
+        "B": "混淆回收氨和增加钠元素含量",
+        "C": "忽略回收本身就是为了回用",
+        "D": "误认为循环利用会改变同温平衡常数"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-09",
+      "topicCode": "C-EXP-004",
+      "bilingualContentSha256": "c9f6d4bfc59ff5c3c6790b73f826571d30cf1760189b31c8b9d451b4f418c96a",
+      "answer": "B",
+      "misconceptions": {
+        "A": "仅采用第二步回收率，漏计提取损失",
+        "C": "只算第一步提取比例，漏计回收损失",
+        "D": "把两步基数不同的百分率相加"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-10",
+      "topicCode": "C-EXP-004",
+      "bilingualContentSha256": "c3630ae8736774bdc1aa40f3203349c71b7d0ddffb7c8d383a3a61855cfcefe5",
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略目标金属已转入液相",
+        "C": "将溶解金属与不溶矿渣的去向颠倒",
+        "D": "误以为溶解金属全部吸附在干滤纸上"
+      }
+    },
+    {
+      "key": "p-mech-001-followup-01",
+      "topicCode": "P-MECH-001",
+      "bilingualContentSha256": "6ab8b29566e96e0a21dda6d79ee3ebc605de8bfde3553fa1dbc643d7e97880d0",
+      "answer": "C",
+      "misconceptions": {
+        "A": "直接相加两段速率而未乘时间",
+        "B": "把全程按第一段速率计算",
+        "D": "把全程按第二段速率计算"
+      }
+    },
+    {
+      "key": "p-mech-001-followup-02",
+      "topicCode": "P-MECH-001",
+      "bilingualContentSha256": "f150e086091600f94703e9bbfc830b06bd77b5695da5a36d2e2ddbdc0fc128ac",
+      "answer": "D",
+      "misconceptions": {
+        "A": "直接采用快车对地速率",
+        "B": "把同向行驶的速率相加",
+        "C": "误用慢车对地速率"
+      }
+    },
+    {
+      "key": "p-mech-001-followup-03",
+      "topicCode": "P-MECH-001",
+      "bilingualContentSha256": "40ce1792caa852f280242bd66381cedfe335f9cf3967a8337304034dfd50565f",
+      "answer": "B",
+      "misconceptions": {
+        "A": "颠倒路程和位移所对应的平均量",
+        "C": "用总路程同时计算平均速度和平均速率",
+        "D": "只用单程路程求速率并把往返路程当位移"
+      }
+    },
+    {
+      "key": "p-mech-001-followup-04",
+      "topicCode": "P-MECH-001",
+      "bilingualContentSha256": "23aa0ddbe4601809d2bb24e8987daf7efa6ccf3dfbe1870aecf6e1c9c80632b7",
+      "answer": "A",
+      "misconceptions": {
+        "B": "用位置变化除以末时刻而非时间间隔",
+        "C": "把时间间隔数值当作图线斜率",
+        "D": "只求位置变化而未除以用时"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-01",
+      "topicCode": "P-MECH-002",
+      "bilingualContentSha256": "c81d87c0b024b6aebf2ed618f4070cfb7a1cf557ed8629af60bdab605fd306e5",
+      "answer": "D",
+      "misconceptions": {
+        "A": "求出合力后漏除质量",
+        "B": "将反向力相加且未除质量",
+        "C": "把物体质量的数值当作加速度"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-02",
+      "topicCode": "P-MECH-002",
+      "bilingualContentSha256": "3cd4ef99cc1aa9c2340e250aeee173518f9bc14650acffbd6c4ee4acb7033745",
+      "answer": "A",
+      "misconceptions": {
+        "B": "未认清相互作用的双方是书和桌面",
+        "C": "把书所受平衡力当成作用力和反作用力",
+        "D": "选取了重力的反作用力而非支持力的反作用力"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-03",
+      "topicCode": "P-MECH-002",
+      "bilingualContentSha256": "89d03be3567d1bc1be12626249e22a453093ef9c749c25ae6690f57d6e4e19f2",
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略静摩擦力应阻碍相对运动趋势",
+        "C": "以为静止就一定没有摩擦力",
+        "D": "把最大静摩擦力当作实际静摩擦力"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-04",
+      "topicCode": "P-MECH-002",
+      "bilingualContentSha256": "9a96e0b9e153f730a73dfb22ad4fb102d635f99b87bc2bf6d154cbe87ddaf246",
+      "answer": "B",
+      "misconceptions": {
+        "A": "只将质量乘摩擦因数，未换算支持力",
+        "C": "误将质量除以动摩擦因数",
+        "D": "把支持力直接当摩擦力"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-05",
+      "topicCode": "P-MECH-002",
+      "bilingualContentSha256": "ec997e45748b04c8051b6650fff421815c15367dbcb20e2b209eead119f652bc",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略向上加速产生的超重",
+        "B": "套用向下加速时的失重关系",
+        "D": "把合力当作秤对人的支持力"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-06",
+      "topicCode": "P-MECH-002",
+      "bilingualContentSha256": "d8f7838c2cf2018e507d75eaf86f6f06080b4fe0b66c16cbf5ace3d7272e38a5",
+      "answer": "B",
+      "misconceptions": {
+        "A": "用重力加速度除以倾角正弦",
+        "C": "未把重力投影到斜面方向",
+        "D": "把无摩擦理解为沿斜面无合力"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-07",
+      "topicCode": "P-MECH-002",
+      "bilingualContentSha256": "8a398b4bde4e6e04b001e1d97bde7f162b53054e12ebc365016e99b923f2ae89",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把拉力全部当成轻绳张力",
+        "B": "把整体加速度数值当张力",
+        "D": "把被拉滑块的合力当张力"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-08",
+      "topicCode": "P-MECH-002",
+      "bilingualContentSha256": "810246e120df1dcaa41e335868f7ee38531405cd3367c07dab12a964989b497d",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略月球表面重力加速度较小",
+        "B": "把重力随地点变化误归于质量",
+        "D": "将离开地球误认为失去质量"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-09",
+      "topicCode": "P-MECH-002",
+      "bilingualContentSha256": "7304dc17eda2f00892934032e76bfab11e83e2d6ec81eb93806245dc339e0e42",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把加速度方向取成初速度方向",
+        "B": "忽略向左合力产生的加速度",
+        "C": "认为运动方向决定合力方向"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-10",
+      "topicCode": "P-MECH-002",
+      "bilingualContentSha256": "9e70367662a4f5df654c8b60930608b2fe5595f10af713dc6a5b74dc8edaeee8",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把原加速度直接除以新质量",
+        "C": "按质量正比放大加速度",
+        "D": "忽略相同合力下质量的影响"
+      }
+    },
+    {
+      "key": "p-mech-003-followup-01",
+      "topicCode": "P-MECH-003",
+      "bilingualContentSha256": "6dbebcace733752d2b2198e68cb6e9a554cf1bbb5452bd75e0aac2684f7e8815",
+      "answer": "A",
+      "misconceptions": {
+        "B": "用合力除以作用时间求冲量",
+        "C": "把力的数值直接当动量变化",
+        "D": "只取作用时间遗漏力的大小"
+      }
+    },
+    {
+      "key": "p-mech-003-followup-02",
+      "topicCode": "P-MECH-003",
+      "bilingualContentSha256": "0c8cc7bcf03049f490b68461772a843ffe0bd080eb7718099052d9a44ae8a575",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把单程速率当作动量变化量",
+        "B": "只比较速率忽略速度反向",
+        "D": "只算单个时刻的动量大小"
+      }
+    },
+    {
+      "key": "p-mech-003-followup-04",
+      "topicCode": "P-MECH-003",
+      "bilingualContentSha256": "93f5cce11d467a68613f2ca4c8f227531fcf03c830713b83c0d1148895d66eb1",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略两者动量方向应相反",
+        "B": "所得反冲动量远超抛出物的动量",
+        "D": "把等大动量误作等大速率"
+      }
+    },
+    {
+      "key": "p-mech-003-followup-05",
+      "topicCode": "P-MECH-003",
+      "bilingualContentSha256": "5a86a38974ddb83463257e2605f116f3b339c181b82f7b0aa3dd0897f53623fc",
+      "answer": "C",
+      "misconceptions": {
+        "A": "按粘连碰撞分配共同速度",
+        "B": "忽略碰撞对静止车的冲量",
+        "D": "让第一辆车反弹却未补偿系统动量"
+      }
+    },
+    {
+      "key": "p-mech-003-followup-06",
+      "topicCode": "P-MECH-003",
+      "bilingualContentSha256": "1099a8b559aefba22ccaff46e625c78edfa93ca2775fd333fc57b1db69f70260",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把一辆车的末动能当总损失",
+        "C": "误认为粘连碰撞动能守恒",
+        "D": "忽略粘连后整体仍有动能"
+      }
+    },
+    {
+      "key": "p-mech-003-followup-07",
+      "topicCode": "P-MECH-003",
+      "bilingualContentSha256": "f58d537da74a2daef7655f293231ce5ad524bf9d09eb624e940b5a028d9ef2fa",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把峰值力直接当冲量",
+        "C": "只算平均力未乘总时间",
+        "D": "按峰值力全程不变计算"
+      }
+    },
+    {
+      "key": "p-mech-003-followup-08",
+      "topicCode": "P-MECH-003",
+      "bilingualContentSha256": "52190564f97db2a4d87c726156f168be125aaf19cf13a6c44d1b1c3e6bfb2555",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把减小平均力误作消除冲量",
+        "C": "否认动量方向且忽视作用时间",
+        "D": "混淆动能变化与冲量关系"
+      }
+    },
+    {
+      "key": "p-mech-003-followup-09",
+      "topicCode": "P-MECH-003",
+      "bilingualContentSha256": "35c83c1264e5f5c2cd01d0608de58e55e7f0d0773b7505eaf2848719b1ad0ef0",
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略每个人受到对方的冲量",
+        "B": "忽略人体内能可转化为动能",
+        "C": "把系统动量守恒套到个人速率上"
+      }
+    },
+    {
+      "key": "p-mech-003-followup-10",
+      "topicCode": "P-MECH-003",
+      "bilingualContentSha256": "04805a2a8874aca59c32f3008d013f8ce52e0e6277f2eff302f18acc9f3ee16e",
+      "answer": "D",
+      "misconceptions": {
+        "A": "质量加倍时将速率也加倍",
+        "B": "两块同向运动无法保持总动量为零",
+        "C": "忽略质量差异直接取等速率"
+      }
+    },
+    {
+      "key": "p-mech-004-followup-01",
+      "topicCode": "P-MECH-004",
+      "bilingualContentSha256": "e0c43f0c45af1a7a221b67b0c44dfe57aff0d53230d64ecb2e697809e885e23f",
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略力与位移的夹角",
+        "B": "只求水平分力未乘位移",
+        "C": "用位移与力的乘积除以夹角余弦"
+      }
+    },
+    {
+      "key": "p-mech-004-followup-02",
+      "topicCode": "P-MECH-004",
+      "bilingualContentSha256": "4ee86bac2466ab20b3ed3dd19801bb922de5da0226da6867a9e4b0e5f9e98d91",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把速率一次方代入动能公式",
+        "C": "混淆动量大小与动能",
+        "D": "漏掉动能公式中的二分之一"
+      }
+    },
+    {
+      "key": "p-mech-004-followup-03",
+      "topicCode": "P-MECH-004",
+      "bilingualContentSha256": "a4082b9b1fbc3be7c433e13f8ee27164cf2beca1026ce353769c915e90bef767",
+      "answer": "C",
+      "misconceptions": {
+        "A": "只计算重力未乘上升高度",
+        "B": "只乘质量和高度遗漏重力加速度",
+        "D": "用重力除以高度求势能增量"
+      }
+    },
+    {
+      "key": "p-mech-004-followup-04",
+      "topicCode": "P-MECH-004",
+      "bilingualContentSha256": "55a94445dc01c3fc643b018378cace1918803c39b0a9f4edef0676c27a0a6871",
+      "answer": "D",
+      "misconceptions": {
+        "A": "将负功按正功计入末动能",
+        "B": "只取功的绝对值忽略初动能",
+        "C": "将初动能与功的绝对值相乘"
+      }
+    },
+    {
+      "key": "p-mech-004-followup-05",
+      "topicCode": "P-MECH-004",
+      "bilingualContentSha256": "f0b41f75ff94b0ae26dec895ca008e1aa6f98ee7e913216937a67c0ba92537ee",
+      "answer": "B",
+      "misconceptions": {
+        "A": "用重力除以上升速率",
+        "C": "用质量代替提升力计算功率",
+        "D": "只求提升力未乘上升速率"
+      }
+    },
+    {
+      "key": "p-mech-004-followup-06",
+      "topicCode": "P-MECH-004",
+      "bilingualContentSha256": "3cf516d67c4766ba5997ade3fd71765e9a405cdbf7a2bd314415dbb52360792a",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把压缩末态的弹力当作储能",
+        "B": "用最大弹力代替全过程平均弹力",
+        "C": "只求平均弹力未乘压缩量"
+      }
+    },
+    {
+      "key": "p-mech-004-followup-07",
+      "topicCode": "P-MECH-004",
+      "bilingualContentSha256": "9ee5be85e271e6d1edbcab734c164fd37ada78143bd27f8dbf4a60787b72fac4",
+      "answer": "A",
+      "misconceptions": {
+        "B": "误用输入能量除以有用功",
+        "C": "未核对损耗占输入能量的三成",
+        "D": "把损耗比例误当成有用功比例"
+      }
+    },
+    {
+      "key": "p-mech-004-followup-08",
+      "topicCode": "P-MECH-004",
+      "bilingualContentSha256": "b6ac71be9d56d4efae48014139e0e7d982fcd1da0c1edebfe4e036b0ef0f2e8d",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把路径长度当成重力方向位移",
+        "B": "误以为两条路径等功就必为零",
+        "D": "将重力做功与运动时长绑定"
+      }
+    },
+    {
+      "key": "p-mech-004-followup-09",
+      "topicCode": "P-MECH-004",
+      "bilingualContentSha256": "f8cd478751198b13a7b46315d65486acc60a92963264bbfa616f75eee532e0f2",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把摩擦力与滑动距离相加",
+        "B": "把摩擦力除以滑动距离",
+        "D": "对同一段相对滑动重复计热"
+      }
+    },
+    {
+      "key": "p-mech-004-followup-10",
+      "topicCode": "P-MECH-004",
+      "bilingualContentSha256": "e7011f2d20c16923ec69606b9f1b4411cf119cfad73cb0e75d28ab8a42e3ed28",
+      "answer": "B",
+      "misconceptions": {
+        "A": "此速率需要的下落高度超过题设",
+        "C": "将下落高度数值当作速率",
+        "D": "将单位质量势能减少量当作速率"
+      }
+    },
+    {
+      "key": "p-mech-005-followup-01",
+      "topicCode": "P-MECH-005",
+      "bilingualContentSha256": "78f917ae4c1ba1b09993627d38d2aa29b1b61047b34918e81e4d5714ea5d3d93",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把角速度数值当向心加速度",
+        "C": "把速率数值直接当向心加速度",
+        "D": "只算速率平方未除以半径"
+      }
+    },
+    {
+      "key": "p-mech-005-followup-02",
+      "topicCode": "P-MECH-005",
+      "bilingualContentSha256": "7a25f9fac2676ac68b1a0cb1dff27b384ea01f20c863888f7c43557f11977586",
+      "answer": "C",
+      "misconceptions": {
+        "A": "用速率代替向心合力的数值",
+        "B": "用速率一次方代替平方",
+        "D": "只算向心加速度未乘质量"
+      }
+    },
+    {
+      "key": "p-mech-005-followup-03",
+      "topicCode": "P-MECH-005",
+      "bilingualContentSha256": "85b4e8db3c856a9d9d463117e665fbb649415b6fc2ce9f6a96eab882812006b3",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把转数直接当成单圈时间",
+        "C": "把总时间与转数相乘",
+        "D": "把每秒转数误作每圈用时"
+      }
+    },
+    {
+      "key": "p-mech-005-followup-04",
+      "topicCode": "P-MECH-005",
+      "bilingualContentSha256": "d4b63e79eb7ff3671763bbf67a026605da858f0c36a3d3af62823b4c52bc0b11",
+      "answer": "A",
+      "misconceptions": {
+        "B": "混淆切向速度与向心加速度",
+        "C": "把向心加速度方向取反",
+        "D": "认为速率不变就没有加速度"
+      }
+    },
+    {
+      "key": "p-mech-005-followup-05",
+      "topicCode": "P-MECH-005",
+      "bilingualContentSha256": "4a49c382196ac00b1ca5e7cf9a287a859af718fb3f3899f259b0a55b02fef65c",
+      "answer": "D",
+      "misconceptions": {
+        "A": "按距离一次反比缩小引力",
+        "B": "认为引力与间距成正比",
+        "C": "按距离平方正比放大引力"
+      }
+    },
+    {
+      "key": "p-mech-005-followup-06",
+      "topicCode": "P-MECH-005",
+      "bilingualContentSha256": "303465dead2c95228dc7a224f3aadebfb878b17b5ef8a542fac8d5a7d1db5756",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把半径平方倍数直接当重力加速度倍数",
+        "B": "认为质量和半径的倍数可直接抵消",
+        "D": "只计质量增加忽略半径增大"
+      }
+    },
+    {
+      "key": "p-mech-005-followup-07",
+      "topicCode": "P-MECH-005",
+      "bilingualContentSha256": "4e8fa92e708ba64e5ee70a7598ffd3168d6a9230578974366967ad84c192f77a",
+      "answer": "A",
+      "misconceptions": {
+        "B": "颠倒内外轨道的速率比",
+        "C": "认为轨道线速度与半径成正比",
+        "D": "按半径一次反比计算轨道速率"
+      }
+    },
+    {
+      "key": "p-mech-005-followup-08",
+      "topicCode": "P-MECH-005",
+      "bilingualContentSha256": "fede9659c380b950f8ea26c69fd5054eee42a813496c743a0d91bd95e26e88bf",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将支持力消失理解为引力消失",
+        "C": "把视重为零等同于质量为零",
+        "D": "错误假定飞船能隔绝行星引力"
+      }
+    },
+    {
+      "key": "p-mech-005-followup-09",
+      "topicCode": "P-MECH-005",
+      "bilingualContentSha256": "eaa14dac82af42188ed5fec3de6e25e331b7fad2d5f251f9054790bad4e51e28",
+      "answer": "D",
+      "misconceptions": {
+        "A": "静摩擦力尚有余量就判为极限",
+        "B": "所需向心力超过最大静摩擦力",
+        "C": "把极限速率的平方当作速率"
+      }
+    },
+    {
+      "key": "p-mech-005-followup-10",
+      "topicCode": "P-MECH-005",
+      "bilingualContentSha256": "49b507bdc73d34e2d50229c1525d65b98ad073ad8cc6791ef5f61234c912f92e",
+      "answer": "D",
+      "misconceptions": {
+        "A": "所取速率仍需正张力并非临界值",
+        "B": "把重力加速度与半径的积当速率",
+        "C": "向心力需求小于重力会导致绳松弛"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-01",
+      "topicCode": "P-MECH-006",
+      "bilingualContentSha256": "50d737e1dd4c506976d83c54c3514634e1e48cfceb8efded97365b10f04d59a8",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把弹力计算结果又平方",
+        "C": "把劲度系数直接当回复力",
+        "D": "未按劲度系数乘以米制位移计算"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-02",
+      "topicCode": "P-MECH-006",
+      "bilingualContentSha256": "293880e51fa7ea4e697416ab61a7e56d44663ba000c2110f39202361cdbf1683",
+      "answer": "B",
+      "misconceptions": {
+        "A": "该频率对应的周期为两秒",
+        "C": "把周期数值直接当频率",
+        "D": "该频率每秒振动次数仅为题设一半"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-03",
+      "topicCode": "P-MECH-006",
+      "bilingualContentSha256": "4e33bea0ae066c70e37d37905d28bc4b2e83c4b2136c58531352dd5e23156fb7",
+      "answer": "B",
+      "misconceptions": {
+        "A": "用波长除以频率求波速",
+        "C": "把频率与波长相加",
+        "D": "将频率除以波长求波速"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-04",
+      "topicCode": "P-MECH-006",
+      "bilingualContentSha256": "2be94f31a5260a31b7bdca9e6d08acda20eb0b178b8c58a717fab501099037bb",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把波的传播当成质点随波迁移",
+        "B": "误认为质点必须逆传播方向运动",
+        "C": "把无整体迁移误解为不振动"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-05",
+      "topicCode": "P-MECH-006",
+      "bilingualContentSha256": "f03e83ef654558d00b5878a7664654beb95eef7928446433fa9731c030284ffa",
+      "answer": "C",
+      "misconceptions": {
+        "A": "按质量正比放大振动周期",
+        "B": "把质量与周期的平方根关系取反",
+        "D": "忽略惯性增大对周期的影响"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-06",
+      "topicCode": "P-MECH-006",
+      "bilingualContentSha256": "fdd1fad2aa8bf0d96fc854ce104e960116ffab3f974e307a58e93f673e4d110a",
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略摆长对单摆周期的影响",
+        "B": "按摆长正比放大周期",
+        "C": "颠倒新旧摆长对应的周期比"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-07",
+      "topicCode": "P-MECH-006",
+      "bilingualContentSha256": "2d050690b3c57baef492934f6d52bd475cfd19c651d5cab0539b476e4bca9c0e",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把最大位移处的加速度特征移到平衡点",
+        "B": "忽略弹性势能转化成动能",
+        "D": "把振动端点和经过平衡位置混淆"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-08",
+      "topicCode": "P-MECH-006",
+      "bilingualContentSha256": "a3fd02a178143bebc52306703386b397b067557d268205d9491f4c5c7b6ab3be",
+      "answer": "C",
+      "misconceptions": {
+        "A": "只取一列波的振幅",
+        "B": "误按反相抵消处理同相叠加",
+        "D": "把叠加理解为单波振幅减半"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-09",
+      "topicCode": "P-MECH-006",
+      "bilingualContentSha256": "2ad59d19251df8a6e9f575f72afec7b47fcbe8e46dafd66a071358dbbdde1334",
+      "answer": "B",
+      "misconceptions": {
+        "A": "忽略波速改变时波长也会改变",
+        "C": "忽略介质性质对传播速度的影响",
+        "D": "把波源频率不变推广到波速和波长"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-10",
+      "topicCode": "P-MECH-006",
+      "bilingualContentSha256": "eb19ec1f2df7cec07488089eabff68f9428b6beeb90c910ff38ec573dc88503e",
+      "answer": "A",
+      "misconceptions": {
+        "B": "用路程与速率之差计算时间",
+        "C": "把传播距离与速率相乘",
+        "D": "把速率与传播距离的比当时间"
+      }
+    },
+    {
+      "key": "p-em-001-followup-01",
+      "topicCode": "P-EM-001",
+      "bilingualContentSha256": "8b7dfe6c17335199ef21b81f83b06f0dfd2c46ff66a8b1ee239fb1bcbc210928",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略静电力公式中距离的平方",
+        "B": "将力按距离成正比放大",
+        "D": "把平方反比关系用成平方正比"
+      }
+    },
+    {
+      "key": "p-em-001-followup-02",
+      "topicCode": "P-EM-001",
+      "bilingualContentSha256": "5edcf821e7a776bd3c71c09c7997abe28ff1b058f61320f546f00e611c6436ae",
+      "answer": "B",
+      "misconceptions": {
+        "A": "场强与电荷的乘积仅为给定力的十分之一",
+        "C": "所得场强对应的电场力为题设的四倍",
+        "D": "忽略微库到库的单位换算"
+      }
+    },
+    {
+      "key": "p-em-001-followup-03",
+      "topicCode": "P-EM-001",
+      "bilingualContentSha256": "d74af27e70eee522d4cf26213c2ffc7e44ecb8004f79aef9154de5a8a5d36f85",
+      "answer": "C",
+      "misconceptions": {
+        "A": "将电场力误判为垂直于场强",
+        "B": "认为负电荷不受电场力",
+        "D": "按正电荷判断电场力方向"
+      }
+    },
+    {
+      "key": "p-em-001-followup-04",
+      "topicCode": "P-EM-001",
+      "bilingualContentSha256": "e2a18cc0bd2b121539dfa9fec27380c1a60dba61779955741a5b8645c64cb12b",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把电势能减少量当成带符号变化量",
+        "C": "只求电势差未乘电荷量",
+        "D": "把初末电势相加后乘电荷量"
+      }
+    },
+    {
+      "key": "p-em-001-followup-05",
+      "topicCode": "P-EM-001",
+      "bilingualContentSha256": "a91dc394ec6518a5a22de9312f94b9f121ea7e982f7eba04c2481764350d32c8",
+      "answer": "B",
+      "misconceptions": {
+        "A": "用场强除以沿场距离",
+        "C": "把沿场距离除以场强",
+        "D": "未核对该电势降对应的距离为零点二五米"
+      }
+    },
+    {
+      "key": "p-em-001-followup-08",
+      "topicCode": "P-EM-001",
+      "bilingualContentSha256": "d29c21a91c15d89fcb7b1e8eb492f941fd380b5c7cf41ab13da8b96d37a87ff7",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略等势点间不存在电势降",
+        "B": "误以为移动电荷必克服电场力",
+        "D": "误认为静电力做功取决于路程"
+      }
+    },
+    {
+      "key": "p-em-001-followup-09",
+      "topicCode": "P-EM-001",
+      "bilingualContentSha256": "bf1ad703788cd978b8c699de4b4481b89199eefa978a0fe27156cb16631386a5",
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略中点两侧的电场对称性",
+        "B": "只叠加大小未考虑两场方向相反",
+        "C": "把中点当成点电荷所在处"
+      }
+    },
+    {
+      "key": "p-em-001-followup-10",
+      "topicCode": "P-EM-001",
+      "bilingualContentSha256": "593bc5b2fd655dca09c4a388180070639964e9e71617a28e734955350719193b",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把电荷量放到加速度公式的分母",
+        "B": "只算电场力未除以质量",
+        "C": "把电场力乘以质量求加速度"
+      }
+    },
+    {
+      "key": "p-em-002-followup-01",
+      "topicCode": "P-EM-002",
+      "bilingualContentSha256": "b7dbf97c8c2f31ab1924d05a956217034a68dfc587b11d05e1ca7595810659c1",
+      "answer": "C",
+      "misconceptions": {
+        "A": "用电阻除以电流求电压",
+        "B": "用电流除以电阻求电压",
+        "D": "直接采用电阻数值忽略给定电流"
+      }
+    },
+    {
+      "key": "p-em-002-followup-02",
+      "topicCode": "P-EM-002",
+      "bilingualContentSha256": "3f8ca231af0e8081cb906502e9bba3c53762fd3952f20d9f7f82293afd34ef28",
+      "answer": "B",
+      "misconceptions": {
+        "A": "遗漏串联的六欧电阻",
+        "C": "误用并联电阻公式",
+        "D": "将串联的两个电阻相乘"
+      }
+    },
+    {
+      "key": "p-em-002-followup-04",
+      "topicCode": "P-EM-002",
+      "bilingualContentSha256": "c3a2b7d63eed5ee022a44f4b6783ab8d4065df544c393d38f566c16084a1144d",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把电压除以电流所得电阻当功率",
+        "B": "把工作电压与电流相加",
+        "D": "只算电压平方而未除以电阻"
+      }
+    },
+    {
+      "key": "p-em-002-followup-05",
+      "topicCode": "P-EM-002",
+      "bilingualContentSha256": "152731430ef83be189c0dc44859ae1642c72068bacbe9706a5bbd12bd7ac78d3",
+      "answer": "D",
+      "misconceptions": {
+        "A": "在焦耳定律中漏掉电流的平方",
+        "B": "把电功率直接当成五秒内的热量",
+        "C": "只算电压数值未求电热"
+      }
+    },
+    {
+      "key": "p-em-002-followup-06",
+      "topicCode": "P-EM-002",
+      "bilingualContentSha256": "b3b3cf55fad8d7e4850402dd677d5df179b445c31ce65bea040b5a9300884822",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把内阻电压当路端电压",
+        "C": "电源供电时把内阻电压加到电动势上",
+        "D": "忽略内阻消耗的电压"
+      }
+    },
+    {
+      "key": "p-em-002-followup-07",
+      "topicCode": "P-EM-002",
+      "bilingualContentSha256": "f89418c4249e98e6e796b6e47ab00a5886e6d590a64d60ef01fa177325e16e1d",
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略电流表跨接电源会造成短路",
+        "B": "忽略测电流需要闭合通路",
+        "C": "将电流表按电压表接法并联"
+      }
+    },
+    {
+      "key": "p-em-002-followup-08",
+      "topicCode": "P-EM-002",
+      "bilingualContentSha256": "70c549bb178b739ce4f55d5d11ba6ec7ab1bffc31c28f78778af2ee5abe2cae3",
+      "answer": "A",
+      "misconceptions": {
+        "B": "混淆理想电压表与电流表的内阻",
+        "C": "误以为并联就能使元件短路",
+        "D": "把测量仪表想成能补偿电流的电源"
+      }
+    },
+    {
+      "key": "p-em-002-followup-09",
+      "topicCode": "P-EM-002",
+      "bilingualContentSha256": "5e97e77745d2b31d520954bc3d17a46e986e52fc3c33a50ec92822b5ca380e10",
+      "answer": "C",
+      "misconceptions": {
+        "A": "用通电时间除以电流",
+        "B": "将电流除以通电时间",
+        "D": "直接相加电流与通电时间"
+      }
+    },
+    {
+      "key": "p-em-002-followup-10",
+      "topicCode": "P-EM-002",
+      "bilingualContentSha256": "091e1692636513092542770b8f21035d54d350a2870c2a7c2f39d7554637a8a0",
+      "answer": "B",
+      "misconceptions": {
+        "A": "忽略串联电阻不同而平均分压",
+        "C": "取了两欧电阻上的电压",
+        "D": "忽略另一串联电阻的分压"
+      }
+    },
+    {
+      "key": "p-em-003-followup-01",
+      "topicCode": "P-EM-003",
+      "bilingualContentSha256": "eeac4ed6739caf09f9acc9cbb6e7652cac9386c7c47f0ee9390ae7ecc7fcfca1",
+      "answer": "A",
+      "misconceptions": {
+        "B": "所得磁场力是题设条件下的一百倍",
+        "C": "把微库数值直接当库仑数值",
+        "D": "只乘电荷量与磁感应强度而遗漏速率"
+      }
+    },
+    {
+      "key": "p-em-003-followup-02",
+      "topicCode": "P-EM-003",
+      "bilingualContentSha256": "2ce31de0b774229a4376221d63e89a9b4776f48ddf776407311314b24d440603",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把磁场力当成阻碍运动的力",
+        "B": "把平行入射当成垂直入射",
+        "C": "认为磁场会沿运动方向推动粒子"
+      }
+    },
+    {
+      "key": "p-em-003-followup-03",
+      "topicCode": "P-EM-003",
+      "bilingualContentSha256": "5a69951494efd0e67334c2c439f364a5bb2235176b3d04fad48f593da0ed7ca1",
+      "answer": "C",
+      "misconceptions": {
+        "A": "错把磁场力看作持续做负功",
+        "B": "误以为磁场能使运动粒子立即停下",
+        "D": "误认为静磁场力持续对粒子做正功"
+      }
+    },
+    {
+      "key": "p-em-003-followup-04",
+      "topicCode": "P-EM-003",
+      "bilingualContentSha256": "dad57fccea0cedee10cc47b691cf14871d6565c3d6794421857c8b7126852636",
+      "answer": "C",
+      "misconceptions": {
+        "A": "只算动量未除以电荷量与磁感应强度的乘积",
+        "B": "遗漏质量对轨道半径的影响",
+        "D": "用动量乘以磁感应强度求半径"
+      }
+    },
+    {
+      "key": "p-em-003-followup-05",
+      "topicCode": "P-EM-003",
+      "bilingualContentSha256": "780aad7e2d0586193d7c1ee040af807dabfdb207608ceddc92c9ec06122af2d3",
+      "answer": "A",
+      "misconceptions": {
+        "B": "按速率平方放大半径",
+        "C": "将半径与速率的正比关系颠倒",
+        "D": "混淆周期不变与半径不变"
+      }
+    },
+    {
+      "key": "p-em-003-followup-06",
+      "topicCode": "P-EM-003",
+      "bilingualContentSha256": "2c0f3154171bc7f6d27a0e2d09bf8c24b54a4f2400c8a76ffe5362b9ac2b71f5",
+      "answer": "B",
+      "misconceptions": {
+        "A": "三个因数相乘后小数点多左移一位",
+        "C": "三个因数相乘后小数点多右移一位",
+        "D": "遗漏处于磁场中的导线长度"
+      }
+    },
+    {
+      "key": "p-em-003-followup-07",
+      "topicCode": "P-EM-003",
+      "bilingualContentSha256": "a3bfe94f82aff9376b902d229632b559094b273701e3112a5ea0dbe40c08cda3",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把环绕直导线的磁场当作向外辐射",
+        "C": "把环绕直导线的磁场当作向心分布",
+        "D": "忽略从上方看电流朝向观察者"
+      }
+    },
+    {
+      "key": "p-em-003-followup-08",
+      "topicCode": "P-EM-003",
+      "bilingualContentSha256": "21aeebb50b9578e6d8f2d8d5918236483ebfc469e517c8a96cadb6148eb2e044",
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略异号电荷受力方向相反",
+        "C": "误把电荷正负计入半径大小",
+        "D": "忽略垂直入射时存在洛伦兹力"
+      }
+    },
+    {
+      "key": "p-em-003-followup-10",
+      "topicCode": "P-EM-003",
+      "bilingualContentSha256": "336a96337264ecaa6c963e4d0dd305da941a697c56383b98cec51906796380fa",
+      "answer": "D",
+      "misconceptions": {
+        "A": "按动能变化倍数推断周期",
+        "B": "只计轨道周长加倍未计速率加倍",
+        "C": "只计速率加倍忽略轨道周长加倍"
+      }
+    },
+    {
+      "key": "p-em-004-followup-02",
+      "topicCode": "P-EM-004",
+      "bilingualContentSha256": "16cdbe3bdfc1e1a06edeba92f693e94a3cbea3631280827880d947bdb4b50077",
+      "answer": "C",
+      "misconceptions": {
+        "A": "混淆磁通量非零和磁通量变化",
+        "B": "用磁场大小代替磁通量变化率",
+        "D": "误认为稳恒磁场能持续累积电动势"
+      }
+    },
+    {
+      "key": "p-em-004-followup-03",
+      "topicCode": "P-EM-004",
+      "bilingualContentSha256": "fd5132c7039618f5691f75ba4a15e47ba53eb4348e4941cbec5d13b36fd32b1d",
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略环中心的感应磁场沿环面法线",
+        "B": "忽略闭合环中变化的磁通量",
+        "C": "使感应磁场加强了向里的磁通量变化"
+      }
+    },
+    {
+      "key": "p-em-004-followup-04",
+      "topicCode": "P-EM-004",
+      "bilingualContentSha256": "6d3684f2e46d47fd33c1896ed691e66ddae4ce7eb0080dd601376cbce7efd02a",
+      "answer": "C",
+      "misconceptions": {
+        "A": "顺时针电流会加剧向外磁通量减小",
+        "B": "未考虑导线环限制了电流路径",
+        "D": "忽略磁通量减小也能产生感应电流"
+      }
+    },
+    {
+      "key": "p-em-004-followup-06",
+      "topicCode": "P-EM-004",
+      "bilingualContentSha256": "73c1c19932299b1579cd0874f334c63cbe8afddedc9a8b98acc24c0bd2ca5f99",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将感应电动势和电阻相加",
+        "C": "把电动势乘以回路电阻",
+        "D": "把电阻与电动势之比当成电流"
+      }
+    },
+    {
+      "key": "p-em-004-followup-07",
+      "topicCode": "P-EM-004",
+      "bilingualContentSha256": "fe3f86fc420afb0fcdca8208ebd31f1ef61d1801c0564a557c164357eac83dd0",
+      "answer": "D",
+      "misconceptions": {
+        "A": "用磁感应强度除以面积且忽略方向",
+        "B": "用面积除以磁感应强度且忽略方向",
+        "C": "误把平行平面的磁场当成垂直穿过平面"
+      }
+    },
+    {
+      "key": "p-em-004-followup-08",
+      "topicCode": "P-EM-004",
+      "bilingualContentSha256": "701c879854c8acf4d4c1d51cae2ead350c6540035cb9a1734efde6415addf008",
+      "answer": "B",
+      "misconceptions": {
+        "A": "将磁通量变化量当变化率",
+        "C": "用末面积代替面积变化量",
+        "D": "忽略面积变化也能引起电磁感应"
+      }
+    },
+    {
+      "key": "p-em-004-followup-09",
+      "topicCode": "P-EM-004",
+      "bilingualContentSha256": "e727f9d72adccd1a7cb329aed2d141aadc29ba5f1423d6190764662f613fc9a3",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把磁通量变化误当成能量来源",
+        "C": "把焦耳热误归因于电荷消失",
+        "D": "把电阻耗能误当成供能"
+      }
+    },
+    {
+      "key": "p-em-004-followup-10",
+      "topicCode": "P-EM-004",
+      "bilingualContentSha256": "596bbe6fe35c34088d927e10d7ed97e315d43577a8fe869ffafae89f5049e654",
+      "answer": "B",
+      "misconceptions": {
+        "A": "只比较每匝磁通量变化率",
+        "C": "把两个线圈的匝数比取反",
+        "D": "将电动势按匝数平方放大"
+      }
+    },
+    {
+      "key": "p-therm-001-followup-01",
+      "topicCode": "P-THERM-001",
+      "bilingualContentSha256": "3828f233ad5ea022bafc4c3991bfc53604adf29ffc9621812934b186054d03f2",
+      "answer": "A",
+      "misconceptions": {
+        "B": "混淆分子平均动能和样品总动能",
+        "C": "误以为体积越小分子平均动能必越大",
+        "D": "忽略温度不同对分子平均动能的影响"
+      }
+    },
+    {
+      "key": "p-therm-001-followup-02",
+      "topicCode": "P-THERM-001",
+      "bilingualContentSha256": "e0c861efa6c0ce497455523dc6468b7150dfb27ab37a022eee45d46b287140f4",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把分子扩散解释为重力产生物质",
+        "B": "把无规则运动理解为单向聚集",
+        "D": "把分子空间分布扩大误作分子体积增大"
+      }
+    },
+    {
+      "key": "p-therm-001-followup-03",
+      "topicCode": "P-THERM-001",
+      "bilingualContentSha256": "dfaaba8032aee2592d9f507cb46bbaa8b6013f299f377667ff8aa12e8d97df10",
+      "answer": "A",
+      "misconceptions": {
+        "B": "用花粉主动运动解释布朗运动",
+        "C": "忽略水分子持续进行热运动",
+        "D": "混淆可观察的悬浮颗粒和水分子"
+      }
+    },
+    {
+      "key": "p-therm-001-followup-04",
+      "topicCode": "P-THERM-001",
+      "bilingualContentSha256": "497640226b1d3e4147626439eec8965c67f38d8d1df5886bf481fd3f22a6e985",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把传递中的能量当成可储存的物质",
+        "B": "混淆内能作为状态量和热量作为过程量",
+        "C": "把没有净热传递等同于没有内能"
+      }
+    },
+    {
+      "key": "p-therm-001-followup-05",
+      "topicCode": "P-THERM-001",
+      "bilingualContentSha256": "2a951326c42865eb75814c22f0145e1c90c58231a6a01d55f2d5c426ee1d11d9",
+      "answer": "B",
+      "misconceptions": {
+        "A": "误认为分子必须粘附才能对壁施力",
+        "C": "用指向中心的吸引代替碰壁的动量交换",
+        "D": "忽略分子的无规则热运动"
+      }
+    },
+    {
+      "key": "p-therm-001-followup-06",
+      "topicCode": "P-THERM-001",
+      "bilingualContentSha256": "1c85120c004e5ed7623b4949c4d8afc386676066262d466dc566ee2f6541d9af",
+      "answer": "D",
+      "misconceptions": {
+        "A": "混淆系统对外绝热和内部热传递",
+        "B": "把自发传热方向颠倒",
+        "C": "把存在温差误当成已经达到热平衡"
+      }
+    },
+    {
+      "key": "p-therm-001-followup-07",
+      "topicCode": "P-THERM-001",
+      "bilingualContentSha256": "b624ad0601e1da379f27e69169697397198aae19173b2657433165a0d8ac8574",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把统计平均值相近当作每个分子速率相同",
+        "B": "误认为同温意味着热运动停止",
+        "D": "只比较温度未考虑水的总量"
+      }
+    },
+    {
+      "key": "p-therm-001-followup-08",
+      "topicCode": "P-THERM-001",
+      "bilingualContentSha256": "c665b82ce3831e08f928bbc404ed67ccfd2bc88d82033a9ebdcba1f5d2efd99f",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略极近距离时斥力占主导",
+        "B": "把电中性误作没有分子间作用力",
+        "D": "忽略近距离的分子间相互作用"
+      }
+    },
+    {
+      "key": "p-therm-001-followup-09",
+      "topicCode": "P-THERM-001",
+      "bilingualContentSha256": "60e8613003c8f554bcf6054a0afd7de769f2a767d975dafbb10384897e3e05fc",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把液态水降温理解成热运动完全停止",
+        "C": "颠倒了温度和平均热运动动能的关系",
+        "D": "用容器大小代替温度判断热运动强弱"
+      }
+    },
+    {
+      "key": "p-therm-001-followup-10",
+      "topicCode": "P-THERM-001",
+      "bilingualContentSha256": "927c8c9d0540e641a43aeab95f1b68aa176f3aa0e9c19e5bd3939e0638fb0788",
+      "answer": "D",
+      "misconceptions": {
+        "A": "认为蒸发要求分子间吸引完全消失",
+        "B": "颠倒分子克服吸引逸出所需的能量条件",
+        "C": "把能量随分子逸出误作产生冷能"
+      }
+    },
+    {
+      "key": "p-therm-002-followup-01",
+      "topicCode": "P-THERM-002",
+      "bilingualContentSha256": "61e0ce8d4ea972dbc3c322320dbea3a685616c72cb533a0731103269f68d1bc0",
+      "answer": "D",
+      "misconceptions": {
+        "A": "压强体积乘积降到了初值的三分之二",
+        "B": "压强不变而体积减半导致温度下降",
+        "C": "体积不变而压强增大导致温度上升"
+      }
+    },
+    {
+      "key": "p-therm-002-followup-02",
+      "topicCode": "P-THERM-002",
+      "bilingualContentSha256": "cd9bad07b26828e541d4fba9608b09acdd90b43d267120471863c94005b27cc4",
+      "answer": "A",
+      "misconceptions": {
+        "B": "误以为容器刚性就能保持压强不变",
+        "C": "恒容下将压强按温度反比缩小",
+        "D": "把末温的开尔文数值当末压强"
+      }
+    },
+    {
+      "key": "p-therm-002-followup-03",
+      "topicCode": "P-THERM-002",
+      "bilingualContentSha256": "ce94c13c19049e14e8a75ab83652aac15a53797938f56ed78e0222e11a43a602",
+      "answer": "B",
+      "misconceptions": {
+        "A": "混淆恒压与恒容过程",
+        "C": "把体积按温度平方放大",
+        "D": "恒压下把体积与温度比取反"
+      }
+    },
+    {
+      "key": "p-therm-002-followup-04",
+      "topicCode": "P-THERM-002",
+      "bilingualContentSha256": "bd91d393641341c3d64310e7b00923b042c112ff2620cb3a665a425abafcab0e",
+      "answer": "B",
+      "misconceptions": {
+        "A": "忽略摄氏零点与绝对零度的差别",
+        "C": "忽略华氏温标并非绝对温标",
+        "D": "忽略温标零点平移会改变温度比"
+      }
+    },
+    {
+      "key": "p-therm-002-followup-05",
+      "topicCode": "P-THERM-002",
+      "bilingualContentSha256": "cebcc9946cfd43dd21ef337aa74306511fa42a69aaec157b1023493cef0beb95",
+      "answer": "C",
+      "misconceptions": {
+        "A": "只考虑压强翻倍忽略升温",
+        "B": "只考虑温度翻倍忽略增压",
+        "D": "把压强和温度的倍数都乘到体积上"
+      }
+    },
+    {
+      "key": "p-therm-002-followup-06",
+      "topicCode": "P-THERM-002",
+      "bilingualContentSha256": "a8b8cde5c770f0fdff1b28d0fb0abacaf8f9516160386a558bb1bf1e8dbca342",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把体积按分子数平方放大",
+        "C": "把两份气体的分子数之比取反",
+        "D": "忽略等温等压下体积随分子数变化"
+      }
+    },
+    {
+      "key": "p-therm-002-followup-07",
+      "topicCode": "P-THERM-002",
+      "bilingualContentSha256": "1dd8bd1cfa1d1bc810f5d4d83ae48e97d11e6dd8a493679b576a3f3c77115334",
+      "answer": "C",
+      "misconceptions": {
+        "A": "误将密度按温度平方放大",
+        "B": "仅考虑质量不变忽略体积变化",
+        "D": "将体积增加的倍数当成密度增加的倍数"
+      }
+    },
+    {
+      "key": "p-therm-002-followup-08",
+      "topicCode": "P-THERM-002",
+      "bilingualContentSha256": "13db10d80f15786cd2b0cb7bcb55a344bf6fce449e0c88f9469a2aa560a608db",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把等压线误认作等温线",
+        "B": "把等容线误认作等温线",
+        "C": "把等温下压强与体积的反比关系用反"
+      }
+    },
+    {
+      "key": "p-therm-002-followup-09",
+      "topicCode": "P-THERM-002",
+      "bilingualContentSha256": "d2eb13d2d4cd76e3165b3c6ac6ad23b965cbd7e0b2b36d152b792595ebf48246",
+      "answer": "C",
+      "misconceptions": {
+        "A": "分子数减半却把压强按反比增大",
+        "B": "误用固定物质的量时的等温关系",
+        "D": "把漏出一半分子当成全部漏光"
+      }
+    },
+    {
+      "key": "p-therm-002-followup-10",
+      "topicCode": "P-THERM-002",
+      "bilingualContentSha256": "5074061506481dd65232ea589066a246aab71a4405272cce785ebda4a82f35d7",
+      "answer": "A",
+      "misconceptions": {
+        "B": "所取物质的量对应的压强体积乘积是题设十倍",
+        "C": "所取物质的量对应的压强体积乘积是题设三倍",
+        "D": "所取物质的量只能给出题设乘积的十分之一"
+      }
+    },
+    {
+      "key": "p-therm-003-followup-01",
+      "topicCode": "P-THERM-003",
+      "bilingualContentSha256": "e6c9850e3fc42a8f8274aef197dc21b8a84d3e2b2a173e15c8138235bd676f87",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把气体对外做功当作外界输入能量",
+        "C": "将内能增加量的符号取反",
+        "D": "把吸热与对外做功都当成能量流出"
+      }
+    },
+    {
+      "key": "p-therm-003-followup-02",
+      "topicCode": "P-THERM-003",
+      "bilingualContentSha256": "9e757651738d1d97c910c2c14dcb89a3ee78b41059c7a0d22e8c61edfd59af85",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把外界做的功又算作一次吸热",
+        "C": "将压缩做功误作气体对外做功",
+        "D": "把绝热误认为没有任何能量交换"
+      }
+    },
+    {
+      "key": "p-therm-003-followup-03",
+      "topicCode": "P-THERM-003",
+      "bilingualContentSha256": "da89c91fd824bd0aa5f3e241e4a2beb0c43990dbcf66ef099c18f47f577b1a23",
+      "answer": "C",
+      "misconceptions": {
+        "A": "将吸收的热量当作放热",
+        "B": "刚性容器中又计入等量的压缩功",
+        "D": "把没有体积功当成内能不变"
+      }
+    },
+    {
+      "key": "p-therm-003-followup-04",
+      "topicCode": "P-THERM-003",
+      "bilingualContentSha256": "3714c8213973393e14798c225ba2bf15e1ec780ec2ed10ef7981d911117c1b72",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把等温过程误当绝热过程",
+        "C": "把带符号的吸热量当成放热量的大小",
+        "D": "把平衡做功的放热量重复计算"
+      }
+    },
+    {
+      "key": "p-therm-003-followup-05",
+      "topicCode": "P-THERM-003",
+      "bilingualContentSha256": "1ce130d9785e553bfaf46f6cfb689f38f537c591fccf79872937c1cd4aface9d",
+      "answer": "C",
+      "misconceptions": {
+        "A": "用初末体积之和代替膨胀体积",
+        "B": "只求体积变化未乘外压",
+        "D": "千帕与升的乘积换成焦耳时多乘十"
+      }
+    },
+    {
+      "key": "p-therm-003-followup-06",
+      "topicCode": "P-THERM-003",
+      "bilingualContentSha256": "02303c98612b64dd569a6d5af6770491c4a409f40390bdb5996331040c0168dd",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把放热和外界做功都算作能量输入",
+        "C": "把外界做功也按能量流出处理",
+        "D": "把内能减少量当作带符号的变化量"
+      }
+    },
+    {
+      "key": "p-therm-003-followup-07",
+      "topicCode": "P-THERM-003",
+      "bilingualContentSha256": "92fda1bc02cde8bda17dd9af4f39de2c7022ea91f2923285a9169e516e9be8f0",
+      "answer": "C",
+      "misconceptions": {
+        "A": "认为循环吸热一定使内能净增加",
+        "B": "认为循环做功一定使内能净减少",
+        "D": "只累计吸热而忽略放热和做功"
+      }
+    },
+    {
+      "key": "p-therm-003-followup-08",
+      "topicCode": "P-THERM-003",
+      "bilingualContentSha256": "9ee33959ef755eefb3fd50f5147b0a8fde9108cd22df3acb5207425b347ff044",
+      "answer": "D",
+      "misconceptions": {
+        "A": "误以为自由膨胀必有能量输入",
+        "B": "误以为向真空膨胀也要克服外压做功",
+        "C": "把内能变化为零当成内能为零"
+      }
+    },
+    {
+      "key": "p-therm-003-followup-09",
+      "topicCode": "P-THERM-003",
+      "bilingualContentSha256": "be7ad7e04ae186783bcad6eb65804245ef286e59f0f0227d97d7e8af29b1a327",
+      "answer": "D",
+      "misconceptions": {
+        "A": "从内能增量中扣除了对外输出的功",
+        "B": "把对外做功减去内能增量当作吸热量",
+        "C": "漏算需要由吸热补充的对外做功"
+      }
+    },
+    {
+      "key": "p-therm-003-followup-10",
+      "topicCode": "P-THERM-003",
+      "bilingualContentSha256": "625b625d6944af5963c9705d8b61053a1334d31964c8acae67c65b0479307277",
+      "answer": "B",
+      "misconceptions": {
+        "A": "否认内能和温度由状态确定",
+        "C": "把传热过程中的能量当作状态量",
+        "D": "把依赖过程的做功当作状态量"
+      }
+    },
+    {
+      "key": "p-opt-001-followup-01",
+      "topicCode": "P-OPT-001",
+      "bilingualContentSha256": "512562ac9d8b21cfb3c0cec3d4874b12663969b6dc5f81199028be88a37f336e",
+      "answer": "D",
+      "misconceptions": {
+        "A": "用反射光线与镜面的夹角作答",
+        "B": "把反射光线误判为沿镜面传播",
+        "C": "把给出的入射角当成入射与反射光线夹角"
+      }
+    },
+    {
+      "key": "p-opt-001-followup-02",
+      "topicCode": "P-OPT-001",
+      "bilingualContentSha256": "c177443048a0353541a1b6e383bfa06d9413fbba75b9cf7c2107cecc2b0fba22",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把物像关于镜面对称误解成物像重合",
+        "C": "只计物体到镜面的距离",
+        "D": "将物距误当作物像间距再减半"
+      }
+    },
+    {
+      "key": "p-opt-001-followup-03",
+      "topicCode": "P-OPT-001",
+      "bilingualContentSha256": "55e9f0a1a8cbf756f088815a18f3c62052df905a0b026ead89ad9a572478d20d",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把一般折射混同于临界折射",
+        "C": "误以为空气射向玻璃会发生全反射",
+        "D": "把光速变慢时的偏折方向判断反了"
+      }
+    },
+    {
+      "key": "p-opt-001-followup-04",
+      "topicCode": "P-OPT-001",
+      "bilingualContentSha256": "500a2bb867c9a4e6aadda0fcb1695133ca52115ea414abf6e47b9cb3cbfd27e5",
+      "answer": "C",
+      "misconceptions": {
+        "A": "用真空光速乘以折射率",
+        "B": "未核对所取光速对应的折射率为二",
+        "D": "忽略介质折射率大于一"
+      }
+    },
+    {
+      "key": "p-opt-001-followup-05",
+      "topicCode": "P-OPT-001",
+      "bilingualContentSha256": "865b4955c2989ddaa034ca9a9f14ce02bd0dd201d5d123784d6af34d89dbe0c1",
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略全反射要求从光密介质射向光疏介质",
+        "B": "忽略垂直入射时入射角为零",
+        "C": "忽略折射率相等时不存在全反射条件"
+      }
+    },
+    {
+      "key": "p-opt-001-followup-06",
+      "topicCode": "P-OPT-001",
+      "bilingualContentSha256": "acb16d417353af942b0c5e3995c0c5d24dc0be9f92bf1744dd40155e13aa790d",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把实际会聚形成的缩小像判为虚像",
+        "B": "错用物体在焦点以内的成像规律",
+        "D": "把物距较远时的像误判为正立放大"
+      }
+    },
+    {
+      "key": "p-opt-001-followup-07",
+      "topicCode": "P-OPT-001",
+      "bilingualContentSha256": "d878493deacb6aac1ad45829a676e2420fe8f454428fd5bd564a93795384d688",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将倒数求和错用为倒数相减",
+        "C": "未核对物距和像距倒数之和等于焦距倒数",
+        "D": "把物距当焦距却未考虑实像距有限"
+      }
+    },
+    {
+      "key": "p-opt-001-followup-08",
+      "topicCode": "P-OPT-001",
+      "bilingualContentSha256": "f173a7b5a6a4974a105504ad183b6a6ce992637cd875c13a8b19d635b99289c2",
+      "answer": "A",
+      "misconceptions": {
+        "B": "错用物体在二倍焦距以外的成像特征",
+        "C": "忽略出射光线并未实际会聚",
+        "D": "混淆近距离凸透镜和凹透镜的虚像大小"
+      }
+    },
+    {
+      "key": "p-opt-001-followup-09",
+      "topicCode": "P-OPT-001",
+      "bilingualContentSha256": "0b67bba6e3a956ff3f14d58b30df6a4de5ea1d552413f802b17c6708815f2807",
+      "answer": "D",
+      "misconceptions": {
+        "A": "套用凸透镜在一到二倍焦距间的成像规律",
+        "B": "忽略凹透镜出射光发散不能形成该实像",
+        "C": "把虚像方位误判成倒立"
+      }
+    },
+    {
+      "key": "p-opt-001-followup-10",
+      "topicCode": "P-OPT-001",
+      "bilingualContentSha256": "537b929fdfdfd712e4f332fb6da167f77ca3d22a75e38f1d4914ef3b155d51a6",
+      "answer": "C",
+      "misconceptions": {
+        "A": "未比较像距与物距就判定等大",
+        "B": "把物距除以像距求放大率",
+        "D": "将物距与像距之比平方作为线放大率"
+      }
+    },
+    {
+      "key": "p-opt-002-followup-01",
+      "topicCode": "P-OPT-002",
+      "bilingualContentSha256": "d48167db5c2129ea215e3a6cb98b9645b0dae6399ae009b7f1c2888b58f63e50",
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略相干叠加引起的明暗变化",
+        "C": "将局部暗纹误解为光能全部消失",
+        "D": "忽略稳定条纹正是光波叠加的结果"
+      }
+    },
+    {
+      "key": "p-opt-002-followup-02",
+      "topicCode": "P-OPT-002",
+      "bilingualContentSha256": "6e3c303d33c95b8791ce29dcc24f694b3de0c9a88947fc1af5522415a3d06165",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把传播方向扩展误解为波长消失",
+        "B": "忽略狭缝宽度与波长接近时的波动效应",
+        "C": "把孔径变化与光子的电荷性质关联"
+      }
+    },
+    {
+      "key": "p-opt-002-followup-03",
+      "topicCode": "P-OPT-002",
+      "bilingualContentSha256": "7a7bc6cf13865dd4b661a7b1ec2950637d4ee8231c064dd9d886b8527b6403e7",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把偏振和干涉当成互斥现象",
+        "C": "忽略线偏振光仍有电场振动",
+        "D": "未区分横波的偏振与纵向声波"
+      }
+    },
+    {
+      "key": "p-opt-002-followup-04",
+      "topicCode": "P-OPT-002",
+      "bilingualContentSha256": "7b1078c20e30f7241640c478943d692fcb57c9e1811f9bc9020d503a5461c941",
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略两片偏振片均对透射有选择作用",
+        "B": "误以为偏振片能主动放大光强",
+        "C": "只考虑通过第一片后的光强"
+      }
+    },
+    {
+      "key": "p-opt-002-followup-05",
+      "topicCode": "P-OPT-002",
+      "bilingualContentSha256": "5c65ee53ac07dca4a6c4e74d78db425bc26cd9c7dd6ab1674e59db9997fe6d3f",
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略随机相位会使明暗条纹被平均",
+        "C": "忽略稳定相干要求频率关系稳定",
+        "D": "忽略相位差漂移会引起条纹移动"
+      }
+    },
+    {
+      "key": "p-opt-002-followup-06",
+      "topicCode": "P-OPT-002",
+      "bilingualContentSha256": "1702979ae1e116f48b2d0d20bbd7d290233d6cc1020ba142a2b91420af314487",
+      "answer": "C",
+      "misconceptions": {
+        "A": "未考虑薄膜前后两束反射光的光程差",
+        "B": "把单片偏振效应当作薄膜选色机制",
+        "D": "把反射增强或减弱误作单个光子变频"
+      }
+    },
+    {
+      "key": "p-opt-002-followup-07",
+      "topicCode": "P-OPT-002",
+      "bilingualContentSha256": "9288721227f702b617382b12778ed466984784c309952e5827356689f66e95c2",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把已有色光的分离当成凭空造色",
+        "C": "忽略透射光谱需要有光射出",
+        "D": "未考虑相同折射率无法使各色光分开"
+      }
+    },
+    {
+      "key": "p-opt-002-followup-09",
+      "topicCode": "P-OPT-002",
+      "bilingualContentSha256": "1058e45617408101178e3caf2930d9f4656a5309c43ff077d5441524b5fd12e1",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把波长越短误作衍射扩展越大",
+        "B": "只考虑缝宽相同忽略波长不同",
+        "D": "误认为狭缝不会引起光的衍射"
+      }
+    },
+    {
+      "key": "p-opt-002-followup-10",
+      "topicCode": "P-OPT-002",
+      "bilingualContentSha256": "dbfb57c505e352e0d7cde29a12ae9db2ee1ec9203d404da07ae1407070adbc8f",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把两类实验呈现的性质看作彼此排斥",
+        "C": "误认为波动现象会否定光子能量",
+        "D": "误以为离散吸收可以否定波动干涉"
+      }
+    },
+    {
+      "key": "p-modern-001-followup-01",
+      "topicCode": "P-MODERN-001",
+      "bilingualContentSha256": "6a520f0697fbbef13455ac47fa08676fc69853d1c37e49e6afca80f2b5471641",
+      "answer": "D",
+      "misconceptions": {
+        "A": "误把光子能量按频率反比缩小",
+        "B": "误把光子能量按频率平方放大",
+        "C": "忽略单光子能量随频率改变"
+      }
+    },
+    {
+      "key": "p-modern-001-followup-02",
+      "topicCode": "P-MODERN-001",
+      "bilingualContentSha256": "23111ccb4794827341809cf9e07ba56f97b7086e162da3e879cf0c6b72879611",
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略恰达极限频率时最大初动能为零",
+        "B": "所取极限频率超过入射频率将无法逸出",
+        "D": "忽略正初动能已给出超过阈值的条件"
+      }
+    },
+    {
+      "key": "p-modern-001-followup-03",
+      "topicCode": "P-MODERN-001",
+      "bilingualContentSha256": "f902a3ab64fa09c989ad3c75f12260b2147c9b65956cf6018aaf6763e58533d3",
+      "answer": "B",
+      "misconceptions": {
+        "A": "用光子能量除以逸出功",
+        "C": "将光子能量与逸出功相乘",
+        "D": "把克服逸出功所需能量加到光子能量上"
+      }
+    },
+    {
+      "key": "p-modern-001-followup-04",
+      "topicCode": "P-MODERN-001",
+      "bilingualContentSha256": "12ffdec8d75312130a9927b789cfac38b5febd7feb594980362bd6de752fc28b",
+      "answer": "B",
+      "misconceptions": {
+        "A": "对单个电子提供的阻挡能量只有所需一半",
+        "C": "把恰能阻止最快电子所需电压加倍",
+        "D": "电子伏特换算为单电子所需电压时少一位"
+      }
+    },
+    {
+      "key": "p-modern-001-followup-05",
+      "topicCode": "P-MODERN-001",
+      "bilingualContentSha256": "f95fbf13119041bd77f6f68043a20b98a91d3d4c35accad07406d858dc5bb38b",
+      "answer": "D",
+      "misconceptions": {
+        "A": "将光子数量增加误作单光子能量增加",
+        "B": "误认为光强改变该金属的逸出功",
+        "C": "忽略入射光频率固定的条件"
+      }
+    },
+    {
+      "key": "p-modern-001-followup-06",
+      "topicCode": "P-MODERN-001",
+      "bilingualContentSha256": "d862a7daffa9fd0001aa8b1b4f622dad1a76c4a648be4cde6b2f493d82b0c070",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把高于阈值误判成恰达阈值",
+        "B": "忽略频率提高使每个光子能量增加",
+        "D": "把多出的光子能量当作额外能量损失"
+      }
+    },
+    {
+      "key": "p-modern-001-followup-07",
+      "topicCode": "P-MODERN-001",
+      "bilingualContentSha256": "de8cd9228f1f0208762eaf0c4d9d2535b5d4302207421a69384a10502770d673",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将阈值光子的全部能量重复计入逸出功",
+        "C": "误将阈值光子能量平均分给逸出功和动能",
+        "D": "把阈值处最大初动能为零当成逸出功为零"
+      }
+    },
+    {
+      "key": "p-modern-001-followup-08",
+      "topicCode": "P-MODERN-001",
+      "bilingualContentSha256": "39382c60e2385ce66fa9bd84c83564798df28f2afdd6ff7dacd0099912b19983",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把能量看成与波长成正比",
+        "C": "把能量按波长平方反比放大",
+        "D": "忽略波长减半时频率加倍"
+      }
+    },
+    {
+      "key": "p-modern-001-followup-09",
+      "topicCode": "P-MODERN-001",
+      "bilingualContentSha256": "cf74b85a505c778b3b7330a3066b6086ab8fb7345327d949850dbc7fb75327ea",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把更大的逸出功当成更大的剩余动能",
+        "C": "只看入射光子能量相同而忽略材料差别",
+        "D": "未比较光子能量与两个逸出功的大小"
+      }
+    },
+    {
+      "key": "p-modern-001-followup-10",
+      "topicCode": "P-MODERN-001",
+      "bilingualContentSha256": "e5528880dfc732a913e266daa7cd46ecc0a5f614f5a75b36c02f034f8f19df6f",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将动能随频率的变化率混同于电子速度",
+        "C": "把纵截距的绝对值误认为斜率",
+        "D": "将电子质量误当作光子能量与频率的比例系数"
+      }
+    },
+    {
+      "key": "p-modern-002-followup-01",
+      "topicCode": "P-MODERN-002",
+      "bilingualContentSha256": "d8e8f08a3e0598a3fe70e9e4d9d67715fc456d14dd7398127baf446b11680490",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把原子能量减少的带符号变化当光子能量",
+        "B": "相加能级绝对值而未求两级之差",
+        "D": "只取初始能级的绝对值"
+      }
+    },
+    {
+      "key": "p-modern-002-followup-03",
+      "topicCode": "P-MODERN-002",
+      "bilingualContentSha256": "3e668b3ebfbb37b41d63ddcf318683ff41c2861f3b03b1e58eac6cff0abc31d1",
+      "answer": "D",
+      "misconceptions": {
+        "A": "颠倒基态与高能激发态的能量次序",
+        "B": "按是否吸收光子而非允许能量定义基态",
+        "C": "把能量状态和原子的组成混淆"
+      }
+    },
+    {
+      "key": "p-modern-002-followup-04",
+      "topicCode": "P-MODERN-002",
+      "bilingualContentSha256": "aceab7230d7481f9018d6e08b869c5345260b47fffd50345fb1c8f92c692e0fa",
+      "answer": "A",
+      "misconceptions": {
+        "B": "将基态能量直接当作电离所需能量",
+        "C": "把基态到自由态的能量差重复计算",
+        "D": "把自由态参考能量当成所需能量差"
+      }
+    },
+    {
+      "key": "p-modern-002-followup-05",
+      "topicCode": "P-MODERN-002",
+      "bilingualContentSha256": "f7480c3338a93db83c0ec6066568cad7d7b9dc11100d91ba9a639ff834424c79",
+      "answer": "D",
+      "misconceptions": {
+        "A": "用连续能级模型解释离散谱线",
+        "B": "把离散的光子能量误当成零",
+        "C": "忽略题设中发射谱线的原子"
+      }
+    },
+    {
+      "key": "p-modern-002-followup-06",
+      "topicCode": "P-MODERN-002",
+      "bilingualContentSha256": "1a8c04ee60b5af2ba4de2cf038488033e68430592386279644f8e99d05f257cd",
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略不同光子能量对应不同真空波长",
+        "C": "把波长与能量当成正比关系",
+        "D": "将光子能量翻倍按平方关系放大波长"
+      }
+    },
+    {
+      "key": "p-modern-002-followup-07",
+      "topicCode": "P-MODERN-002",
+      "bilingualContentSha256": "ebe080eeac251d6a762d44fcd8d58e191f9f55a8eb321ce7428435ebf188e8da",
+      "answer": "C",
+      "misconceptions": {
+        "A": "用主量子数乘基态能量",
+        "B": "计算能级时漏掉束缚态的负号",
+        "D": "将分母的量子数平方用成一次方"
+      }
+    },
+    {
+      "key": "p-modern-002-followup-08",
+      "topicCode": "P-MODERN-002",
+      "bilingualContentSha256": "74fe96c939691f42c21f7382dc766706e62257c362a84902f22908136ddcc389",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把中间能级加到了初末总能量差上",
+        "C": "只计从初态到中间能级的发射",
+        "D": "只计中间能级到末态的发射"
+      }
+    },
+    {
+      "key": "p-modern-002-followup-09",
+      "topicCode": "P-MODERN-002",
+      "bilingualContentSha256": "52330658f2517358bd1f3751e03cd93e0fa43ce64c3d0e8611978b0c76fbedd7",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把质量当成在原子内部均匀分布",
+        "B": "高估外层电子占原子质量的比例",
+        "C": "把电子壳层间的空间当作质量集中区"
+      }
+    },
+    {
+      "key": "p-modern-002-followup-10",
+      "topicCode": "P-MODERN-002",
+      "bilingualContentSha256": "745675add7f91afd91fb70e91969543ca1168f8ab4d02bfa6673b0d49f11d7a6",
+      "answer": "B",
+      "misconceptions": {
+        "A": "忽略原子允许跃迁对发射频率的限制",
+        "C": "忽略不同元素的能级差存在差异",
+        "D": "误以为轻元素没有发光跃迁"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-01",
+      "topicCode": "P-MODERN-003",
+      "bilingualContentSha256": "3af198eeac4d10183e2c8861ce5ce079a771317d9a5dca565d5e2ddcf6913d9d",
+      "answer": "C",
+      "misconceptions": {
+        "A": "把质量数相同的不同元素误认作同位素",
+        "B": "以中子数相同代替质子数相同",
+        "D": "只比较质量而未核对质子数"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-02",
+      "topicCode": "P-MODERN-003",
+      "bilingualContentSha256": "6b337166119a0786bbfe55888b4f026374a53a9c7a3d62598ba3cf82de931a53",
+      "answer": "D",
+      "misconceptions": {
+        "A": "把放出氦核当成吸收氦核",
+        "B": "误用负贝塔衰变的核数变化",
+        "C": "把放出的粒子按一个质子和一个中子计"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-03",
+      "topicCode": "P-MODERN-003",
+      "bilingualContentSha256": "460dfeae2e6b68019f8b0d3b95ceae9ad940f2989104147dfa8e7e8b174cf32a",
+      "answer": "B",
+      "misconceptions": {
+        "A": "错用阿尔法衰变的核数变化",
+        "C": "忽略中子转变为质子使原子序数增加",
+        "D": "误将负贝塔衰变看成放出一个质子"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-04",
+      "topicCode": "P-MODERN-003",
+      "bilingualContentSha256": "430c27cfd6dedd3eebbaa2d7f2dfaf8a465f01fae87420b3a6c9109082011e3c",
+      "answer": "B",
+      "misconceptions": {
+        "A": "把发射光子误作放出氦核",
+        "C": "误用负贝塔衰变的原子序数变化",
+        "D": "把能量释放当成整个原子核消失"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-05",
+      "topicCode": "P-MODERN-003",
+      "bilingualContentSha256": "325c32c1abf52b77b5aee0e115aadeffeb3d4165d18b8e12cb06724812f2fe17",
+      "answer": "C",
+      "misconceptions": {
+        "A": "将经历的半衰期个数直接取倒数",
+        "B": "只计两次减半遗漏第三次",
+        "D": "把经过的小时数直接取倒数"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-06",
+      "topicCode": "P-MODERN-003",
+      "bilingualContentSha256": "2101f30e6690d665ea0f5a461dd99b633706ead665a9c3c8b71e5a9b7a53bf85",
+      "answer": "A",
+      "misconceptions": {
+        "B": "把经历两个半衰期的总时间又乘二",
+        "C": "将剩余四分之一误作经过四个半衰期",
+        "D": "把降至四分之一所需时间当一次半衰期"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-07",
+      "topicCode": "P-MODERN-003",
+      "bilingualContentSha256": "f4adedcfb1e064b65701794498cd867d68bb3492f231e16516b004647058dd5f",
+      "answer": "C",
+      "misconceptions": {
+        "A": "误以为适度加热会使所有母核立即衰变",
+        "B": "把容器几何尺寸当作决定核衰变的条件",
+        "D": "把升温与半衰期固定减半错误关联"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-08",
+      "topicCode": "P-MODERN-003",
+      "bilingualContentSha256": "708b250dde0168cb4a601b673d9a26c1a1e867ce7d75eff459c72f0c99199e2d",
+      "answer": "B",
+      "misconceptions": {
+        "A": "只乘一次光速而未平方",
+        "C": "只将光速的有效数字平方而遗漏指数平方",
+        "D": "未按光速平方与给定质量差合并指数"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-09",
+      "topicCode": "P-MODERN-003",
+      "bilingualContentSha256": "5d54c7aa6e9d9ccc270e8bd40e5f1e72739216412047347036ba13fcd473b33d",
+      "answer": "D",
+      "misconceptions": {
+        "A": "将已知产物的两数都加到反应前总量上",
+        "B": "质量数做差却把电荷数相加",
+        "C": "把两个产物的总量当作另一个产物的两数"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-10",
+      "topicCode": "P-MODERN-003",
+      "bilingualContentSha256": "bf5665325e52d5c16af2f0227f7c4d9fa35a92cacfb9e7dbec56510f0963913c",
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略静质量与静能之间的对应关系",
+        "C": "忽略能量守恒允许静质量转化为其他能量",
+        "D": "混淆静质量减少与电荷守恒"
+      }
+    }
+  ]
+}

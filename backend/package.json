@@ -8,6 +8,7 @@
     "start:dev": "node --enable-source-maps -r ts-node/register src/main.ts",
     "start:watch": "node --watch --enable-source-maps -r ts-node/register src/main.ts",
     "dev": "node scripts/start-dev.cjs",
+    "math143:prebuild": "node -r ts-node/register/transpile-only src/math143-prebuild.ts",
     "build": "node scripts/clean-dist.cjs && npm run prisma:generate && nest build",
     "build:with-prisma": "npm run build",
     "test:security": "node scripts/security-tests.cjs",

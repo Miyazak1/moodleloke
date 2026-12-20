@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { InterventionRolloutEligibility, LearningIntelligenceFeatureFlagsService } from '../learning-intelligence/learning-intelligence-feature-flags.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { ordinaryQuestionWhere } from '../csca-special-practice/verification-stock.filter';
 import { AgentTeachingAssetService } from './agent-teaching-asset.service';
 
 const OFFER_SCHEMA_VERSION = '1';
@@ -170,7 +171,7 @@ export class AgentInterventionDeliveryService {
     };
 
     const question = await this.prisma.cscaQuestion.findFirst({
-      where: { topicId, status: 'approved', explanation: { not: '' }, topic: { status: 'published' } },
+      where: { ...ordinaryQuestionWhere, topicId, status: 'approved', explanation: { not: '' }, topic: { status: 'published' } },
       include: { topic: { select: { title: true, syllabusVersion: true } } },
       orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }]
     });

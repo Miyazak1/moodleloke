@@ -1,4 +1,5 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException, Optional } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { TrainingEventService } from '../csca-special-practice/training-event.service';
 import { DailyLearningTaskContextSchema, type DailyLearningTaskContext } from '../learning-intelligence/execution/daily-learning-task-execution.contract';
@@ -1039,6 +1040,13 @@ export class CscaLearningService {
   }
 
   async recordWrongPatterns(input: RecordWrongPatternsInput) {
+    if (input.subject === 'math' && input.items.length > 1) {
+      return this.prisma.$transaction(tx => this.applyWrongPatterns(input, tx), {maxWait:10000,timeout:30000});
+    }
+    return this.applyWrongPatterns(input, this.prisma);
+  }
+
+  private async applyWrongPatterns(input: RecordWrongPatternsInput, db: Prisma.TransactionClient) {
     const subject = validSubject(input.subject);
     if (!subject) return;
     const occurredAt = input.occurredAt ?? new Date();
@@ -1046,7 +1054,7 @@ export class CscaLearningService {
     for (const item of items) {
       const topicId = Number.isInteger(item.topicId) ? Number(item.topicId) : null;
       const patternType = patternTypeForWrongItem(item);
-      const existing = await this.prisma.cscaWrongPattern.findFirst({
+      const existing = await db.cscaWrongPattern.findFirst({
         where: {
           userId: input.userId,
           subject,
@@ -1085,9 +1093,9 @@ export class CscaLearningService {
         metadata
       };
       if (existing) {
-        await this.prisma.cscaWrongPattern.update({ where: { id: existing.id }, data });
+        await db.cscaWrongPattern.update({ where: { id: existing.id }, data });
       } else {
-        await this.prisma.cscaWrongPattern.create({
+        await db.cscaWrongPattern.create({
           data: {
             userId: input.userId,
             subject,
@@ -1101,12 +1109,19 @@ export class CscaLearningService {
   }
 
   async recordWrongPatternCorrectEvidence(input: RecordWrongPatternCorrectEvidenceInput) {
+    if (input.subject === 'math' && input.items.length > 1) {
+      return this.prisma.$transaction(tx => this.applyWrongPatternCorrectEvidence(input, tx), {maxWait:10000,timeout:30000});
+    }
+    return this.applyWrongPatternCorrectEvidence(input, this.prisma);
+  }
+
+  private async applyWrongPatternCorrectEvidence(input: RecordWrongPatternCorrectEvidenceInput, db: Prisma.TransactionClient) {
     const subject = validSubject(input.subject);
     if (!subject) return;
     const occurredAt = input.occurredAt ?? new Date();
     const topicIds = Array.from(new Set(input.items.map((item) => Number(item.topicId)).filter((id) => Number.isInteger(id))));
     if (!topicIds.length) return;
-    const patterns = await this.prisma.cscaWrongPattern.findMany({
+    const patterns = await db.cscaWrongPattern.findMany({
       where: {
         userId: input.userId,
         subject,
@@ -1116,7 +1131,7 @@ export class CscaLearningService {
     });
     for (const pattern of patterns) {
       const correctEvidenceCount = correctEvidenceCountFrom(pattern.metadata) + 1;
-      await this.prisma.cscaWrongPattern.update({
+      await db.cscaWrongPattern.update({
         where: { id: pattern.id },
         data: {
           // Ordinary correct answers are useful recovery evidence, but they are not

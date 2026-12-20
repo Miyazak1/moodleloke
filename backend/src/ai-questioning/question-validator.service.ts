@@ -249,7 +249,9 @@ function numericOptionValues(candidate: GeneratedQuestionCandidate) {
       const rawValue = leadingNumericValue(option.text);
       if (rawValue === null) return null;
       const normalized = text(option.text);
-      const value = /%|百分/.test(normalized) && Math.abs(rawValue) > 1 ? rawValue / 100 : rawValue;
+      const percentage = /^[+-]?\d+(?:\.\d+)?\s*[%％]/.test(normalized)
+        || (/%|百分/.test(normalized) && Math.abs(rawValue) > 1);
+      const value = percentage ? rawValue / 100 : rawValue;
       return { id: option.id, text: option.text, value };
     })
     .filter((item): item is { id: string; text: string; value: number } => item !== null && Number.isFinite(item.value));
@@ -264,6 +266,10 @@ function hasStrictNumericAnswerOptions(candidate: GeneratedQuestionCandidate) {
 function resultNumericValuesFromExplanation(explanation: string) {
   const normalized = text(explanation).replace(/[−－]/g, '-').replace(/[，,](?=\d{3}\b)/g, '');
   const tail = normalized.slice(Math.max(0, normalized.length - 520));
+  // Keep an explicit final percentage in the same units as the options. In
+  // “比例为 3 ÷ (3 + 7) = 30%。选 A。” the first 3 is an operand.
+  const finalPercent = tail.match(/(?:=|＝|≈|为|得|\bis\b|\bequals?)\s*([+-]?\d+(?:\.\d+)?)\s*[%％]\s*[。.！!]?\s*(?:(?:选|choose)\s*[A-D]\s*[。.]?)?$/i);
+  if (finalPercent) return [Number(finalPercent[1]) / 100];
   // Prefer an explicitly named final result over unrelated intermediate quantities.
   const conclusions = Array.from(tail.matchAll(/\b(?:giving|obtain|matching(?:\s+(?:the\s+)?listed)?)\s*([+-]?\d+(?:\.\d+)?)(\s*%)?(?![\d%]|\.\d|\s*[×x*^/+−-])/gi));
   const conclusion = conclusions[conclusions.length - 1];

@@ -17,7 +17,17 @@ export class QuestionEnginePluginRegistryService {
         sidecarActivationSupported: false, sidecarActivationEnabled: false, workerCapabilities: ['question.generate'], acceptedWorkerVersions: ['1.43.0'] }
     }, plugins: [this.math.runtimeStatus({ selectedPluginId: this.selected(), hostEnabled: this.hostEnabled() })] };
   }
-  async getStatusWithRuntime(_force = false) { return this.getStatus(); }
+  private async prepareMath(force = false) {
+    if (this.hostEnabled() && this.selected() === VERIFIED_MATH_PLUGIN_ID && process.env.MOODLELIKE_MATH_ENGINE_ENABLED === 'true') {
+      await this.math.prepare(force);
+    }
+  }
+  async onModuleInit() { await this.prepareMath(); }
+  async getStatusWithRuntime(force = false) {
+    if (force) await this.prepareMath(true);
+    else void this.prepareMath();
+    return this.getStatus();
+  }
   // Legacy Provider/sidecar entrypoints are retired, even when old env flags remain set.
   usesSidecar() { return false; }
   allowsProductionCapability(_capability: QuestionEngineCapability) { return false; }
@@ -33,5 +43,9 @@ export class QuestionEnginePluginRegistryService {
     return { status: !requested ? 'inactive' : state.generationWritesEnabled ? 'ready' : 'blocked', activationRequested: requested,
       selectedPluginId: this.selected(), requiredCapabilities: requested ? ['question.generate'] : [], blockers: requested ? state.blockers : [], capabilityStates: state.capabilityStates };
   }
-  async getProductionReadinessWithRuntime(_force = false) { return this.getProductionReadiness(); }
+  async getProductionReadinessWithRuntime(force = false) {
+    if (force) await this.prepareMath(true);
+    else void this.prepareMath();
+    return this.getProductionReadiness();
+  }
 }

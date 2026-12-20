@@ -74,3 +74,64 @@ test('basic and medium previews use the same frozen admission path', async () =>
     assert.equal(preview.result.admission.status, 'eligible_before_history');
   }
 });
+
+test('one warm isolated worker serves concurrent requests without sharing evidence', async () => {
+  await runtime.prepare(true);
+  const snapshot = runtime.catalog();
+  assert.ok(Object.isFrozen(snapshot.cells[0].scopes[0]));
+  const read = fs.readFileSync;
+  try {
+    fs.readFileSync = () => { throw Error('unexpected host file read'); };
+    for (let i = 0; i < 10; i++) assert.equal(runtime.cachedStatus().installed, true);
+    const input = { cellId: snapshot.cells[0].id, scopeId: snapshot.cells[0].scopes[0].id };
+    const hashes = [
+      'cd27d16e7a88dfa0d99329d73045f1f24c946e6d8b71b7bc639aec278b8d35ee',
+      '8957cbf678318273527c4efb8c8947a0e938f0a689864a9bb2da8830ea66ba6d',
+      'f5b5019948d7b77f7e0a86ef2c40dda44bab1e4ef8f1072b195ea41a90162f26'
+    ];
+    const jobs = Array.from({ length: 16 }, (_, i) => runtime.generatePreview({ ...input, seed: i % 3 }));
+    await assert.rejects(runtime.generatePreview(cone), /preview_busy/);
+    const outputs = await Promise.all(jobs);
+    for (const [i, output] of outputs.entries()) {
+      assert.equal(output.result.contentHash, hashes[i % 3]);
+      assert.equal(output.task.seed, i % 3);
+      assert.equal(output.result.passed, true);
+      assert.equal(output.providerCalls, 0);
+      assert.equal(output.studentPublicationAllowed, false);
+    }
+    assert.notEqual(outputs[0].result.candidate, outputs[3].result.candidate);
+  } finally { fs.readFileSync = read; }
+});
+
+test('a timed-out job retires the worker without poisoning the queue', async () => {
+  const timeout = runtime.generatePreview(cone, { timeoutMs: 1 });
+  const next = runtime.generatePreview(cone);
+  await assert.rejects(timeout, /preview_timeout/);
+  const result = await next;
+  assert.equal(result.result.passed, true);
+  assert.equal(result.task.scopeId, cone.scopeId);
+  await runtime.shutdown();
+});
+
+test('expired metadata forces one refresh and async verification checks every byte', async () => {
+  const { verifyRuntimeAsync } = require('./install.cjs');
+  const realRead = fs.promises.readFile;
+  const now = Date.now;
+  try {
+    fs.promises.readFile = async (...args) => {
+      const bytes = await realRead(...args);
+      if (path.basename(args[0]) === 'config.cjs') return Buffer.concat([bytes, Buffer.from('!')]);
+      return bytes;
+    };
+    await assert.rejects(verifyRuntimeAsync(), /runtime_digest_mismatch/);
+  } finally { fs.promises.readFile = realRead; }
+  try {
+    Date.now = () => now() + 16 * 60 * 1000;
+    assert.equal(runtime.needsCheck(), true);
+    const work = runtime.prepare(true);
+    assert.equal(work, runtime.prepare(true));
+    await work;
+    assert.equal(runtime.needsCheck(), false);
+    assert.equal(runtime.cachedStatus().verification.verifiedFiles, 1152);
+  } finally { Date.now = now; await runtime.shutdown(); }
+});

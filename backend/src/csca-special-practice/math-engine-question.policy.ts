@@ -1,5 +1,17 @@
 import { createHash } from 'node:crypto';
 import { diagnosticDifficultyBand, MATH_INITIAL_DIAGNOSTIC_POLICY } from './math-initial-diagnostic.policy';
+import { isStandardStudentChoiceQuestion, type StudentChoiceQuestion } from './student-question-eligibility';
+
+/** Same English release checks for new publications and existing stock surveys. */
+export function hasMathEnglishContent(question: StudentChoiceQuestion, localizations: unknown) {
+  const en = (localizations as { en?: {prompt?: unknown; explanation?: unknown; options?: unknown} } | null)?.en;
+  if (typeof en?.prompt !== 'string' || !en.prompt.trim() ||
+      typeof en.explanation !== 'string' || !en.explanation.trim() ||
+      /[\u3400-\u9fff]/.test(JSON.stringify([en.prompt, en.options, en.explanation]))) return false;
+  const ids = (options: unknown) => Array.isArray(options) ? options.map(o => o?.id) : [];
+  return isStandardStudentChoiceQuestion({ ...question, options: en.options }) &&
+    JSON.stringify(ids(en.options)) === JSON.stringify(ids(question.options));
+}
 
 export const MATH_ENGINE_SOURCE = 'verified_math_engine';
 export function mathEngineIdentityKey(question: { generationMetadata?: unknown }): string | null {
@@ -29,11 +41,12 @@ export function isReadyMathEngineQuestion(question: BoundQuestion) {
 /** Additive purpose qualification; ordinary publication alone never grants diagnostic use. */
 export function isReadyInitialDiagnosticMathQuestion(question: BoundQuestion) {
   if (!isReadyMathEngineQuestion(question)) return false;
-  const metadata = question.generationMetadata as { hostTopicCode?:string; initialDiagnosticAdmission?: { policyVersion?: string; state?: string; contentHash?: string; studentCalibrated?: boolean; topicId?:number; topicCode?:string; difficulty?:string } } | null;
+  const metadata = question.generationMetadata as { hostTopicCode?:string; practiceAdmission?: {contentHash?:string}; initialDiagnosticAdmission?: { policyVersion?: string; state?: string; contentHash?: string; studentCalibrated?: boolean; topicId?:number; topicCode?:string; difficulty?:string } } | null;
   const admission = metadata?.initialDiagnosticAdmission;
   const publication = (question.reviewMetadata as { initialDiagnosticPublication?: { state?: string; policyVersion?: string; contentHash?: string } } | null)?.initialDiagnosticPublication;
   return admission?.policyVersion === MATH_INITIAL_DIAGNOSTIC_POLICY && admission.state === 'ready' && admission.studentCalibrated === false
     && admission.topicId === question.topicId && admission.topicCode === metadata?.hostTopicCode && Boolean(question.designedDifficulty) && admission.difficulty === diagnosticDifficultyBand(question.designedDifficulty!)
     && publication?.state === 'published' && publication.policyVersion === admission.policyVersion
-    && admission.contentHash === mathEngineContentHash(question) && publication.contentHash === admission.contentHash;
+    && admission.contentHash === metadata?.practiceAdmission?.contentHash
+    && publication.contentHash === admission.contentHash;
 }

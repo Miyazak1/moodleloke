@@ -1,0 +1,2684 @@
+{
+  "date": "2026-12-16",
+  "scope": "ordinary_practice_only",
+  "source": "independent_syllabus_editorial",
+  "parentPackSha256": "a546233d7d790a3f76a6fc21ad1c264aa723f05c3d84e84af0c345d0830e3385",
+  "formalPublicationAllowed": false,
+  "humanReviewCompleted": false,
+  "studentCalibrated": false,
+  "items": [
+    {
+      "key": "p3-mech-006-1",
+      "topicCode": "P-MECH-006",
+      "skill": "travel_shm_quarters",
+      "designedDifficulty": "medium",
+      "zh": [
+        "水平弹簧振子的振幅为 7 cm，周期为 0.8 s。振子从右端点出发，在最初的 1.0 s 内通过的路程是多少？",
+        [
+          "7 cm",
+          "35 cm",
+          "28 cm",
+          "42 cm"
+        ],
+        "一周走过 4 个振幅，余下 0.2 s 恰好再走一个振幅。路程为 5 × 7 cm = 35 cm。选 B。"
+      ],
+      "en": [
+        "A horizontal spring oscillator has amplitude 7 cm and period 0.8 s. Starting at the rightmost point, what distance does it travel in the first 1.0 s?",
+        [
+          "7 cm",
+          "35 cm",
+          "28 cm",
+          "42 cm"
+        ],
+        "A full cycle covers 4 amplitudes. The remaining 0.2 s adds one more, giving 5 × 7 cm = 35 cm. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "用位移大小代替路程。",
+        "C": "漏算最后四分之一周期。",
+        "D": "把多出的时间当成半个周期。"
+      },
+      "note": "将时间拆成整周期和余段，分清路程与位移。"
+    },
+    {
+      "key": "p3-mech-006-2",
+      "topicCode": "P-MECH-006",
+      "skill": "wave_slope_direction",
+      "designedDifficulty": "medium",
+      "zh": [
+        "向右传播的简谐横波在某时刻经过点 P。此时波形从左向右上升，P 正在平衡位置。经过四分之一周期，P 在哪里？",
+        [
+          "最高点",
+          "仍在平衡位置",
+          "向右移动四分之一波长",
+          "最低点"
+        ],
+        "波形右移，左侧较低的波形依次传到 P，因此 P 先向下。经四分之一周期到最低点。选 D。"
+      ],
+      "en": [
+        "A sinusoidal transverse wave travels to the right. At one instant the profile slopes upwards from left to right through point P at equilibrium. Where is P a quarter of a period later?",
+        [
+          "At its highest point",
+          "Still at equilibrium",
+          "A quarter wavelength to the right",
+          "At its lowest point"
+        ],
+        "The lower part of the profile to the left reaches P next, so P moves down. A quarter cycle takes it to its lowest point. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "把波形斜率方向当成质点运动方向。",
+        "B": "把四分之一周期误作半周期。",
+        "C": "混淆介质运动和波的传播。"
+      },
+      "note": "结合传播方向、局部波形与振动相位。"
+    },
+    {
+      "key": "p3-mech-006-3",
+      "topicCode": "P-MECH-006",
+      "skill": "same_phase_separation",
+      "designedDifficulty": "medium",
+      "zh": [
+        "沿直绳传播的简谐波频率为 6 Hz，波速为 9 m/s。相隔 3.75 m 的两点中，一点到达波峰时，另一点处于什么状态？",
+        [
+          "处于波谷",
+          "处于波峰",
+          "通过平衡位置向上",
+          "通过平衡位置向下"
+        ],
+        "波长为 9 ÷ 6 = 1.5 m。间距为 2.5 个波长，故两点反相，波峰对应波谷。选 A。"
+      ],
+      "en": [
+        "A sinusoidal wave travels along a straight string at 9 m/s with frequency 6 Hz. Two points are 3.75 m apart. When one is at a crest, what is the state of the other?",
+        [
+          "At a trough",
+          "At a crest",
+          "Crossing equilibrium upwards",
+          "Crossing equilibrium downwards"
+        ],
+        "The wavelength is 9 ÷ 6 = 1.5 m. The separation of 2.5 wavelengths puts the points in opposite phases, so a crest corresponds to a trough. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略间距里多出的半个波长。",
+        "C": "把半波长差认作四分之一波长差。",
+        "D": "误以为反相就一定向下运动。"
+      },
+      "note": "由波长换算相位差，再判断对应位置。"
+    },
+    {
+      "key": "p3-therm-001-1",
+      "topicCode": "P-THERM-001",
+      "skill": "molecular_potential_minimum",
+      "designedDifficulty": "medium",
+      "zh": [
+        "两个分子间距为 r 时净作用力为零。在 r 附近，间距稍增时相吸，稍减时相斥。从 r 开始把间距稍增或稍减，分子势能分别如何变化？",
+        [
+          "增大、减小",
+          "减小、增大",
+          "增大、增大",
+          "减小、减小"
+        ],
+        "两种移动都与分子间作用力反向，分子力做负功，势能都增大。选 C。"
+      ],
+      "en": [
+        "Two molecules have zero net force at separation r. Near r they attract at larger separations and repel at smaller ones. Starting at r, how does potential energy change for a small increase and a small decrease in separation, respectively?",
+        [
+          "Increases, decreases",
+          "Decreases, increases",
+          "Increases, increases",
+          "Decreases, decreases"
+        ],
+        "Either displacement opposes the intermolecular force. This force does negative work in both cases, so potential energy increases in both. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "把压缩时的排斥力当作正功。",
+        "B": "把拉开时的吸引力当作正功。",
+        "D": "误把稳定平衡点当势能极大值。"
+      },
+      "note": "分别判断拉开和压近时内力做功的符号。"
+    },
+    {
+      "key": "p3-therm-001-2",
+      "topicCode": "P-THERM-001",
+      "skill": "temperature_and_rms",
+      "designedDifficulty": "medium",
+      "zh": [
+        "气体温度计实验中，装有同种理想气体的两个容器内气体样品温度分别为 200 K 和 450 K。已知平均平动动能与绝对温度成正比，且与方均根速率的平方成正比。热样品与冷样品的方均根速率之比是多少？",
+        [
+          "2.25",
+          "1.5",
+          "0.67",
+          "5.06"
+        ],
+        "同种气体的速率平方之比为 450 ÷ 200 = 2.25，开平方得 √2.25 = 1.5。选 B。"
+      ],
+      "en": [
+        "A gas thermometer experiment compares two containers filled with the same ideal gas at 200 K and 450 K. For molecules of fixed mass, mean translational kinetic energy scales both with absolute temperature and with the square of the root mean square speed. Divide the hot sample’s root mean square speed by the cold sample’s. What value results?",
+        [
+          "2.25",
+          "1.5",
+          "0.67",
+          "5.06"
+        ],
+        "For the same gas the ratio of squared speeds is 450 ÷ 200 = 2.25. Taking the square root gives √2.25 = 1.5. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "直接把温度比当成速率比。",
+        "C": "颠倒冷热样品顺序。",
+        "D": "把温度比平方而非开方。"
+      },
+      "note": "在同种分子条件下把能量比转换为速率比。"
+    },
+    {
+      "key": "p3-therm-001-3",
+      "topicCode": "P-THERM-001",
+      "skill": "thermal_random_vs_drift",
+      "designedDifficulty": "medium",
+      "zh": [
+        "在匀速行驶的列车上，密封气瓶随车运动。瓶中气体相对车厢静止且温度稳定。与车上观察者相比，地面观察者按相对气体整体的无规则运动计算，所得温度和气体整体平动动能分别怎样？",
+        [
+          "温度相同，整体动能较大",
+          "温度较高，整体动能较大",
+          "温度相同，整体动能相同",
+          "温度较低，整体动能较大"
+        ],
+        "扣除整体速度后，分子的随机运动相同。气体整体相对地面运动，相对车厢静止。选 A。"
+      ],
+      "en": [
+        "A sealed gas cylinder moves with a train at constant nonzero speed. The gas is at rest relative to the carriage and its temperature is steady. Compared with a passenger, what does a ground observer find for the temperature based on random motion relative to the gas and for the bulk kinetic energy?",
+        [
+          "Same temperature, greater bulk kinetic energy",
+          "Higher temperature, greater bulk kinetic energy",
+          "Same temperature, same bulk kinetic energy",
+          "Lower temperature, greater bulk kinetic energy"
+        ],
+        "Subtracting the bulk velocity leaves the same random motion. The gas as a whole moves relative to the ground but rests relative to the train. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "把定向运动算作热运动。",
+        "C": "没有考虑参照系改变。",
+        "D": "误认为整体动能来自内能的损耗。"
+      },
+      "note": "区分参照系下的整体运动与分子热运动。"
+    },
+    {
+      "key": "p3-opt-002-1",
+      "topicCode": "P-OPT-002",
+      "skill": "three_polarizer_transmission",
+      "designedDifficulty": "medium",
+      "zh": [
+        "一束线偏振光沿第一片理想偏振片的透振轴振动，通过它后的光强为 80 W/m²。末片与第一片正交，在两者之间插入与第一片成 45° 的理想偏振片。已知每次偏振方向与透振轴成 45° 时光强减半。出射光强是多少？",
+        [
+          "0 W/m²",
+          "40 W/m²",
+          "10 W/m²",
+          "20 W/m²"
+        ],
+        "中间片和末片各与入射偏振方向成 45°，光强依次为 40 W/m² 和 20 W/m²。选 D。"
+      ],
+      "en": [
+        "Linearly polarized light aligned with the first ideal polarizer has intensity 80 W/m² after passing it. The final polarizer is crossed with the first. An ideal polarizer at 45° to the first is inserted between them. Each 45° mismatch halves the intensity. What intensity emerges?",
+        [
+          "0 W/m²",
+          "40 W/m²",
+          "10 W/m²",
+          "20 W/m²"
+        ],
+        "At each of the last two polarizers the incident polarization makes a 45° angle with the axis. The successive intensities are 40 W/m² and 20 W/m². Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略中间偏振片对方向的改变。",
+        "B": "只计一次减半。",
+        "C": "把已通过第一片的光再减半。"
+      },
+      "note": "跟踪偏振方向在两次透射后的变化。"
+    },
+    {
+      "key": "p3-opt-002-2",
+      "topicCode": "P-OPT-002",
+      "skill": "fringe_scaling_screen",
+      "designedDifficulty": "medium",
+      "zh": [
+        "双缝条纹间距与屏距成正比，与缝间距成反比。使用同一束单色光，把屏距增至原来的 1.5 倍，缝间距减半。原来相邻亮纹相隔 2 mm，现在相隔多少？",
+        [
+          "1.5 mm",
+          "6 mm",
+          "3 mm",
+          "4 mm"
+        ],
+        "屏距变化使间距乘以 1.5，缝间距减半再使其加倍，得到 2 mm × 1.5 × 2 = 6 mm。选 B。"
+      ],
+      "en": [
+        "Double-slit fringe spacing is proportional to screen distance and inversely proportional to slit separation. With the same monochromatic light, the screen distance becomes 1.5 times its original value and the slit separation is halved. Bright fringes were 2 mm apart. What is their new spacing?",
+        [
+          "1.5 mm",
+          "6 mm",
+          "3 mm",
+          "4 mm"
+        ],
+        "The screen shift gives a factor of 1.5 and halving the slit separation doubles the result, so 2 mm × 1.5 × 2 = 6 mm. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "把缝间距当成正比量。",
+        "C": "只处理屏距变化。",
+        "D": "只处理缝间距变化。"
+      },
+      "note": "同时处理正比与反比关系。"
+    },
+    {
+      "key": "p3-opt-002-3",
+      "topicCode": "P-OPT-002",
+      "skill": "unequal_amplitude_dark",
+      "designedDifficulty": "medium",
+      "zh": [
+        "两束同频、同偏振的相干光在某点的电场振幅分别为 3 和 1，单位相同。相长时振幅相加，相消时振幅相减。光强与合振幅平方成正比。改变相位差时，该点最小与最大光强之比是多少？",
+        [
+          "0",
+          "1/2",
+          "1/4",
+          "1/9"
+        ],
+        "最小合振幅为 2，最大为 4，光强比为 (2/4)² = 1/4。选 C。"
+      ],
+      "en": [
+        "Two coherent beams of the same frequency and polarization have electric field amplitudes 3 and 1 in common units at a point. Amplitudes add for constructive interference and subtract for destructive interference. Intensity is proportional to squared resultant amplitude. As phase varies, what is the minimum-to-maximum intensity ratio?",
+        [
+          "0",
+          "1/2",
+          "1/4",
+          "1/9"
+        ],
+        "The smallest resultant amplitude is 2 and the largest is 4. The intensity ratio is (2/4)² = 1/4. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "以为相消必然全暗。",
+        "B": "直接取振幅比。",
+        "D": "用两束入射光自身的强度比。"
+      },
+      "note": "区分振幅相消和光强比。"
+    },
+    {
+      "key": "p3-modern-001-1",
+      "topicCode": "P-MODERN-001",
+      "skill": "emission_window",
+      "designedDifficulty": "medium",
+      "zh": [
+        "金属表面先后受到光子能量为 2.0 eV 和 2.8 eV 的单色光照射。前者低于光电阈值，后者使电子逸出且最大初动能大于零。下列哪个逸出功与两次观察相符？",
+        [
+          "2.4 eV",
+          "1.6 eV",
+          "2.8 eV",
+          "3.2 eV"
+        ],
+        "逸出功要高于 2.0 eV 又低于 2.8 eV，只有 2.4 eV 满足。选 A。"
+      ],
+      "en": [
+        "In a photoemission test, a beam delivering 2.0 eV per photon falls below the emission threshold. Switching to 2.8 eV per photon produces electrons with nonzero maximum kinetic energy from the same surface. Which value could be its work function?",
+        [
+          "2.4 eV",
+          "1.6 eV",
+          "2.8 eV",
+          "3.2 eV"
+        ],
+        "The work function must exceed 2.0 eV and be less than 2.8 eV. Only 2.4 eV satisfies both bounds. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "没有检查低能光也会导致逸出。",
+        "C": "临界时最大初动能为零。",
+        "D": "忽略高能光已经产生光电子。"
+      },
+      "note": "将两次观测转为严格不等式。"
+    },
+    {
+      "key": "p3-modern-001-2",
+      "topicCode": "P-MODERN-001",
+      "skill": "flux_at_fixed_power",
+      "designedDifficulty": "medium",
+      "zh": [
+        "两束单色光的功率相同，光子能量分别为 3 eV 和 5 eV，均高于同一金属的逸出功。每个入射光子释放电子的概率相同。充分收集时，低能光与高能光的饱和电流之比是多少？",
+        [
+          "3/5",
+          "1",
+          "5/3",
+          "25/9"
+        ],
+        "每秒光子数等于功率除以单个光子的能量，饱和电流与每秒光子数成正比，故比值为 5/3。选 C。"
+      ],
+      "en": [
+        "Two monochromatic beams have equal power and photon energies of 3 eV and 5 eV, both above the work function of the same metal. Each incident photon has the same probability of releasing an electron. With complete collection, what is the saturation current ratio for lower to higher photon energy?",
+        [
+          "3/5",
+          "1",
+          "5/3",
+          "25/9"
+        ],
+        "Photon rate is power divided by photon energy. Saturation current tracks that rate, giving a ratio of 5/3. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "把光子能量比当作光子数比。",
+        "B": "只根据光功率相等判断。",
+        "D": "将光子数比多平方了一次。"
+      },
+      "note": "从功率转为光子通量，再转为电流。"
+    },
+    {
+      "key": "p3-modern-001-3",
+      "topicCode": "P-MODERN-001",
+      "skill": "retarding_cutoff",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某光电管中，光电子最大初动能为 1.8 eV，外加反向电压的大小为 1.2 V。忽略接触电势差。最快电子沿电场力反方向射向收集极。它能到达吗？若能，到达时动能是多少？",
+        [
+          "不能",
+          "能，3.0 eV",
+          "能，1.2 eV",
+          "能，0.6 eV"
+        ],
+        "反向电场使电子损失 1.2 eV。剩余动能为 1.8 eV − 1.2 eV = 0.6 eV，仍可到达。选 D。"
+      ],
+      "en": [
+        "The fastest photoelectron in a tube starts with 1.8 eV of kinetic energy. A retarding voltage of magnitude 1.2 V is applied. Neglect contact potentials. The electron moves straight towards the collector against the retarding field’s effect. Does it arrive, and if so with what kinetic energy?",
+        [
+          "No",
+          "Yes, 3.0 eV",
+          "Yes, 1.2 eV",
+          "Yes, 0.6 eV"
+        ],
+        "The retarding field removes 1.2 eV. The remaining energy is 1.8 eV − 1.2 eV = 0.6 eV, so it reaches the collector. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "误以为反向电压一定能阻止全部电子。",
+        "B": "误把减速电压当成加速电压。",
+        "C": "误把损失的动能作为剩余动能。"
+      },
+      "note": "判断电场功的符号并检查电子是否到达。"
+    },
+    {
+      "key": "p3-modern-002-1",
+      "topicCode": "P-MODERN-002",
+      "skill": "escaping_excited_electron",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某原子处于能量为 −3.4 eV 的激发态，电离极限为 0 eV。它吸收一个能量为 5.0 eV 的光子而电离。忽略反冲，电子逸出后的动能是多少？",
+        [
+          "0 eV",
+          "1.6 eV",
+          "3.4 eV",
+          "8.4 eV"
+        ],
+        "从初态电离需 3.4 eV，剩余 5.0 eV − 3.4 eV = 1.6 eV 转为电子动能。选 B。"
+      ],
+      "en": [
+        "An atom in an excited state of energy −3.4 eV has an ionization limit of 0 eV. It absorbs a 5.0 eV photon and ionizes. Neglecting recoil, what kinetic energy does the freed electron have?",
+        [
+          "0 eV",
+          "1.6 eV",
+          "3.4 eV",
+          "8.4 eV"
+        ],
+        "Ionizing this state requires 3.4 eV. The remaining 5.0 eV − 3.4 eV = 1.6 eV becomes electron kinetic energy. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "把超过阈值的过程当作恰好电离。",
+        "C": "把所需电离能当成剩余动能。",
+        "D": "错误相加光子能量和束缚能大小。"
+      },
+      "note": "由给定激发态求电离阈值，再计算超额能量。"
+    },
+    {
+      "key": "p3-modern-002-2",
+      "topicCode": "P-MODERN-002",
+      "skill": "absorption_spectrum_window",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某模型原子的束缚能级为 0 eV、2 eV、5 eV 和 9 eV，电离需从基态吸收 12 eV。原子最初处于 2 eV 能级，只考虑单光子吸收。哪一对光子能量分别都能使它跃迁到更高的束缚态？",
+        [
+          "3 eV、7 eV",
+          "2 eV、5 eV",
+          "3 eV、4 eV",
+          "5 eV、9 eV"
+        ],
+        "从同一初态分别计算两条能量差，5 − 2 = 3 和 9 − 2 = 7，单位均为 eV。选 A。"
+      ],
+      "en": [
+        "A model atom has bound levels at 0 eV, 2 eV, 5 eV and 9 eV. Ionization from the ground state requires 12 eV. The atom starts at 2 eV. Considering single-photon absorption only, which pair of photon energies can each take it from this initial state to a higher bound state?",
+        [
+          "3 eV and 7 eV",
+          "2 eV and 5 eV",
+          "3 eV and 4 eV",
+          "5 eV and 9 eV"
+        ],
+        "Both transitions start at the same level. The energy gaps are 5 − 2 = 3 and 9 − 2 = 7, both in eV. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "把基态当作初态。",
+        "C": "把逐级跃迁的能量当作从同一初态出发。",
+        "D": "直接使用目标能级数值。"
+      },
+      "note": "固定初态，排除串联吸收。"
+    },
+    {
+      "key": "p3-modern-002-3",
+      "topicCode": "P-MODERN-002",
+      "skill": "hydrogen_series_limit",
+      "designedDifficulty": "medium",
+      "zh": [
+        "一批氢原子从不同高能级直接跃迁到同一终态，终态能量为 −3.4 eV。初态能量从下方趋近 0 eV。已知 hc = 1240 eV·nm。这组谱线的波长趋近哪个值？",
+        [
+          "91 nm",
+          "620 nm",
+          "365 nm",
+          "1240 nm"
+        ],
+        "光子能量趋近 3.4 eV，波长趋近 1240 ÷ 3.4 ≈ 365 nm。选 C。"
+      ],
+      "en": [
+        "Hydrogen atoms make direct transitions from different higher levels to the same final level at −3.4 eV. The initial energy approaches 0 eV from below. Given hc = 1240 eV·nm, which wavelength do the lines approach?",
+        [
+          "91 nm",
+          "620 nm",
+          "365 nm",
+          "1240 nm"
+        ],
+        "Photon energy approaches 3.4 eV, so wavelength approaches 1240 ÷ 3.4 ≈ 365 nm. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "错误使用氢原子基态电离能。",
+        "B": "误把终态量子数当作能量差。",
+        "D": "假设能量差为一个电子伏特。"
+      },
+      "note": "以固定终态确定极限能量差，再换算谱线波长。"
+    },
+    {
+      "key": "p3-mech-001-1",
+      "topicCode": "P-MECH-001",
+      "skill": "tunnel_full_length",
+      "designedDifficulty": "medium",
+      "zh": [
+        "长 160 m 的列车以 72 km/h 匀速穿过隧道。从车头进洞到车尾出洞历时 28 s。隧道有多长？",
+        [
+          "560 m",
+          "720 m",
+          "400 m",
+          "1856 m"
+        ],
+        "车速为 20 m/s。车头走过隧道和一个车长，隧道长为 20 × 28 − 160 = 400 m。选 C。"
+      ],
+      "en": [
+        "A train 160 m long passes through a tunnel at a steady 72 km/h. From entry of the front to exit of the rear takes 28 s. How long is the tunnel?",
+        [
+          "560 m",
+          "720 m",
+          "400 m",
+          "1856 m"
+        ],
+        "The speed is 20 m/s. The front travels the tunnel length plus the train length, so the tunnel measures 20 × 28 − 160 = 400 m. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "只算车头走过的距离。",
+        "B": "把车长加到车头行程上。",
+        "D": "未将时速换成米每秒。"
+      },
+      "note": "先统一单位，再确定列车完全通过的几何条件。"
+    },
+    {
+      "key": "p3-mech-001-2",
+      "topicCode": "P-MECH-001",
+      "skill": "braking_residual_distance",
+      "designedDifficulty": "medium",
+      "zh": [
+        "小车以 12 m/s 行驶后开始匀减速，直至停下共滑行 36 m。当速率刚降至 6 m/s 时，离停车点还有多远？",
+        [
+          "9 m",
+          "18 m",
+          "27 m",
+          "12 m"
+        ],
+        "恒定减速度下，剩余制动距离正比于当前速率的平方。余程为 36 m × (6/12)² = 9 m。选 A。"
+      ],
+      "en": [
+        "A cart slows uniformly from 12 m/s to rest over 36 m. How far from its stopping point is it when its speed reaches 6 m/s?",
+        [
+          "9 m",
+          "18 m",
+          "27 m",
+          "12 m"
+        ],
+        "At constant deceleration, remaining distance scales with the square of current speed. It is 36 m × (6/12)² = 9 m. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "把剩余路程当成与速率成正比。",
+        "C": "选成已通过的路程。",
+        "D": "把初速数值当距离。"
+      },
+      "note": "比较两段直至静止的制动距离。"
+    },
+    {
+      "key": "p3-mech-001-3",
+      "topicCode": "P-MECH-001",
+      "skill": "consecutive_windows",
+      "designedDifficulty": "medium",
+      "zh": [
+        "滑块沿直线做匀加速运动且不折返。前 2 s 通过 10 m，接着 2 s 通过 18 m。初速度大小是多少？",
+        [
+          "2 m/s",
+          "5 m/s",
+          "7 m/s",
+          "3 m/s"
+        ],
+        "两段中点速率为 5 m/s 和 9 m/s，故加速度为 2 m/s²。向前回推 1 s，初速为 5 − 2 = 3 m/s。选 D。"
+      ],
+      "en": [
+        "A slider accelerates uniformly along a line without reversing. It covers 10 m in the first 2 s and 18 m in the next 2 s. What is its initial speed?",
+        [
+          "2 m/s",
+          "5 m/s",
+          "7 m/s",
+          "3 m/s"
+        ],
+        "The midpoint speeds are 5 m/s and 9 m/s, so acceleration is 2 m/s². Extrapolate back 1 s to get 5 − 2 = 3 m/s. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "误用加速度的数值。",
+        "B": "误取首段平均速率。",
+        "C": "误取全程平均速率。"
+      },
+      "note": "用等时段平均速度确定中点瞬时速度。"
+    },
+    {
+      "key": "p3-mech-001-4",
+      "topicCode": "P-MECH-001",
+      "skill": "echo_moving_listener",
+      "designedDifficulty": "medium",
+      "zh": [
+        "学生以 5 m/s 匀速跑向直墙，发声后 2 s 听到回声。空气静止，声速 340 m/s，运动方向垂直墙面。发声时离墙多远？",
+        [
+          "335 m",
+          "345 m",
+          "340 m",
+          "350 m"
+        ],
+        "声波共走 680 m，学生前进 10 m。去程比回程长这段位移，故初距为 (680 + 10) ÷ 2 = 345 m。选 B。"
+      ],
+      "en": [
+        "A student running straight towards a wall at 5 m/s hears an echo 2 s after calling out. Sound travels at 340 m/s in still air. How far from the wall was the student at emission?",
+        [
+          "335 m",
+          "345 m",
+          "340 m",
+          "350 m"
+        ],
+        "Sound travels 680 m while the student advances 10 m. The outward path exceeds the return path by this amount, giving (680 + 10) ÷ 2 = 345 m initially. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "把接收时的距离当作发声时距离。",
+        "C": "没有考虑学生前进。",
+        "D": "将学生位移直接加到半程上。"
+      },
+      "note": "为往返路程建立移动终点条件。"
+    },
+    {
+      "key": "p3-mech-001-5",
+      "topicCode": "P-MECH-001",
+      "skill": "two_drop_gap",
+      "designedDifficulty": "medium",
+      "zh": [
+        "从同一高台先后由静止释放两个小球，间隔 0.4 s。第二球释放后 0.6 s 时两球都在空中。忽略阻力，取 g = 10 m/s²。两球相距多少？",
+        [
+          "0.8 m",
+          "1.8 m",
+          "3.2 m",
+          "5.0 m"
+        ],
+        "下落时间分别为 1.0 s 和 0.6 s。距离差为 5 × (1.0² − 0.6²) = 3.2 m。选 C。"
+      ],
+      "en": [
+        "Two balls are released from rest from the same platform 0.4 s apart. Both are airborne 0.6 s after the second release. Neglect drag and use g = 10 m/s². How far apart are they?",
+        [
+          "0.8 m",
+          "1.8 m",
+          "3.2 m",
+          "5.0 m"
+        ],
+        "The fall times are 1.0 s and 0.6 s. Subtract the distances to get 5 × (1.0² − 0.6²) = 3.2 m. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "只算先落小球在间隔内的路程。",
+        "B": "只算后落小球的路程。",
+        "D": "只算先落小球的总路程。"
+      },
+      "note": "统一计时起点后求同时刻的距离差。"
+    },
+    {
+      "key": "p3-mech-001-6",
+      "topicCode": "P-MECH-001",
+      "skill": "roundtrip_equal_distance",
+      "designedDifficulty": "medium",
+      "zh": [
+        "骑车人去程以 12 km/h 匀速行驶，沿原路以 18 km/h 匀速返回，途中不停。往返平均速率是多少？",
+        [
+          "14.4 km/h",
+          "15 km/h",
+          "0 km/h",
+          "30 km/h"
+        ],
+        "设单程 36 km，两段用时分别为 3 h 和 2 h。平均速率为 72 ÷ 5 = 14.4 km/h。选 A。"
+      ],
+      "en": [
+        "A cyclist rides out at 12 km/h and returns by the same route at 18 km/h, without stops. What is the average speed for the round trip?",
+        [
+          "14.4 km/h",
+          "15 km/h",
+          "0 km/h",
+          "30 km/h"
+        ],
+        "For a one-way distance of 36 km the times are 3 h and 2 h. Total distance divided by total time gives 72 ÷ 5 = 14.4 km/h. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "用等时间的算术平均。",
+        "C": "混淆往返平均速度和平均速率。",
+        "D": "将速率直接相加。"
+      },
+      "note": "等路程对应不同时间，不能直接平均。"
+    },
+    {
+      "key": "p3-mech-002-1",
+      "topicCode": "P-MECH-002",
+      "skill": "angled_pull_contact",
+      "designedDifficulty": "medium",
+      "zh": [
+        "质量 5 kg 的箱子在水平面上向右滑动。拉力分量为向右 20 N、向上 10 N，动摩擦因数为 0.25。取 g = 10 m/s²，箱子不离地。加速度大小是多少？",
+        [
+          "1.5 m/s²",
+          "4 m/s²",
+          "1 m/s²",
+          "2 m/s²"
+        ],
+        "支持力为 50 − 10 = 40 N，摩擦力为 10 N。水平合力除以质量得 (20 − 10) ÷ 5 = 2 m/s²。选 D。"
+      ],
+      "en": [
+        "A rope drags a crate of mass 5 kg across a horizontal floor to the right. Its tension contributes 20 N to the right and 10 N upwards. The crate remains on the floor, where the coefficient of sliding friction is 0.25. With g = 10 m/s², find the magnitude of the acceleration.",
+        [
+          "1.5 m/s²",
+          "4 m/s²",
+          "1 m/s²",
+          "2 m/s²"
+        ],
+        "The normal reaction is 50 − 10 = 40 N, so friction is 10 N. Net horizontal pull divided by mass gives (20 − 10) ÷ 5 = 2 m/s². Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "用重力直接计算滑动摩擦。",
+        "B": "忽略摩擦。",
+        "C": "把向上分力算成向下。"
+      },
+      "note": "先由竖直平衡修正压力，再求水平加速度。"
+    },
+    {
+      "key": "p3-mech-002-2",
+      "topicCode": "P-MECH-002",
+      "skill": "two_cords_equilibrium",
+      "designedDifficulty": "medium",
+      "zh": [
+        "重 24 N 的灯由两条相同细绳对称悬挂，两绳各与水平天花板成 30°。灯静止，每条绳的拉力多大？",
+        [
+          "12 N",
+          "24 N",
+          "48 N",
+          "约 14 N"
+        ],
+        "每条绳承担 12 N 的竖直分力。该分力是张力的 0.5 倍，所以张力为 12 ÷ 0.5 = 24 N。选 B。"
+      ],
+      "en": [
+        "A lamp weighing 24 N hangs at rest from two identical cords arranged symmetrically. Each makes an angle of 30° with the horizontal ceiling. What is the tension in each cord?",
+        [
+          "12 N",
+          "24 N",
+          "48 N",
+          "About 14 N"
+        ],
+        "Each cord supplies 12 N vertically. This is 0.5 times the tension, so the tension is 12 ÷ 0.5 = 24 N. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "把竖直分力当作绳张力。",
+        "C": "忽略另一条绳的支持。",
+        "D": "把角度当作相对竖直方向。"
+      },
+      "note": "区分绳与水平线的夹角以及竖直投影。"
+    },
+    {
+      "key": "p3-mech-002-3",
+      "topicCode": "P-MECH-002",
+      "skill": "wall_static_interval",
+      "designedDifficulty": "medium",
+      "zh": [
+        "用水平力把重 18 N 的橡皮块压在竖直墙上，最大静摩擦力为压力的 0.6 倍。压力由 50 N 缓慢减到 35 N，橡皮块一直静止。实际摩擦力如何变化？",
+        [
+          "始终为 18 N",
+          "由 30 N 减到 21 N",
+          "由 18 N 减到 0 N",
+          "始终为 21 N"
+        ],
+        "最终上限为 0.6 × 35 = 21 N，仍足够。竖直平衡始终要求摩擦力向上且等于 18 N。选 A。"
+      ],
+      "en": [
+        "A horizontal push holds a rubber block weighing 18 N against a vertical wall. Limiting static friction is 0.6 times the normal load. The push drops slowly from 50 N to 35 N and the block stays still. How does actual friction change?",
+        [
+          "Remains 18 N",
+          "Falls from 30 N to 21 N",
+          "Falls from 18 N to 0 N",
+          "Remains 21 N"
+        ],
+        "Even the final limit of 0.6 × 35 = 21 N is sufficient. Vertical balance always requires upward friction of 18 N. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "把静摩擦上限当作实际值。",
+        "C": "误以为压力减小会消除摩擦。",
+        "D": "用最终静摩擦上限代替全过程。"
+      },
+      "note": "分别判断上限和静止所需的实际摩擦。"
+    },
+    {
+      "key": "p3-mech-002-4",
+      "topicCode": "P-MECH-002",
+      "skill": "resting_on_accelerating_cart",
+      "designedDifficulty": "basic",
+      "zh": [
+        "水平车板上放着质量 3 kg 的木块，车与木块一起向左运动并以 2 m/s² 的加速度减速。木块未滑动且只受车板和重力作用。车板对木块的摩擦力如何？",
+        [
+          "向左 6 N",
+          "为零",
+          "向右 6 N",
+          "向右 1.5 N"
+        ],
+        "木块向左减速，加速度向右。唯一水平力是摩擦力，大小为 3 × 2 = 6 N。选 C。"
+      ],
+      "en": [
+        "A 3 kg block rides on a level cart moving left and slowing at 2 m/s². It does not slip. Only gravity and the cart act on it. What friction does the cart exert on the block?",
+        [
+          "6 N left",
+          "Zero",
+          "6 N right",
+          "1.5 N right"
+        ],
+        "Slowing while moving left means acceleration to the right. Friction is the only horizontal interaction and has magnitude 3 × 2 = 6 N. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "把速度方向当成加速度方向。",
+        "B": "误以为无相对滑动就没有摩擦。",
+        "D": "把质量除以加速度。"
+      },
+      "note": "由减速判断加速度方向，识别静摩擦作用。"
+    },
+    {
+      "key": "p3-mech-002-5",
+      "topicCode": "P-MECH-002",
+      "skill": "accelerating_hoist_cable",
+      "designedDifficulty": "medium",
+      "zh": [
+        "轻绳竖直提升总质量为 40 kg 的货箱，绳能承受的最大拉力为 500 N。取 g = 10 m/s²。货箱从静止开始匀加速上升 2 s，末速最大是多少？",
+        [
+          "25 m/s",
+          "2.5 m/s",
+          "20 m/s",
+          "5 m/s"
+        ],
+        "最大合力为 500 − 400 = 100 N，对应加速度 2.5 m/s²，末速为 2.5 × 2 = 5 m/s。选 D。"
+      ],
+      "en": [
+        "A light vertical cable lifts a crate of total mass 40 kg. The cable can sustain at most 500 N. Take g = 10 m/s². Starting from rest, the crate accelerates uniformly upwards for 2 s. What is the largest final speed?",
+        [
+          "25 m/s",
+          "2.5 m/s",
+          "20 m/s",
+          "5 m/s"
+        ],
+        "Maximum net upward pull is 500 − 400 = 100 N, giving acceleration 2.5 m/s² and speed 2.5 × 2 = 5 m/s. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "直接用拉力除以质量求加速度。",
+        "B": "把加速度的数值当末速。",
+        "C": "只用重力加速度计算。"
+      },
+      "note": "从承载极限求合力，再结合运动时间。"
+    },
+    {
+      "key": "p3-mech-003-1",
+      "topicCode": "P-MECH-003",
+      "skill": "catch_ball_cart",
+      "designedDifficulty": "basic",
+      "zh": [
+        "静止小车与接球人总质量为 48 kg。在光滑水平轨道上接住沿水平方向以 25 m/s 飞来的 2 kg 软球后，车、人和球一起运动。共同速率是多少？",
+        [
+          "0.5 m/s",
+          "1 m/s",
+          "1.04 m/s",
+          "25 m/s"
+        ],
+        "水平动量守恒，球的初动量为 50 kg·m/s，合并后速率为 50 ÷ (48 + 2) = 1 m/s。选 B。"
+      ],
+      "en": [
+        "A stationary cart and catcher have a combined mass of 48 kg on a frictionless horizontal track. They catch a 2 kg soft ball moving horizontally at 25 m/s and all move together. What is their common speed?",
+        [
+          "0.5 m/s",
+          "1 m/s",
+          "1.04 m/s",
+          "25 m/s"
+        ],
+        "Horizontal momentum is conserved. Initial momentum is 50 kg·m/s, so the final speed is 50 ÷ (48 + 2) = 1 m/s. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "漏掉球的质量因子。",
+        "C": "末态没有把球计入总质量。",
+        "D": "直接沿用球速。"
+      },
+      "note": "确定碰撞前后的系统总质量。"
+    },
+    {
+      "key": "p3-mech-003-2",
+      "topicCode": "P-MECH-003",
+      "skill": "turn_right_angle",
+      "designedDifficulty": "medium",
+      "zh": [
+        "质量 0.5 kg 的球以 6 m/s 向东运动，随后被击向北，速率变成 8 m/s。这段时间合外力冲量的大小是多少？",
+        [
+          "1 N·s",
+          "7 N·s",
+          "4 N·s",
+          "5 N·s"
+        ],
+        "动量变化的两个垂直分量大小为 3 和 4，合冲量大小为 √(3² + 4²) = 5 N·s。选 D。"
+      ],
+      "en": [
+        "A 0.5 kg ball moving east at 6 m/s is redirected north at 8 m/s. What is the magnitude of the net impulse during the turn?",
+        [
+          "1 N·s",
+          "7 N·s",
+          "4 N·s",
+          "5 N·s"
+        ],
+        "The perpendicular momentum changes have magnitudes 3 and 4. Their resultant is √(3² + 4²) = 5 N·s. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "只对动量大小做减法。",
+        "B": "把垂直方向当成反向。",
+        "C": "只计算末动量。"
+      },
+      "note": "用两个垂直分量合成动量变化。"
+    },
+    {
+      "key": "p3-mech-003-3",
+      "topicCode": "P-MECH-003",
+      "skill": "signed_impulses",
+      "designedDifficulty": "medium",
+      "zh": [
+        "质量 2 kg 的滑块起初以 3 m/s 向右运动。合力先向左 8 N 持续 1 s，再向右 2 N 持续 3 s。末速度是多少？",
+        [
+          "向右 2 m/s",
+          "向左 1 m/s",
+          "向右 10 m/s",
+          "向左 2 m/s"
+        ],
+        "向右取正，末动量为 6 − 8 + 6 = 4 kg·m/s。除以质量得 2 m/s，向右。选 A。"
+      ],
+      "en": [
+        "A 2 kg slider initially moves right at 3 m/s. The net pull is 8 N left for 1 s and then 2 N right for 3 s. What is its final velocity?",
+        [
+          "2 m/s right",
+          "1 m/s left",
+          "10 m/s right",
+          "2 m/s left"
+        ],
+        "With right positive, final momentum is 6 − 8 + 6 = 4 kg·m/s. Divide by mass to obtain 2 m/s to the right. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "只算第一阶段。",
+        "C": "把向左冲量算成正值。",
+        "D": "颠倒末速度方向。"
+      },
+      "note": "连续叠加方向不同的冲量。"
+    },
+    {
+      "key": "p3-mech-003-4",
+      "topicCode": "P-MECH-003",
+      "skill": "rebound_floor_gravity",
+      "designedDifficulty": "medium",
+      "zh": [
+        "质量 0.2 kg 的球以 4 m/s 竖直向下触地，0.10 s 后以 3 m/s 竖直向上离地。取 g = 10 m/s²，忽略空气阻力。地面对球的平均支持力多大？",
+        [
+          "14 N",
+          "12 N",
+          "16 N",
+          "4 N"
+        ],
+        "向上的平均合力为 0.2 × (4 + 3) ÷ 0.10 = 14 N。加上重力大小得 14 + 2 = 16 N。选 C。"
+      ],
+      "en": [
+        "A 0.2 kg ball strikes the floor vertically at 4 m/s down and leaves 0.10 s later at 3 m/s up. Use g = 10 m/s² and neglect drag. What is the average upward contact force from the floor?",
+        [
+          "14 N",
+          "12 N",
+          "16 N",
+          "4 N"
+        ],
+        "Average upward net force is 0.2 × (4 + 3) ÷ 0.10 = 14 N. Add the weight to find the contact force, 14 + 2 = 16 N. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "误把平均合力当支持力。",
+        "B": "从平均合力中减去了重力。",
+        "D": "相反方向的速率作了差。"
+      },
+      "note": "计入接触期间重力的冲量。"
+    },
+    {
+      "key": "p3-mech-003-5",
+      "topicCode": "P-MECH-003",
+      "skill": "inelastic_inverse",
+      "designedDifficulty": "medium",
+      "zh": [
+        "两小车在水平光滑轨道上迎面相撞后粘在一起并静止。甲车质量为 3 kg，碰前速率为 4 m/s。乙车质量为 2 kg。碰撞损失的总动能是多少？",
+        [
+          "24 J",
+          "60 J",
+          "36 J",
+          "0 J"
+        ],
+        "初动量相消，乙车速率为 6 m/s。末动能为零，损失为 24 + 36 = 60 J。选 B。"
+      ],
+      "en": [
+        "Two carts collide head-on on a frictionless horizontal track and stick at rest. Cart A has mass 3 kg and initial speed 4 m/s. Cart B has mass 2 kg. How much total kinetic energy is lost?",
+        [
+          "24 J",
+          "60 J",
+          "36 J",
+          "0 J"
+        ],
+        "The initial momenta cancel, so the second cart travels at 6 m/s. Final kinetic energy vanishes. The loss is 24 + 36 = 60 J. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "只计甲车动能。",
+        "C": "只计乙车动能。",
+        "D": "把动量为零误解为动能也为零。"
+      },
+      "note": "先反求另一辆车的速率，再做能量核算。"
+    },
+    {
+      "key": "p3-mech-004-1",
+      "topicCode": "P-MECH-004",
+      "skill": "varying_force_area",
+      "designedDifficulty": "medium",
+      "zh": [
+        "物块沿直线移动，牵引力始终沿运动方向。前 3 m 内牵引力随位移从 4 N 线性增到 12 N，随后 2 m 内保持 12 N。牵引力总共做多少功？",
+        [
+          "24 J",
+          "36 J",
+          "48 J",
+          "60 J"
+        ],
+        "前段平均力为 8 N，两段功之和为 8 × 3 + 12 × 2 = 48 J。选 C。"
+      ],
+      "en": [
+        "A block moves in a straight line. The pull along the motion rises linearly with distance from 4 N to 12 N over the first 3 m and stays at 12 N for another 2 m. How much work does the pull do in total?",
+        [
+          "24 J",
+          "36 J",
+          "48 J",
+          "60 J"
+        ],
+        "The first interval has mean pull 8 N. The work totals 8 × 3 + 12 × 2 = 48 J. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "只取一段面积。",
+        "B": "把前段当成从零开始的三角形。",
+        "D": "全程用最大力。"
+      },
+      "note": "把线性变化段和恒力段分开求功。"
+    },
+    {
+      "key": "p3-mech-004-2",
+      "topicCode": "P-MECH-004",
+      "skill": "constant_power_drag",
+      "designedDifficulty": "medium",
+      "zh": [
+        "一辆小车以恒定机械功率 600 W 在水平路面加速，阻力恒为 40 N。当车速为 10 m/s 时，合力的瞬时功率是多少？",
+        [
+          "400 W",
+          "600 W",
+          "1000 W",
+          "200 W"
+        ],
+        "阻力消耗 40 × 10 = 400 W，合力功率为 600 − 400 = 200 W。选 D。"
+      ],
+      "en": [
+        "A vehicle accelerates on level ground with a constant mechanical drive power of 600 W against steady resistance of 40 N. At 10 m/s, what is the instantaneous net power?",
+        [
+          "400 W",
+          "600 W",
+          "1000 W",
+          "200 W"
+        ],
+        "Resistance dissipates 40 × 10 = 400 W. Net power is 600 − 400 = 200 W. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "只报阻力消耗功率。",
+        "B": "忽略阻力。",
+        "C": "把阻力功率算作正功率。"
+      },
+      "note": "区分输入机械功率和动能增长率。"
+    },
+    {
+      "key": "p3-mech-004-3",
+      "topicCode": "P-MECH-004",
+      "skill": "uneven_track",
+      "designedDifficulty": "medium",
+      "zh": [
+        "质量 2 kg 的滑块从静止沿弯轨下降 5 m，再上升 2 m。全程摩擦耗散 9 J，取 g = 10 m/s²。终点动能是多少？",
+        [
+          "91 J",
+          "51 J",
+          "60 J",
+          "131 J"
+        ],
+        "净下降 3 m，重力势能减少 60 J，扣除耗散后动能为 60 − 9 = 51 J。选 B。"
+      ],
+      "en": [
+        "A 2 kg slider starts from rest on a curved track, drops 5 m and rises 2 m. Friction dissipates 9 J overall. Take g = 10 m/s². What kinetic energy remains at the end?",
+        [
+          "91 J",
+          "51 J",
+          "60 J",
+          "131 J"
+        ],
+        "The net drop is 3 m, releasing 60 J of gravitational energy. After dissipation the kinetic energy is 60 − 9 = 51 J. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "漏掉上坡阶段。",
+        "C": "忽略摩擦。",
+        "D": "把上升也当成下降。"
+      },
+      "note": "用净高度差计算可用能量。"
+    },
+    {
+      "key": "p3-mech-004-4",
+      "topicCode": "P-MECH-004",
+      "skill": "recoverable_elastic",
+      "designedDifficulty": "medium",
+      "zh": [
+        "同一理想弹簧从原长压缩 4 cm 需做功 6 J。忽略损耗，将它从压缩 4 cm 缓慢压到压缩 8 cm，还需做功多少？",
+        [
+          "18 J",
+          "6 J",
+          "12 J",
+          "24 J"
+        ],
+        "弹性势能与压缩量平方成正比，末态为 24 J，增量为 24 − 6 = 18 J。选 A。"
+      ],
+      "en": [
+        "Compressing an ideal spring by 4 cm from its natural length requires 6 J. Without losses, how much additional work is needed to compress it slowly from 4 cm to 8 cm?",
+        [
+          "18 J",
+          "6 J",
+          "12 J",
+          "24 J"
+        ],
+        "Stored energy scales with compression squared. The final value is 24 J, so the increase is 24 − 6 = 18 J. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "误以为等长压缩做功相同。",
+        "C": "把势能按形变量线性放大。",
+        "D": "没有减去已有弹性势能。"
+      },
+      "note": "以两个压缩状态的势能差求额外功。"
+    },
+    {
+      "key": "p3-mech-004-5",
+      "topicCode": "P-MECH-004",
+      "skill": "regenerative_braking",
+      "designedDifficulty": "medium",
+      "zh": [
+        "一辆质量为 800 kg 的电动车在平路减速，速率由 15 m/s 降至 5 m/s。减少的动能中有 60% 存入电池。存入多少能量？",
+        [
+          "24 kJ",
+          "32 kJ",
+          "48 kJ",
+          "54 kJ"
+        ],
+        "动能减少 400 × (15² − 5²) = 80000 J，回收 0.60 × 80000 J = 48 kJ。选 C。"
+      ],
+      "en": [
+        "An 800 kg electric car slows on a level road from 15 m/s to 5 m/s. Its battery stores 60% of the decrease in kinetic energy. How much energy is stored?",
+        [
+          "24 kJ",
+          "32 kJ",
+          "48 kJ",
+          "54 kJ"
+        ],
+        "Kinetic energy falls by 400 × (15² − 5²) = 80000 J. The recovered energy is 0.60 × 80000 J = 48 kJ. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "把速度差平方。",
+        "B": "误取未回收部分。",
+        "D": "以全部初动能为基数。"
+      },
+      "note": "区分平方差和差的平方，再换算回收效率。"
+    },
+    {
+      "key": "p3-mech-005-1",
+      "topicCode": "P-MECH-005",
+      "skill": "wheel_rim_two_points",
+      "designedDifficulty": "medium",
+      "zh": [
+        "一圆盘绕固定轴匀速转动。盘上甲、乙两点位于同一半径上，相距 12 cm。甲在外侧，线速度大小是乙的 4 倍。甲距轴多远？",
+        [
+          "16 cm",
+          "4 cm",
+          "48 cm",
+          "15 cm"
+        ],
+        "同轴转动时半径比为 4∶1，差为 3 份。每份 4 cm，外点半径为 16 cm。选 A。"
+      ],
+      "en": [
+        "A disk rotates uniformly about a fixed axis. Two points on the same radius are 12 cm apart. The outer point moves 4 times as fast as the inner point. How far is the outer point from the axis?",
+        [
+          "16 cm",
+          "4 cm",
+          "48 cm",
+          "15 cm"
+        ],
+        "Equal angular speed gives a radius ratio of 4∶1. The difference spans 3 parts, each 4 cm, so the outer radius is 16 cm. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "选成内点半径。",
+        "C": "把两点间距当成内点半径。",
+        "D": "把间距当作外点半径来分配。"
+      },
+      "note": "由线速度比和半径差联立求解。"
+    },
+    {
+      "key": "p3-mech-005-2",
+      "topicCode": "P-MECH-005",
+      "skill": "relative_orbit_period",
+      "designedDifficulty": "medium",
+      "zh": [
+        "两卫星绕同一行星做圆周运动。内卫星距行星中心 9000 km，周期 3 h。外卫星轨道半径是内卫星的 4 倍。外卫星周期是多少？",
+        [
+          "6 h",
+          "12 h",
+          "24 h",
+          "48 h"
+        ],
+        "周期平方与半径立方成正比，周期比为 √(4³) = 8，所以外卫星周期为 3 × 8 = 24 h。选 C。"
+      ],
+      "en": [
+        "Two satellites follow circular paths around one planet. The inner satellite is 9000 km from the center and has a period of 3 h. The outer orbital radius is 4 times as large. What is the outer period?",
+        [
+          "6 h",
+          "12 h",
+          "24 h",
+          "48 h"
+        ],
+        "Period squared scales with radius cubed. The period ratio is √(4³) = 8, so the outer period is 3 × 8 = 24 h. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "只取半径比的平方根。",
+        "B": "把周期看作与半径成正比。",
+        "D": "把周期按半径平方放大。"
+      },
+      "note": "使用同一中心天体的周期和半径比例关系。"
+    },
+    {
+      "key": "p3-mech-005-3",
+      "topicCode": "P-MECH-005",
+      "skill": "constant_density_planet",
+      "designedDifficulty": "medium",
+      "zh": [
+        "两颗均匀球形行星密度相等。大行星的半径为小行星的 3 倍，不计自转。大行星表面重力加速度是小行星的多少倍？",
+        [
+          "1/9",
+          "3",
+          "9",
+          "27"
+        ],
+        "质量比为 27，半径平方比为 9。表面重力加速度之比为 27 ÷ 9 = 3。选 B。"
+      ],
+      "en": [
+        "Two uniform spherical planets have the same density. The larger radius is 3 times the smaller one. Neglect rotation. What is the ratio of the larger planet’s surface gravity to that of the smaller planet?",
+        [
+          "1/9",
+          "3",
+          "9",
+          "27"
+        ],
+        "Equal densities mean that tripling the radius multiplies the mass by 27. The inverse square dependence offsets this by a factor of 9, leaving 27 ÷ 9 = 3. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "未考虑质量变化。",
+        "C": "按表面积放大。",
+        "D": "只比较质量。"
+      },
+      "note": "由等密度推质量比后再考虑距离。"
+    },
+    {
+      "key": "p3-mech-005-4",
+      "topicCode": "P-MECH-005",
+      "skill": "vertical_bottom_tension",
+      "designedDifficulty": "medium",
+      "zh": [
+        "质量 0.5 kg 的小球用轻绳牵引，在竖直平面沿半径 2 m 的圆运动。经过最低点时速率为 6 m/s，取 g = 10 m/s²。此刻绳的拉力是多少？",
+        [
+          "4 N",
+          "9 N",
+          "5 N",
+          "14 N"
+        ],
+        "所需向心合力为 9 N，方向向上。绳还要平衡 5 N 的重力，拉力为 9 + 5 = 14 N。选 D。"
+      ],
+      "en": [
+        "A light cord guides a 0.5 kg ball around a vertical circle of radius 2 m. Its speed at the bottom is 6 m/s. Take g = 10 m/s². What is the tension there?",
+        [
+          "4 N",
+          "9 N",
+          "5 N",
+          "14 N"
+        ],
+        "The required inward resultant is 9 N upwards. Tension must also offset the weight of 5 N, so it is 9 + 5 = 14 N. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "把最低点当成最高点。",
+        "B": "用合力代替张力。",
+        "C": "误以为竖直方向平衡。"
+      },
+      "note": "最低点径向合力与重力方向相反。"
+    },
+    {
+      "key": "p3-mech-005-5",
+      "topicCode": "P-MECH-005",
+      "skill": "turntable_slip_limit",
+      "designedDifficulty": "medium",
+      "zh": [
+        "水平转台上有两个相同小物块，离轴分别为 10 cm 和 40 cm，最大静摩擦力相同。缓慢增加角速度，可忽略切向加速度。内块刚要滑动的角速度是外块临界角速度的多少倍？",
+        [
+          "2",
+          "4",
+          "0.5",
+          "0.25"
+        ],
+        "临界时角速度平方与半径的乘积相同，内外临界角速度比为 √(40/10) = 2。选 A。"
+      ],
+      "en": [
+        "Identical blocks on a horizontal turntable sit 10 cm and 40 cm from the axis and have equal limiting static friction. Angular speed increases so slowly that tangential acceleration is negligible. What is the inner block’s critical angular speed divided by the outer block’s?",
+        [
+          "2",
+          "4",
+          "0.5",
+          "0.25"
+        ],
+        "At the limit, squared angular speed times radius is the same for both. The inner-to-outer ratio is √(40/10) = 2. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略角速度平方。",
+        "C": "颠倒内外半径。",
+        "D": "直接使用内外半径比。"
+      },
+      "note": "由相同静摩擦上限推角速度比。"
+    },
+    {
+      "key": "p3-em-001-1",
+      "topicCode": "P-EM-001",
+      "skill": "midpoint_unlike_fields",
+      "designedDifficulty": "medium",
+      "zh": [
+        "两点电荷分别为正、负。在它们连线中点，正电荷单独产生的场强大小为 9 N/C，负电荷单独产生的为 4 N/C。将负电荷的电性反转而大小不变，中点合场强大小减少多少？",
+        [
+          "4 N/C",
+          "8 N/C",
+          "5 N/C",
+          "13 N/C"
+        ],
+        "原来两场同向，合场强为 13 N/C。变号后反向，合场强为 5 N/C，减少 8 N/C。选 B。"
+      ],
+      "en": [
+        "At the midpoint of a pair of unlike charges the positive source alone contributes 9 N/C and the negative one alone contributes 4 N/C. The negative source changes sign without changing magnitude. By how much does the field magnitude at the midpoint decrease?",
+        [
+          "4 N/C",
+          "8 N/C",
+          "5 N/C",
+          "13 N/C"
+        ],
+        "Initially the fields reinforce to give 13 N/C. After reversal they oppose, leaving 5 N/C. The decrease is 8 N/C. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "当成撤去负电荷。",
+        "C": "只给出末态场强。",
+        "D": "只给出初态场强。"
+      },
+      "note": "分别求变号前后的场强大小。"
+    },
+    {
+      "key": "p3-em-001-2",
+      "topicCode": "P-EM-001",
+      "skill": "equipotential_detour",
+      "designedDifficulty": "medium",
+      "zh": [
+        "负电荷从甲经乙移到丙，电荷量为 −2 μC。甲、丙在同一等势面上，电场在甲到乙段做功 6 μJ。乙到丙段电势如何变化？",
+        [
+          "上升 3 V",
+          "不变",
+          "下降 6 V",
+          "下降 3 V"
+        ],
+        "全程电场做功为零，第二段做功 −6 μJ。电势改变量为 6 ÷ (−2) = −3 V。选 D。"
+      ],
+      "en": [
+        "A particle carrying −2 μC follows a bent path from A via B to C. The endpoints lie on one equipotential surface. The first leg receives 6 μJ of work from the field. How does electric potential change along the second leg from B to C?",
+        [
+          "Rises by 3 V",
+          "Unchanged",
+          "Falls by 6 V",
+          "Falls by 3 V"
+        ],
+        "Net field work is zero, so work on the second leg is −6 μJ. The potential change is 6 ÷ (−2) = −3 V. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "用正电荷的符号判断。",
+        "B": "把乙也当作同一等势面上的点。",
+        "C": "未除以电荷量。"
+      },
+      "note": "先由等势端点求第二段功，再判断负电荷电势变化。"
+    },
+    {
+      "key": "p3-em-001-3",
+      "topicCode": "P-EM-001",
+      "skill": "sideways_plate_motion",
+      "designedDifficulty": "medium",
+      "zh": [
+        "质量相同的甲、乙两粒子以相同水平速度射入同一竖直匀强电场。甲带正电，乙带负电，乙的电荷量绝对值是甲的 2 倍。忽略重力与相互作用，飞行相同时间后竖直偏移有何关系？",
+        [
+          "反向，乙是甲的 2 倍",
+          "同向，大小相等",
+          "反向，大小相等",
+          "同向，乙是甲的 2 倍"
+        ],
+        "竖直初速度为零，等时间内偏移正比于加速度。两电荷异号，乙的偏移反向且为甲的 2 倍。选 A。"
+      ],
+      "en": [
+        "Two equal masses enter a vertical uniform electric field with the same horizontal velocity. A is positive and B negative, with B having 2 times the charge magnitude of A. Ignore gravity and mutual interaction. Compare their vertical deflections after equal times.",
+        [
+          "Opposite, B is 2 times as large",
+          "Same direction, equal",
+          "Opposite, equal",
+          "Same direction, B is 2 times as large"
+        ],
+        "With zero initial vertical speed, deflection at fixed time scales with acceleration. Opposite signs reverse the direction, and B deflects 2 times as far. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略电荷量和符号。",
+        "C": "只比较电性。",
+        "D": "只比较电荷量大小。"
+      },
+      "note": "由电场加速度比较位移。"
+    },
+    {
+      "key": "p3-em-001-4",
+      "topicCode": "P-EM-001",
+      "skill": "three_sphere_transfer",
+      "designedDifficulty": "medium",
+      "zh": [
+        "相同金属球甲、乙、丙起初电荷量依次为 8 nC、0 nC、−2 nC。甲与乙接触后分开，乙再与丙接触后分开。每次接触都均分电荷。最后乙的电荷量是多少？",
+        [
+          "2 nC",
+          "4 nC",
+          "1 nC",
+          "3 nC"
+        ],
+        "第一次后乙带 4 nC，第二次后为 (4 − 2) ÷ 2 = 1 nC。选 C。"
+      ],
+      "en": [
+        "Identical metal spheres A, B and C initially carry 8 nC, 0 nC and −2 nC. A touches B and is separated. B then touches C and is separated. Each contact shares charge equally. What does B finally carry?",
+        [
+          "2 nC",
+          "4 nC",
+          "1 nC",
+          "3 nC"
+        ],
+        "B has 4 nC after the first contact. After the next it carries (4 − 2) ÷ 2 = 1 nC. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "三球同时均分。",
+        "B": "只看第一次。",
+        "D": "把负电荷当正电荷。"
+      },
+      "note": "每次仅对接触的两球守恒。"
+    },
+    {
+      "key": "p3-em-001-5",
+      "topicCode": "P-EM-001",
+      "skill": "uniform_projection",
+      "designedDifficulty": "basic",
+      "zh": [
+        "匀强电场向东，场强 50 V/m。从起点先向北走 4 m，再向东走 3 m。终点电势相对起点改变多少？",
+        [
+          "150 V",
+          "−150 V",
+          "−250 V",
+          "−350 V"
+        ],
+        "北向段等势，东向段沿场方向电势降低，变化为 −50 × 3 = −150 V。选 B。"
+      ],
+      "en": [
+        "A uniform electric field of 50 V/m points east. A path runs 4 m north then 3 m east. What is the change in potential from start to finish?",
+        [
+          "150 V",
+          "−150 V",
+          "−250 V",
+          "−350 V"
+        ],
+        "The northward leg is equipotential. Potential falls eastwards, so the change is −50 × 3 = −150 V. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "沿场方向误用正号。",
+        "C": "使用位移大小。",
+        "D": "使用路程。"
+      },
+      "note": "只取位移在场方向上的投影。"
+    },
+    {
+      "key": "p3-em-002-1",
+      "topicCode": "P-EM-002",
+      "skill": "open_parallel_branch",
+      "designedDifficulty": "medium",
+      "zh": [
+        "理想 12 V 电源接一个 2 Ω 电阻，后者与两个 4 Ω 电阻组成的并联部分串联。一个并联支路断路后，干路电流减少多少？",
+        [
+          "2 A",
+          "3 A",
+          "1.5 A",
+          "1 A"
+        ],
+        "总电阻由 4 Ω 增至 6 Ω，电流从 3 A 降至 2 A，减少 1 A。选 D。"
+      ],
+      "en": [
+        "An ideal 12 V supply feeds a 2 Ω resistor in series with a parallel pair of 4 Ω resistors. One parallel branch opens. By how much does the supply current decrease?",
+        [
+          "2 A",
+          "3 A",
+          "1.5 A",
+          "1 A"
+        ],
+        "Total resistance rises from 4 Ω to 6 Ω. Current drops from 3 A to 2 A, a decrease of 1 A. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "只算断路后的电流。",
+        "B": "只算原电流。",
+        "C": "以为断一支路总电流减半。"
+      },
+      "note": "比较故障前后的等效电阻。"
+    },
+    {
+      "key": "p3-em-002-2",
+      "topicCode": "P-EM-002",
+      "skill": "emf_from_two_loads",
+      "designedDifficulty": "medium",
+      "zh": [
+        "同一电池分别接两种负载。第一种负载电流为 1 A，端电压为 9 V，第二种电流为 3 A，端电压为 7 V。内阻恒定，断开负载后跨接电池的理想电压表读数是多少？",
+        [
+          "10 V",
+          "8 V",
+          "9 V",
+          "12 V"
+        ],
+        "端电压下降 2 V 对应电流增加 2 A，故内阻为 1 Ω。第一次读数加内电压降得 9 + 1 = 10 V。选 A。"
+      ],
+      "en": [
+        "Two loads are tested on a cell with constant internal resistance. The first draws 1 A and the voltmeter across the cell reads 9 V. The second draws 3 A at 7 V. What would an ideal voltmeter across this cell read with the load disconnected?",
+        [
+          "10 V",
+          "8 V",
+          "9 V",
+          "12 V"
+        ],
+        "A drop of 2 V for a rise of 2 A implies 1 Ω internally. Adding the internal drop to the first reading gives 9 + 1 = 10 V. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "取两次端电压平均。",
+        "C": "把第一次端电压当成电动势。",
+        "D": "将两次不同负载的电压降混用。"
+      },
+      "note": "依据两组负载数据消去未知内阻。"
+    },
+    {
+      "key": "p3-em-002-3",
+      "topicCode": "P-EM-002",
+      "skill": "series_rated_power",
+      "designedDifficulty": "medium",
+      "zh": [
+        "两只额定电压均为 12 V 的电阻式加热器额定功率分别为 24 W 和 48 W。电阻不变，串联接到 12 V 电源上。实际总功率是多少？",
+        [
+          "72 W",
+          "36 W",
+          "16 W",
+          "18 W"
+        ],
+        "由额定值求得电阻为 6 Ω 和 3 Ω。实际总功率为 12² ÷ (6 + 3) = 16 W。选 C。"
+      ],
+      "en": [
+        "Two fixed-resistance heaters rated at 12 V have power ratings of 24 W and 48 W. They are connected in series across 12 V. What total power do they draw?",
+        [
+          "72 W",
+          "36 W",
+          "16 W",
+          "18 W"
+        ],
+        "The ratings imply resistances of 6 Ω and 3 Ω. The combined power is 12² ÷ (6 + 3) = 16 W. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "相加额定功率。",
+        "B": "取额定功率平均。",
+        "D": "假设各自分到一半电压。"
+      },
+      "note": "先还原额定工况的电阻。"
+    },
+    {
+      "key": "p3-em-002-4",
+      "topicCode": "P-EM-002",
+      "skill": "wire_drawing",
+      "designedDifficulty": "basic",
+      "zh": [
+        "均匀金属丝电阻为 3 Ω。保持体积、电阻率不变，将它均匀拉长至原长的 2 倍。新电阻是多少？",
+        [
+          "6 Ω",
+          "12 Ω",
+          "3 Ω",
+          "1.5 Ω"
+        ],
+        "长度加倍，截面积减半，电阻变为 4 倍，即 3 × 4 = 12 Ω。选 B。"
+      ],
+      "en": [
+        "A uniform wire has resistance 3 Ω. It is stretched uniformly to 2 times its original length with volume and resistivity unchanged. What is the new resistance?",
+        [
+          "6 Ω",
+          "12 Ω",
+          "3 Ω",
+          "1.5 Ω"
+        ],
+        "Doubling the length halves the area, so resistance increases by a factor of 4 to 3 × 4 = 12 Ω. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "只考虑长度。",
+        "C": "以为体积不变则电阻不变。",
+        "D": "把长度关系倒置。"
+      },
+      "note": "联合长度和截面积变化。"
+    },
+    {
+      "key": "p3-em-002-5",
+      "topicCode": "P-EM-002",
+      "skill": "shunt_meter",
+      "designedDifficulty": "medium",
+      "zh": [
+        "量程为 2 A、内阻为 0.30 Ω 的电流表要扩大量程至 8 A。应并联多大的分流电阻？",
+        [
+          "0.075 Ω",
+          "0.90 Ω",
+          "1.20 Ω",
+          "0.10 Ω"
+        ],
+        "满偏时表头两端为 0.60 V，分流支路通过 6 A，故分流电阻为 0.60 ÷ 6 = 0.10 Ω。选 D。"
+      ],
+      "en": [
+        "An ammeter with full scale 2 A and internal resistance 0.30 Ω is to read up to 8 A. What shunt resistance should be connected in parallel?",
+        [
+          "0.075 Ω",
+          "0.90 Ω",
+          "1.20 Ω",
+          "0.10 Ω"
+        ],
+        "At full scale the meter drops 0.60 V and the shunt carries 6 A. The shunt resistance is 0.60 ÷ 6 = 0.10 Ω. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "把干路电流当成分流电流。",
+        "B": "将分流比倒置。",
+        "C": "直接乘量程比。"
+      },
+      "note": "从并联电压相等和干路分流求电阻。"
+    },
+    {
+      "key": "p3-em-003-1",
+      "topicCode": "P-EM-003",
+      "skill": "negative_field_axes",
+      "designedDifficulty": "basic",
+      "zh": [
+        "匀强磁场垂直纸面向里。一个电子在纸面内向右运动，只受磁场作用。此刻电子所受磁力朝哪边？",
+        [
+          "纸面上方",
+          "纸面左方",
+          "纸面下方",
+          "垂直纸面向外"
+        ],
+        "若是正电荷，磁力向上。电子带负电，方向相反，故向下。选 C。"
+      ],
+      "en": [
+        "A uniform magnetic field points into the page. An electron moves to the right in the plane of the page and experiences only magnetic interaction. Which way is it deflected at this instant?",
+        [
+          "Up the page",
+          "Left",
+          "Down the page",
+          "Out of the page"
+        ],
+        "A positive charge would be pushed up the page. An electron has negative charge, so the direction reverses and is downwards. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "按正电荷判断。",
+        "B": "误以为磁场必定阻碍运动。",
+        "D": "把磁力看成沿磁场反向。"
+      },
+      "note": "由正电荷方向转为电子方向。"
+    },
+    {
+      "key": "p3-em-003-2",
+      "topicCode": "P-EM-003",
+      "skill": "wire_angle_ratio",
+      "designedDifficulty": "basic",
+      "zh": [
+        "同一根直导线中电流不变。它垂直于匀强磁场时受安培力 0.80 N，随后整根导线转到与磁场成 30°。已知安培力与夹角的正弦成正比。新安培力大小是多少？",
+        [
+          "0.40 N",
+          "0 N",
+          "0.69 N",
+          "1.60 N"
+        ],
+        "新夹角的正弦为 0.5，故安培力为 0.80 × 0.5 = 0.40 N。选 A。"
+      ],
+      "en": [
+        "A straight wire carries a steady current. Perpendicular to a uniform field it experiences a magnetic force of 0.80 N. It is then turned to make 30° with the field. The force scales with the sine of the angle. What is its new magnitude?",
+        [
+          "0.40 N",
+          "0 N",
+          "0.69 N",
+          "1.60 N"
+        ],
+        "The new sine factor is 0.5, so the force is 0.80 × 0.5 = 0.40 N. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "把倾斜当成平行。",
+        "C": "误用余弦。",
+        "D": "把正弦因子放在分母。"
+      },
+      "note": "以垂直时的最大值为基准比较投影。"
+    },
+    {
+      "key": "p3-em-003-3",
+      "topicCode": "P-EM-003",
+      "skill": "balanced_fields",
+      "designedDifficulty": "medium",
+      "zh": [
+        "带电粒子以 400 m/s 匀速直线通过相互垂直的匀强电场和磁场，速度垂直于两场。电场强度为 80 V/m。忽略重力，磁感应强度是多少？",
+        [
+          "5 T",
+          "32000 T",
+          "0 T",
+          "0.20 T"
+        ],
+        "两种力等大反向。约去电荷量，磁感应强度为 80 ÷ 400 = 0.20 T。选 D。"
+      ],
+      "en": [
+        "A charged particle passes straight through crossed uniform electric and magnetic fields at a constant 400 m/s, perpendicular to both fields. The electric field is 80 V/m. Neglect gravity. What is the magnetic flux density?",
+        [
+          "5 T",
+          "32000 T",
+          "0 T",
+          "0.20 T"
+        ],
+        "The two interactions cancel. Dividing out the charge magnitude gives a magnetic flux density of 80 ÷ 400 = 0.20 T. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "用速度除以电场强度。",
+        "B": "相乘代替相除。",
+        "C": "误判为两种力分别为零。"
+      },
+      "note": "建立电力和磁力的平衡条件。"
+    },
+    {
+      "key": "p3-em-003-4",
+      "topicCode": "P-EM-003",
+      "skill": "wire_pair_net",
+      "designedDifficulty": "medium",
+      "zh": [
+        "两根长直平行导线垂直纸面，左线电流向外，右线电流向里。两线中点处，左、右线单独产生的磁感应强度分别为 6 μT 和 4 μT。合磁场如何？",
+        [
+          "向下 10 μT",
+          "向上 10 μT",
+          "向上 2 μT",
+          "向下 2 μT"
+        ],
+        "按右手螺旋定则，两线在中点产生的磁场都向上，大小为 6 + 4 = 10 μT。选 B。"
+      ],
+      "en": [
+        "Two long parallel wires cross the page perpendicularly. Current comes out on the left and goes in on the right. At the midpoint the individual magnetic fields have magnitudes 6 μT and 4 μT, respectively. What is the resultant?",
+        [
+          "10 μT downwards",
+          "10 μT upwards",
+          "2 μT upwards",
+          "2 μT downwards"
+        ],
+        "The right-hand grip rule gives an upward field from each wire at the midpoint. Their sum is 6 + 4 = 10 μT upwards. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "用反方向绕线。",
+        "C": "误以为电流相反则中点磁场相反。",
+        "D": "同时弄反强磁场方向和叠加关系。"
+      },
+      "note": "分别确定两导线在指定位置产生的磁场方向。"
+    },
+    {
+      "key": "p3-em-003-5",
+      "topicCode": "P-EM-003",
+      "skill": "moving_charge_reverse",
+      "designedDifficulty": "medium",
+      "zh": [
+        "同一带电粒子在垂直于磁场的方向运动，初始磁力向北。若速度反向且大小变为原来的 3 倍，磁场同时反向且大小减半，新磁力怎样？",
+        [
+          "向南，原来的 1.5 倍",
+          "向北，原来的 6 倍",
+          "向北，原来的 1.5 倍",
+          "向南，原来的 3 倍"
+        ],
+        "两次反向的效果相消，磁力仍向北。大小变为原来的 3 × 0.5 = 1.5 倍。选 C。"
+      ],
+      "en": [
+        "A charged particle moves perpendicular to a magnetic field and initially experiences a northward magnetic force. Velocity reverses and its magnitude becomes 3 times the original. The field also reverses and halves in magnitude. What happens to the force?",
+        [
+          "South, 1.5 times the original",
+          "North, 6 times the original",
+          "North, 1.5 times the original",
+          "South, 3 times the original"
+        ],
+        "The two reversals cancel, leaving the direction north. Magnitude scales by 3 × 0.5 = 1.5. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "只考虑一次反向。",
+        "B": "磁场减半误作加倍。",
+        "D": "忽略磁场变化。"
+      },
+      "note": "同时追踪磁力方向与大小。"
+    },
+    {
+      "key": "p3-em-004-1",
+      "topicCode": "P-EM-004",
+      "skill": "flip_flux",
+      "designedDifficulty": "medium",
+      "zh": [
+        "单匝线圈面积为 0.20 m²，初始线圈平面与 0.50 T 的匀强磁场垂直。用 0.25 s 将线圈绕一条直径翻转半周。平均感应电动势的大小是多少？",
+        [
+          "0 V",
+          "0.80 V",
+          "0.40 V",
+          "0.20 V"
+        ],
+        "磁通量从 0.10 Wb 变为 −0.10 Wb，变化量大小为 0.20 Wb。除以时间得 0.20 ÷ 0.25 = 0.80 V。选 B。"
+      ],
+      "en": [
+        "A pickup ring has one turn enclosing 0.20 m². Its normal initially points along a 0.50 T magnetic field. In 0.25 s the ring rotates about a diameter until its normal points opposite to the field. Find the absolute value of the mean emf over this flip.",
+        [
+          "0 V",
+          "0.80 V",
+          "0.40 V",
+          "0.20 V"
+        ],
+        "Flux changes from 0.10 Wb to −0.10 Wb, a change of magnitude 0.20 Wb. Divide by time to get 0.20 ÷ 0.25 = 0.80 V. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "只比较磁通量绝对值。",
+        "C": "只算到磁通量为零。",
+        "D": "把磁通量变化当成变化率。"
+      },
+      "note": "选定法向后保留磁通量符号。"
+    },
+    {
+      "key": "p3-em-004-2",
+      "topicCode": "P-EM-004",
+      "skill": "induced_charge",
+      "designedDifficulty": "medium",
+      "zh": [
+        "单匝闭合线圈总电阻为 5 Ω，穿过它的磁通量在 0.2 s 内均匀增加 0.30 Wb。忽略自感。在此过程中通过线圈某截面的电荷量是多少？",
+        [
+          "0.060 C",
+          "0.30 C",
+          "1.5 C",
+          "0.012 C"
+        ],
+        "感应电动势为 1.5 V，电流为 0.30 A，通过的电荷量为 0.30 × 0.2 = 0.060 C。选 A。"
+      ],
+      "en": [
+        "Flux through a closed single loop of resistance 5 Ω increases uniformly by 0.30 Wb in 0.2 s. Neglect self-inductance. How much charge passes a cross-section of the wire during the change?",
+        [
+          "0.060 C",
+          "0.30 C",
+          "1.5 C",
+          "0.012 C"
+        ],
+        "The induced emf is 1.5 V and the current is 0.30 A. Charge transferred is 0.30 × 0.2 = 0.060 C. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "把电流值当电荷量。",
+        "C": "把电动势值当电荷量。",
+        "D": "多乘了一次时间。"
+      },
+      "note": "串联磁通量变化率、欧姆定律和电荷量关系。"
+    },
+    {
+      "key": "p3-em-004-3",
+      "topicCode": "P-EM-004",
+      "skill": "field_ramp_compare",
+      "designedDifficulty": "medium",
+      "zh": [
+        "同一线圈中，每匝磁通量先在 0.4 s 内从 1 mWb 匀增到 5 mWb，随后在 0.1 s 内匀减到 3 mWb。第二段感应电动势与第一段相比如何？",
+        [
+          "同向，大小为 2 倍",
+          "反向，大小减半",
+          "同向，大小减半",
+          "反向，大小为 2 倍"
+        ],
+        "两段变化率分别为 10 mWb/s 和 −20 mWb/s，故方向相反，第二段大小为第一段的 2 倍。选 D。"
+      ],
+      "en": [
+        "In one coil the flux per turn rises steadily from 1 mWb to 5 mWb in 0.4 s and then falls steadily to 3 mWb in 0.1 s. Compare the second induced emf with the first.",
+        [
+          "Same direction, 2 times the magnitude",
+          "Opposite, half the magnitude",
+          "Same direction, half the magnitude",
+          "Opposite, 2 times the magnitude"
+        ],
+        "Rates of change are 10 mWb/s and −20 mWb/s. The emfs are opposite, with the second 2 times as large. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略磁通量变化方向。",
+        "B": "忽略时间差。",
+        "C": "只比较磁通量变化大小。"
+      },
+      "note": "比较磁通量随时间变化的有符号斜率。"
+    },
+    {
+      "key": "p3-em-004-4",
+      "topicCode": "P-EM-004",
+      "skill": "loop_variable_resistance",
+      "designedDifficulty": "medium",
+      "zh": [
+        "同一磁通量变化过程分别作用于两个面积相同的单匝闭合线圈。乙的电阻为甲的 3 倍。两者感应电动势相同且恒定非零，忽略自感。甲产生的热量是乙的多少倍？",
+        [
+          "1/3 倍",
+          "相等",
+          "3 倍",
+          "9 倍"
+        ],
+        "感应电动势和持续时间相等时，热量与电阻成反比。甲的电阻较小，产生 3 倍的热量。选 C。"
+      ],
+      "en": [
+        "Two closed single loops of equal area undergo the same flux change over the same time. Loop B has 3 times the resistance of A. The induced emfs are equal, constant and nonzero. Ignore self-inductance. How many times as much heat does A produce as B?",
+        [
+          "1/3 as much",
+          "Equal amounts",
+          "3 times",
+          "9 times"
+        ],
+        "At fixed emf and duration, heat varies inversely with resistance. The lower resistance of A gives 3 times as much heat. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "按恒定电流模型计算。",
+        "B": "忽略电阻的影响。",
+        "D": "只算电流比的平方。"
+      },
+      "note": "区分相同电动势与相同电流的发热规律。"
+    },
+    {
+      "key": "p3-em-004-5",
+      "topicCode": "P-EM-004",
+      "skill": "rotation_peak",
+      "designedDifficulty": "medium",
+      "zh": [
+        "矩形线圈在匀强磁场中绕垂直于磁场的轴匀速转动。每转一周产生一个正弦交流周期。转速由每分钟 1200 转提高到每分钟 1800 转，峰值电动势与转速成正比。新频率和新旧峰值之比分别是多少？",
+        [
+          "20 Hz，1.5",
+          "30 Hz，1.5",
+          "30 Hz，2.25",
+          "1800 Hz，1.5"
+        ],
+        "每秒转数为 1800 ÷ 60 = 30，频率为 30 Hz，峰值比为 1800 ÷ 1200 = 1.5。选 B。"
+      ],
+      "en": [
+        "A rectangular coil spins uniformly about an axis perpendicular to a uniform magnetic field. Each revolution produces one sinusoidal cycle. Speed rises from 1200 to 1800 revolutions per minute and peak emf scales with speed. What are the new frequency and the new-to-old peak ratio?",
+        [
+          "20 Hz, 1.5",
+          "30 Hz, 1.5",
+          "30 Hz, 2.25",
+          "1800 Hz, 1.5"
+        ],
+        "The turn rate is 1800 ÷ 60 = 30 per second, hence 30 Hz. The peak ratio is 1800 ÷ 1200 = 1.5. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "用初转速换算。",
+        "C": "按转速平方计算峰值。",
+        "D": "混淆每分钟与每秒。"
+      },
+      "note": "分别计算交流频率及峰值比。"
+    },
+    {
+      "key": "p3-therm-002-1",
+      "topicCode": "P-THERM-002",
+      "skill": "tanks_equalize",
+      "designedDifficulty": "medium",
+      "zh": [
+        "两个刚性储气罐装有温度相同的同种理想气体。甲罐 2 L、300 kPa，乙罐 4 L、120 kPa。打开连通阀，温度不变，忽略管道体积。平衡压强为多少？",
+        [
+          "210 kPa",
+          "420 kPa",
+          "180 kPa",
+          "100 kPa"
+        ],
+        "总物质的量守恒且等温，平衡压强为 (300 × 2 + 120 × 4) ÷ 6 = 180 kPa。选 C。"
+      ],
+      "en": [
+        "Rigid tanks contain the same ideal gas at a common temperature. One holds 2 L at 300 kPa, the other 4 L at 120 kPa. A valve connects them at constant temperature. Ignore pipe volume. What is the equilibrium pressure?",
+        [
+          "210 kPa",
+          "420 kPa",
+          "180 kPa",
+          "100 kPa"
+        ],
+        "At fixed temperature, conserving total moles gives a common pressure of (300 × 2 + 120 × 4) ÷ 6 = 180 kPa. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "不加权平均压强。",
+        "B": "直接把两罐压强相加。",
+        "D": "只考虑甲罐气体。"
+      },
+      "note": "按容积加权而非直接平均。"
+    },
+    {
+      "key": "p3-therm-002-2",
+      "topicCode": "P-THERM-002",
+      "skill": "move_partition",
+      "designedDifficulty": "medium",
+      "zh": [
+        "水平圆筒内可自由滑动的无摩擦活塞把同种理想气体隔成两部分。两侧物质的量相同，分别维持在 300 K 和 450 K。圆筒总长 50 cm，截面均匀。平衡后热侧长多少？",
+        [
+          "30 cm",
+          "20 cm",
+          "25 cm",
+          "75 cm"
+        ],
+        "平衡时两侧压强相同，长度比等于绝对温度比，热侧长为 50 × 450 ÷ (300 + 450) = 30 cm。选 A。"
+      ],
+      "en": [
+        "A freely sliding frictionless piston separates equal amounts of the same ideal gas in a horizontal cylinder of uniform cross-section. The sides are maintained at 300 K and 450 K. The available length is 50 cm. How long is the hotter section at equilibrium?",
+        [
+          "30 cm",
+          "20 cm",
+          "25 cm",
+          "75 cm"
+        ],
+        "With no net push on the piston, the pressure is common to both sides. Allocate the length in the ratio of the Kelvin readings. The hot section measures 50 × 450 ÷ (300 + 450) = 30 cm. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "误取冷侧长度。",
+        "C": "只注意两侧物质的量相同。",
+        "D": "将温度比直接乘总长。"
+      },
+      "note": "把力学平衡条件转化为体积比。"
+    },
+    {
+      "key": "p3-therm-002-3",
+      "topicCode": "P-THERM-002",
+      "skill": "balloon_pressure_depth",
+      "designedDifficulty": "medium",
+      "zh": [
+        "一个封闭小气泡在水下的体积为 2 cm³，当地绝对压强为 250 kPa。气泡等温上浮到水面附近，外界压强为 100 kPa。视为理想气体，忽略表面张力。体积增加了多少？",
+        [
+          "5 cm³",
+          "0.8 cm³",
+          "2.5 cm³",
+          "3 cm³"
+        ],
+        "压强与体积的乘积不变，末体积为 2 × 250 ÷ 100 = 5 cm³，因此增量为 5 − 2 = 3 cm³。选 D。"
+      ],
+      "en": [
+        "A sealed bubble occupies 2 cm³ at an absolute pressure of 250 kPa underwater. It rises isothermally to just below the surface at 100 kPa. Treat the contents as ideal and neglect surface tension. By how much does its volume increase?",
+        [
+          "5 cm³",
+          "0.8 cm³",
+          "2.5 cm³",
+          "3 cm³"
+        ],
+        "The pressure-volume product stays fixed. Final volume is 2 × 250 ÷ 100 = 5 cm³, so the gain is 5 − 2 = 3 cm³. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "把终体积当增量。",
+        "B": "误用压强正比。",
+        "C": "把膨胀倍数当体积差。"
+      },
+      "note": "等温过程要求的是体积增量。"
+    },
+    {
+      "key": "p3-therm-002-4",
+      "topicCode": "P-THERM-002",
+      "skill": "absolute_gauge",
+      "designedDifficulty": "medium",
+      "zh": [
+        "轮胎内气体起初为 300 K，表压为 200 kPa，大气压为 100 kPa。轮胎体积和气体物质的量不变。升到 330 K 后，表压表读数为多少？",
+        [
+          "220 kPa",
+          "230 kPa",
+          "330 kPa",
+          "210 kPa"
+        ],
+        "初始绝对压强为 300 kPa，升温后为 330 kPa，表压为 330 − 100 = 230 kPa。选 B。"
+      ],
+      "en": [
+        "Gas in a tire starts at 300 K with a gauge pressure of 200 kPa. Ambient pressure remains 100 kPa. Tire volume and gas amount are fixed. What gauge reading is expected at 330 K?",
+        [
+          "220 kPa",
+          "230 kPa",
+          "330 kPa",
+          "210 kPa"
+        ],
+        "Initial absolute pressure is 300 kPa. Heating raises it to 330 kPa, so the gauge reads 330 − 100 = 230 kPa. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "直接将表压按温度放大。",
+        "C": "未扣除大气压。",
+        "D": "只按大气压计算温度增量。"
+      },
+      "note": "区分表压和绝对压强。"
+    },
+    {
+      "key": "p3-therm-002-5",
+      "topicCode": "P-THERM-002",
+      "skill": "gas_leak_heated",
+      "designedDifficulty": "medium",
+      "zh": [
+        "固定容积的气瓶温度从 280 K 升至 350 K，绝对压强仍与初态相同。假设气体理想且只有漏出，无气体进入。漏出了初始气体的百分之几？",
+        [
+          "25%",
+          "80%",
+          "20%",
+          "0%"
+        ],
+        "压强与体积都不变，剩余比例为 280 ÷ 350 = 0.8，故漏出 1 − 0.8 = 0.2，即 20%。选 C。"
+      ],
+      "en": [
+        "A fixed-volume cylinder warms from 280 K to 350 K, yet absolute pressure ends unchanged. Treat its gas as ideal. Gas can escape but none enters. What percentage of the initial amount escaped?",
+        [
+          "25%",
+          "80%",
+          "20%",
+          "0%"
+        ],
+        "With pressure and volume unchanged the fraction left is 280 ÷ 350 = 0.8. The lost fraction is 1 − 0.8 = 0.2, or 20%. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "用升温比例代替泄漏比例。",
+        "B": "把剩余比例当漏出比例。",
+        "D": "以为等压即无漏气。"
+      },
+      "note": "从气体总量变化求漏出比例。"
+    },
+    {
+      "key": "p3-therm-003-1",
+      "topicCode": "P-THERM-003",
+      "skill": "rectangular_cycle",
+      "designedDifficulty": "medium",
+      "zh": [
+        "气体先在 300 kPa 下由 1 L 膨胀到 4 L，再等容降压至 100 kPa，随后等压压回初始体积，最后等容回到初态。已知 1 kPa·L = 1 J。全程净吸热多少？",
+        [
+          "600 J",
+          "0 J",
+          "900 J",
+          "1200 J"
+        ],
+        "循环内能变化为零，净吸热等于净对外功，即 (300 − 100) × (4 − 1) = 600 J。选 A。"
+      ],
+      "en": [
+        "A gas expands from 1 L to 4 L at 300 kPa, cools at fixed volume to 100 kPa, returns to its initial volume at this lower pressure, then returns to its starting state at fixed volume. Use 1 kPa·L = 1 J. What is the net heat absorbed?",
+        [
+          "600 J",
+          "0 J",
+          "900 J",
+          "1200 J"
+        ],
+        "The two constant-volume legs contribute no work. Over a cycle the gas retains no extra energy, so subtract compression work from expansion work to find the heat input, (300 − 100) × (4 − 1) = 600 J. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "把内能净变化当成净吸热。",
+        "C": "只算膨胀。",
+        "D": "将压缩和膨胀功的大小相加。"
+      },
+      "note": "在闭合路径上给压缩功正确的符号。"
+    },
+    {
+      "key": "p3-therm-003-2",
+      "topicCode": "P-THERM-003",
+      "skill": "adiabatic_vs_heat",
+      "designedDifficulty": "medium",
+      "zh": [
+        "同一气体从相同初态经两条路径到达相同末态。路径甲绝热，外界对气体做功 90 J。路径乙气体吸热 140 J。路径乙中气体对外做功多少？",
+        [
+          "230 J",
+          "90 J",
+          "140 J",
+          "50 J"
+        ],
+        "绝热路径确定内能增加 90 J，另一条路径对外做功为 140 − 90 = 50 J。选 D。"
+      ],
+      "en": [
+        "A gas reaches the same final state from the same initial state by two paths. On the insulated path the surroundings do 90 J of work on it. On the other path it absorbs 140 J of heat. How much work does it do on the surroundings on the second path?",
+        [
+          "230 J",
+          "90 J",
+          "140 J",
+          "50 J"
+        ],
+        "The insulated path fixes the internal energy gain at 90 J. Work out on the other path is 140 − 90 = 50 J. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "误用外界做功的符号。",
+        "B": "把内能变化当作对外功。",
+        "C": "忽略内能增加。"
+      },
+      "note": "用状态量连接两个过程。"
+    },
+    {
+      "key": "p3-therm-003-3",
+      "topicCode": "P-THERM-003",
+      "skill": "insulated_stirring",
+      "designedDifficulty": "basic",
+      "zh": [
+        "密闭刚性容器内气体由搅拌器输入 450 J 机械功，同时经器壁向外放热 170 J。忽略容器热容，搅拌前后气体整体均静止。内能怎样变化？",
+        [
+          "减少 170 J",
+          "增加 280 J",
+          "增加 620 J",
+          "减少 280 J"
+        ],
+        "体积不变仍可通过搅拌输入功。内能净增加 450 − 170 = 280 J。选 B。"
+      ],
+      "en": [
+        "A stirrer delivers 450 J of mechanical work to gas in a sealed rigid vessel while 170 J escapes as heat through the walls. Neglect vessel heat capacity. There is no bulk motion initially or finally. How does internal energy change?",
+        [
+          "Decreases by 170 J",
+          "Increases by 280 J",
+          "Increases by 620 J",
+          "Decreases by 280 J"
+        ],
+        "Stirring transfers work even at fixed volume. Internal energy rises by 450 − 170 = 280 J. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "以为定容时不能有搅拌功。",
+        "C": "误把放热当作吸热。",
+        "D": "颠倒能量进出方向。"
+      },
+      "note": "区分边界体积功和其他输入功。"
+    },
+    {
+      "key": "p3-therm-003-4",
+      "topicCode": "P-THERM-003",
+      "skill": "engine_count",
+      "designedDifficulty": "medium",
+      "zh": [
+        "热机每个循环从热源吸收 800 J 并向冷源放出 500 J，每秒完成 6 个循环。忽略其他损失。平均输出功率是多少？",
+        [
+          "300 W",
+          "4800 W",
+          "1800 W",
+          "3000 W"
+        ],
+        "每循环输出 300 J，每秒输出功率为 300 × 6 = 1800 W。选 C。"
+      ],
+      "en": [
+        "A cyclic engine absorbs 800 J from a hot reservoir and rejects 500 J to a cold one each cycle. It completes 6 cycles per second. With no other losses, what is its mean output power?",
+        [
+          "300 W",
+          "4800 W",
+          "1800 W",
+          "3000 W"
+        ],
+        "Each cycle delivers 300 J. Multiplying by the cycle rate gives 300 × 6 = 1800 W. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "只算单次循环的功。",
+        "B": "将吸热速率当输出功率。",
+        "D": "取放热速率。"
+      },
+      "note": "从单循环能量收支得到平均功率。"
+    },
+    {
+      "key": "p3-therm-003-5",
+      "topicCode": "P-THERM-003",
+      "skill": "compression_loss",
+      "designedDifficulty": "medium",
+      "zh": [
+        "气体被恒定外压 200 kPa 从 5 L 压缩到 3 L，内能增加 150 J。取 1 kPa·L = 1 J。气体与外界怎样传热？",
+        [
+          "吸热 250 J",
+          "吸热 550 J",
+          "放热 400 J",
+          "放热 250 J"
+        ],
+        "外界做功 200 × 2 = 400 J，其中 150 J 留作内能增量，其余 250 J 放出。选 D。"
+      ],
+      "en": [
+        "A gas is compressed from 5 L to 3 L under constant external pressure of 200 kPa. Its internal energy rises by 150 J. Use 1 kPa·L = 1 J. What heat transfer occurs?",
+        [
+          "Absorbs 250 J",
+          "Absorbs 550 J",
+          "Releases 400 J",
+          "Releases 250 J"
+        ],
+        "External work is 200 × 2 = 400 J. Of this, 150 J increases internal energy and the remaining 250 J leaves as heat. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "混淆吸放热方向。",
+        "B": "把压缩当成气体对外做正功。",
+        "C": "忽略内能增量。"
+      },
+      "note": "由体积变化求输入功后判断热流方向。"
+    },
+    {
+      "key": "p3-opt-001-1",
+      "topicCode": "P-OPT-001",
+      "skill": "shadow_similar",
+      "designedDifficulty": "medium",
+      "zh": [
+        "一盏点光源正对一块屏幕，离屏 2.4 m。一张高 6 cm 的不透明卡片平行于屏幕，位于光源和屏幕之间。若屏上影子高 18 cm，卡片离屏多远？",
+        [
+          "0.8 m",
+          "1.6 m",
+          "1.2 m",
+          "7.2 m"
+        ],
+        "影高是卡高的 3 倍，由相似三角形得光源到卡片为 0.8 m，故卡片离屏 2.4 − 0.8 = 1.6 m。选 B。"
+      ],
+      "en": [
+        "A point source is 2.4 m from a screen. An opaque card 6 cm tall is held parallel to the screen between it and the source. Its shadow is 18 cm tall. How far is the card from the screen?",
+        [
+          "0.8 m",
+          "1.6 m",
+          "1.2 m",
+          "7.2 m"
+        ],
+        "The shadow is 3 times as tall as the card. Similar triangles put the card 0.8 m from the source, leaving 2.4 − 0.8 = 1.6 m to the screen. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "取光源到卡片的距离。",
+        "C": "误设卡片在中点。",
+        "D": "用总距乘放大倍数。"
+      },
+      "note": "根据影子放大倍数定位物体。"
+    },
+    {
+      "key": "p3-opt-001-2",
+      "topicCode": "P-OPT-001",
+      "skill": "mirror_rotate_ray",
+      "designedDifficulty": "basic",
+      "zh": [
+        "一束固定入射光在平面镜上反射。镜面绕入射点在入射面内转动 12°，光仍照到反射面。反射光线方向改变的角度是多少？",
+        [
+          "6°",
+          "12°",
+          "36°",
+          "24°"
+        ],
+        "法线也转过 12°。入射方向固定，反射方向的变化是法线转角的两倍，即 24°。选 D。"
+      ],
+      "en": [
+        "A fixed incident ray strikes a plane mirror. The mirror turns through 12° about the point of incidence in the plane of incidence, still reflecting the ray. By what angle does the reflected direction change?",
+        [
+          "6°",
+          "12°",
+          "36°",
+          "24°"
+        ],
+        "The normal rotates by 12°. With the incoming direction fixed, the reflected ray sweeps twice that angle, or 24°. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "把镜面转角减半。",
+        "B": "只计法线的变化。",
+        "C": "额外加了一次镜面转角。"
+      },
+      "note": "由反射定律区分法线与反射光线转角。"
+    },
+    {
+      "key": "p3-opt-001-3",
+      "topicCode": "P-OPT-001",
+      "skill": "critical_angle_two_liquids",
+      "designedDifficulty": "medium",
+      "zh": [
+        "液体甲的折射率为 1.60，液体乙的折射率为 1.20。光从甲射向乙，入射角的正弦为 0.80。临界角的正弦及折射情况分别是什么？",
+        [
+          "0.75，存在传播的折射光",
+          "1.33，发生全反射",
+          "0.75，发生全反射",
+          "0.80，折射光沿界面"
+        ],
+        "临界角正弦为 1.20 ÷ 1.60 = 0.75。入射角正弦 0.80 更大，故发生全反射。选 C。"
+      ],
+      "en": [
+        "Liquid A has refractive index 1.60 and liquid B has index 1.20. Light travels from A towards B with sine of incidence 0.80. What is the sine of the critical angle, and what occurs?",
+        [
+          "0.75, a propagating refracted ray",
+          "1.33, total internal reflection",
+          "0.75, total internal reflection",
+          "0.80, grazing refraction"
+        ],
+        "A ray grazing the boundary on the B side would require an incident sine of 1.20 ÷ 1.60 = 0.75. At 0.80 no refracted ray can propagate, leaving total internal reflection. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "临界比较方向相反。",
+        "B": "倒置折射率比。",
+        "D": "将入射角当成临界角。"
+      },
+      "note": "先求临界条件，再判断光路。"
+    },
+    {
+      "key": "p3-opt-001-4",
+      "topicCode": "P-OPT-001",
+      "skill": "shifted_lens",
+      "designedDifficulty": "medium",
+      "zh": [
+        "物与屏固定，相距 90 cm。凸透镜置于距物 30 cm 处时屏上恰有清晰实像。沿主轴移动透镜，在另一位置又能成清晰实像。两次透镜位置相距多远？",
+        [
+          "30 cm",
+          "20 cm",
+          "60 cm",
+          "90 cm"
+        ],
+        "由光路可逆，物距和像距可交换。两位置距物分别为 30 cm 和 60 cm，相差 30 cm。选 A。"
+      ],
+      "en": [
+        "An object and a screen are fixed 90 cm apart. A converging lens forms a sharp real image when placed 30 cm from the object. A second position on the axis also gives a sharp image. How far apart are the lens positions?",
+        [
+          "30 cm",
+          "20 cm",
+          "60 cm",
+          "90 cm"
+        ],
+        "Reversibility allows the object and image distances to swap. The lens sits 30 cm or 60 cm from the object, a separation of 30 cm. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "选成焦距。",
+        "C": "选成第二次物距。",
+        "D": "选成物屏距离。"
+      },
+      "note": "应用共轭位置的可逆性。"
+    },
+    {
+      "key": "p3-opt-001-5",
+      "topicCode": "P-OPT-001",
+      "skill": "covered_lens",
+      "designedDifficulty": "basic",
+      "zh": [
+        "薄凸透镜在白屏上形成一个发光箭头的清晰实像。用黑纸遮住透镜上半部，剩余部分仍能接收箭头各点发出的光。忽略衍射，屏上如何变化？",
+        [
+          "仅剩上半部",
+          "完整且变暗",
+          "仅剩下半部",
+          "完整且变亮"
+        ],
+        "每个物点仍有光线通过透镜会聚到原像点，但到达的光能减少，像完整且较暗。选 B。"
+      ],
+      "en": [
+        "A thin converging lens projects a sharp image of a luminous arrow onto a screen. Black paper covers the upper half of the lens. Rays from every point of the arrow can still enter the lower half. Neglect diffraction. How does the image change?",
+        [
+          "Only its upper half remains",
+          "Complete but dimmer",
+          "Only its lower half remains",
+          "Complete but brighter"
+        ],
+        "Each object point still sends rays to its original image point, but less light gets through. The entire image remains and becomes dimmer. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "把透镜区域和像直接对应。",
+        "C": "以为挡住一半就少一半像。",
+        "D": "误认为遮挡会集中更多光能。"
+      },
+      "note": "同时分析像的完整性与通光量。"
+    },
+    {
+      "key": "p3-modern-003-1",
+      "topicCode": "P-MODERN-003",
+      "skill": "background_half_time",
+      "designedDifficulty": "medium",
+      "zh": [
+        "探测器测得样品与本底合计每分钟 460 次，经过 12 h 后合计每分钟 160 次。本底恒为每分钟 60 次。样品只有一种放射性核素，忽略子体贡献。其半衰期是多少？",
+        [
+          "6 h",
+          "4 h",
+          "8 h",
+          "12 h"
+        ],
+        "净计数率由 400 降至 100，经历 2 次减半。半衰期为 12 ÷ 2 = 6 h。选 A。"
+      ],
+      "en": [
+        "A detector records 460 counts per minute including background, falling to 160 after 12 h. Background stays at 60 counts per minute. A single radionuclide contributes, with no daughter activity. What is its half-life?",
+        [
+          "6 h",
+          "4 h",
+          "8 h",
+          "12 h"
+        ],
+        "Net count rate drops from 400 to 100 over 2 halvings. The half-life is 12 ÷ 2 = 6 h. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "把下降倍数误当成经过三次减半。",
+        "C": "将本底与净计数率的变化混用。",
+        "D": "把观测时间直接当半衰期。"
+      },
+      "note": "扣除不随时间衰减的本底后判断减半次数。"
+    },
+    {
+      "key": "p3-modern-003-2",
+      "topicCode": "P-MODERN-003",
+      "skill": "decay_chain_identify",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某核素经数次 α 衰变和 β⁻ 衰变后，质量数减少 8，原子序数减少 3。没有其他衰变。发生了多少次 β⁻ 衰变？",
+        [
+          "0 次",
+          "2 次",
+          "1 次",
+          "3 次"
+        ],
+        "质量数减少 8 表明有 2 次 α 衰变，原子序数因此下降 4。要净降 3，还需 1 次 β⁻ 衰变。选 C。"
+      ],
+      "en": [
+        "After a sequence of alpha and beta-minus decays, mass number falls by 8 and atomic number falls by 3. No other decay occurs. How many beta-minus decays took place?",
+        [
+          "0",
+          "2",
+          "1",
+          "3"
+        ],
+        "A mass-number drop of 8 requires 2 alpha decays, reducing atomic number by 4. A net drop of 3 therefore requires 1 beta-minus decay. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "只按质量数判断。",
+        "B": "把两种衰变次数看成相同。",
+        "D": "把原子序数净变化当作次数。"
+      },
+      "note": "联合质量数和核电荷数的变化反推衰变次数。"
+    },
+    {
+      "key": "p3-modern-003-3",
+      "topicCode": "P-MODERN-003",
+      "skill": "mean_binding_energy",
+      "designedDifficulty": "medium",
+      "zh": [
+        "模型原子核甲有 12 个核子，总结合能 90 MeV。乙有 16 个核子，总结合能 124 MeV。按平均结合能比较，哪一个较大，每个核子大多少？",
+        [
+          "甲，0.25 MeV",
+          "乙，34 MeV",
+          "甲，7.50 MeV",
+          "乙，0.25 MeV"
+        ],
+        "甲和乙每核子的结合能分别为 7.50 MeV 和 7.75 MeV，乙高 0.25 MeV。选 D。"
+      ],
+      "en": [
+        "Model nucleus A has 12 nucleons and total binding energy 90 MeV. B has 16 nucleons and total binding energy 124 MeV. Which has the higher binding energy per nucleon, and by how much?",
+        [
+          "A, 0.25 MeV",
+          "B, 34 MeV",
+          "A, 7.50 MeV",
+          "B, 0.25 MeV"
+        ],
+        "The values per nucleon are 7.50 MeV for A and 7.75 MeV for B. B is higher by 0.25 MeV. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "比较方向反了。",
+        "B": "只比较总量。",
+        "C": "把甲的平均值当成差值。"
+      },
+      "note": "先归一化再比较能量差。"
+    },
+    {
+      "key": "p3-modern-003-4",
+      "topicCode": "P-MODERN-003",
+      "skill": "same_neutron_pair",
+      "designedDifficulty": "basic",
+      "zh": [
+        "核素甲的质量数为 37，质子数为 17。核素乙的质子数比甲多 2，中子数与甲相同。乙的质量数是多少？",
+        [
+          "35",
+          "39",
+          "37",
+          "41"
+        ],
+        "甲有 20 个中子，乙有 19 个质子，故乙的质量数为 20 + 19 = 39。选 B。"
+      ],
+      "en": [
+        "Nuclide A has mass number 37 and proton number 17. Nuclide B has 2 more protons and the same neutron count. What is the mass number of B?",
+        [
+          "35",
+          "39",
+          "37",
+          "41"
+        ],
+        "A contains 20 neutrons. B has 19 protons, so its mass number is 20 + 19 = 39. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "把增加质子当成减少核子。",
+        "C": "混淆中子数不变与质量数不变。",
+        "D": "同时增加了中子数。"
+      },
+      "note": "先确定中子数，再重组质量数。"
+    },
+    {
+      "key": "p3-modern-003-5",
+      "topicCode": "P-MODERN-003",
+      "skill": "activity_two_samples",
+      "designedDifficulty": "medium",
+      "zh": [
+        "两份同种放射性样品甲和乙，初始时甲的未衰变核数为乙的 8 倍。甲经历 5 个半衰期后的未衰变核数，是乙初始未衰变核数的多少？",
+        [
+          "1/32",
+          "1/8",
+          "1/4",
+          "8"
+        ],
+        "以乙初始核数为单位，甲从 8 开始，每次减半，余量为 8 ÷ 2⁵ = 1/4。选 C。"
+      ],
+      "en": [
+        "Two samples A and B contain the same radioactive isotope. A initially has 8 times the number of undecayed nuclei in B. After 5 half-lives for A, how many undecayed nuclei remain in A relative to the initial number in B?",
+        [
+          "1/32",
+          "1/8",
+          "1/4",
+          "8"
+        ],
+        "In units of B’s original count, A starts at 8. Successive halvings leave 8 ÷ 2⁵ = 1/4. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "只求甲相对自身的比例。",
+        "B": "把初始比例直接取倒数。",
+        "D": "将乙也按同样时间衰变。"
+      },
+      "note": "正确选取参照时刻和参照样品。"
+    }
+  ]
+}

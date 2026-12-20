@@ -1,0 +1,4101 @@
+{
+  "schemaVersion": "nonmath-ai-content-review-20261215",
+  "reviewedContentSha256": "62515a5c6841b0807d447384a2afd29cd1f9155d1280ae50031c3ddfc19c0a7f",
+  "inputSha256": "bcf3f0100bc8168d377fcbdd2c3189fc7d8013500dfbf3a61e7ef9ebb4bc4cce",
+  "formalPublicationAllowed": false,
+  "humanReviewCompleted": false,
+  "items": [
+    {
+      "key": "p01",
+      "topicCode": "P-MECH-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "匀加速位移为速度时间图三角形面积20×15/2。",
+      "issues": [
+        "英文补直线运动，中文同步区分路程与位移"
+      ],
+      "changes": {
+        "ep": "A car starts from rest and accelerates uniformly in a straight line to a final speed of 20.0 m/s in a time of 15.0 s. How far does the car travel during this time?",
+        "zx": "匀加速运动的平均速率为 (0+20.0)/2=10.0 m/s，乘以 15.0 s 得路程 150 m，故选 A。"
+      }
+    },
+    {
+      "key": "p02",
+      "topicCode": "P-MECH-002",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "净力8 N，a=4，末速平方32，排除只算拉力的A。"
+    },
+    {
+      "key": "p03",
+      "topicCode": "P-MECH-003",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "总动量12，合质量3，向右4。"
+    },
+    {
+      "key": "p04",
+      "topicCode": "P-MECH-004",
+      "priorDifficulty": "hard",
+      "decision": "B",
+      "basis": "等量动能损失使速率平方的减少量相同，5²−(7²−5²)=1，末速为 1 m/s。",
+      "issues": [
+        "改为小车制动的等功模型，明确耗能主体和物理假设",
+        "同时标注国际单位制符号"
+      ],
+      "changes": {
+        "ep": "A cart rolls along a level track through two braking sections. Its speed decreases from 7.0 m/s to 5.0 m/s in the first section. Each section removes the same amount of kinetic energy, and there are no other losses. What is its speed after the second section?",
+        "zp": "一辆小车沿水平轨道依次通过两段制动区。经过第一段时，速率从 7.0 m/s 降至 5.0 m/s。两段制动区使小车损失的动能相同，忽略其他损耗。通过第二段后，小车的速率是多少？",
+        "eA": "2 m/s",
+        "zA": "2 m/s",
+        "eB": "1 m/s",
+        "zB": "1 m/s",
+        "eC": "0.5 m/s",
+        "zC": "0.5 m/s",
+        "eD": "3 m/s",
+        "zD": "3 m/s",
+        "ex": "For a fixed mass, kinetic energy is proportional to speed squared. The same energy loss gives the same drop in speed squared. In SI units, v²=5²−(7²−5²)=1, so v=1 m/s.",
+        "zx": "质量不变时，动能与速率的平方成正比。动能损失相同，速率平方的减少量也相同。用国际单位制（SI）计算，v²=5²−(7²−5²)=1，故 v=1 m/s。"
+      },
+      "humanFocus": "已改为等功制动模型。核定新的题源改编与较难档区分度。"
+    },
+    {
+      "key": "p05",
+      "topicCode": "P-MECH-005",
+      "priorDifficulty": "hard",
+      "decision": "D",
+      "basis": "半径比4推周期比8，周频差7/16，首次同向用相对一整圈。",
+      "issues": [
+        "同射线必须指明端点，排除两侧共线"
+      ],
+      "changes": {
+        "ep": "Two satellites follow coplanar circular orbits in the same direction about one central body. The outer orbital radius is k = 4.0 times the inner radius, and the inner period is T1 = 2.0 h. Initially both satellites lie on the same ray from the center of the central body. Neglect their mutual gravity. Find the outer period T2 and the first positive time tc at which they again lie on the same ray.",
+        "zp": "两颗卫星在同一平面内绕同一中心天体同向做圆周运动。外轨道半径为内轨道的 k = 4.0 倍，内轨道周期 T1 = 2.0 h。初始时两卫星位于从中心天体中心引出的同一条射线上，忽略两卫星之间的引力。求外轨道周期 T2，以及它们第一次再次位于同一条射线上的正时间 tc。"
+      }
+    },
+    {
+      "key": "p06",
+      "topicCode": "P-MECH-006",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "无色散时频率变四倍只改变波长。",
+      "issues": [
+        "补齐介质条件及无色散近似"
+      ],
+      "changes": {
+        "ep": "A sound wave with frequency f travels through air at speed v. With what speed will a sound wave with frequency 4f travel through the same air under unchanged conditions? Neglect dispersion.",
+        "zp": "频率为 f 的声波在空气中以速度 v 传播。在相同空气条件下，频率为 4f 的声波以多大速度传播？忽略色散。"
+      }
+    },
+    {
+      "key": "p07",
+      "topicCode": "P-EM-001",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "两场反向，距离比1比2，左距2。"
+    },
+    {
+      "key": "p08",
+      "topicCode": "P-EM-002",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "并联电导1/2 S，串联总阻6 Ω，电流2。"
+    },
+    {
+      "key": "p09",
+      "topicCode": "P-EM-003",
+      "priorDifficulty": "hard",
+      "decision": "A",
+      "basis": "初速度向右下，洛伦兹力初始向左下。短弧圆心角 60°，半径等于弦长，B=0.5 T，弧长除速率约为 0.105 s。",
+      "issues": [
+        "区分初始受力与整段弧上的变力，修正优劣弧术语"
+      ],
+      "changes": {
+        "ex": "Initially the magnetic force curves the positive charge towards negative x and negative y. The chord joining the two boundary crossings has length d=2r sin(alpha), so r=0.600 m. Using qvB=mv²/r gives B=0.50 T. The orbit inside x>0 subtends 2alpha=60 degrees, not the remaining arc of 300 degrees. Thus t=(pi/3)r/v=0.10472 s, matching A. This uses only magnetic circular motion and boundary geometry; no electric acceleration is assumed."
+      },
+      "humanFocus": "带边界的磁偏转几何是否符合诊断较难档学情。"
+    },
+    {
+      "key": "p10",
+      "topicCode": "P-EM-004",
+      "priorDifficulty": "hard",
+      "decision": "B",
+      "basis": "每匝磁通改变量大小0.02 Wb，感应电流4 A，电量0.8、热量16。"
+    },
+    {
+      "key": "p11",
+      "topicCode": "P-THERM-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "热平衡时两类分子平均平动动能相同，单个分子仍有分布。",
+      "issues": [
+        "限定经典平动动能，消除平衡后停止交换能量的误解"
+      ],
+      "changes": {
+        "ep": "Warm water and cooler ethanol are mixed in an insulated vessel. In a classical molecular model, how do the two liquids reach a common temperature?",
+        "zp": "在绝热容器中混合温水与温度较低的乙醇。按经典分子模型，两种液体如何达到共同温度？",
+        "eD": "Collisions exchange energy until both species have the same average translational kinetic energy.",
+        "zD": "两类分子通过碰撞交换能量，直至它们的平均平动动能相同。",
+        "ex": "Molecular collisions transfer energy on balance to the cooler liquid. At equilibrium, energy exchange continues with no net transfer. The average translational kinetic energy is the same for both species, but individual molecular energies differ.",
+        "zx": "分子通过碰撞使能量总体上传向较冷的液体。热平衡时能量交换仍在继续，但没有净传递。两类分子的平均平动动能相同，各个分子的动能仍有差别。",
+        "zA": "温水先上升到容器顶部，冷却后再与乙醇混合。",
+        "zB": "水分子的动能始终比乙醇分子高，只是混合使能量均匀分布。",
+        "zC": "温水的热辐射被乙醇吸收，直至所有分子的动能相同。",
+        "eA": "The warmer water will rise to the top of the container until it has cooled and then mixes with the alcohol.",
+        "eC": "The warmer water produces thermal radiation that is absorbed by the cold alcohol until the kinetic energy of all the molecules is the same."
+      }
+    },
+    {
+      "key": "p12",
+      "topicCode": "P-THERM-002",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "等温定量体积压至四分之一，绝对压强四倍。",
+      "humanFocus": "定温反比关系可直接代入，倾向基础。若下调，需先补足原中等诊断题位。"
+    },
+    {
+      "key": "p13",
+      "topicCode": "P-THERM-003",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "两热容同为168，绝热末温取中点。"
+    },
+    {
+      "key": "p14",
+      "topicCode": "P-OPT-001",
+      "priorDifficulty": "hard",
+      "decision": "D",
+      "basis": "两次物距为1.5f与3f，故焦距10、初像距30。"
+    },
+    {
+      "key": "p15",
+      "topicCode": "P-OPT-002",
+      "priorDifficulty": "hard",
+      "decision": "A",
+      "basis": "透过比例为二分之一乘以两互补投影强度因子，其积最大为四分之一。",
+      "humanFocus": "给出马吕斯定律后，三偏振器取极值是否适合基础物理光学范围。"
+    },
+    {
+      "key": "p16",
+      "topicCode": "P-MODERN-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "低于截止频率，光子数增大不能弥补单光子能量不足。"
+    },
+    {
+      "key": "p17",
+      "topicCode": "P-MODERN-002",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "能差13.6×3/16，比3到2能差大，波长短。"
+    },
+    {
+      "key": "p18",
+      "topicCode": "P-MODERN-003",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "九小时降至八分之一，十五小时共五个半衰期。",
+      "issues": [
+        "计数率与活度物理量不同，消除倍数表述歧义"
+      ],
+      "changes": {
+        "ep": "A single radioactive isotope has a background-corrected count rate A0 = 1600 counts/min initially and A1 = 200 counts/min after t1 = 9.0 h. Detection efficiency stays constant, and daughter activity is not counted. What fraction of the original parent nuclei remains after an additional t2 = 6.0 h?",
+        "ex": "For one isotope the corrected count rate is proportional to the number of undecayed parent nuclei. The fall from 1600 to 200 is a ratio of 1/8, so 9 h contains three half-lives and the half-life is 3 h. The total elapsed time is 15 h, or five half-lives. The remaining fraction relative to the original sample is (1/2)^5=1/32. Choose D.",
+        "zx": "同一核素在给定条件下，扣本底计数率与未衰变母核数成正比。1600 到 200 即降至原来的 1/8，说明 9 h 对应三个半衰期，半衰期为 3 h。总时间为 15 h，即五个半衰期，剩余 (1/2)^5=1/32，选 D。"
+      }
+    },
+    {
+      "key": "p19",
+      "topicCode": "P-MECH-001",
+      "priorDifficulty": "hard",
+      "decision": "D",
+      "basis": "射程与最大高度比为4cotθ，正锐角解唯一。",
+      "issues": [
+        "原干扰项含有量纲的反三角函数自变量，改成常见系数错误"
+      ],
+      "changes": {
+        "eA": "arctan(1/4)",
+        "zA": "arctan(1/4)",
+        "eB": "arctan(2)",
+        "zB": "arctan(2)",
+        "zD": "arctan(4)",
+        "eD": "arctan(4)"
+      },
+      "humanFocus": "大纲运动学未明确列出斜抛，确认是否允许等高射程推导。"
+    },
+    {
+      "key": "p20",
+      "topicCode": "P-MECH-002",
+      "priorDifficulty": "hard",
+      "decision": "C",
+      "basis": "沿面减速率10，扣除重力分量5后得摩擦因数1/√3，水平分量5√3。"
+    },
+    {
+      "key": "p21",
+      "topicCode": "P-MECH-001",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "水平10竖直20，正交合成10√5。",
+      "humanFocus": "确认运动学备用题能否包含平抛合速度。"
+    },
+    {
+      "key": "p22",
+      "topicCode": "P-OPT-001",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "物距3f实像距1.5f，倍率绝对值0.5。"
+    },
+    {
+      "key": "p23",
+      "topicCode": "P-MECH-006",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "波长为弦长的2/3，乘150得120。",
+      "humanFocus": "驻波题已给出半波长数，确认这种表述是否仍需讲授驻波。"
+    },
+    {
+      "key": "p24",
+      "topicCode": "P-THERM-003",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "理想气体定温内能不变，吸热补足对外做功。"
+    },
+    {
+      "key": "p25",
+      "topicCode": "P-EM-003",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "比较质量与电荷量绝对值之比，20最大。",
+      "issues": [
+        "改为假想带电粒子，避免暗示高度负电离的稳定同位素"
+      ],
+      "changes": {
+        "ep": "Four hypothetical particles move with equal speeds perpendicular to the same uniform magnetic field B. Only the magnetic force acts. Which mass and charge give the largest orbit radius?",
+        "zp": "四个假想带电粒子以相同速率垂直射入同一匀强磁场 B，仅受磁场力。哪一组质量和电荷量对应的圆周运动半径最大？"
+      }
+    },
+    {
+      "key": "p26",
+      "topicCode": "P-THERM-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "温度因子除体积因子得1/4。"
+    },
+    {
+      "key": "c01",
+      "topicCode": "C-BASIC-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "元素铜组成单一，其他三种样品含多种成分。",
+      "issues": [
+        "清楚区分商品混合物和纯铜"
+      ],
+      "changes": {
+        "eA": "Aqueous rubbing alcohol",
+        "zA": "医用酒精水溶液",
+        "eC": "Elemental copper",
+        "zC": "铜单质"
+      }
+    },
+    {
+      "key": "c02",
+      "topicCode": "C-BASIC-002",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "六个氟各为负一价，中心元素须能显正六价，匹配硫。",
+      "issues": [
+        "明确中性分子及氟化合价，用常见化合价推断"
+      ],
+      "changes": {
+        "ep": "In a neutral molecular fluoride XF6, each fluorine has oxidation number −1. Which element X forms such a stable fluoride under ordinary conditions?",
+        "zp": "在中性分子型氟化物 XF6 中，每个氟的氧化数为 −1。下列哪种元素 X 能形成这种在通常条件下稳定的氟化物？",
+        "ex": "Six fluorines contribute −6 in total, so X must have oxidation number +6. Sulfur can reach +6 in SF6. Carbon, nitrogen and neon do not form such a neutral hexafluoride under ordinary conditions.",
+        "zx": "六个氟的氧化数之和为 −6，因此 X 的氧化数须为 +6。硫在 SF6 中可显 +6 价，碳、氮、氖在通常条件下均不形成这种中性六氟化物。"
+      },
+      "humanFocus": "确认学生需要掌握的六氟化硫与常见化合价范围。"
+    },
+    {
+      "key": "c03",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "每升质量1200 g，溶质240 g，折合4 mol。",
+      "issues": [
+        "原中文容易被理解成溶质为240克的20%"
+      ],
+      "changes": {
+        "zx": "取 1 L 溶液，总质量为 1000×1.2=1200 g。溶质占总质量的 20%，即 240 g。将溶质质量除以摩尔质量 60 g/mol，得到 4 mol，故浓度为 4 mol/L，选 C。"
+      }
+    },
+    {
+      "key": "c04",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "hard",
+      "decision": "A",
+      "basis": "碳氢分别0.2与0.6 mol，差量求氧0.1 mol，最简比2比6比1。",
+      "issues": [
+        "实验式要求单一化合物，排除混合样品"
+      ],
+      "changes": {
+        "ep": "A 4.6 g sample of a pure organic compound containing only C, H and O burns completely to give 8.8 g CO₂ and 5.4 g H₂O. M(CO₂)=44 g/mol and M(H₂O)=18 g/mol; the relative atomic masses of C, H and O are 12, 1 and 16. Find its empirical formula.",
+        "zp": "仅含 C、H、O 的纯有机化合物 4.6 g 完全燃烧，产生 8.8 g CO₂ 和 5.4 g H₂O。已知 M(CO₂)=44 g/mol、M(H₂O)=18 g/mol，C、H、O 的相对原子质量分别为 12、1、16。求实验式。"
+      }
+    },
+    {
+      "key": "c05",
+      "topicCode": "C-BASIC-005",
+      "priorDifficulty": "hard",
+      "decision": "B",
+      "basis": "初始约 0.09622 mol，取出后约 0.07122 mol，代入末态方程得约 1.97 L。"
+    },
+    {
+      "key": "c06",
+      "topicCode": "C-MATTER-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "碱性氧化物与酸反应，不能把氧化铜当成放氢的单质金属。",
+      "issues": [
+        "用常见无机物性质判断取代有歧义的合规题，中英统一使用化学式。"
+      ],
+      "changes": {
+        "ep": "Which statement about common inorganic substances is incorrect under ordinary conditions?",
+        "zp": "在通常条件下，关于常见无机物的说法哪一项错误？",
+        "eA": "Carbon dioxide can turn limewater cloudy.",
+        "zA": "二氧化碳能使澄清石灰水变浑浊。",
+        "eB": "Sodium bicarbonate releases carbon dioxide with dilute hydrochloric acid.",
+        "zB": "碳酸氢钠与稀盐酸反应放出二氧化碳。",
+        "eC": "CuO releases hydrogen with dilute hydrochloric acid.",
+        "zC": "CuO 与稀盐酸反应放出氢气。",
+        "eD": "Iron can displace copper from aqueous copper sulfate.",
+        "zD": "铁能从硫酸铜溶液中置换出铜。",
+        "ex": "CuO is a basic oxide. It forms CuCl2 and water with hydrochloric acid, so no hydrogen is released. The other statements describe carbonate precipitation, release of carbon dioxide and metal displacement.",
+        "zx": "CuO是碱性氧化物，与盐酸反应生成CuCl2和水，没有氢气放出。其余三项分别涉及碳酸钙沉淀、碳酸氢盐遇酸放出二氧化碳和金属置换，均正确。"
+      },
+      "humanFocus": "已换为同知识点性质判断，复核改编题的内容及来源类别。"
+    },
+    {
+      "key": "c07",
+      "topicCode": "C-MATTER-002",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "碳数0.3/0.1，氢数为水分子数之比的两倍，得丙烷。",
+      "issues": [
+        "统一分子式下标"
+      ],
+      "changes": {
+        "eB": "C₃H₄",
+        "zB": "C₃H₄",
+        "eC": "C₆H₈",
+        "zC": "C₆H₈"
+      },
+      "humanFocus": "燃烧式计算兼有计量属性，是否适合用作基础有机诊断证据。"
+    },
+    {
+      "key": "c08",
+      "topicCode": "C-MATTER-003",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "锰总得电子0.1 mol，每个二价铁失一电子。"
+    },
+    {
+      "key": "c09",
+      "topicCode": "C-MATTER-004",
+      "priorDifficulty": "hard",
+      "decision": "A",
+      "basis": "酸放气及酸中钡盐沉淀支持碳酸根和硫酸根，检氯前试剂已引入氯。"
+    },
+    {
+      "key": "c10",
+      "topicCode": "C-THEORY-001",
+      "priorDifficulty": "hard",
+      "decision": "D",
+      "basis": "电子层依次锁定碳、硅、氯，同周期硅半径大于氯。",
+      "issues": [
+        "明确短周期范围、电子层条件和微溶边界，移除内部修订注释"
+      ],
+      "changes": {
+        "ep": "X, Y and Z are elements in the first three periods, in increasing order of atomic number. For neutral ground-state atoms, X has twice as many electrons in its outermost shell as in the shell just below it. Y has an occupied M shell with half as many electrons as its L shell. Z has one more electron in its next-to-outermost shell than in its outermost shell. Which statement is incorrect?",
+        "zp": "X、Y、Z 是前三周期中原子序数依次增大的元素。对基态中性原子而言，X 的最外层电子数为次外层的两倍，Y 的 M 层有电子，且电子数为 L 层的一半，Z 的次外层电子数比最外层多一。下列说法哪项错误？",
+        "eA": "The compound XZ4 is only very slightly soluble in water.",
+        "zA": "化合物 XZ4 在水中的溶解度很小。",
+        "ex": "X has two inner and four outer electrons, so it is carbon. Y has eight L electrons and four M electrons, so it is silicon. Z follows silicon and has seven outer electrons, so it is chlorine. Carbon tetrachloride has very low solubility in water. Carbon and chlorine are nonmetals, and carbon and silicon share a group. Atomic radius decreases across this part of the period, so silicon has a larger radius than chlorine. D reverses the trend.",
+        "zx": "X 内层有两个电子，最外层有四个电子，是碳。Y 的 L 层有八个电子，M 层有四个电子，是硅。Z 在硅之后，最外层有七个电子，是氯。四氯化碳在水中溶解度很小。碳、氯为非金属，碳、硅同族。同周期从硅到氯原子半径减小，故硅的原子半径较大，D 将趋势说反了。"
+      }
+    },
+    {
+      "key": "c11",
+      "topicCode": "C-THEORY-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "过氧根内部有氧氧共价键，与钠离子间为离子作用。"
+    },
+    {
+      "key": "c12",
+      "topicCode": "C-THEORY-003",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "平衡浓度0.3、0.2和0.2，代入商得10/3。",
+      "issues": [
+        "明确 Kc 的数值约定"
+      ],
+      "changes": {
+        "ep": "The reaction A(g)+B(g)⇌C(g) takes place in a constant-volume 1.0 L vessel. Initially there are 0.5 mol A, 0.4 mol B and no C. At equilibrium there are 0.2 mol C. Find the numerical value of Kc using concentrations in mol/L.",
+        "zp": "恒容 1.0 L 容器内发生 A(g)+B(g)⇌C(g)。初始有 A 0.5 mol、B 0.4 mol，没有 C。平衡时 C 为 0.2 mol，各浓度用 mol/L 表示，求浓度平衡常数 Kc 的数值。"
+      },
+      "humanFocus": "检查本地速率与平衡范围是否包括基础平衡常数代入，核对数值约定。"
+    },
+    {
+      "key": "c13",
+      "topicCode": "C-THEORY-004",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "弱酸剩余浓度0.050，共轭碱和氢离子各0.010，商为0.002。",
+      "issues": [
+        "给出忽略活度修正及水电离的假设"
+      ],
+      "changes": {
+        "ep": "What is the ionization constant, Ka, for a weak monoprotic acid if a 0.060 M solution of this acid alone in water has a pH of 2.0? Ignore water autoionization and use concentrations in place of activities.",
+        "zp": "仅溶有一元弱酸的水溶液的浓度为 0.060 M，pH 为 2.0，忽略水的自电离，用浓度近似代替活度，求电离常数 Ka。"
+      },
+      "humanFocus": "确认弱酸电离常数定量计算是否符合电解质溶液考查深度。"
+    },
+    {
+      "key": "c14",
+      "topicCode": "C-EXP-001",
+      "priorDifficulty": "hard",
+      "decision": "A",
+      "basis": "质量除密度得24.00，空尖消耗0.60，第二次实际18.15，先排气。",
+      "issues": [
+        "统一温度单位和滴定管术语，明确问第二次"
+      ],
+      "changes": {
+        "ep": "A burette and water are at their calibration temperature of 20 °C. Its delivery tip is initially empty. In a calibration trial, the change in scale reading is Vread1 = 24.60 mL and the receiving vessel gains mw = 23.952 g of water with density rho = 0.998 g/mL. Assume no leakage, evaporation or splashing; the only difference between scale change and delivered volume is liquid retained while the empty tip fills. In a second trial the same tip is again initially empty and the scale change is Vread2 = 18.75 mL. The filled-tip volume is unchanged. Which actual volume delivered in the second trial and corrective procedure are consistent?",
+        "zp": "滴定管和水均处于标定温度 20 °C，管尖初始为空。校核时读数变化 Vread1 = 24.60 mL，接收容器中水的增重 mw = 23.952 g，水密度 rho = 0.998 g/mL。没有泄漏、蒸发或飞溅；读数变化与实际放出体积的唯一差别，是初始空管尖充满后留下的液体。第二次实验中同一管尖再次初始为空，读数变化 Vread2 = 18.75 mL，充满管尖的体积不变。哪项所列第二次实际放出体积和纠正操作相符？",
+        "zx": "校核时实际放出的水体积 mw/rho=23.952/0.998=24.00 mL，故管尖容积为 24.60-24.00=0.60 mL。第二次实际放出 18.75-0.60=18.15 mL。应先使管尖充满并排去空气，再记初读数，避免把填充管尖时用去的液体误计入接收容器，选 A。",
+        "ex": "The water delivered in calibration is mw/rho=23.952/0.998=24.00 mL. The filled tip retains 24.60-24.00=0.60 mL. In the second trial, actual delivery is 18.75-0.60=18.15 mL. Prime the tip and remove air before recording the initial reading, so its filling is not counted as liquid delivered to the receiver. Choose A.",
+        "zD": "19.35 mL；把留在管尖的液体算成额外放出的液体。"
+      }
+    },
+    {
+      "key": "c15",
+      "topicCode": "C-EXP-002",
+      "priorDifficulty": "hard",
+      "decision": "C",
+      "basis": "酸化检氯证实氯化氢，洗液可自行贡献二氧化碳。"
+    },
+    {
+      "key": "c16",
+      "topicCode": "C-EXP-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "洗涤置换母液，同时要求沉淀微溶且不与洗涤液反应。",
+      "issues": [
+        "为避免与气体干燥题重复，改考沉淀洗涤时如何选择洗涤液。"
+      ],
+      "changes": {
+        "ep": "A wet salt precipitate contains traces of the mother liquor. Which wash liquid minimizes loss of the salt while removing the adhering solution?",
+        "zp": "湿盐沉淀上残留少量母液。要洗去附着的母液并尽量减少盐的损失，应选哪种洗涤液？",
+        "eA": "A liquid in which the salt is highly soluble",
+        "zA": "能大量溶解该盐的液体",
+        "eB": "A liquid that reacts with the salt",
+        "zB": "能与该盐反应的液体",
+        "eC": "A liquid miscible with the mother liquor that barely dissolves the salt and does not react with it",
+        "zC": "与母液混溶、几乎不溶解该盐且不与它反应的液体",
+        "eD": "More of the original mother liquor",
+        "zD": "更多原母液",
+        "ex": "A suitable wash displaces the adhering mother liquor. Very low solubility and no reaction limit the loss of precipitate.",
+        "zx": "合适的洗涤液能置换附着的母液。沉淀在其中溶解度很小，且不发生反应，可减少损失。"
+      },
+      "humanFocus": "由气体干燥改为同一大纲主题下的沉淀洗涤，确认基础档和改编范围。"
+    },
+    {
+      "key": "c17",
+      "topicCode": "C-EXP-004",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "阳极氯离子失电子，阴极水得电子，钠离子迁移，产物须隔开。",
+      "issues": [
+        "移除面向编辑的缺图说明"
+      ],
+      "changes": {
+        "ex": "Chloride is oxidized at the anode to chlorine. Water is reduced at the cathode to hydrogen and hydroxide; sodium ions crossing the membrane give a sodium hydroxide product stream. Separating the streams limits chlorine contact with hydrogen and avoids unwanted chlorine reaction with sodium hydroxide. A matches the process.",
+        "zx": "阳极上氯离子氧化生成氯气。阴极上水还原生成氢气和氢氧根，穿膜的钠离子使阴极形成氢氧化钠产品液。分隔物流可以减少氯气与氢气接触，并避免氯气消耗氢氧化钠，选 A。"
+      }
+    },
+    {
+      "key": "c18",
+      "topicCode": "C-BASIC-001",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "溶液混合且均一，分离仅物态改变，氯化钠含两元素化合。"
+    },
+    {
+      "key": "c19",
+      "topicCode": "C-BASIC-002",
+      "priorDifficulty": "hard",
+      "decision": "C",
+      "basis": "两侧铁5、氯18、氢8、钾1、锰1、氧4，其余至少一种元素不守恒。",
+      "issues": [
+        "统一为原子计数判断，修正A的错误产物化学式，排除副反应推断"
+      ],
+      "changes": {
+        "ep": "Considering atom counts only, which chemical equation is balanced as written?",
+        "zp": "仅核对各元素的原子数，下列哪个化学方程式已经配平？",
+        "eA": "Na2SO4 + Ba(NO3)2 → BaSO4 + NaNO3",
+        "zA": "Na2SO4 + Ba(NO3)2 → BaSO4 + NaNO3"
+      },
+      "humanFocus": "按元素计数有唯一解，核定长方程式核对的较难等级。"
+    },
+    {
+      "key": "c20",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "hard",
+      "decision": "B",
+      "basis": "生成4 g碱，扣去0.10 g气体后溶液40 g，质量分数10%。",
+      "humanFocus": "理想化反应计算，确认实验安全提示需求及较难题区分度。"
+    },
+    {
+      "key": "c21",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "氢气为限量反应物，水3 mol即54 g。",
+      "issues": [
+        "仅保留理论计量条件，去除实验操作语境"
+      ],
+      "changes": {
+        "ep": "In a theoretical calculation, 3 mol H₂ and 2 mol O₂ react according to 2H₂+O₂→2H₂O until one reactant is exhausted. Use M(H₂O)=18 g/mol. What mass of water forms?",
+        "zp": "按 2H₂+O₂→2H₂O 进行理论计算。初始有 3 mol H₂ 和 2 mol O₂，直至一种反应物耗尽。已知 M(H₂O)=18 g/mol，求生成水的质量。",
+        "ex": "The required mole ratio H₂:O₂ is 2:1. Three moles of H₂ need only 1.5 mol O₂, so H₂ limits the reaction and produces 3 mol H₂O. The water mass is 3×18=54 g. Choose A.",
+        "zx": "所需物质的量之比 H₂:O₂ 为 2:1。三摩尔 H₂ 只需 1.5 mol O₂，因此 H₂ 为限量试剂，生成 3 mol H₂O，质量为 3×18=54 g，选 A。"
+      }
+    },
+    {
+      "key": "c22",
+      "topicCode": "C-EXP-003",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "每百克水析50 g，无结晶水时两倍得100 g。",
+      "issues": [
+        "明确冷却终温和达到饱和平衡"
+      ],
+      "changes": {
+        "ep": "A solid has solubility 80 g per 100 g water at a higher temperature and 30 g per 100 g water at a lower temperature. Make a saturated solution with 200 g water at the higher temperature, then cool to the lower temperature and allow crystallization to reach equilibrium. Neglect water evaporation. Find the mass of crystals formed. Assume the crystals contain no water of crystallization.",
+        "zp": "某固体高温时溶解度为每 100 g 水溶解 80 g，低温时为每 100 g 水溶解 30 g。用 200 g 水配成高温饱和溶液并冷却至所述低温，待结晶达到平衡，忽略水的蒸发，求析出晶体质量。假设析出晶体不含结晶水。"
+      }
+    },
+    {
+      "key": "c23",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "有效碳酸钙8 g，等物质的量产气0.08 mol，折1.792 L。",
+      "issues": [
+        "明确气体体积对应状态，避免过量盐酸也耗尽的歧义"
+      ],
+      "changes": {
+        "ep": "A 10 g limestone sample contains 80% CaCO₃ by mass and inert impurities. All the calcium carbonate reacts with excess hydrochloric acid: CaCO₃+2HCl→CaCl₂+H₂O+CO₂↑. M(CaCO₃)=100 g/mol and the gas molar volume at standard conditions is 22.4 L/mol. Find the theoretical CO₂ volume at those conditions.",
+        "zp": "10 g 石灰石样品含 80% CaCO₃，其余杂质不反应。加入过量盐酸，反应  CaCO₃+2HCl→CaCl₂+H₂O+CO₂↑ 完全反应。M(CaCO₃)=100 g/mol，题设标准状况下气体摩尔体积为 22.4 L/mol，求该状况下 CO₂ 的理论体积。"
+      }
+    },
+    {
+      "key": "c24",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "一比一中和，用酸浓度乘体积比42.6/40得0.115。",
+      "issues": [
+        "修正中文断句和术语"
+      ],
+      "changes": {
+        "zp": "中和 40.0 mL 氢氧化钠溶液恰需 42.6 mL 浓度为 0.108 M 的 HCl 溶液，求氢氧化钠溶液的物质的量浓度。"
+      }
+    },
+    {
+      "key": "c25",
+      "topicCode": "C-MATTER-004",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "沉淀中氯的质量占样品约4.579%，最近4.60%。",
+      "issues": [
+        "补给原子质量和氯的存在形式，排除非氯离子形态"
+      ],
+      "changes": {
+        "ep": "A 2.35-gram sample was dissolved in water, and the chloride ions were precipitated by adding silver nitrate (Ag+ + Cl- → AgCl). If 0.435 g of precipitate was obtained, which listed percentage of chlorine is closest? Assume all chlorine occurs as chloride, all chloride precipitates and the precipitate is pure AgCl. Use relative atomic masses Ag = 108 and Cl = 35.5.",
+        "zp": "将 2.35 g 样品溶于水，加入硝酸银使氯离子按 Ag+ + Cl- → AgCl 沉淀，获得 0.435 g 沉淀。样品中氯的质量百分数最接近多少？假设样品中的氯均以氯离子形式存在，氯离子完全沉淀且沉淀为纯 AgCl。取相对原子质量 Ag = 108、Cl = 35.5。"
+      },
+      "humanFocus": "银盐沉淀定量题与纯计量题交叉，确认其备用知识点。"
+    },
+    {
+      "key": "c26",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "hard",
+      "decision": "A",
+      "basis": "碳原子合计1 mol，氧原子1.6 mol，列守恒得一氧化碳0.4和二氧化碳0.6。",
+      "issues": [
+        "题干原先直接透露产物，改为求两种气体各自的生成量。"
+      ],
+      "changes": {
+        "ep": "In a closed idealized reaction, 12 g of carbon and 0.8 mol of oxygen are completely consumed. The only possible products are CO and CO2; use M(C)=12 g/mol. What amounts of CO and CO2 form, respectively?",
+        "zp": "在密闭理想化反应中，12 g 碳与 0.8 mol 氧气均完全消耗，可能的产物仅限于 CO 和 CO2，取 M(C)=12 g/mol。CO 和 CO2 的生成量分别是多少？",
+        "eA": "0.4 mol, 0.6 mol",
+        "zA": "0.4 mol, 0.6 mol",
+        "eB": "0.6 mol, 0.4 mol",
+        "zB": "0.6 mol, 0.4 mol",
+        "eC": "0.2 mol, 0.8 mol",
+        "zC": "0.2 mol, 0.8 mol",
+        "eD": "0.8 mol, 0.2 mol",
+        "zD": "0.8 mol, 0.2 mol",
+        "zx": "原料中碳为 1 mol，氧气为 0.8 mol。设 CO、CO₂ 分别为 x、y，有 x+y=1、0.5x+y=0.8，解得 x=0.4 mol CO、y=0.6 mol CO₂，故二者都有，选 A。"
+      }
+    },
+    {
+      "key": "pf01",
+      "topicCode": "P-MECH-001",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "恒减速下停止距离正比初速度平方。"
+    },
+    {
+      "key": "pf02",
+      "topicCode": "P-MECH-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "水平分量始终非零，竖直分量的大小先减至零再增大。",
+      "humanFocus": "斜抛概念题与诊断题 p19 同属范围边界。"
+    },
+    {
+      "key": "pf03",
+      "topicCode": "P-MECH-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "自由落体高度900/20。",
+      "issues": [
+        "去除修订说明"
+      ],
+      "changes": {
+        "ex": "From v²=2gh, h=30²/(2×10)=45 m. Choose C.",
+        "zx": "由 v²=2gh，h=30²/(2×10)=45 m，选 C。"
+      }
+    },
+    {
+      "key": "pf04",
+      "topicCode": "P-MECH-001",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "第二秒位移与首秒比为4减1。"
+    },
+    {
+      "key": "cf01",
+      "topicCode": "C-BASIC-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "铁锈是新物质，其他变化不改变组成。"
+    },
+    {
+      "key": "cf02",
+      "topicCode": "C-BASIC-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "固态二氧化碳是化合物，盐酸为混合物。"
+    },
+    {
+      "key": "cf03",
+      "topicCode": "C-BASIC-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "同一元素的不同单质，排除同位素与同分异构体。"
+    },
+    {
+      "key": "cf04",
+      "topicCode": "C-BASIC-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "碳完全燃烧改变物质组成。"
+    },
+    {
+      "key": "cf05",
+      "topicCode": "C-BASIC-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "金刚石与石墨碳原子排列不同，核素不算同素异形体。"
+    },
+    {
+      "key": "c-basic-001-followup-01",
+      "topicCode": "C-BASIC-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "水与盐两组分均匀分布。",
+      "issues": [
+        "干扰项概念不再包含重叠类别"
+      ],
+      "changes": {
+        "zB": "单质",
+        "zD": "非均一混合物",
+        "eD": "A heterogeneous mixture"
+      }
+    },
+    {
+      "key": "c-basic-001-followup-02",
+      "topicCode": "C-BASIC-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "双原子氮分子只含一种元素。"
+    },
+    {
+      "key": "c-basic-001-followup-03",
+      "topicCode": "C-BASIC-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "硫化银生成，另三项仅改变物态、形状或分散状态。",
+      "issues": [
+        "去除选项中直接给出的定义提示"
+      ],
+      "changes": {
+        "eC": "Silver tarnishes in contact with sulfur",
+        "zC": "银与硫接触后变黑",
+        "ex": "The dark coating is silver sulfide. Formation of a new substance distinguishes a chemical change from a shape or phase change. Choose C.",
+        "zx": "黑色物质是硫化银。生成新物质是化学变化与形状、物态变化的区别。 故选 C。"
+      }
+    },
+    {
+      "key": "c-basic-001-followup-04",
+      "topicCode": "C-BASIC-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "核电荷不变，电子少一个，净电荷为正。"
+    },
+    {
+      "key": "c-basic-001-followup-05",
+      "topicCode": "C-BASIC-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "气态变液态，分子种类不变。",
+      "issues": [
+        "规范物态变化术语"
+      ],
+      "changes": {
+        "eA": "Condensation, a physical change",
+        "zA": "液化，属于物理变化",
+        "zx": "液化改变物态，但水的化学组成不变。 故选 A。"
+      }
+    },
+    {
+      "key": "c-basic-002-followup-01",
+      "topicCode": "C-BASIC-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "镁二价配两个一价氯，净电荷零。"
+    },
+    {
+      "key": "c-basic-002-followup-02",
+      "topicCode": "C-BASIC-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "四氢二氧要求系数2、1、2。"
+    },
+    {
+      "key": "c-basic-002-followup-03",
+      "topicCode": "C-BASIC-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "元素符号后为电荷数和正号，系数3不表示电荷。"
+    },
+    {
+      "key": "c-basic-002-followup-04",
+      "topicCode": "C-BASIC-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "前置系数作用于整分子，不改变下标。"
+    },
+    {
+      "key": "c-basic-002-followup-05",
+      "topicCode": "C-BASIC-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "钙与碳酸根等量异号电荷，一比一。"
+    },
+    {
+      "key": "c-basic-002-followup-06",
+      "topicCode": "C-BASIC-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "最小偶数氧原子为6，对应铁4、氧气3、产物2。"
+    },
+    {
+      "key": "c-basic-002-followup-07",
+      "topicCode": "C-BASIC-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "三组硫酸根各含四个氧。"
+    },
+    {
+      "key": "c-basic-002-followup-08",
+      "topicCode": "C-BASIC-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "一钠一氢氧根，其余为钠盐。"
+    },
+    {
+      "key": "c-basic-002-followup-09",
+      "topicCode": "C-BASIC-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "一个碳四个氢完全氧化共需四个氧原子。"
+    },
+    {
+      "key": "c-basic-002-followup-10",
+      "topicCode": "C-BASIC-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "配平保各元素原子数，分子个数可变。"
+    },
+    {
+      "key": "c-basic-003-followup-01",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "0.20除以0.50得0.40。"
+    },
+    {
+      "key": "c-basic-003-followup-02",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "溶质守恒，体积四倍，浓度四分之一。",
+      "regrade": "basic"
+    },
+    {
+      "key": "c-basic-003-followup-03",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "分母为12加88所得总质量，质量分数12%。"
+    },
+    {
+      "key": "c-basic-003-followup-04",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "理想稀溶液氢离子浓度为十的负三次，pH为3。",
+      "issues": [
+        "明确理想稀溶液近似"
+      ],
+      "changes": {
+        "ep": "At 25 degrees C, a dilute HCl solution has hydrogen-ion concentration 0.001 mol/L. What is its pH? Treat the solution as ideal.",
+        "zp": "25 degrees C 时，稀 HCl 溶液的氢离子浓度为 0.001 mol/L，pH 为多少？按理想稀溶液处理。"
+      }
+    },
+    {
+      "key": "c-basic-003-followup-05",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "pOH为2，在25摄氏度以14减去2。",
+      "issues": [
+        "明确理想稀溶液近似"
+      ],
+      "changes": {
+        "ep": "At 25 degrees C, a dilute NaOH solution has hydroxide-ion concentration 0.01 mol/L. Assume complete dissociation. What is its pH? Treat the solution as ideal.",
+        "zp": "25 degrees C 时，稀 NaOH 溶液的氢氧根离子浓度为 0.01 mol/L，视为完全电离，pH 是多少？按理想稀溶液处理。"
+      }
+    },
+    {
+      "key": "c-basic-003-followup-06",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "等体积且体积可加，取算术平均为2。"
+    },
+    {
+      "key": "c-basic-003-followup-07",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "等物质的量一元强酸碱完全中和，25摄氏度中性。"
+    },
+    {
+      "key": "c-basic-003-followup-08",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "余酸0.5毫摩尔除以20毫升。"
+    },
+    {
+      "key": "c-basic-003-followup-09",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "0.25升乘每升0.2摩尔。"
+    },
+    {
+      "key": "c-basic-003-followup-10",
+      "topicCode": "C-BASIC-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "稀释十倍使氢离子负对数增加一。",
+      "issues": [
+        "明确理想稀溶液近似"
+      ],
+      "changes": {
+        "ep": "A sufficiently dilute strong acid has pH 2 at 25 degrees C. It is diluted tenfold, with acid ionization complete and water autoionization negligible. What is the new pH? Treat the solution as ideal.",
+        "zp": "25 degrees C 时，一种充分稀的强酸 pH 为 2，完全电离且可忽略水自电离，将其稀释十倍，新 pH 是多少？按理想稀溶液处理。"
+      },
+      "humanFocus": "与 2026 年 3 月化学第 34 题均涉及十倍稀释，给定条件与答案不同。请确认迁移练习的区分度。"
+    },
+    {
+      "key": "c-basic-004-followup-01",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "18除18为1。"
+    },
+    {
+      "key": "c-basic-004-followup-02",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "四分之一乘58.5为14.625。"
+    },
+    {
+      "key": "c-basic-004-followup-03",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "阿伏伽德罗常量乘半摩尔为3.01乘十的23次。"
+    },
+    {
+      "key": "c-basic-004-followup-04",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "两个碳24加六个氢6再加氧16。"
+    },
+    {
+      "key": "c-basic-004-followup-05",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "氧气不足，按一份氧气对应两份水。",
+      "issues": [
+        "限定反应至限量反应物耗尽，避免“两者完全反应”"
+      ],
+      "changes": {
+        "ep": "For 2H2 + O2 -> 2H2O, start with 4 mol H2 and 1 mol O2 and assume the limiting reactant is fully consumed. How many moles of water form?",
+        "zp": "对反应 2H2 + O2 -> 2H2O，将 4 mol H2 与 1 mol O2 反应至限量反应物耗尽，生成多少摩尔水？"
+      },
+      "regrade": "medium"
+    },
+    {
+      "key": "c-basic-004-followup-06",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "碳酸钙0.1摩尔等量转成二氧化碳，质量4.4克。"
+    },
+    {
+      "key": "c-basic-004-followup-07",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "每个二氧化碳含两个氧原子，物质的量翻倍。"
+    },
+    {
+      "key": "c-basic-004-followup-08",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "酸足量时等摩尔产气，四分之一乘24。"
+    },
+    {
+      "key": "c-basic-004-followup-09",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "二水合物每摩尔比无水盐多36克。",
+      "regrade": "basic"
+    },
+    {
+      "key": "c-basic-004-followup-10",
+      "topicCode": "C-BASIC-004",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "实得16除理论20为80%。",
+      "issues": [
+        "修正等式百分号"
+      ],
+      "changes": {
+        "ex": "Percentage yield is actual divided by theoretical mass: 16/20×100%=80%. Choose B.",
+        "zx": "百分产率为实际质量除以理论质量：16/20×100%=80%。 故选 B。"
+      },
+      "regrade": "basic"
+    },
+    {
+      "key": "c-basic-005-followup-01",
+      "topicCode": "C-BASIC-005",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "按给定近似常量计算1200除100得12升。",
+      "issues": [
+        "标明题设为粗略估算值"
+      ],
+      "changes": {
+        "ep": "An ideal gas has amount 0.50 mol at 300 K and 100 kPa. For this estimate use the approximation R = 8.0 L kPa/(mol K). What is its volume?",
+        "zp": "理想气体物质的量 0.50 mol、温度 300 K、压强 100 kPa，为便于估算，近似取 R = 8.0 L kPa/(mol K)，体积是多少？"
+      },
+      "regrade": "basic"
+    },
+    {
+      "key": "c-basic-005-followup-02",
+      "topicCode": "C-BASIC-005",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "开尔文温度用27加指定近似偏移273。"
+    },
+    {
+      "key": "c-basic-005-followup-03",
+      "topicCode": "C-BASIC-005",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "同温同压同体积固定物质的量，与气体质量无关。",
+      "issues": [
+        "强调必然相等，避免偶然同摩尔质量"
+      ],
+      "changes": {
+        "ep": "Two ideal gases have the same volume, pressure and absolute temperature. Which quantity must be equal?"
+      }
+    },
+    {
+      "key": "c-basic-005-followup-04",
+      "topicCode": "C-BASIC-005",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "等温压强反比体积，体积三倍故压强50。",
+      "regrade": "basic"
+    },
+    {
+      "key": "c-basic-005-followup-05",
+      "topicCode": "C-BASIC-005",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "定容绝对温度翻倍，压强160。",
+      "regrade": "basic"
+    },
+    {
+      "key": "c-basic-005-followup-06",
+      "topicCode": "C-BASIC-005",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "同温同压下摩尔体积相等，密度比32比16。"
+    },
+    {
+      "key": "c-basic-005-followup-07",
+      "topicCode": "C-BASIC-005",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "摩尔体积等于RT/P，状态改变会影响该比值。"
+    },
+    {
+      "key": "c-basic-005-followup-08",
+      "topicCode": "C-BASIC-005",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "恒压下体积比350比250得7。",
+      "issues": [
+        "补理想气体条件"
+      ],
+      "changes": {
+        "ep": "A fixed sample of ideal gas occupies 5 L at 250 K. At fixed pressure, its temperature rises to 350 K. What is its volume?",
+        "zp": "一定量理想气体在 250 K 时体积 5 L，恒压升温到 350 K，体积是多少？"
+      },
+      "regrade": "basic"
+    },
+    {
+      "key": "c-basic-005-followup-09",
+      "topicCode": "C-BASIC-005",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "用能量单位相消后剩余单位应为摩尔，商为2。",
+      "issues": [
+        "原叙述直接比较不同量纲的乘积，改为有单位的比值计算"
+      ],
+      "changes": {
+        "ep": "For an ideal gas, PV = 4800 J and RT = 2400 J/mol. What is the amount of gas?",
+        "zp": "某理想气体满足 PV = 4800 J，RT = 2400 J/mol。气体的物质的量是多少？",
+        "ex": "From PV=nRT, n=PV/(RT)=4800/2400=2 mol. Dividing J by J/mol gives mol.",
+        "zx": "由 PV=nRT 可知 n=PV/(RT)=4800/2400=2 mol。单位 J 除以 J/mol 得 mol。"
+      },
+      "skill": "gas_amount_from_state",
+      "calculation": [
+        "4800/2400",
+        2
+      ]
+    },
+    {
+      "key": "c-basic-005-followup-10",
+      "topicCode": "C-BASIC-005",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "恒温恒压体积正比物质的量，变成三倍。"
+    },
+    {
+      "key": "c-matter-001-followup-01",
+      "topicCode": "C-MATTER-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "酸足量将碳酸根转为二氧化碳。"
+    },
+    {
+      "key": "c-matter-001-followup-02",
+      "topicCode": "C-MATTER-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "铜离子结合氢氧根形成蓝色沉淀，钠留在液相。",
+      "issues": [
+        "用同类型沉淀现象干扰，避免无关金属"
+      ],
+      "changes": {
+        "eA": "No visible precipitate",
+        "zA": "无明显沉淀",
+        "eD": "A white precipitate",
+        "zD": "白色沉淀",
+        "ep": "At room temperature, mixing ordinary laboratory concentrations of aqueous CuSO4 and sufficient aqueous NaOH produces which visible solid?",
+        "zp": "室温下，混合常规实验浓度的 CuSO4 溶液与足量 NaOH 溶液，产生哪种可见固体？"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-03",
+      "topicCode": "C-MATTER-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "铵根与碱生成氨和水。"
+    },
+    {
+      "key": "c-matter-001-followup-04",
+      "topicCode": "C-MATTER-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "铁能置换铜，析出物红色。",
+      "issues": [
+        "干扰项聚焦常见实验观察"
+      ],
+      "changes": {
+        "eA": "A blue solid coats the iron",
+        "zA": "铁表面覆盖蓝色固体",
+        "eB": "A colorless gas bubbles off rapidly",
+        "zB": "迅速放出大量无色气体",
+        "eC": "The blue color of the solution deepens",
+        "zC": "溶液蓝色加深"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-05",
+      "topicCode": "C-MATTER-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "正六价硫对应硫酸的酸酐。"
+    },
+    {
+      "key": "c-matter-001-followup-06",
+      "topicCode": "C-MATTER-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "四种氧化物中只有氧化钙对应碱性氢氧化物。"
+    },
+    {
+      "key": "c-matter-001-followup-07",
+      "topicCode": "C-MATTER-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "能与酸和强碱反应符合两性判据。"
+    },
+    {
+      "key": "c-matter-001-followup-08",
+      "topicCode": "C-MATTER-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "铜在氢后，普通稀盐酸不能使之置换氢。",
+      "issues": [
+        "删除不可能凭空产生钠的干扰项"
+      ],
+      "changes": {
+        "eC": "It dissolves rapidly to give a blue solution",
+        "zC": "迅速溶解，形成蓝色溶液"
+      }
+    },
+    {
+      "key": "c-matter-001-followup-09",
+      "topicCode": "C-MATTER-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "固体碳酸钙失去二氧化碳，留下氧化钙。"
+    },
+    {
+      "key": "c-matter-001-followup-10",
+      "topicCode": "C-MATTER-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "黑色氧化铜失氧得红色金属铜。",
+      "issues": [
+        "干扰项改用颜色观察"
+      ],
+      "changes": {
+        "eA": "The black solid turns white",
+        "zA": "黑色固体变白",
+        "eD": "The black solid turns blue",
+        "zD": "黑色固体变蓝"
+      }
+    },
+    {
+      "key": "c-matter-002-followup-01",
+      "topicCode": "C-MATTER-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "无环饱和烃只含碳氢，三个碳应配八个氢。"
+    },
+    {
+      "key": "c-matter-002-followup-02",
+      "topicCode": "C-MATTER-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "乙烯双键可发生加成。"
+    },
+    {
+      "key": "c-matter-002-followup-03",
+      "topicCode": "C-MATTER-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "乙醇羟基连饱和碳，排除羧基中的羟基。",
+      "issues": [
+        "修复其他选项的官能团列举顺序",
+        "解析不依赖选项排列"
+      ],
+      "changes": {
+        "ex": "Ethanol has a hydroxyl group bonded to a saturated carbon. The hydroxyl group in ethanoic acid is part of its carboxyl group. The aldehyde and ester have no hydroxyl group.",
+        "zx": "乙醇的羟基与饱和碳相连。乙酸中的羟基属于羧基的一部分，醛和酯选项均不含羟基。"
+      }
+    },
+    {
+      "key": "c-matter-002-followup-04",
+      "topicCode": "C-MATTER-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "羧基可电离出氢离子。"
+    },
+    {
+      "key": "c-matter-002-followup-05",
+      "topicCode": "C-MATTER-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "乙酸与乙醇缩合，酯以外有水。"
+    },
+    {
+      "key": "c-matter-002-followup-06",
+      "topicCode": "C-MATTER-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "以氯替氢且保留碳骨架。"
+    },
+    {
+      "key": "c-matter-002-followup-07",
+      "topicCode": "C-MATTER-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "均满足烷烃通式且差一个亚甲基。"
+    },
+    {
+      "key": "c-matter-002-followup-08",
+      "topicCode": "C-MATTER-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "烃充分氧化分别生成二氧化碳及水。"
+    },
+    {
+      "key": "c-matter-002-followup-09",
+      "topicCode": "C-MATTER-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "双键加氢饱和且仍为两个碳。"
+    },
+    {
+      "key": "c-matter-002-followup-10",
+      "topicCode": "C-MATTER-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "醇羟基的氢被置换形成氢气。"
+    },
+    {
+      "key": "c-matter-003-followup-01",
+      "topicCode": "C-MATTER-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "失电子使氧化数上升。"
+    },
+    {
+      "key": "c-matter-003-followup-02",
+      "topicCode": "C-MATTER-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "铁得电子由三价降为二价。"
+    },
+    {
+      "key": "c-matter-003-followup-03",
+      "topicCode": "C-MATTER-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "接受电子的是二价铜离子，硫酸根旁观。"
+    },
+    {
+      "key": "c-matter-003-followup-04",
+      "topicCode": "C-MATTER-003",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "氢在水中氧化数升高，作为还原剂。"
+    },
+    {
+      "key": "c-matter-003-followup-05",
+      "topicCode": "C-MATTER-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "氢氧贡献和为负六，硫补正六。",
+      "issues": [
+        "避免把分子电中性理解成溶液酸碱中性"
+      ],
+      "changes": {
+        "ep": "What is the oxidation number of sulfur in an electrically neutral H2SO4 molecule, using hydrogen +1 and oxygen -2?",
+        "zp": "在电中性的 H2SO4 分子中，氢的氧化数取 +1、氧取 -2，硫的氧化数是多少？"
+      }
+    },
+    {
+      "key": "c-matter-003-followup-06",
+      "topicCode": "C-MATTER-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "两个氢合计正二，由两个氧各负一平衡。"
+    },
+    {
+      "key": "c-matter-003-followup-07",
+      "topicCode": "C-MATTER-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "中和过程中氢氧等元素氧化数不变。",
+      "issues": [
+        "统一置换反应的对象"
+      ],
+      "changes": {
+        "eB": "Zinc displacing copper from copper sulfate",
+        "zB": "锌从硫酸铜溶液中置换铜"
+      }
+    },
+    {
+      "key": "c-matter-003-followup-08",
+      "topicCode": "C-MATTER-003",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "零价到正二价，对应失两个电子。"
+    },
+    {
+      "key": "c-matter-003-followup-09",
+      "topicCode": "C-MATTER-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "同种元素的氧化数既升又降，歧化。"
+    },
+    {
+      "key": "c-matter-003-followup-10",
+      "topicCode": "C-MATTER-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "氧气是单质，氧为零价。"
+    },
+    {
+      "key": "c-matter-004-followup-01",
+      "topicCode": "C-MATTER-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "稀硝酸酸化后氯化银沉淀可溶于稀氨水。",
+      "issues": [
+        "排除较高浓度硫酸根形成微溶银盐的干扰"
+      ],
+      "changes": {
+        "eB": "K+",
+        "zB": "K+",
+        "ep": "A fresh dilute solution free of interfering ions is acidified with dilute HNO3 and treated with AgNO3, giving a white precipitate soluble in dilute ammonia. Which ion is indicated?",
+        "zp": "新取无干扰离子的稀溶液先以稀 HNO3 酸化，再加 AgNO3，产生可溶于稀氨水的白色沉淀，提示哪种离子？"
+      },
+      "humanFocus": "确认常见离子检验采用无干扰的中学定性分析范围。"
+    },
+    {
+      "key": "c-matter-004-followup-02",
+      "topicCode": "C-MATTER-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "酸先除碳酸根，钡盐白色沉淀支持硫酸根。",
+      "issues": [
+        "明确酸化时未出现沉淀"
+      ],
+      "changes": {
+        "ep": "A fresh sample is acidified with dilute HCl without forming a precipitate, then BaCl2 is added. A white precipitate remains insoluble in the dilute acid. Which anion is indicated in the usual school-level test?",
+        "zp": "新取样品先用稀 HCl 酸化，未见沉淀，再加 BaCl2，产生在稀酸中不溶的白色沉淀。通常中学定性检验中提示哪种阴离子？"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-03",
+      "topicCode": "C-MATTER-004",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "碳酸根遇酸放出二氧化碳，转化为碳酸钙使石灰水浑浊。",
+      "humanFocus": "与 c-matter-001-followup-01 的气体选项及答案相同，确认是保留检验与产气两个视角，还是另换一个情境。"
+    },
+    {
+      "key": "c-matter-004-followup-04",
+      "topicCode": "C-MATTER-004",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "列出的离子中仅钠离子不进入净反应。",
+      "issues": [
+        "明确是在所列选项中选择，说明氯离子同为旁观离子"
+      ],
+      "changes": {
+        "ep": "When aqueous HCl neutralizes aqueous NaOH, which listed ion is a spectator?",
+        "zp": "HCl 溶液与 NaOH 溶液中和时，所列哪种离子属于旁观离子？",
+        "ex": "Hydrogen and hydroxide ions form water; both sodium and chloride ions remain unchanged in solution. Choose D.",
+        "zx": "氢离子与氢氧根生成水，钠离子和氯离子在溶液中未发生变化。 故选 D。"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-05",
+      "topicCode": "C-MATTER-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "氯化银难溶，其他组合在题设浓度下可溶。",
+      "issues": [
+        "避免无限稀释使难溶盐也不析出的例外"
+      ],
+      "changes": {
+        "ep": "Which pair of aqueous ions forms a precipitate when mixed at room temperature with each ion initially at 0.010 mol/L in the mixture, before any precipitation?",
+        "zp": "室温下，按混合后尚未沉淀时每种离子浓度均为 0.010 mol/L 计算，混合哪对离子会产生沉淀？"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-06",
+      "topicCode": "C-MATTER-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "可溶盐条件下约去旁观离子留下氢离子和氢氧根。",
+      "issues": [
+        "限定生成可溶盐，排除同时沉淀"
+      ],
+      "changes": {
+        "ep": "What remains in the net ionic description of a strong-acid, strong-base neutralization that produces a soluble salt and water only?",
+        "zp": "强酸与强碱中和且仅生成可溶性盐和水时的净离子描述中，保留哪些反应粒子及产物？"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-07",
+      "topicCode": "C-MATTER-004",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "铁三价与碱形成红褐色氢氧化铁。"
+    },
+    {
+      "key": "c-matter-004-followup-08",
+      "topicCode": "C-MATTER-004",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "盐酸带入待测离子，即使原样不含氯也可能出现沉淀。",
+      "issues": [
+        "干扰项聚焦酸化试剂引入的误差"
+      ],
+      "changes": {
+        "eA": "HCl removes chloride as a gas from any dilute solution",
+        "zA": "稀 HCl 会让任何稀溶液中的氯离子全部以气体逸出",
+        "eB": "HCl prevents any silver chloride from precipitating in dilute solution",
+        "zB": "稀 HCl 能完全阻止稀溶液中氯化银的沉淀"
+      }
+    },
+    {
+      "key": "c-matter-004-followup-09",
+      "topicCode": "C-MATTER-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "原子数相同不足以保证电荷守恒。"
+    },
+    {
+      "key": "c-matter-004-followup-10",
+      "topicCode": "C-MATTER-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "氢离子与氢氧根的浓度积受水的离子积约束。"
+    },
+    {
+      "key": "c-theory-001-followup-01",
+      "topicCode": "C-THEORY-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "原子序数由核内质子数确定，离子也适用。",
+      "issues": [
+        "修正直译"
+      ],
+      "changes": {
+        "ep": "Which particle count identifies an element?",
+        "zp": "哪种粒子数决定元素的种类？"
+      }
+    },
+    {
+      "key": "c-theory-001-followup-02",
+      "topicCode": "C-THEORY-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "中性原子的电子数等于17个质子数。"
+    },
+    {
+      "key": "c-theory-001-followup-03",
+      "topicCode": "C-THEORY-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "质量数减核电荷数为12。"
+    },
+    {
+      "key": "c-theory-001-followup-04",
+      "topicCode": "C-THEORY-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "二价阳离子少两电子，剩10。"
+    },
+    {
+      "key": "c-theory-001-followup-05",
+      "topicCode": "C-THEORY-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "最外层一个电子，失去后形成稳定构型。"
+    },
+    {
+      "key": "c-theory-001-followup-06",
+      "topicCode": "C-THEORY-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "同周期基态主族原子占据电子层数相同。"
+    },
+    {
+      "key": "c-theory-001-followup-07",
+      "topicCode": "C-THEORY-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "同周期从左往右有效核电荷增大，钠最靠左。"
+    },
+    {
+      "key": "c-theory-001-followup-08",
+      "topicCode": "C-THEORY-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "同族向下屏蔽与半径增大，最外层电子更易失。"
+    },
+    {
+      "key": "c-theory-001-followup-09",
+      "topicCode": "C-THEORY-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "稀有气体价层稳定，包括氦的双电子结构。",
+      "issues": [
+        "改用价层误解作为干扰项"
+      ],
+      "changes": {
+        "eB": "Their outermost shell contains a single electron",
+        "zB": "最外层只有一个电子",
+        "eC": "Their atoms have the same nuclear charge",
+        "zC": "原子核电荷数相同",
+        "eD": "They readily form negative ions",
+        "zD": "它们容易形成负离子"
+      }
+    },
+    {
+      "key": "c-theory-001-followup-10",
+      "topicCode": "C-THEORY-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "同位素电子结构相同，通常反应相似但质量效应可存在。"
+    },
+    {
+      "key": "c-theory-002-followup-01",
+      "topicCode": "C-THEORY-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "正负离子库仑吸引维持晶格。",
+      "issues": [
+        "干扰项对比常见结合机制"
+      ],
+      "changes": {
+        "eC": "Hydrogen bonds between molecules",
+        "zC": "分子间氢键",
+        "eD": "Attraction between metal ion cores and delocalized electrons",
+        "zD": "金属离子实与离域电子之间的吸引"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-02",
+      "topicCode": "C-THEORY-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "共价键按共用电子对模型表述。",
+      "issues": [
+        "干扰项改为电子转移和离域"
+      ],
+      "changes": {
+        "eC": "Complete transfer of a valence electron between atoms",
+        "zC": "原子间完全转移一个价电子",
+        "eD": "Mobile electrons shared throughout a metallic lattice",
+        "zD": "金属晶格中整体共有的自由电子"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-03",
+      "topicCode": "C-THEORY-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "同种氯原子间电负性相等。"
+    },
+    {
+      "key": "c-theory-002-followup-04",
+      "topicCode": "C-THEORY-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "氯比氢电负性大，电子云偏向氯。",
+      "issues": [
+        "以电子偏移方向作为干扰"
+      ],
+      "changes": {
+        "eB": "Hydrogen attracts the shared electrons more strongly",
+        "zB": "氢对共用电子吸引更强",
+        "eC": "A bonding electron is completely transferred to chlorine",
+        "zC": "成键电子完全转移给氯"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-05",
+      "topicCode": "C-THEORY-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "水分子间氢键增强分子间吸引。",
+      "issues": [
+        "用沸腾时的成键误解作干扰"
+      ],
+      "changes": {
+        "eB": "Ionic bonds between water molecules",
+        "zB": "水分子间的离子键",
+        "eC": "Breaking covalent bonds within every water molecule",
+        "zC": "每个水分子内部的共价键都要断裂",
+        "eD": "A metallic lattice in liquid water",
+        "zD": "液态水中的金属晶格"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-06",
+      "topicCode": "C-THEORY-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "导电载体为离域电子，离子实不作长程迁移。",
+      "issues": [
+        "明确导电微粒"
+      ],
+      "changes": {
+        "eD": "It contains mobile ions like those in molten salts",
+        "zD": "含有像熔盐中一样可自由移动的离子",
+        "ex": "Delocalized electrons move through the lattice while the metal ion cores vibrate about fixed positions.",
+        "zx": "离域电子可在晶格中移动，带正电的离子实在平衡位置附近振动。"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-07",
+      "topicCode": "C-THEORY-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "熔化使原有离子可以移动。",
+      "issues": [
+        "限定室温低导电率"
+      ],
+      "changes": {
+        "ep": "Why does molten NaCl conduct electricity whereas dry crystalline NaCl at room temperature conducts very poorly?",
+        "zp": "为什么熔融 NaCl 能导电，而室温下干燥的 NaCl 晶体导电性很差？",
+        "eD": "Melting releases a gas of free electrons as in a metal",
+        "zD": "熔化使其产生像金属中一样的自由电子气"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-08",
+      "topicCode": "C-THEORY-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "三维共价网络抗形变。",
+      "issues": [
+        "排除高温石墨化和升华条件，聚焦硬度"
+      ],
+      "changes": {
+        "ep": "Which structural feature accounts for the hardness of diamond?",
+        "zp": "金刚石硬度高的主要结构原因是什么？",
+        "eB": "It contains close-packed ions of opposite charges",
+        "zB": "由异号离子紧密堆积而成",
+        "eC": "It consists of layers that readily slide past each other",
+        "zC": "由容易相对滑动的层状结构组成"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-09",
+      "topicCode": "C-THEORY-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "沸腾只拉开分子间距，不破坏甲烷分子。",
+      "issues": [
+        "区分分子间力和化学键"
+      ],
+      "changes": {
+        "eC": "Ionic attractions in a crystal lattice",
+        "zC": "晶格中的离子间作用力",
+        "eD": "Hydrogen bonds between methane molecules",
+        "zD": "甲烷分子间的氢键"
+      }
+    },
+    {
+      "key": "c-theory-002-followup-10",
+      "topicCode": "C-THEORY-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "二氧化碳为分子，其余均为离子晶格。"
+    },
+    {
+      "key": "c-theory-003-followup-01",
+      "topicCode": "C-THEORY-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "动态平衡要求速率相等且均非零。"
+    },
+    {
+      "key": "c-theory-003-followup-02",
+      "topicCode": "C-THEORY-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "催化剂同时加快正逆反应，平衡常数不变。",
+      "issues": [
+        "区分反应焓与活化能"
+      ],
+      "changes": {
+        "eA": "It alters the enthalpy of reaction",
+        "zA": "改变反应的焓变"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-03",
+      "topicCode": "C-THEORY-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "定容加氮使反应商减小，趋向生成氨。",
+      "issues": [
+        "使用可逆反应符号"
+      ],
+      "changes": {
+        "ep": "For the reversible gas reaction N2 + 3H2 ⇌ 2NH3 at equilibrium, how does adding N2 at fixed temperature and volume shift the equilibrium?",
+        "zp": "对于达到平衡的可逆气相反应 N2 + 3H2 ⇌ 2NH3，恒温恒容下加入 N2，平衡如何移动？"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-04",
+      "topicCode": "C-THEORY-003",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "等温压缩有利于气体系数和较小的一侧。",
+      "issues": [
+        "区分气体系数和与实际物质的量"
+      ],
+      "changes": {
+        "ep": "The gaseous reactants have a larger sum of stoichiometric coefficients than the gaseous products. Which side does isothermal compression of this ideal-gas equilibrium favor?",
+        "zp": "某理想气体反应中，气态反应物的化学计量数之和大于气态产物。恒温压缩时平衡向哪侧移动？",
+        "eA": "Reactants, with the larger gas coefficient sum",
+        "zA": "气体计量数之和较大的反应物侧",
+        "eD": "Products, with the smaller gas coefficient sum",
+        "zD": "气体计量数之和较小的产物侧"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-05",
+      "topicCode": "C-THEORY-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "升温有利于逆向吸热反应。"
+    },
+    {
+      "key": "c-theory-003-followup-06",
+      "topicCode": "C-THEORY-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "相同材料粉末比表面积较大，活性接触增加。",
+      "issues": [
+        "控制碳酸盐种类相同"
+      ],
+      "changes": {
+        "ep": "Equal masses of the same pure solid carbonate react with excess acid of the same concentration at the same temperature. Why does powder react faster initially than large chips?",
+        "zp": "等质量的同种纯固体碳酸盐与相同浓度的足量酸在相同温度下反应，为什么粉末比大块的初始反应速率快？",
+        "eA": "Powder has a smaller molar mass",
+        "zA": "粉末摩尔质量较小",
+        "eC": "Grinding increases the acid concentration",
+        "zC": "研磨提高了酸的浓度"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-07",
+      "topicCode": "C-THEORY-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "较高温度下较多碰撞达到能量阈值。"
+    },
+    {
+      "key": "c-theory-003-followup-08",
+      "topicCode": "C-THEORY-003",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "从平衡体系降低气相产物分压使反应商减小。",
+      "issues": [
+        "补初始平衡、定容和气相产物，排除纯固相反例"
+      ],
+      "changes": {
+        "ep": "A reversible ideal-gas reaction is at equilibrium. Some of one gaseous product is removed at fixed temperature and volume. How does the system initially respond?",
+        "zp": "某理想气体可逆反应已达平衡。恒温恒容下移走部分气态产物，体系最初如何响应？",
+        "eB": "The forward and reverse rates stay equal",
+        "zB": "正逆反应速率仍相等",
+        "eC": "The equilibrium constant increases",
+        "zC": "平衡常数增大",
+        "eA": "The net reaction consumes more product",
+        "zA": "净反应继续消耗产物",
+        "eD": "The net reaction produces more of the removed product",
+        "zD": "净反应生成更多被移走的产物"
+      }
+    },
+    {
+      "key": "c-theory-003-followup-09",
+      "topicCode": "C-THEORY-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "不断逸出改变组成，无法维持原有平衡。"
+    },
+    {
+      "key": "c-theory-003-followup-10",
+      "topicCode": "C-THEORY-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "到达同一终态耗时变短，影响速率。"
+    },
+    {
+      "key": "c-theory-004-followup-01",
+      "topicCode": "C-THEORY-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "电解质在水中或熔融时靠可移动离子导电。",
+      "issues": [
+        "补足离子导电定义"
+      ],
+      "changes": {
+        "eA": "A compound that conducts via mobile ions in aqueous solution or when molten",
+        "zA": "在水溶液或熔融状态下能通过自身电离或解离出的可移动离子导电的化合物"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-02",
+      "topicCode": "C-THEORY-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "蔗糖溶解为中性分子，其余产生离子。"
+    },
+    {
+      "key": "c-theory-004-followup-03",
+      "topicCode": "C-THEORY-004",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "常规可比浓度下强电解质近乎完全电离。",
+      "issues": [
+        "限定可比浓度"
+      ],
+      "changes": {
+        "ep": "At comparable, moderately dilute aqueous concentrations, how does a strong electrolyte differ from a weak electrolyte?",
+        "zp": "在物质的量浓度相近、不过度稀释的水溶液中，强电解质与弱电解质的主要区别是什么？"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-04",
+      "topicCode": "C-THEORY-004",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "乙酸仅部分电离，离子和乙酸分子共存。"
+    },
+    {
+      "key": "c-theory-004-followup-05",
+      "topicCode": "C-THEORY-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "钠与氯离子反向移动，共同形成电流。"
+    },
+    {
+      "key": "c-theory-004-followup-06",
+      "topicCode": "C-THEORY-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "氯化氢在水中近完全电离，其余为弱酸。"
+    },
+    {
+      "key": "c-theory-004-followup-07",
+      "topicCode": "C-THEORY-004",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "氨分子与水的反应有限，铵根与氢氧根并存。",
+      "issues": [
+        "替换无关干扰项"
+      ],
+      "changes": {
+        "ep": "Ammonia is a weak base. How does it react with water?",
+        "zp": "氨是弱碱，它在水溶液中与水的反应有何特点？",
+        "eA": "Every ammonia molecule forms an ammonium ion",
+        "zA": "每个氨分子都转化为铵离子",
+        "eD": "All ammonia molecules remain unreacted",
+        "zD": "全部氨分子均不与水反应"
+      }
+    },
+    {
+      "key": "c-theory-004-followup-08",
+      "topicCode": "C-THEORY-004",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "干晶体离子固定不影响熔体和溶液导电。"
+    },
+    {
+      "key": "c-theory-004-followup-09",
+      "topicCode": "C-THEORY-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "稀释使解离比例上升，与氢离子浓度下降可并存。"
+    },
+    {
+      "key": "c-theory-004-followup-10",
+      "topicCode": "C-THEORY-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "酸强度涉及给质子倾向，与溶质含量不同。",
+      "issues": [
+        "区分强弱与浓度"
+      ],
+      "changes": {
+        "eB": "Strength describes the tendency to donate protons in water and cannot be inferred from concentration alone",
+        "zB": "酸的强弱反映在水中给出质子的倾向，不能仅由浓度判断"
+      }
+    },
+    {
+      "key": "c-exp-001-followup-01",
+      "topicCode": "C-EXP-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "稀释放热，酸加入较多水并散热，避免局部过热。",
+      "humanFocus": "核对浓酸稀释安全题与校内实验室安全培训要求是否一致。"
+    },
+    {
+      "key": "c-exp-001-followup-02",
+      "topicCode": "C-EXP-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "视线平齐凹液面最低点消除视差。"
+    },
+    {
+      "key": "c-exp-001-followup-03",
+      "topicCode": "C-EXP-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "专用吸液装置可隔离口部和试剂。"
+    },
+    {
+      "key": "c-exp-001-followup-04",
+      "topicCode": "C-EXP-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "试管口避开所有人员，防暴沸飞溅。"
+    },
+    {
+      "key": "c-exp-001-followup-05",
+      "topicCode": "C-EXP-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "容量瓶按标线定容，烧杯只能粗略估量。",
+      "issues": [
+        "规范定容用语"
+      ],
+      "changes": {
+        "ep": "Which instrument is calibrated to contain a specified volume of solution at its calibration temperature?",
+        "zp": "在标定温度下，配制溶液时应使用哪种仪器准确定容至指定体积？"
+      }
+    },
+    {
+      "key": "c-exp-001-followup-06",
+      "topicCode": "C-EXP-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "先排气泡才不把填充尖嘴的量计入实际放液。",
+      "issues": [
+        "用仪器误差作干扰"
+      ],
+      "changes": {
+        "eA": "To change the calibration temperature",
+        "zA": "改变标定温度",
+        "eC": "To eliminate parallax when reading the scale",
+        "zC": "消除读数视差"
+      }
+    },
+    {
+      "key": "c-exp-001-followup-07",
+      "topicCode": "C-EXP-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "容器与环境有温差会引发气流干扰称量。",
+      "issues": [
+        "用称量误差作干扰"
+      ],
+      "changes": {
+        "eA": "Cooling eliminates the need to tare the balance",
+        "zA": "冷却可省去天平去皮",
+        "eB": "Cooling prevents any moisture uptake",
+        "zB": "冷却能完全防止吸湿",
+        "eD": "Heating always makes a dry solid lose mass",
+        "zD": "加热必然使干燥固体失去质量"
+      }
+    },
+    {
+      "key": "c-exp-001-followup-08",
+      "topicCode": "C-EXP-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "回倒可能交叉污染，应按指定规程处理。"
+    },
+    {
+      "key": "c-exp-001-followup-09",
+      "topicCode": "C-EXP-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "未标识药品不能凭外观鉴别，学生应停止使用并报告。",
+      "issues": [
+        "学生只需停止使用并报告，避免自行搬动鉴别"
+      ],
+      "changes": {
+        "ep": "A student discovers two unlabeled bottles of colorless reagents. What should the student do?",
+        "zp": "学生发现两瓶无色试剂的标签已脱落，应如何处理？",
+        "eA": "Leave the bottles untouched, stop using them and notify the instructor.",
+        "zA": "不要触碰瓶子，停止使用并告知老师。",
+        "ex": "Appearance cannot establish chemical identity. Leave assessment and disposal to authorized staff.",
+        "zx": "外观不能确定试剂成分。应由获授权的人员按实验室规程评估和处理。"
+      },
+      "humanFocus": "确认未标识试剂的学生处置边界和教师报告流程。"
+    },
+    {
+      "key": "c-exp-001-followup-10",
+      "topicCode": "C-EXP-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "易燃蒸气需要控制点火源并按风险评估通风。",
+      "issues": [
+        "避免将无明火误读成充分安全条件"
+      ],
+      "changes": {
+        "ep": "In a supervised laboratory, what principle applies when an approved procedure requires warming a volatile, flammable solvent?",
+        "zp": "在有教师指导的实验室中，若获准的实验需要温和加热挥发性易燃溶剂，应遵循哪项原则？",
+        "eB": "Use approved temperature-controlled equipment with suitable ventilation and no ignition sources.",
+        "zB": "使用经批准的控温设备，保证适当通风并远离点火源。",
+        "ex": "Vapour may ignite even without an open flame. The instructor must assess the hazards and specify compatible equipment and ventilation before any work.",
+        "zx": "即使没有明火，蒸气也可能被引燃。实验前应由教师评估风险，指定相容的设备与通风措施。"
+      },
+      "humanFocus": "复核易燃溶剂题的风险措辞和适用教学场景。"
+    },
+    {
+      "key": "c-exp-002-followup-01",
+      "topicCode": "C-EXP-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "碳酸盐遇酸生成二氧化碳，其他不提供碳源。"
+    },
+    {
+      "key": "c-exp-002-followup-02",
+      "topicCode": "C-EXP-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "富氧气体助燃，复燃是支持性线索。"
+    },
+    {
+      "key": "c-exp-002-followup-03",
+      "topicCode": "C-EXP-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "氨溶于水形成碱性环境，红色石蕊变蓝。",
+      "issues": [
+        "限制观察类型，避免生成铜的其他语境"
+      ],
+      "changes": {
+        "eB": "Limewater turns milky",
+        "zB": "澄清石灰水变浑浊"
+      }
+    },
+    {
+      "key": "c-exp-002-followup-04",
+      "topicCode": "C-EXP-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "排水收集须避免气体大量溶解或与水反应。"
+    },
+    {
+      "key": "c-exp-002-followup-05",
+      "topicCode": "C-EXP-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "相对密度和水溶性共同决定适用的排空气方向。",
+      "humanFocus": "仅用于收集原理辨析，请审核教师确认气体实验安全表述。"
+    },
+    {
+      "key": "c-exp-002-followup-06",
+      "topicCode": "C-EXP-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "可燃气体混入空气有引燃风险，需专业防护。",
+      "humanFocus": "请实验教师确认氢气题限于风险识别的表述。"
+    },
+    {
+      "key": "c-exp-002-followup-07",
+      "topicCode": "C-EXP-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "泄漏会造成气体逸出或空气进入。",
+      "issues": [
+        "将干扰项改为装置检测目的"
+      ],
+      "changes": {
+        "eA": "To determine the molar mass of the gas",
+        "zA": "测定气体摩尔质量",
+        "eB": "To identify the gas by its color",
+        "zB": "根据颜色鉴别气体",
+        "eD": "To remove water vapour from the sample",
+        "zD": "除去样品中的水蒸气"
+      }
+    },
+    {
+      "key": "c-exp-002-followup-08",
+      "topicCode": "C-EXP-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "二氧化锰加快分解而非计量氧源。",
+      "issues": [
+        "统一选项为物质作用"
+      ],
+      "changes": {
+        "eB": "A drying agent for the gas",
+        "zB": "气体干燥剂",
+        "eC": "A reagent consumed in proportion to the gas collected",
+        "zC": "与产气量成比例消耗的试剂"
+      }
+    },
+    {
+      "key": "c-exp-002-followup-09",
+      "topicCode": "C-EXP-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "过量二氧化碳促进碳酸钙转化为可溶性碳酸氢盐。",
+      "issues": [
+        "替换与现象无关的干扰项"
+      ],
+      "changes": {
+        "eB": "The carbonate changes to an insoluble hydroxide",
+        "zB": "碳酸盐转化为难溶的氢氧化物",
+        "eC": "The precipitate evaporates at room temperature",
+        "zC": "沉淀在室温下蒸发",
+        "eD": "Carbon dioxide removes water from the solution",
+        "zD": "二氧化碳除去溶液中的水"
+      }
+    },
+    {
+      "key": "c-exp-002-followup-10",
+      "topicCode": "C-EXP-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "干燥剂须吸收水分且保留目标气体。"
+    },
+    {
+      "key": "c-exp-003-followup-01",
+      "topicCode": "C-EXP-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "沙不溶、粒径大，可截留。"
+    },
+    {
+      "key": "c-exp-003-followup-02",
+      "topicCode": "C-EXP-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "溶解态离子可随水通过普通滤纸。",
+      "issues": [
+        "替换无关的核粒子干扰项"
+      ],
+      "changes": {
+        "eC": "Dissolved ions are trapped and then converted into water",
+        "zC": "溶解的离子被截留后转化为水",
+        "eD": "All dissolved salt evaporates during filtration",
+        "zD": "溶解的盐在过滤时全部蒸发"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-03",
+      "topicCode": "C-EXP-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "蒸发溶剂使盐饱和结晶。"
+    },
+    {
+      "key": "c-exp-003-followup-04",
+      "topicCode": "C-EXP-003",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "蒸馏利用水挥发而盐难挥发。",
+      "issues": [
+        "采用同类分离方法作干扰"
+      ],
+      "changes": {
+        "eB": "Cool the solution and keep the salt crystals",
+        "zB": "冷却溶液并保留盐晶体",
+        "eC": "Drain the bottom layer using a separating funnel",
+        "zC": "用分液漏斗放出下层液体"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-05",
+      "topicCode": "C-EXP-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "分液漏斗利用互不混溶和密度差分层。",
+      "issues": [
+        "明确上下层收集区别"
+      ],
+      "changes": {
+        "ex": "The liquids form separate layers. The lower layer drains through the stopcock, leaving the upper layer in the funnel.",
+        "zx": "两液体静置分层。由活塞放出下层液体，上层液体留在分液漏斗中。"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-06",
+      "topicCode": "C-EXP-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "溶质在两液相分配，可用液液萃取。"
+    },
+    {
+      "key": "c-exp-003-followup-07",
+      "topicCode": "C-EXP-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "溶解度随降温显著降低，过量溶质析出。"
+    },
+    {
+      "key": "c-exp-003-followup-08",
+      "topicCode": "C-EXP-003",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "多次气液平衡能富集易挥发组分，须排除共沸点。",
+      "issues": [
+        "补可分馏条件"
+      ],
+      "changes": {
+        "ep": "Two miscible liquids form a mixture whose equilibrium vapour is richer in the more volatile component than the liquid. Which technique uses repeated vaporization and condensation to enrich that component?",
+        "zp": "两种互溶液体组成的混合物中，平衡蒸气所含易挥发组分的比例高于液相。哪种方法能通过反复汽化、冷凝富集该组分？"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-09",
+      "topicCode": "C-EXP-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "经升华再凝华分离易升华固体。",
+      "issues": [
+        "简化干扰选项"
+      ],
+      "changes": {
+        "eB": "Ordinary filtration of the dry mixture",
+        "zB": "直接用普通滤纸过滤干混合物",
+        "eC": "Separation in a separating funnel",
+        "zC": "用分液漏斗分离",
+        "eD": "Evaporation of a solvent",
+        "zD": "蒸发溶剂"
+      }
+    },
+    {
+      "key": "c-exp-003-followup-10",
+      "topicCode": "C-EXP-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "选择性去杂且保留主成分，残余试剂应能分离。"
+    },
+    {
+      "key": "c-exp-004-followup-01",
+      "topicCode": "C-EXP-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "回流未反应原料提高总体利用率，不改变平衡常数。",
+      "issues": [
+        "指明单程与全流程转化的区别"
+      ],
+      "changes": {
+        "eB": "To increase the equilibrium constant at fixed temperature",
+        "zB": "在恒温下增大平衡常数",
+        "eC": "To remove the need for fresh feed entirely",
+        "zC": "完全省去新鲜原料",
+        "eD": "To make each pass convert all reactants",
+        "zD": "保证每次单程都完全转化"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-02",
+      "topicCode": "C-EXP-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "适当压温下氨先液化，可回收未反应气体。",
+      "issues": [
+        "聚焦冷凝顺序"
+      ],
+      "changes": {
+        "eA": "Hydrogen condenses first and removes ammonia from the gas",
+        "zA": "氢气先液化并带走氨",
+        "eC": "All three gases condense at the same temperature",
+        "zC": "三种气体在同一温度下一起液化",
+        "eD": "Only nitrogen and hydrogen condense",
+        "zD": "只有氮气和氢气冷凝"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-03",
+      "topicCode": "C-EXP-004",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "低温有利平衡却降低速率，选折中条件。"
+    },
+    {
+      "key": "c-exp-004-followup-04",
+      "topicCode": "C-EXP-004",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "钒氧化物参与催化循环提升氧化速率。"
+    },
+    {
+      "key": "c-exp-004-followup-05",
+      "topicCode": "C-EXP-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "直接水合可形成难以捕集的酸雾。",
+      "issues": [
+        "改进酸雾干扰项"
+      ],
+      "changes": {
+        "eC": "Water would convert the trioxide entirely back to dioxide",
+        "zC": "水会使三氧化硫全部变回二氧化硫",
+        "eD": "The acid acts only as a filter for solid sulfur",
+        "zD": "浓酸只起过滤固体硫的作用"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-06",
+      "topicCode": "C-EXP-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "分隔产物避免相互反应，保护纯度。"
+    },
+    {
+      "key": "c-exp-004-followup-07",
+      "topicCode": "C-EXP-004",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "硬度离子可能沉积而影响膜运行。",
+      "issues": [
+        "干扰项围绕电解与膜"
+      ],
+      "changes": {
+        "eA": "To stop sodium ions from crossing the membrane",
+        "zA": "阻止钠离子穿膜",
+        "eB": "To prevent chloride oxidation at the anode",
+        "zB": "阻止氯离子在阳极氧化"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-08",
+      "topicCode": "C-EXP-004",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "回收循环试剂能降低原料消耗和排放。",
+      "issues": [
+        "用循环物流和产率区分选项"
+      ],
+      "changes": {
+        "eA": "To increase the sodium content of ammonia",
+        "zA": "增加氨中的钠含量",
+        "eB": "To avoid recycling any process streams",
+        "zB": "避免任何工艺物流回用",
+        "eC": "To change the equilibrium constant at fixed temperature",
+        "zC": "在恒温下改变平衡常数"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-09",
+      "topicCode": "C-EXP-004",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "回收基数不同，分步产率相乘得60%。",
+      "issues": [
+        "百分比表达式补百分号"
+      ],
+      "changes": {
+        "ex": "Sequential recoveries multiply: 0.80*0.75×100%=60%. Choose A.",
+        "zx": "连续回收率相乘：0.80*0.75×100%=60%。 故选 A。"
+      }
+    },
+    {
+      "key": "c-exp-004-followup-10",
+      "topicCode": "C-EXP-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "已溶解的金属组分随液相进入滤液。"
+    },
+    {
+      "key": "p-mech-001-followup-01",
+      "topicCode": "P-MECH-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "两段各12米，共24。"
+    },
+    {
+      "key": "p-mech-001-followup-02",
+      "topicCode": "P-MECH-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "同向速度相减得10。"
+    },
+    {
+      "key": "p-mech-001-followup-03",
+      "topicCode": "P-MECH-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "路程200米、位移零，分别除50秒。",
+      "issues": [
+        "明确英文总时间及各物理量"
+      ],
+      "changes": {
+        "ep": "A runner goes 100 m east and then 100 m west in a total of 50 s. What are the average speed and the magnitude of the average velocity, respectively?",
+        "zp": "跑步者向东跑 100 m，再向西返回 100 m，共用 50 s。平均速率与平均速度的大小分别是多少？",
+        "ex": "Total distance is 200 m, so average speed is 200/50=4 m/s. Net displacement is zero, so average velocity is 0 m/s.",
+        "zx": "总路程为 200 m，平均速率为 200/50=4 m/s。位移为零，所以平均速度为 0 m/s。"
+      },
+      "regrade": "medium"
+    },
+    {
+      "key": "p-mech-001-followup-04",
+      "topicCode": "P-MECH-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "位置增量12除时间差4。"
+    },
+    {
+      "key": "p-mech-001-followup-05",
+      "topicCode": "P-MECH-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "先用竖直自由落体得2秒，再用水平速度乘时间。",
+      "humanFocus": "确认平抛属于运动学练习范围。",
+      "regrade": "medium"
+    },
+    {
+      "key": "p-mech-002-followup-01",
+      "topicCode": "P-MECH-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "合力6牛，除以3千克。"
+    },
+    {
+      "key": "p-mech-002-followup-02",
+      "topicCode": "P-MECH-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "支持力的施受力物体对调，得到书对桌面的压力。",
+      "issues": [
+        "修正反作用力术语"
+      ],
+      "changes": {
+        "ep": "A book rests on a table. What is the reaction force paired with the upward normal force exerted by the table on the book?",
+        "zp": "书静止在桌面上。根据牛顿第三定律，桌面对书的支持力的反作用力是哪一个力？"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-03",
+      "topicCode": "P-MECH-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "未达最大静摩擦力，反向平衡8牛。"
+    },
+    {
+      "key": "p-mech-002-followup-04",
+      "topicCode": "P-MECH-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "支持力40乘摩擦因数四分之一。"
+    },
+    {
+      "key": "p-mech-002-followup-05",
+      "topicCode": "P-MECH-002",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "向上合力120牛，支持力还须平衡600牛重力。"
+    },
+    {
+      "key": "p-mech-002-followup-06",
+      "topicCode": "P-MECH-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "重力沿面投影为一半。"
+    },
+    {
+      "key": "p-mech-002-followup-07",
+      "topicCode": "P-MECH-002",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "总质量5求加速度2，再隔离2千克物体得4牛。",
+      "issues": [
+        "补拉力方向、绳绷紧且不可伸长"
+      ],
+      "changes": {
+        "ep": "On a smooth horizontal surface, a taut, light, inextensible horizontal string connects blocks of 2 kg and 3 kg. A horizontal 10 N force pulls the 3 kg block away from the other along the string. What is the tension?",
+        "zp": "光滑水平面上，2 kg 与 3 kg 两滑块用绷紧、不可伸长的水平轻绳相连。沿绳用 10 N 的水平力向远离另一滑块的方向拉 3 kg 滑块。绳的张力是多少？"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-08",
+      "topicCode": "P-MECH-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "惯性质量不变，月面重力场较弱。"
+    },
+    {
+      "key": "p-mech-002-followup-09",
+      "topicCode": "P-MECH-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "合力向左，速度尚向右，速率下降。",
+      "issues": [
+        "明确加速度方向和运动方向不同"
+      ],
+      "changes": {
+        "eA": "It slows down with leftward acceleration",
+        "zA": "加速度向左，速率减小"
+      }
+    },
+    {
+      "key": "p-mech-002-followup-10",
+      "topicCode": "P-MECH-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "合力12牛作用于3千克。"
+    },
+    {
+      "key": "p-mech-003-followup-01",
+      "topicCode": "P-MECH-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "6牛作用半秒，冲量3。"
+    },
+    {
+      "key": "p-mech-003-followup-02",
+      "topicCode": "P-MECH-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "取东向为正，末减初为负12，大小12。"
+    },
+    {
+      "key": "p-mech-003-followup-03",
+      "topicCode": "P-MECH-003",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "设原运动质量为m，3m=2(m+1)，反求得2千克。",
+      "issues": [
+        "原题与诊断p03仅变速率，改为反推质量",
+        "优化英文初始条件"
+      ],
+      "changes": {
+        "ep": "On a level track a cart moving at 3 m/s collides with a stationary 1 kg cart. They stick and move at 2 m/s. Neglect external horizontal impulse. What was the mass of the initially moving cart?",
+        "zp": "水平轨道上一辆小车以 3 m/s 撞上静止的 1 kg 小车，两车粘连后以 2 m/s 一起运动。忽略水平外冲量，原先运动的小车质量是多少？",
+        "eA": "6 kg",
+        "zA": "6 kg",
+        "eB": "1 kg",
+        "zB": "1 kg",
+        "eC": "2 kg",
+        "zC": "2 kg",
+        "eD": "3 kg",
+        "zD": "3 kg",
+        "ex": "Let the unknown mass in kg be m. Momentum conservation gives 3m=2(m+1), so m=2. The moving cart had mass 2 kg.",
+        "zx": "设原先运动的小车质量为 m kg。由动量守恒得 3m=2(m+1)，解得 m=2，故质量为 2 kg。"
+      },
+      "skill": "inverse_collision_mass",
+      "calculation": [
+        "2*1/(3-2)",
+        2
+      ],
+      "humanFocus": "与 p03 同模型但已改为反推质量，复核迁移训练难度。"
+    },
+    {
+      "key": "p-mech-003-followup-04",
+      "topicCode": "P-MECH-003",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "东向动量12对应西向12，除60为0.2。"
+    },
+    {
+      "key": "p-mech-003-followup-05",
+      "topicCode": "P-MECH-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "同质量一维弹性碰撞后速度交换。",
+      "issues": [
+        "补速度正方向和选项顺序"
+      ],
+      "changes": {
+        "ep": "Two identical carts collide elastically in one dimension with negligible external impulse. Initially the first has velocity +4 m/s and the second is at rest. What are their final velocities in that order?",
+        "zp": "两辆相同小车沿直线发生弹性碰撞，外冲量可忽略。第一辆碰前速度为 +4 m/s，第二辆静止。按此顺序，两车碰后速度分别是多少？"
+      }
+    },
+    {
+      "key": "p-mech-003-followup-06",
+      "topicCode": "P-MECH-003",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "水平方向动量守恒得共同速率2，损失8减4焦。",
+      "issues": [
+        "补外冲量条件及动量守恒依据"
+      ],
+      "changes": {
+        "ep": "On a horizontal track a 1 kg cart moving at 4 m/s sticks to a stationary 1 kg cart. Neglect external horizontal impulse. How much kinetic energy is lost?",
+        "zp": "水平轨道上，1 kg 小车以 4 m/s 与静止的 1 kg 小车碰撞并粘连，忽略水平外冲量。损失的动能是多少？",
+        "ex": "Momentum conservation gives a common speed of 2 m/s because the moving mass doubles. Kinetic energy falls from 8 J to 4 J, a loss of 4 J.",
+        "zx": "由动量守恒，碰后一起运动的质量加倍，共同速率为 2 m/s。动能从 8 J 降至 4 J，损失 4 J。"
+      }
+    },
+    {
+      "key": "p-mech-003-followup-07",
+      "topicCode": "P-MECH-003",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "三角形面积为底4乘高6的一半。",
+      "issues": [
+        "明确以时间轴为底的有向面积"
+      ],
+      "changes": {
+        "ep": "A net force in a fixed direction rises linearly from zero to 6 N and falls linearly to zero over a total of 4 s. What is the impulse magnitude?",
+        "zp": "方向不变的合力从零线性增至 6 N，再线性降为零，全程共 4 s。冲量的大小是多少？"
+      },
+      "regrade": "basic"
+    },
+    {
+      "key": "p-mech-003-followup-08",
+      "topicCode": "P-MECH-003",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "固定冲量下平均合力大小与时长成反比。"
+    },
+    {
+      "key": "p-mech-003-followup-09",
+      "topicCode": "P-MECH-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "无水平外冲量，仅系统水平总动量守恒。"
+    },
+    {
+      "key": "p-mech-003-followup-10",
+      "topicCode": "P-MECH-003",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "另一块动量向西8，除以2得4。"
+    },
+    {
+      "key": "p-mech-004-followup-01",
+      "topicCode": "P-MECH-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "水平分力10牛，乘位移3米。"
+    },
+    {
+      "key": "p-mech-004-followup-02",
+      "topicCode": "P-MECH-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "动能为质量一半乘速率平方。"
+    },
+    {
+      "key": "p-mech-004-followup-03",
+      "topicCode": "P-MECH-004",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "重力50牛乘高度差2。"
+    },
+    {
+      "key": "p-mech-004-followup-04",
+      "topicCode": "P-MECH-004",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "负功使动能从8降至5。"
+    },
+    {
+      "key": "p-mech-004-followup-05",
+      "topicCode": "P-MECH-004",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "匀速提升力200牛，乘速率0.5。"
+    },
+    {
+      "key": "p-mech-004-followup-06",
+      "topicCode": "P-MECH-004",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "弹力从零线性增至20牛，平均10牛乘0.1米。",
+      "regrade": "basic"
+    },
+    {
+      "key": "p-mech-004-followup-07",
+      "topicCode": "P-MECH-004",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "350除500得70%。"
+    },
+    {
+      "key": "p-mech-004-followup-08",
+      "topicCode": "P-MECH-004",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "相同始末高度确保重力势能差相同。"
+    },
+    {
+      "key": "p-mech-004-followup-09",
+      "topicCode": "P-MECH-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "摩擦力4牛乘相对滑动距离3米。",
+      "issues": [
+        "指定静止接触面，明确摩擦耗散"
+      ],
+      "changes": {
+        "ep": "A block slides 3 m relative to a stationary surface against a constant friction force of 4 N. Assume all dissipated energy becomes thermal energy. How much thermal energy is produced?",
+        "zp": "滑块相对静止的接触面滑动 3 m，受到大小恒为 4 N 的滑动摩擦力。假定耗散的机械能全部转化为内能，产生多少内能？"
+      }
+    },
+    {
+      "key": "p-mech-004-followup-10",
+      "topicCode": "P-MECH-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "每千克势能减少50焦，速率平方100。"
+    },
+    {
+      "key": "p-mech-005-followup-01",
+      "topicCode": "P-MECH-005",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "向心加速度16除半径2。"
+    },
+    {
+      "key": "p-mech-005-followup-02",
+      "topicCode": "P-MECH-005",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "速率平方36乘质量0.5再除半径1。"
+    },
+    {
+      "key": "p-mech-005-followup-03",
+      "topicCode": "P-MECH-005",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "每圈用时10除5。"
+    },
+    {
+      "key": "p-mech-005-followup-04",
+      "topicCode": "P-MECH-005",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "速率不变排除切向加速度，仅余向心分量。"
+    },
+    {
+      "key": "p-mech-005-followup-05",
+      "topicCode": "P-MECH-005",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "万有引力平方反比，距离加倍得四分之一。",
+      "issues": [
+        "明确英文所求为比值并补质点条件"
+      ],
+      "changes": {
+        "ep": "Two point masses attract each other gravitationally. If their separation doubles with masses unchanged, what is the ratio of the new force magnitude to the original one?",
+        "zp": "两个质点的质量均不变，间距加倍后万有引力的大小变为原来的多少倍？"
+      }
+    },
+    {
+      "key": "p-mech-005-followup-06",
+      "topicCode": "P-MECH-005",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "表面场强正比质量反比半径平方，因子2/4。"
+    },
+    {
+      "key": "p-mech-005-followup-07",
+      "topicCode": "P-MECH-005",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "轨道引力提供向心力，半径四倍速率减半。"
+    },
+    {
+      "key": "p-mech-005-followup-08",
+      "topicCode": "P-MECH-005",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "两者共同自由下落，相对无支持力。"
+    },
+    {
+      "key": "p-mech-005-followup-09",
+      "topicCode": "P-MECH-005",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "最大静摩擦给向心力，速率平方100。",
+      "regrade": "medium"
+    },
+    {
+      "key": "p-mech-005-followup-10",
+      "topicCode": "P-MECH-005",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "最高点零张力临界时，速度平方为重力加速度乘半径9。",
+      "regrade": "medium"
+    },
+    {
+      "key": "p-mech-006-followup-01",
+      "topicCode": "P-MECH-006",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "水平弹簧偏离平衡0.05米乘劲度80。",
+      "issues": [
+        "区分弹力和有重力偏置时的回复力"
+      ],
+      "changes": {
+        "ep": "A horizontal ideal spring oscillator has a spring constant of 80 N/m. It is displaced by 0.05 m from equilibrium. What is the restoring-force magnitude?",
+        "zp": "水平理想弹簧振子的劲度系数为 80 N/m，偏离平衡位置 0.05 m。回复力大小是多少？"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-02",
+      "topicCode": "P-MECH-006",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "周期四分之一秒，每秒四次。"
+    },
+    {
+      "key": "p-mech-006-followup-03",
+      "topicCode": "P-MECH-006",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "每秒五个波长，每个0.8米。"
+    },
+    {
+      "key": "p-mech-006-followup-04",
+      "topicCode": "P-MECH-006",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "横波允许与传播方向垂直的上下振动。"
+    },
+    {
+      "key": "p-mech-006-followup-05",
+      "topicCode": "P-MECH-006",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "同一弹簧周期比为质量比的平方根。",
+      "issues": [
+        "英文补明周期比"
+      ],
+      "changes": {
+        "ep": "The mass of an ideal spring oscillator changes from m to 4m with the same spring. What is the new period divided by the original period?",
+        "zp": "理想弹簧振子的质量由 m 改为 4m，弹簧不变，振动周期变为原来的多少倍？"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-06",
+      "topicCode": "P-MECH-006",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "小角度同地点周期比为摆长比平方根。"
+    },
+    {
+      "key": "p-mech-006-followup-07",
+      "topicCode": "P-MECH-006",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "水平无预拉伸弹簧在原长位置势能最低，动能最大。",
+      "issues": [
+        "原结论对竖直弹簧不成立，限定水平无预拉伸"
+      ],
+      "changes": {
+        "ep": "A mass on an ideal horizontal spring oscillates without friction. At equilibrium the spring is at its natural length. Which statement holds as the mass passes through equilibrium?",
+        "zp": "物体连接理想水平弹簧做无摩擦振动，平衡时弹簧为原长。物体经过平衡位置的瞬间，哪项正确？"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-08",
+      "topicCode": "P-MECH-006",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "同方向同相振幅线性叠加。",
+      "issues": [
+        "补同一振动方向与线性叠加，排除正交振动"
+      ],
+      "changes": {
+        "ep": "Two sinusoidal waves of the same frequency, each with amplitude A, oscillate along the same line. They arrive in phase at a point in a linear medium. What is the resultant amplitude there?",
+        "zp": "两列同频简谐波的振动方向相同，振幅均为 A。在可线性叠加的介质中，两列波同相到达某点。该点的合振幅是多少？"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-09",
+      "topicCode": "P-MECH-006",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "静止界面两边振动频率连续。",
+      "issues": [
+        "补静止界面"
+      ],
+      "changes": {
+        "ep": "A wave crosses a stationary boundary between two stationary media. The source frequency stays fixed. Which quantity must remain unchanged?",
+        "zp": "波穿过两种静止介质之间的静止界面，波源频率不变，哪一量必保持不变？"
+      }
+    },
+    {
+      "key": "p-mech-006-followup-10",
+      "topicCode": "P-MECH-006",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "传播距离12除速率3。"
+    },
+    {
+      "key": "p-em-001-followup-01",
+      "topicCode": "P-EM-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "同介质下库仑力随距离三倍变为九分之一。"
+    },
+    {
+      "key": "p-em-001-followup-02",
+      "topicCode": "P-EM-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "0.006牛除以2微库，即3000牛每库。"
+    },
+    {
+      "key": "p-em-001-followup-03",
+      "topicCode": "P-EM-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "负电荷受力逆电场向西。"
+    },
+    {
+      "key": "p-em-001-followup-04",
+      "topicCode": "P-EM-001",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "电势差末减初为负6，乘正3得到负18。"
+    },
+    {
+      "key": "p-em-001-followup-05",
+      "topicCode": "P-EM-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "沿场方向200乘0.04得8伏。"
+    },
+    {
+      "key": "p-em-001-followup-06",
+      "topicCode": "P-EM-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "总电荷10微库，扣除首个导体的4微库，剩正6微库。",
+      "issues": [
+        "本地大纲未明列电容，改考电荷守恒。"
+      ],
+      "changes": {
+        "ep": "An isolated system contains two conductors with charges +12 μC and −2 μC. After charge transfer, the first has +4 μC. What is the charge on the second?",
+        "zp": "孤立系统中两个导体初始电荷量分别为 +12 μC 和 −2 μC。电荷转移后，第一个带 +4 μC 电荷。第二个的电荷量是多少？",
+        "eA": "+8 μC",
+        "zA": "+8 μC",
+        "eB": "+6 μC",
+        "zB": "+6 μC",
+        "eC": "−6 μC",
+        "zC": "−6 μC",
+        "eD": "+10 μC",
+        "zD": "+10 μC",
+        "ex": "Total charge remains 12−2=10 μC. The second conductor carries 10−4=6 μC, positive.",
+        "zx": "总电荷量守恒，为 12−2=10 μC。第二个导体带正电，电荷量为 10−4=6 μC。"
+      },
+      "skill": "conserved_charge_transfer",
+      "calculation": [
+        "12-2-4",
+        6
+      ],
+      "humanFocus": "原电容题已替换为电荷守恒，核对改编覆盖。"
+    },
+    {
+      "key": "p-em-001-followup-07",
+      "topicCode": "P-EM-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "电场线有向切线与正试探电荷受力方向一致。",
+      "issues": [
+        "平行板电容涉及大纲外公式，改考电场线方向。"
+      ],
+      "changes": {
+        "ep": "At a point where the electrostatic field is nonzero, what gives its direction on a field-line diagram?",
+        "zp": "在静电场强度不为零的某点，如何根据电场线图判断该点的场强方向？",
+        "eA": "The normal to the field line",
+        "zA": "电场线的法线方向",
+        "eB": "The direction of motion of any passing particle",
+        "zB": "任意经过该点的粒子的运动方向",
+        "eC": "The tangent to the field line in the direction of its arrow",
+        "zC": "沿电场线箭头指向的切线方向",
+        "eD": "The tangent opposite the arrow",
+        "zD": "与电场线箭头相反的切线方向",
+        "ex": "The directed tangent gives the direction of the force on a positive test charge. A particle can have velocity in another direction.",
+        "zx": "电场线上该点沿箭头方向的切线指向正试探电荷受力的方向。经过该点的粒子速度可以指向其他方向。"
+      },
+      "skill": "electric_field_line_tangent",
+      "calculation": null,
+      "humanFocus": "已改为大纲明列的电场线，核对新题的考点和干扰项。"
+    },
+    {
+      "key": "p-em-001-followup-08",
+      "topicCode": "P-EM-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "静电场等势面两点电势差为零。"
+    },
+    {
+      "key": "p-em-001-followup-09",
+      "topicCode": "P-EM-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "中点两场强大小相同、方向相反。"
+    },
+    {
+      "key": "p-em-001-followup-10",
+      "topicCode": "P-EM-001",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "电场力12牛除4千克，得3。"
+    },
+    {
+      "key": "p-em-002-followup-01",
+      "topicCode": "P-EM-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "欧姆定律4乘1.5。"
+    },
+    {
+      "key": "p-em-002-followup-02",
+      "topicCode": "P-EM-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "串联电阻3加6。"
+    },
+    {
+      "key": "p-em-002-followup-03",
+      "topicCode": "P-EM-002",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "并联电导1/3加1/6等于1/2。",
+      "humanFocus": "与 2026 年 4 月物理第 26 题同为两电阻并联。与本组串联题构成对照，核定模型重复程度。",
+      "regrade": "basic"
+    },
+    {
+      "key": "p-em-002-followup-04",
+      "topicCode": "P-EM-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "直流功率12乘2。"
+    },
+    {
+      "key": "p-em-002-followup-05",
+      "topicCode": "P-EM-002",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "发热功率12瓦持续5秒。",
+      "regrade": "basic"
+    },
+    {
+      "key": "p-em-002-followup-06",
+      "topicCode": "P-EM-002",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "放电时10伏扣除内压降2伏。"
+    },
+    {
+      "key": "p-em-002-followup-07",
+      "topicCode": "P-EM-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "被测电流流经电流表，串联且内阻趋零。"
+    },
+    {
+      "key": "p-em-002-followup-08",
+      "topicCode": "P-EM-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "电压表内阻无穷大，有限电压不分流。"
+    },
+    {
+      "key": "p-em-002-followup-09",
+      "topicCode": "P-EM-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "0.4安持续30秒得12库。"
+    },
+    {
+      "key": "p-em-002-followup-10",
+      "topicCode": "P-EM-002",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "总阻6电流2，四欧分压8。"
+    },
+    {
+      "key": "p-em-003-followup-01",
+      "topicCode": "P-EM-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "垂直入射，2微库乘100乘0.5。"
+    },
+    {
+      "key": "p-em-003-followup-02",
+      "topicCode": "P-EM-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "同向或反向平行时叉乘为零。"
+    },
+    {
+      "key": "p-em-003-followup-03",
+      "topicCode": "P-EM-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "磁力对点电荷不做功。"
+    },
+    {
+      "key": "p-em-003-followup-04",
+      "topicCode": "P-EM-003",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "圆周半径为动量6除以电荷与磁场的积2。"
+    },
+    {
+      "key": "p-em-003-followup-05",
+      "topicCode": "P-EM-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "半径与非相对论垂直速率成正比。"
+    },
+    {
+      "key": "p-em-003-followup-06",
+      "topicCode": "P-EM-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "磁感应强度0.3乘电流5乘线长0.4。"
+    },
+    {
+      "key": "p-em-003-followup-07",
+      "topicCode": "P-EM-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "电流朝向观察者，右手环绕逆时针。"
+    },
+    {
+      "key": "p-em-003-followup-08",
+      "topicCode": "P-EM-003",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "电荷符号改变力的方向，不改变半径大小。",
+      "issues": [
+        "明确控制变量"
+      ],
+      "changes": {
+        "ex": "Mass, speed, field and charge magnitude are the same, so the radii are equal. Reversing the charge sign reverses the magnetic force.",
+        "zx": "质量、速率、磁感应强度和电荷量大小均相同，故半径相等。电荷正负相反，磁场力方向相反。"
+      }
+    },
+    {
+      "key": "p-em-003-followup-09",
+      "topicCode": "P-EM-003",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "磁力提供向心力，速率为电荷量大小乘磁感应强度乘半径再除质量，得4。",
+      "issues": [
+        "删除大纲排除的电磁混合场，改为纯磁场反求速率"
+      ],
+      "changes": {
+        "ep": "A nonrelativistic particle of mass 3 kg and charge magnitude 2 C moves in a circle of radius 2 m under only a uniform magnetic field of 3 T. What is its speed?",
+        "zp": "质量 3 kg、电荷量大小 2 C 的非相对论粒子，仅在 3 T 匀强磁场作用下沿半径 2 m 的圆运动。速率是多少？",
+        "ex": "The magnetic force supplies the centripetal force, so qvB=mv²/r with q the charge magnitude. Thus v=qBr/m=2×3×2/3=4 m/s.",
+        "zx": "磁场力提供向心力，以 q 表示电荷量大小，有 qvB=mv²/r。故 v=qBr/m=2×3×2/3=4 m/s。"
+      },
+      "skill": "magnetic_orbit_speed",
+      "calculation": [
+        "2*3*2/3",
+        4
+      ],
+      "humanFocus": "原速度选择器题已换为纯磁场反求速率，确认中等分档和模型设定。"
+    },
+    {
+      "key": "p-em-003-followup-10",
+      "topicCode": "P-EM-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "半径和速率同倍增长，周期不变。"
+    },
+    {
+      "key": "p-em-004-followup-01",
+      "topicCode": "P-EM-004",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "磁通量每秒变0.3韦伯乘10匝。",
+      "humanFocus": "与 2026 年 4 月物理第 34 题都从线圈磁通量变化求电动势。确认保留基础迁移题或改考逆向推理。"
+    },
+    {
+      "key": "p-em-004-followup-02",
+      "topicCode": "P-EM-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "固定线圈磁通不变，无电动势。"
+    },
+    {
+      "key": "p-em-004-followup-03",
+      "topicCode": "P-EM-004",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "向内磁通增加，感应场向外。",
+      "issues": [
+        "感应磁场需有闭合导体"
+      ],
+      "changes": {
+        "ep": "An initially current-free closed conducting loop lies in the page. An external magnetic field into the page increases. Which way does the induced field point at the center?",
+        "zp": "纸面内的闭合导体环起初无电流。垂直纸面向里的外磁场增强，环中心的感应磁场指向哪里？"
+      }
+    },
+    {
+      "key": "p-em-004-followup-04",
+      "topicCode": "P-EM-004",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "向外磁通减少，须向外补偿，右手定则逆时针。",
+      "issues": [
+        "明确闭合回路、初始状态与视角"
+      ],
+      "changes": {
+        "ep": "In a closed conducting loop initially carrying no current, the external flux out of the page decreases. Viewed facing the page, which way does the induced current flow?",
+        "zp": "起初无电流的闭合导线环中，垂直纸面向外的外磁通量减小。面对纸面观察，感应电流方向如何？"
+      },
+      "regrade": "medium"
+    },
+    {
+      "key": "p-em-004-followup-05",
+      "topicCode": "P-EM-004",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "三者两两垂直，0.2乘0.5乘4为0.4伏。",
+      "issues": [
+        "仅速度垂直于棒和场无法确定端电动势，须三者两两垂直"
+      ],
+      "changes": {
+        "ep": "A straight conducting rod of length 0.5 m moves at 4 m/s in a uniform 0.2 T magnetic field. The rod, velocity and field are mutually perpendicular. What is the magnitude of the motional emf between its ends?",
+        "zp": "长 0.5 m 的直导体棒在 0.2 T 匀强磁场中以 4 m/s 运动。棒、速度和磁场方向两两垂直。棒两端的动生电动势大小是多少？",
+        "ex": "The rod is aligned with the magnetic force on moving positive charges. The full length contributes, giving BLv=0.2×0.5×4=0.4 V.",
+        "zx": "棒的方向与运动正电荷所受磁场力平行，整段棒长均有效，故 BLv=0.2×0.5×4=0.4 V。"
+      },
+      "humanFocus": "原条件欠定，现补齐三方向几何关系，复核适用范围。"
+    },
+    {
+      "key": "p-em-004-followup-06",
+      "topicCode": "P-EM-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "忽略自感时6伏除3欧。"
+    },
+    {
+      "key": "p-em-004-followup-07",
+      "topicCode": "P-EM-004",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "平行平面，法向分量为零。",
+      "issues": [
+        "去除英文中穿过与平行的冲突"
+      ],
+      "changes": {
+        "ep": "A uniform 0.5 T magnetic field is parallel to a flat surface of area 2 m². What is the magnetic flux through the surface?",
+        "zp": "0.5 T 匀强磁场平行于面积为 2 m² 的平面，穿过平面的磁通量是多少？"
+      }
+    },
+    {
+      "key": "p-em-004-followup-08",
+      "topicCode": "P-EM-004",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "面积变化率为3，乘磁感应强度0.4。"
+    },
+    {
+      "key": "p-em-004-followup-09",
+      "topicCode": "P-EM-004",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "外力克服感应阻力做功，最终转化为热。"
+    },
+    {
+      "key": "p-em-004-followup-10",
+      "topicCode": "P-EM-004",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "每匝相同非零变化率，电动势比为匝数比3。",
+      "issues": [
+        "排除零比零"
+      ],
+      "changes": {
+        "ep": "Two coils of 20 and 60 turns experience the same nonzero rate of change of flux per turn. What is the ratio of the induced emf magnitudes, second to first?",
+        "zp": "两个线圈分别有 20 匝和 60 匝，每匝磁通量变化率相同且不为零。第二个与第一个的感应电动势大小之比是多少？"
+      }
+    },
+    {
+      "key": "p-therm-001-followup-01",
+      "topicCode": "P-THERM-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "每分子平均平动动能正比绝对温度。"
+    },
+    {
+      "key": "p-therm-001-followup-02",
+      "topicCode": "P-THERM-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "静止空气中的扩散来自分子随机运动。"
+    },
+    {
+      "key": "p-therm-001-followup-03",
+      "topicCode": "P-THERM-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "微粒两侧水分子碰撞不平衡。"
+    },
+    {
+      "key": "p-therm-001-followup-04",
+      "topicCode": "P-THERM-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "热量是因温差传递的能量，内能是状态量。"
+    },
+    {
+      "key": "p-therm-001-followup-05",
+      "topicCode": "P-THERM-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "碰壁引发动量变化，单位面积平均力形成压强。"
+    },
+    {
+      "key": "p-therm-001-followup-06",
+      "topicCode": "P-THERM-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "绝热仅约束外界，内部热量净传向低温块。"
+    },
+    {
+      "key": "p-therm-001-followup-07",
+      "topicCode": "P-THERM-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "同温平均动能相当，内能是广延量，还受总量影响。"
+    },
+    {
+      "key": "p-therm-001-followup-08",
+      "topicCode": "P-THERM-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "极近距离斥力迅速增大。"
+    },
+    {
+      "key": "p-therm-001-followup-09",
+      "topicCode": "P-THERM-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "绝对温度下降，平均热运动动能减小。"
+    },
+    {
+      "key": "p-therm-001-followup-10",
+      "topicCode": "P-THERM-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "较高能量分子优先逃离，未补热时余液降温。"
+    },
+    {
+      "key": "p-therm-002-followup-01",
+      "topicCode": "P-THERM-002",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "对四个点逐项比较压强体积乘积，只有300乘2等于600。",
+      "issues": [
+        "与等温压缩诊断 p12 区分，改为由图上点判断等温关系"
+      ],
+      "changes": {
+        "ep": "A fixed amount of ideal gas starts at 100 kPa and 6 L. On a pressure–volume graph, which point is on the same isotherm?",
+        "zp": "一定量理想气体的初态为 100 kPa、6 L。在压强—体积图中，哪一点与初态在同一条等温线上？",
+        "eA": "300 kPa, 2 L",
+        "zA": "300 kPa, 2 L",
+        "eB": "200 kPa, 2 L",
+        "zB": "200 kPa, 2 L",
+        "eC": "100 kPa, 3 L",
+        "zC": "100 kPa, 3 L",
+        "eD": "150 kPa, 6 L",
+        "zD": "150 kPa, 6 L",
+        "ex": "The product of pressure and volume stays constant on an isotherm. Only the pressure 100×6/2=300 kPa at 2 L gives the original product.",
+        "zx": "等温线上压强与体积的乘积不变。只有 2 L 时压强为 100×6/2=300 kPa 的点符合初态的乘积。"
+      },
+      "skill": "isotherm_point_check",
+      "calculation": [
+        "100*6/2",
+        300
+      ],
+      "regrade": "basic"
+    },
+    {
+      "key": "p-therm-002-followup-02",
+      "topicCode": "P-THERM-002",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "定容温度增为1.5倍，压强为300。",
+      "regrade": "basic"
+    },
+    {
+      "key": "p-therm-002-followup-03",
+      "topicCode": "P-THERM-002",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "等压温度翻倍，体积为6升。",
+      "regrade": "basic"
+    },
+    {
+      "key": "p-therm-002-followup-04",
+      "topicCode": "P-THERM-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "需要绝对温标，所列只有开尔文适用。",
+      "issues": [
+        "限定所列温标"
+      ],
+      "changes": {
+        "ep": "Which of these temperature scales can be used directly for temperature ratios in the ideal-gas law?",
+        "zp": "下列哪种温标可直接用于理想气体定律中的温度比值？"
+      }
+    },
+    {
+      "key": "p-therm-002-followup-05",
+      "topicCode": "P-THERM-002",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "温度和压强各翻倍，体积不变。"
+    },
+    {
+      "key": "p-therm-002-followup-06",
+      "topicCode": "P-THERM-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "同温同压下体积正比分子数。",
+      "issues": [
+        "明确中文比值顺序"
+      ],
+      "changes": {
+        "ep": "At equal pressure and temperature, one ideal-gas sample has twice as many molecules as another. What is the volume of the first divided by that of the second?",
+        "zp": "同压强、同温度下，第一份理想气体的分子数是第二份的两倍。第一份体积与第二份体积之比是多少？"
+      }
+    },
+    {
+      "key": "p-therm-002-followup-07",
+      "topicCode": "P-THERM-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "质量不变，等压体积翻倍使密度减半。",
+      "regrade": "medium"
+    },
+    {
+      "key": "p-therm-002-followup-08",
+      "topicCode": "P-THERM-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "物质的量固定且等温，压强与体积乘积为常量。"
+    },
+    {
+      "key": "p-therm-002-followup-09",
+      "topicCode": "P-THERM-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "体积温度不变，压强随分子数减半。"
+    },
+    {
+      "key": "p-therm-002-followup-10",
+      "topicCode": "P-THERM-002",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "RT与压强体积乘积数值相等，物质的量1摩尔。",
+      "regrade": "basic"
+    },
+    {
+      "key": "p-therm-003-followup-01",
+      "topicCode": "P-THERM-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "吸热120减对外功50。"
+    },
+    {
+      "key": "p-therm-003-followup-02",
+      "topicCode": "P-THERM-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "无热交换，外界正功全为内能增量。"
+    },
+    {
+      "key": "p-therm-003-followup-03",
+      "topicCode": "P-THERM-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "刚性容器体积功为零，内能增90焦。"
+    },
+    {
+      "key": "p-therm-003-followup-04",
+      "topicCode": "P-THERM-003",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "等温压缩内能不变，输入的65焦功全部以热量放出。",
+      "issues": [
+        "与诊断 p24 的等温膨胀改为反向压缩"
+      ],
+      "changes": {
+        "ep": "A fixed amount of ideal gas is compressed isothermally. Its surroundings do 65 J of work on it. How much heat does the gas release?",
+        "zp": "一定量理想气体被等温压缩，外界对其做功 65 J。气体放出多少热量？",
+        "ex": "The temperature and hence internal energy are unchanged. All 65 J supplied as work must leave as heat.",
+        "zx": "温度不变，理想气体内能不变。外界做功输入的 65 J 能量全部以热量形式放出。"
+      }
+    },
+    {
+      "key": "p-therm-003-followup-05",
+      "topicCode": "P-THERM-003",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "外压100千帕乘增量3升为300焦。"
+    },
+    {
+      "key": "p-therm-003-followup-06",
+      "topicCode": "P-THERM-003",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "放热30抵消外界输入功10，内能减少20。"
+    },
+    {
+      "key": "p-therm-003-followup-07",
+      "topicCode": "P-THERM-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "首尾同态，内能变化为零。"
+    },
+    {
+      "key": "p-therm-003-followup-08",
+      "topicCode": "P-THERM-003",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "无热量和功交换，内能守恒但非必为零。"
+    },
+    {
+      "key": "p-therm-003-followup-09",
+      "topicCode": "P-THERM-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "内能增量25加外功15为吸热40。"
+    },
+    {
+      "key": "p-therm-003-followup-10",
+      "topicCode": "P-THERM-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "内能由状态确定，功和热量随过程。"
+    },
+    {
+      "key": "p-opt-001-followup-01",
+      "topicCode": "P-OPT-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "相对法线量角，反射角等于入射角30度。"
+    },
+    {
+      "key": "p-opt-001-followup-02",
+      "topicCode": "P-OPT-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "物距和像距各两米，相加为四。"
+    },
+    {
+      "key": "p-opt-001-followup-03",
+      "topicCode": "P-OPT-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "折射率增大，折射角减小。"
+    },
+    {
+      "key": "p-opt-001-followup-04",
+      "topicCode": "P-OPT-001",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "真空光速除1.5。",
+      "regrade": "basic"
+    },
+    {
+      "key": "p-opt-001-followup-05",
+      "topicCode": "P-OPT-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "光密向光疏且入射角大于临界角。"
+    },
+    {
+      "key": "p-opt-001-followup-06",
+      "topicCode": "P-OPT-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "物距大于二倍焦距对应倒立缩小实像。"
+    },
+    {
+      "key": "p-opt-001-followup-07",
+      "topicCode": "P-OPT-001",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "物像距离的倒数和为1/15，故焦距15厘米。",
+      "issues": [
+        "与 p22 的相同物距和焦距数据区分，改为反推焦距"
+      ],
+      "changes": {
+        "ep": "A real object 20 cm from a thin converging lens produces a real image 60 cm from the lens. What is the focal length?",
+        "zp": "薄凸透镜前的实物距透镜 20 cm，所成实像距透镜 60 cm。焦距是多少？",
+        "ex": "For a real object and real image, the thin-lens equation gives 1/f=1/20+1/60=1/15 in reciprocal centimetres. The focal length is 15 cm.",
+        "zx": "物体与像均为实的，以厘米为长度单位，薄透镜公式给出 1/f=1/20+1/60=1/15。因此焦距为 15 cm。"
+      },
+      "skill": "lens_focus_from_conjugates",
+      "calculation": [
+        "1/(1/20+1/60)",
+        15
+      ]
+    },
+    {
+      "key": "p-opt-001-followup-08",
+      "topicCode": "P-OPT-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "物距小于焦距，出射光发散形成放大正立虚像。"
+    },
+    {
+      "key": "p-opt-001-followup-09",
+      "topicCode": "P-OPT-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "发散透镜对实物成正立缩小虚像。"
+    },
+    {
+      "key": "p-opt-001-followup-10",
+      "topicCode": "P-OPT-001",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "线放大率绝对值为像距除物距。",
+      "regrade": "basic"
+    },
+    {
+      "key": "p-opt-002-followup-01",
+      "topicCode": "P-OPT-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "稳定明暗源于相长相消叠加。"
+    },
+    {
+      "key": "p-opt-002-followup-02",
+      "topicCode": "P-OPT-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "缝宽与波长可比时衍射明显。"
+    },
+    {
+      "key": "p-opt-002-followup-03",
+      "topicCode": "P-OPT-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "偏振方向可选择说明振动横向。"
+    },
+    {
+      "key": "p-opt-002-followup-04",
+      "topicCode": "P-OPT-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "第二偏振器投影为零。"
+    },
+    {
+      "key": "p-opt-002-followup-05",
+      "topicCode": "P-OPT-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "同偏振方向、同频且相位差恒定可稳定干涉。",
+      "issues": [
+        "限定同偏振及重叠，排除正交偏振不显条纹"
+      ],
+      "changes": {
+        "ep": "For overlapping beams with the same linear polarization, which pair is best for observing stable interference fringes?",
+        "zp": "对偏振方向相同、相互重叠的两束线偏振光，哪种情况最适合观察稳定干涉条纹？",
+        "eD": "Two beams whose phase difference drifts rapidly",
+        "zD": "相位差快速漂移的两束光"
+      }
+    },
+    {
+      "key": "p-opt-002-followup-06",
+      "topicCode": "P-OPT-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "前后表面反射的相位差随波长而异。",
+      "issues": [
+        "修正无关干扰选项"
+      ],
+      "changes": {
+        "eA": "Splitting white light solely by refraction at a single flat interface",
+        "zA": "仅靠单一平面界面折射将白光分解",
+        "eC": "Polarization by a single ideal polarizer",
+        "zC": "单个理想偏振片产生偏振",
+        "eD": "A change in each reflected photon's frequency",
+        "zD": "每个反射光子的频率改变"
+      }
+    },
+    {
+      "key": "p-opt-002-followup-07",
+      "topicCode": "P-OPT-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "玻璃折射率随波长变化产生色散。"
+    },
+    {
+      "key": "p-opt-002-followup-08",
+      "topicCode": "P-OPT-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "同偏振等振幅反相，合电场振幅为零。",
+      "issues": [
+        "改为光波电场叠加，补偏振方向"
+      ],
+      "changes": {
+        "ep": "Two coherent light waves with the same linear polarization have equal electric-field amplitudes and opposite phases at a point. What happens to the resultant electric field there?",
+        "zp": "两列偏振方向相同的相干线偏振光在某点电场振幅相等、相位相反。该点的合电场如何？",
+        "eA": "The electric-field amplitude doubles",
+        "zA": "电场振幅加倍",
+        "eD": "The electric fields cancel",
+        "zD": "电场相互抵消",
+        "ex": "At that point, the electric fields have equal magnitudes and opposite directions at every instant. They sum to zero locally without eliminating the waves elsewhere.",
+        "zx": "在该点，两电场在每一时刻均等大反向，合电场为零。其他位置的光波并未消失。"
+      },
+      "humanFocus": "由泛机械位移纠正为光波电场，确认术语与学生程度相符。"
+    },
+    {
+      "key": "p-opt-002-followup-09",
+      "topicCode": "P-OPT-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "同狭缝下长波长对应更明显衍射。"
+    },
+    {
+      "key": "p-opt-002-followup-10",
+      "topicCode": "P-OPT-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "干涉与离散能量交换体现不同特征。"
+    },
+    {
+      "key": "p-modern-001-followup-01",
+      "topicCode": "P-MODERN-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "光子能量比等于频率比。"
+    },
+    {
+      "key": "p-modern-001-followup-02",
+      "topicCode": "P-MODERN-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "正初动能要求光子能量严格超过逸出功，即极限频率小于入射频率。",
+      "issues": [
+        "纠正不相关选项",
+        "与 p16 区分，改考能否从已发射推断阈值"
+      ],
+      "changes": {
+        "eA": "f0 = f",
+        "zA": "f0 = f",
+        "ep": "Under single-photon illumination at frequency f, electrons leave a metal with positive kinetic energy. What must be true of its threshold frequency f0?",
+        "zp": "在单光子模型下，频率为 f 的光使金属发射具有正初动能的电子。金属的极限频率 f0 必须满足什么条件？",
+        "eB": "f0 < f",
+        "zB": "f0 < f",
+        "eC": "f0 > f",
+        "zC": "f0 > f",
+        "eD": "f0 cannot be compared with f",
+        "zD": "无法比较 f0 与 f 的大小",
+        "ex": "Positive kinetic energy means the photon energy exceeds the work function. Since photon energy is proportional to frequency, f0 < f.",
+        "zx": "初动能为正，说明光子能量大于逸出功。光子能量与频率成正比，故 f0 < f。"
+      }
+    },
+    {
+      "key": "p-modern-001-followup-03",
+      "topicCode": "P-MODERN-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "5电子伏扣除逸出功2。"
+    },
+    {
+      "key": "p-modern-001-followup-04",
+      "topicCode": "P-MODERN-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "遏止电压绝对值为最大初动能除元电荷。"
+    },
+    {
+      "key": "p-modern-001-followup-05",
+      "topicCode": "P-MODERN-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "同频固定照射面积时每秒入射光子数增加。",
+      "issues": [
+        "区分发射率与收集效率"
+      ],
+      "changes": {
+        "ep": "At a fixed frequency above threshold, the intensity of monochromatic light increases over the same illuminated area of a clean metal. Assume constant emission efficiency. What increases?",
+        "zp": "单色光频率固定且高于极限频率，照射洁净金属的面积不变，光强增大。假设发射效率不变，哪一量增大？",
+        "eA": "The number of electrons emitted per second",
+        "zA": "每秒发射的电子数"
+      }
+    },
+    {
+      "key": "p-modern-001-followup-06",
+      "topicCode": "P-MODERN-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "每个光子能量增加而逸出功不变。"
+    },
+    {
+      "key": "p-modern-001-followup-07",
+      "topicCode": "P-MODERN-001",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "截止频率时最大初动能为零。"
+    },
+    {
+      "key": "p-modern-001-followup-08",
+      "topicCode": "P-MODERN-001",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "真空波长减半使频率翻倍。"
+    },
+    {
+      "key": "p-modern-001-followup-09",
+      "topicCode": "P-MODERN-001",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "最大初动能分别为4和2电子伏。"
+    },
+    {
+      "key": "p-modern-001-followup-10",
+      "topicCode": "P-MODERN-001",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "最大初动能为频率的一次函数，斜率为h。"
+    },
+    {
+      "key": "p-modern-002-followup-01",
+      "topicCode": "P-MODERN-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "初态减末态，负二减负五为三。"
+    },
+    {
+      "key": "p-modern-002-followup-02",
+      "topicCode": "P-MODERN-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "从零能级到所列各能级仅2电子伏与给定选项相符。",
+      "issues": [
+        "补跃迁允许条件，避免选择定则歧义"
+      ],
+      "changes": {
+        "ep": "An idealized atom has levels at 0 eV, 2 eV and 5 eV. Both upward transitions from 0 eV are allowed. Which listed photon can excite the atom directly from 0 eV by single-photon absorption?",
+        "zp": "理想化原子模型有 0 eV、2 eV 和 5 eV 三个能级。从 0 eV 到两个较高能级的跃迁均允许。下列哪种光子可被单光子吸收，使原子从 0 eV 直接跃迁到较高能级？"
+      },
+      "humanFocus": "原子能级模型已明示允许跃迁，复核教学术语。"
+    },
+    {
+      "key": "p-modern-002-followup-03",
+      "topicCode": "P-MODERN-002",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "最低允许能量状态就是基态。"
+    },
+    {
+      "key": "p-modern-002-followup-04",
+      "topicCode": "P-MODERN-002",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "电离阈值零减负九。",
+      "regrade": "basic"
+    },
+    {
+      "key": "p-modern-002-followup-05",
+      "topicCode": "P-MODERN-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "分立束缚态能级差给离散线谱。"
+    },
+    {
+      "key": "p-modern-002-followup-06",
+      "topicCode": "P-MODERN-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "光子能量加倍则真空波长减半。"
+    },
+    {
+      "key": "p-modern-002-followup-07",
+      "topicCode": "P-MODERN-002",
+      "priorDifficulty": "medium",
+      "decision": "C",
+      "basis": "负13.6除以4。",
+      "regrade": "basic"
+    },
+    {
+      "key": "p-modern-002-followup-08",
+      "topicCode": "P-MODERN-002",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "级联两光子能量和等于总能级差6。"
+    },
+    {
+      "key": "p-modern-002-followup-09",
+      "topicCode": "P-MODERN-002",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "核子质量远大于电子，核占绝大部分质量。",
+      "issues": [
+        "修正所有原子核均有中子的隐含错误",
+        "中英文同步氕的例外"
+      ],
+      "changes": {
+        "ex": "Protons and any neutrons in a nucleus are much more massive than electrons, so the nucleus accounts for nearly all the mass of an atom. This holds even for protium, whose nucleus consists of a single proton.",
+        "zx": "质子和中子的质量都远大于电子，因而原子的质量几乎都集中在原子核中。即使是只含一个质子的氕核也符合这一结论。"
+      }
+    },
+    {
+      "key": "p-modern-002-followup-10",
+      "topicCode": "P-MODERN-002",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "各元素的束缚能级差给特征谱线。"
+    },
+    {
+      "key": "p-modern-003-followup-01",
+      "topicCode": "P-MODERN-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "同质子数不同中子数。",
+      "issues": [
+        "改正选项中原子核含电子的暗示"
+      ],
+      "changes": {
+        "eC": "Same neutron number but different proton numbers",
+        "zC": "中子数相同、质子数不同"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-02",
+      "topicCode": "P-MODERN-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "放出氦核，质量数和原子序数减4、2。"
+    },
+    {
+      "key": "p-modern-003-followup-03",
+      "topicCode": "P-MODERN-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "中子转质子，核子数不变而原子序数加一。"
+    },
+    {
+      "key": "p-modern-003-followup-04",
+      "topicCode": "P-MODERN-003",
+      "priorDifficulty": "basic",
+      "decision": "D",
+      "basis": "光子不带核子或净电荷。"
+    },
+    {
+      "key": "p-modern-003-followup-05",
+      "topicCode": "P-MODERN-003",
+      "priorDifficulty": "medium",
+      "decision": "A",
+      "basis": "9小时三个半衰期，剩八分之一。",
+      "issues": [
+        "明确大样本统计量"
+      ],
+      "changes": {
+        "ep": "A large sample of a single radioactive isotope has half-life 3 h. What fraction of the initial parent nuclei is expected to remain undecayed after 9 h?",
+        "zp": "大量同种放射性核素的半衰期为 3 h。9 h 后预计剩余的未衰变母核数占初始母核数的多少？"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-06",
+      "topicCode": "P-MODERN-003",
+      "priorDifficulty": "medium",
+      "decision": "B",
+      "basis": "四分之一对应两次减半，每次6天。",
+      "issues": [
+        "明确同一核素"
+      ],
+      "changes": {
+        "ep": "In a large sample of one radioactive isotope, the undecayed parent count falls to one quarter of the initial count in 12 days. What is its half-life?",
+        "zp": "含大量同种放射性原子核的样品中，未衰变母核数在 12 天后降为初始的四分之一。该核素的半衰期是多少？"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-07",
+      "topicCode": "P-MODERN-003",
+      "priorDifficulty": "basic",
+      "decision": "C",
+      "basis": "常规温度变化基本不影响α衰变。"
+    },
+    {
+      "key": "p-modern-003-followup-08",
+      "topicCode": "P-MODERN-003",
+      "priorDifficulty": "medium",
+      "decision": "D",
+      "basis": "光速平方9乘十的16次，再乘质量差得9乘十的10次。"
+    },
+    {
+      "key": "p-modern-003-followup-09",
+      "topicCode": "P-MODERN-003",
+      "priorDifficulty": "basic",
+      "decision": "A",
+      "basis": "两个核产物按核子数、电荷数相减，得10和5。",
+      "issues": [
+        "中英文均限定两个核产物，明确按守恒计数"
+      ],
+      "changes": {
+        "ep": "In a nuclear equation with exactly two product nuclei and no other particles, the initial mass numbers sum to 14 and atomic numbers sum to 7. One product has mass number 4 and atomic number 2. What are the corresponding numbers of the other product?",
+        "zp": "某核反应方程式的产物仅为两个原子核。反应前质量数之和为 14，原子序数之和为 7。一个产物的质量数为 4、原子序数为 2。按质量数与电荷数守恒，另一产物的两数分别是多少？"
+      }
+    },
+    {
+      "key": "p-modern-003-followup-10",
+      "topicCode": "P-MODERN-003",
+      "priorDifficulty": "basic",
+      "decision": "B",
+      "basis": "静质量差对应释放的能量，总能量守恒。"
+    }
+  ]
+}

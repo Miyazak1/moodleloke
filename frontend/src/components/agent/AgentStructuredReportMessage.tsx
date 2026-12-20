@@ -136,9 +136,6 @@ export function AgentAdaptiveResultMessage({
   const reportSession = report.session;
   const summary = report.summary;
   const decision = report.learningDecision;
-  const primaryWeakTopic = report.weakTopics[0]?.title
-    ?? report.items.find((item) => !item.isCorrect)?.topicTitle
-    ?? t('agent.report.noWeakTopic', '本轮知识点');
   const isStrong = summary.accuracy >= 80;
   const isDeveloping = summary.accuracy >= 60 && summary.accuracy < 80;
   const title = decision?.headline ?? t('agent.report.pendingDecisionTitle', '本轮作答已记录。');
@@ -151,6 +148,10 @@ export function AgentAdaptiveResultMessage({
     ? (report.round.plannerSnapshot as { mode?: unknown }).mode
     : null;
   const isVerification = settlement?.verification === true || roundMode === 'verification';
+  const primaryWeakTopic = report.weakTopics[0]?.title
+    ?? wrongItems[0]?.topicTitle
+    ?? (isVerification ? report.items[0]?.topicTitle : undefined)
+    ?? t('agent.report.noWeakTopic', '本轮知识点');
   const verificationResult = settlement?.verificationResult;
   const verificationTitle = !verificationResult
     ? t('agent.reportVerification.confirming', '正在确认验证结论')

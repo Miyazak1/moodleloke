@@ -1,0 +1,2816 @@
+{
+  "date": "2026-12-16",
+  "scope": "ordinary_practice_only",
+  "source": "independent_syllabus_editorial",
+  "parentPackSha256": "53cc7c42a0d00872bb6508a2a108990221985033d8e088e4fdf29d48c8241d89",
+  "formalPublicationAllowed": false,
+  "humanReviewCompleted": false,
+  "studentCalibrated": false,
+  "items": [
+    {
+      "key": "c3-basic-001-1",
+      "topicCode": "C-BASIC-001",
+      "skill": "oxygen_allotropes",
+      "designedDifficulty": "medium",
+      "zh": [
+        "密闭瓶中只有氧气和臭氧。按元素种类和物质种类判断，瓶中是什么？",
+        [
+          "纯净的化合物",
+          "由同一种元素组成的混合物",
+          "纯净的单质",
+          "含两种元素的混合物"
+        ],
+        "氧气与臭氧是两种不同的单质，组成它们的元素却都是氧。选 B。"
+      ],
+      "en": [
+        "A sealed bottle contains only oxygen gas and ozone. How should its contents be classified by element and substance?",
+        [
+          "A pure compound",
+          "A mixture containing one element",
+          "One pure elementary substance",
+          "A mixture containing two elements"
+        ],
+        "Oxygen gas and ozone are distinct substances made entirely of oxygen atoms. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "把分子中的多个原子当成多种元素。",
+        "C": "忽略氧气和臭氧的分子组成不同。",
+        "D": "把两种分子误算成两种元素。"
+      },
+      "note": "需区分元素和物质两个层次。"
+    },
+    {
+      "key": "c3-basic-001-2",
+      "topicCode": "C-BASIC-001",
+      "skill": "frost_transition",
+      "designedDifficulty": "basic",
+      "zh": [
+        "水蒸气直接在冷窗上形成冰晶，未经过液态。这种变化叫什么？",
+        [
+          "熔化",
+          "凝固",
+          "升华",
+          "凝华"
+        ],
+        "从气态直接转为固态称为凝华，冰晶的成分仍是水。选 D。"
+      ],
+      "en": [
+        "Water vapor forms ice crystals on a cold window without passing through the liquid state. What is this transition called?",
+        [
+          "Melting",
+          "Freezing",
+          "Sublimation",
+          "Deposition"
+        ],
+        "A direct change from gas to solid is deposition. The crystals are still water. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "把终态冰当作初态。",
+        "B": "误设液态水为初态。",
+        "C": "把气固变化方向颠倒。"
+      },
+      "note": "识别相变方向。"
+    },
+    {
+      "key": "c3-basic-001-3",
+      "topicCode": "C-BASIC-001",
+      "skill": "carbon_inorganic",
+      "designedDifficulty": "medium",
+      "zh": [
+        "下列物质中，哪一种既含碳又属于无机盐？",
+        [
+          "NaHCO₃",
+          "CO₂",
+          "CH₄",
+          "CH₃COOH"
+        ],
+        "碳酸氢钠由钠离子和碳酸氢根离子组成，含碳也属于无机盐。选 A。"
+      ],
+      "en": [
+        "Which substance contains carbon and is classified as an inorganic salt?",
+        [
+          "NaHCO₃",
+          "CO₂",
+          "CH₄",
+          "CH₃COOH"
+        ],
+        "Sodium hydrogen carbonate consists of sodium and hydrogen carbonate ions. It is an inorganic salt despite containing carbon. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "只考虑含碳，忽略氧化物与盐的区别。",
+        "C": "把烃当成盐。",
+        "D": "混淆有机酸与无机盐。"
+      },
+      "note": "需同时检查元素和类别。"
+    },
+    {
+      "key": "c3-basic-001-4",
+      "topicCode": "C-BASIC-001",
+      "skill": "bubble_origin",
+      "designedDifficulty": "medium",
+      "zh": [
+        "哪一记录能说明出现的气泡来自化学变化？",
+        [
+          "开瓶后原先溶解的气体逸出",
+          "纯水沸腾形成水蒸气",
+          "食醋与小苏打反应产生二氧化碳",
+          "海绵受压排出空气"
+        ],
+        "醋酸与碳酸氢钠反应形成了新的气体物质，单凭看到气泡不能判断其来源。选 C。"
+      ],
+      "en": [
+        "Which record shows that bubbles arose from a chemical change?",
+        [
+          "Previously dissolved gas escapes on opening a bottle",
+          "Pure water boils into steam",
+          "Vinegar reacts with baking soda to form carbon dioxide",
+          "A compressed sponge releases trapped air"
+        ],
+        "Acetic acid reacts with sodium hydrogen carbonate to produce a new substance. Bubbles alone do not establish their origin. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "把逸出当成新生成。",
+        "B": "把汽化当成分解。",
+        "D": "把排出已有空气当成反应。"
+      },
+      "note": "需辨析四种气泡来源。"
+    },
+    {
+      "key": "c3-basic-001-5",
+      "topicCode": "C-BASIC-001",
+      "skill": "alloy_class",
+      "designedDifficulty": "basic",
+      "zh": [
+        "一块均匀的黄铜只含铜和锌，二者比例可变。它属于哪类？",
+        [
+          "金属单质",
+          "混合物",
+          "固定组成的化合物",
+          "非金属单质"
+        ],
+        "黄铜中铜和锌的比例可以改变，外观均一的合金也可以是混合物。选 B。"
+      ],
+      "en": [
+        "A uniform brass sample contains only copper and zinc in variable proportions. How is it classified?",
+        [
+          "A single metallic element",
+          "Mixture",
+          "A compound of fixed composition",
+          "A single nonmetallic element"
+        ],
+        "The proportions of copper and zinc can vary. This alloy is a mixture even though it appears uniform. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "以金属光泽代替成分判断。",
+        "C": "误认为均匀就有固定组成。",
+        "D": "忽略两种金属组分。"
+      },
+      "note": "按给定成分判断合金类别。"
+    },
+    {
+      "key": "c3-basic-002-1",
+      "topicCode": "C-BASIC-002",
+      "skill": "hydrate_notation",
+      "designedDifficulty": "medium",
+      "zh": [
+        "在 2CuSO₄·5H₂O 表示的组成中，共有多少个氧原子？",
+        [
+          "8",
+          "9",
+          "18",
+          "13"
+        ],
+        "每份含硫酸根中的氧与结晶水中的氧，总数为 2 × (4 + 5) = 18。选 C。"
+      ],
+      "en": [
+        "For the notation 2CuSO₄·5H₂O, find the total count of oxygen atoms, including those in the water.",
+        [
+          "8",
+          "9",
+          "18",
+          "13"
+        ],
+        "Count oxygen in both sulfate and water of crystallization, then apply the coefficient. The total is 2 × (4 + 5) = 18. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "遗漏结晶水中的氧。",
+        "B": "漏乘整个化学式前的系数。",
+        "D": "只将硫酸根的氧数加倍。"
+      },
+      "note": "括号外系数须覆盖整份水合物。"
+    },
+    {
+      "key": "c3-basic-002-2",
+      "topicCode": "C-BASIC-002",
+      "skill": "symbol_case",
+      "designedDifficulty": "basic",
+      "zh": [
+        "下列元素符号中，哪个表示钴元素？",
+        [
+          "Co",
+          "Cu",
+          "C",
+          "Ca"
+        ],
+        "钴的符号首字母大写，第二个字母为小写的 o。选 A。"
+      ],
+      "en": [
+        "Which element symbol denotes cobalt?",
+        [
+          "Co",
+          "Cu",
+          "C",
+          "Ca"
+        ],
+        "The symbol for cobalt starts with a capital C followed by a lowercase o. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "误用铜的元素符号。",
+        "C": "混同碳和钴。",
+        "D": "混同钙和钴。"
+      },
+      "note": "识别元素符号。"
+    },
+    {
+      "key": "c3-basic-002-3",
+      "topicCode": "C-BASIC-002",
+      "skill": "missing_reactant",
+      "designedDifficulty": "medium",
+      "zh": [
+        "X 与 2HCl 恰好反应，只生成 CaCl₂ 和 2H₂O。按所列系数，X 的化学式是什么？",
+        [
+          "CaO",
+          "Ca",
+          "CaCO₃",
+          "Ca(OH)₂"
+        ],
+        "从产物的原子总数中扣除盐酸提供的氢和氯，剩下 1 个钙、2 个氧和 2 个氢。选 D。"
+      ],
+      "en": [
+        "X reacts with 2HCl to give only CaCl₂ and 2H₂O. With the coefficients as written, what is the formula of X?",
+        [
+          "CaO",
+          "Ca",
+          "CaCO₃",
+          "Ca(OH)₂"
+        ],
+        "Subtract the hydrogen and chlorine supplied by the acid from the product totals. This leaves 1 calcium, 2 oxygen and 2 hydrogen atoms. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "少计了水中的氧和氢。",
+        "B": "只追踪了钙元素。",
+        "C": "引入了产物中没有的碳。"
+      },
+      "note": "根据多种元素守恒反推反应物。"
+    },
+    {
+      "key": "c3-basic-002-4",
+      "topicCode": "C-BASIC-002",
+      "skill": "valence_phosphate",
+      "designedDifficulty": "medium",
+      "zh": [
+        "磷酸根为 PO₄³⁻，镁离子为 Mg²⁺。磷酸镁中镁离子与磷酸根的最简个数比是多少？",
+        [
+          "2∶3",
+          "3∶2",
+          "1∶1",
+          "6∶4"
+        ],
+        "正负电荷总量都应达到 6 个单位，分别需要 3 个阳离子和 2 个阴离子。选 B。"
+      ],
+      "en": [
+        "Given phosphate PO₄³⁻ and magnesium Mg²⁺, what is the simplest ratio of magnesium ions to phosphate ions in magnesium phosphate?",
+        [
+          "2∶3",
+          "3∶2",
+          "1∶1",
+          "6∶4"
+        ],
+        "A charge magnitude of 6 on each side requires 3 cations and 2 anions. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "直接照抄电荷数而未交叉。",
+        "C": "忽略离子电荷大小。",
+        "D": "未约为最简整数比。"
+      },
+      "note": "需配平电荷并约分。"
+    },
+    {
+      "key": "c3-basic-002-5",
+      "topicCode": "C-BASIC-002",
+      "skill": "diatomic_symbol",
+      "designedDifficulty": "basic",
+      "zh": [
+        "要表示彼此独立的三个氮分子，应采用哪种写法？",
+        [
+          "N₆",
+          "6N",
+          "3N₂",
+          "2N₃"
+        ],
+        "氮分子由两个氮原子构成，分子个数写在整个分子式前。选 C。"
+      ],
+      "en": [
+        "Which notation represents three separate nitrogen molecules?",
+        [
+          "N₆",
+          "6N",
+          "3N₂",
+          "2N₃"
+        ],
+        "Each nitrogen molecule contains two nitrogen atoms. The number of molecules goes before the formula. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "把所有原子合写成一个粒子。",
+        "B": "只写出原子数。",
+        "D": "调换系数与下标。"
+      },
+      "note": "区分分子数与原子数。"
+    },
+    {
+      "key": "c3-basic-003-1",
+      "topicCode": "C-BASIC-003",
+      "skill": "serial_dilution",
+      "designedDifficulty": "medium",
+      "zh": [
+        "将 2.0 mol/L 储备液稀释至原浓度的十分之一，再取 25 mL 稀释液定容到 100 mL。最终浓度是多少？",
+        [
+          "0.050 mol/L",
+          "0.20 mol/L",
+          "0.50 mol/L",
+          "0.80 mol/L"
+        ],
+        "两步稀释的浓度比分别相乘，最终为 2.0 ÷ 10 × 25 ÷ 100 = 0.050 mol/L。选 A。"
+      ],
+      "en": [
+        "A lab uses two successive dilutions. First the molarity of a 2.0 mol/L stock falls tenfold. Then 25 mL of this intermediate solution is brought to a volume of 100 mL. Find the resulting molarity.",
+        [
+          "0.050 mol/L",
+          "0.20 mol/L",
+          "0.50 mol/L",
+          "0.80 mol/L"
+        ],
+        "Multiply both concentration factors to get 2.0 ÷ 10 × 25 ÷ 100 = 0.050 mol/L. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "遗漏第二次稀释。",
+        "C": "遗漏第一次稀释。",
+        "D": "第二步将体积比倒置。"
+      },
+      "note": "要连续应用两次稀释关系。"
+    },
+    {
+      "key": "c3-basic-003-2",
+      "topicCode": "C-BASIC-003",
+      "skill": "percent_density",
+      "designedDifficulty": "medium",
+      "zh": [
+        "一瓶糖浆的标签注明密度为 1.2 g/mL，糖占总质量的 15%。倒出 50 mL 糖浆，其中有多少克糖？",
+        [
+          "7.5 g",
+          "60 g",
+          "9 g",
+          "51 g"
+        ],
+        "先用密度换算质量，再取其中的溶质部分，即 1.2 × 50 × 0.15 = 9 g。选 C。"
+      ],
+      "en": [
+        "A syrup label lists a density of 1.2 g/mL and 15% sugar by mass. How many grams of sugar are in a 50 mL serving?",
+        [
+          "7.5 g",
+          "60 g",
+          "9 g",
+          "51 g"
+        ],
+        "Convert volume to mass before taking the solute fraction. This gives 1.2 × 50 × 0.15 = 9 g. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "直接以体积数值作质量。",
+        "B": "算成了整份溶液质量。",
+        "D": "求出的是溶剂质量。"
+      },
+      "note": "需要密度与质量分数换算。"
+    },
+    {
+      "key": "c3-basic-003-3",
+      "topicCode": "C-BASIC-003",
+      "skill": "acid_dilution_ph",
+      "designedDifficulty": "medium",
+      "zh": [
+        "在 25 °C，将 pH 为 2 的稀盐酸用水稀释到原体积的 100 倍。忽略水的电离，所得 pH 约为多少？",
+        [
+          "0",
+          "3",
+          "7",
+          "4"
+        ],
+        "氢离子浓度降为原来的百分之一，故 pH 增加 2，得到 2 + 2 = 4。选 D。"
+      ],
+      "en": [
+        "At 25 °C, dilute hydrochloric acid of pH 2 with water to 100 times its volume. Neglect water ionization. What is the approximate new pH?",
+        [
+          "0",
+          "3",
+          "7",
+          "4"
+        ],
+        "Hydrogen ion concentration falls by a factor of one hundred, so the pH rises by 2 to give 2 + 2 = 4. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "把稀释当成浓缩。",
+        "B": "只考虑一次十倍稀释。",
+        "C": "误以为稀释必定达到中性。"
+      },
+      "note": "结合稀释与对数尺度。"
+    },
+    {
+      "key": "c3-basic-003-4",
+      "topicCode": "C-BASIC-003",
+      "skill": "aliquot_concentration",
+      "designedDifficulty": "basic",
+      "zh": [
+        "从均匀的 0.35 mol/L 蔗糖溶液中倒出四分之一，未发生蒸发。剩余液的浓度是多少？",
+        [
+          "0.0875 mol/L",
+          "0.35 mol/L",
+          "0.2625 mol/L",
+          "1.4 mol/L"
+        ],
+        "溶质的量与溶液体积同比减少，二者之比仍为 0.35 mol/L。选 B。"
+      ],
+      "en": [
+        "One quarter of a uniform 0.35 mol/L sucrose solution is poured out without evaporation. What is the concentration left in the container?",
+        [
+          "0.0875 mol/L",
+          "0.35 mol/L",
+          "0.2625 mol/L",
+          "1.4 mol/L"
+        ],
+        "Solute amount and volume fall in the same proportion, leaving their ratio at 0.35 mol/L. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "把浓度按取出比例缩小。",
+        "C": "只减少了溶质的量而未减少体积。",
+        "D": "误设溶质全部保留在四分之一体积中。"
+      },
+      "note": "理解浓度是强度量。"
+    },
+    {
+      "key": "c3-basic-003-5",
+      "topicCode": "C-BASIC-003",
+      "skill": "add_pure_solute",
+      "designedDifficulty": "medium",
+      "zh": [
+        "向 90 g 质量分数为 10% 的糖水中再溶入 10 g 糖。无损失时新的质量分数是多少？",
+        [
+          "19%",
+          "10%",
+          "20%",
+          "21.1%"
+        ],
+        "原有糖 9 g，新的总质量为 100 g，糖占 (9 + 10) ÷ 100 = 19%。选 A。"
+      ],
+      "en": [
+        "An extra 10 g of sugar dissolves in 90 g of a 10% sugar solution by mass. With no loss, what is the new mass percentage?",
+        [
+          "19%",
+          "10%",
+          "20%",
+          "21.1%"
+        ],
+        "Initially there are 9 g of sugar. The new mass is 100 g, so sugar accounts for (9 + 10) ÷ 100 = 19%. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略新增溶质。",
+        "C": "直接把原百分数与新增克数相加。",
+        "D": "仍以原溶液质量作分母。"
+      },
+      "note": "溶质和分母都发生变化。"
+    },
+    {
+      "key": "c3-basic-004-1",
+      "topicCode": "C-BASIC-004",
+      "skill": "empirical_ratio",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某化合物只含碳和氢。分析得碳 2.4 g、氢 0.6 g，相对原子质量分别为 12 和 1。其最简式是什么？",
+        [
+          "C₄H",
+          "C₃H",
+          "C₂H₆",
+          "CH₃"
+        ],
+        "两种原子的物质的量之比为 (2.4 ÷ 12) ∶ (0.6 ÷ 1) = 1 ∶ 3。选 D。"
+      ],
+      "en": [
+        "A compound contains only carbon and hydrogen. Analysis gives 2.4 g carbon and 0.6 g hydrogen with relative atomic masses 12 and 1 respectively. What is its empirical formula?",
+        [
+          "C₄H",
+          "C₃H",
+          "C₂H₆",
+          "CH₃"
+        ],
+        "Divide masses by the respective molar masses. The atom ratio is (2.4 ÷ 12) ∶ (0.6 ÷ 1) = 1 ∶ 3. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "直接取质量比。",
+        "B": "颠倒物质的量比。",
+        "C": "未化为最简比。"
+      },
+      "note": "质量比转为原子数比并约分。"
+    },
+    {
+      "key": "c3-basic-004-2",
+      "topicCode": "C-BASIC-004",
+      "skill": "mix_total_amount",
+      "designedDifficulty": "medium",
+      "zh": [
+        "一份样品含 4.4 g 二氧化碳和 5.6 g 氮气，摩尔质量分别为 44 和 28 g/mol。分子总物质的量是多少？",
+        [
+          "0.10 mol",
+          "0.30 mol",
+          "0.20 mol",
+          "0.60 mol"
+        ],
+        "各组分先独立换算再相加，得到 4.4 ÷ 44 + 5.6 ÷ 28 = 0.30 mol。选 B。"
+      ],
+      "en": [
+        "A sample contains 4.4 g of carbon dioxide and 5.6 g of nitrogen gas, with molar masses of 44 and 28 g/mol respectively. What is the total amount of molecules?",
+        [
+          "0.10 mol",
+          "0.30 mol",
+          "0.20 mol",
+          "0.60 mol"
+        ],
+        "Convert the components separately and add their amounts, 4.4 ÷ 44 + 5.6 ÷ 28 = 0.30 mol. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "只算二氧化碳。",
+        "C": "只算氮气。",
+        "D": "把分子数统一乘以二。"
+      },
+      "note": "分清各组分的摩尔质量。"
+    },
+    {
+      "key": "c3-basic-004-3",
+      "topicCode": "C-BASIC-004",
+      "skill": "excess_remaining",
+      "designedDifficulty": "medium",
+      "zh": [
+        "A 与 B 按物质的量比 1∶2 反应，起始有 0.30 mol A 和 0.80 mol B，反应完全后还剩多少 B？",
+        [
+          "0.20 mol",
+          "0.50 mol",
+          "0.60 mol",
+          "0 mol"
+        ],
+        "耗尽 A 需要 0.60 mol B，故余量为 0.80 − 0.60 = 0.20 mol。选 A。"
+      ],
+      "en": [
+        "A reacts with B in a 1∶2 molar ratio. Start with 0.30 mol of A and 0.80 mol of B. How much B remains after completion?",
+        [
+          "0.20 mol",
+          "0.50 mol",
+          "0.60 mol",
+          "0 mol"
+        ],
+        "Using up A consumes 0.60 mol of B. The remainder is 0.80 − 0.60 = 0.20 mol. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "误按等量消耗。",
+        "C": "求得消耗量后未作差。",
+        "D": "未判断过量组分。"
+      },
+      "note": "由配比判断过量并求余量。"
+    },
+    {
+      "key": "c3-basic-004-4",
+      "topicCode": "C-BASIC-004",
+      "skill": "formula_units",
+      "designedDifficulty": "basic",
+      "zh": [
+        "晶体中有 0.40 mol 氯化钙化学式单元。其中氯离子的物质的量是多少？",
+        [
+          "0.20 mol",
+          "0.40 mol",
+          "0.80 mol",
+          "1.20 mol"
+        ],
+        "每个化学式单元对应两个氯离子，因此氯离子为 0.40 × 2 = 0.80 mol。选 C。"
+      ],
+      "en": [
+        "A crystal contains 0.40 mol of calcium chloride formula units. What amount of chloride ions does it contain?",
+        [
+          "0.20 mol",
+          "0.40 mol",
+          "0.80 mol",
+          "1.20 mol"
+        ],
+        "Each formula unit contains two chloride ions, hence 0.40 × 2 = 0.80 mol of chloride ions. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "按下标作除法。",
+        "B": "忽略氯的下标。",
+        "D": "合计了所有离子。"
+      },
+      "note": "按化学式读出离子比例。"
+    },
+    {
+      "key": "c3-basic-004-5",
+      "topicCode": "C-BASIC-004",
+      "skill": "inert_impurity",
+      "designedDifficulty": "medium",
+      "zh": [
+        "石灰石样品重 25 g，其中碳酸钙占 80%，其余为惰性杂质。碳酸钙的摩尔质量为 100 g/mol。样品中有多少摩尔碳酸钙？",
+        [
+          "0.25 mol",
+          "0.05 mol",
+          "0.3125 mol",
+          "0.20 mol"
+        ],
+        "取样品中有效组分的质量再除以摩尔质量，得到 25 × 0.80 ÷ 100 = 0.20 mol。选 D。"
+      ],
+      "en": [
+        "A 25 g limestone sample is 80% calcium carbonate by mass with inert impurities. Its calcium carbonate has a molar mass of 100 g/mol. How many moles of calcium carbonate are present?",
+        [
+          "0.25 mol",
+          "0.05 mol",
+          "0.3125 mol",
+          "0.20 mol"
+        ],
+        "Use only the mass of the pure component in the conversion, 25 × 0.80 ÷ 100 = 0.20 mol. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "未扣除杂质。",
+        "B": "误取杂质质量。",
+        "C": "用总质量除以纯度。"
+      },
+      "note": "先用纯度校正质量。"
+    },
+    {
+      "key": "c3-basic-005-1",
+      "topicCode": "C-BASIC-005",
+      "skill": "coupled_state",
+      "designedDifficulty": "medium",
+      "zh": [
+        "密闭活塞内理想气体由 300 K 升至 450 K，体积变为原来的两倍。末压与初压之比是多少？",
+        [
+          "0.50",
+          "0.75",
+          "1.50",
+          "3.00"
+        ],
+        "气体量不变，压强比等于温度比除以体积比，即 450 ÷ 300 ÷ 2 = 0.75。选 B。"
+      ],
+      "en": [
+        "An ideal gas in a sealed piston warms from 300 K to 450 K while its volume doubles. What is the final to initial pressure ratio?",
+        [
+          "0.50",
+          "0.75",
+          "1.50",
+          "3.00"
+        ],
+        "For fixed amount, divide the temperature ratio by the volume ratio to obtain 450 ÷ 300 ÷ 2 = 0.75. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "忽略升温。",
+        "C": "忽略膨胀。",
+        "D": "把体积的影响方向弄反。"
+      },
+      "note": "同时追踪温度和体积。"
+    },
+    {
+      "key": "c3-basic-005-2",
+      "topicCode": "C-BASIC-005",
+      "skill": "mix_vessels",
+      "designedDifficulty": "medium",
+      "zh": [
+        "刚性容器甲为 2 L、150 kPa，乙为 1 L、60 kPa，装有同种理想气体。等温连通且忽略管容积，平衡压强为多少？",
+        [
+          "105 kPa",
+          "210 kPa",
+          "120 kPa",
+          "100 kPa"
+        ],
+        "总物质的量不变，按体积加权得 (150 × 2 + 60 × 1) ÷ 3 = 120 kPa。选 C。"
+      ],
+      "en": [
+        "Rigid tanks hold the same ideal gas, one at 150 kPa in 2 L and the other at 60 kPa in 1 L. They are connected isothermally with negligible tubing volume. Find the equilibrium pressure.",
+        [
+          "105 kPa",
+          "210 kPa",
+          "120 kPa",
+          "100 kPa"
+        ],
+        "Add the pressure–volume products for the two tanks and divide by the combined capacity, (150 × 2 + 60 × 1) ÷ 3 = 120 kPa. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "直接取两压强的算术平均。",
+        "B": "未考虑各气体占据总体积。",
+        "D": "漏算小容器中的气体。"
+      },
+      "note": "等温条件下合并两份气体。"
+    },
+    {
+      "key": "c3-basic-005-3",
+      "topicCode": "C-BASIC-005",
+      "skill": "partial_volume",
+      "designedDifficulty": "basic",
+      "zh": [
+        "同温同压下 3 L 氦和 7 L 氖混成理想混合气体。氦的物质的量分数是多少？",
+        [
+          "30%",
+          "70%",
+          "42.9%",
+          "50%"
+        ],
+        "相同条件下体积比等于物质的量比，氦所占比例为 3 ÷ (3 + 7) = 30%。选 A。"
+      ],
+      "en": [
+        "A blend is made from 3 L of helium plus 7 L of neon, both ideal and measured under identical conditions. What is the mole fraction of helium?",
+        [
+          "30%",
+          "70%",
+          "42.9%",
+          "50%"
+        ],
+        "The volume ratio equals the mole ratio under these conditions. Helium accounts for 3 ÷ (3 + 7) = 30%. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "求成氖的分数。",
+        "C": "以氖而非总量作分母。",
+        "D": "把两种气体误认为等量。"
+      },
+      "note": "按体积直接换算比例。"
+    },
+    {
+      "key": "c3-basic-005-4",
+      "topicCode": "C-BASIC-005",
+      "skill": "leak_inference",
+      "designedDifficulty": "medium",
+      "zh": [
+        "同一刚性罐中，理想气体由 300 K 升至 360 K，漏气后测得压强恰与初压相同。剩余气体占原物质的量的几分之几？",
+        [
+          "1/6",
+          "6/5",
+          "1",
+          "5/6"
+        ],
+        "初末压强和体积相同，物质的量与温度成反比，故剩余比例为 300 ÷ 360 = 5/6。选 D。"
+      ],
+      "en": [
+        "An ideal gas in a rigid tank warms from 300 K to 360 K. After a leak the pressure equals its original value. What fraction of the initial amount remains?",
+        [
+          "1/6",
+          "6/5",
+          "1",
+          "5/6"
+        ],
+        "With matching pressures and volumes, the amount varies inversely with absolute temperature. The remaining fraction is 300 ÷ 360 = 5/6. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "求成漏掉的比例。",
+        "B": "颠倒温度比。",
+        "C": "忽略温度对压强的补偿。"
+      },
+      "note": "由相同压强反推气量变化。"
+    },
+    {
+      "key": "c3-basic-005-5",
+      "topicCode": "C-BASIC-005",
+      "skill": "gas_mass_comparison",
+      "designedDifficulty": "medium",
+      "zh": [
+        "同温同压时 6 L 氦与多少升氖质量相同？视为理想气体，摩尔质量分别为 4 和 20 g/mol。",
+        [
+          "6 L",
+          "1.2 L",
+          "30 L",
+          "0.3 L"
+        ],
+        "质量相同时体积与摩尔质量成反比，所需体积为 6 × 4 ÷ 20 = 1.2 L。选 B。"
+      ],
+      "en": [
+        "At equal temperature and pressure, what volume of neon has the mass of 6 L of helium? Assume ideal gases with molar masses of 4 and 20 g/mol respectively.",
+        [
+          "6 L",
+          "1.2 L",
+          "30 L",
+          "0.3 L"
+        ],
+        "At equal mass, volume varies inversely with molar mass. Neon occupies 6 × 4 ÷ 20 = 1.2 L. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "混同等质量和等物质的量。",
+        "C": "将摩尔质量比倒置。",
+        "D": "漏乘氦的摩尔质量数值。"
+      },
+      "note": "联立质量关系和气体体积比。"
+    },
+    {
+      "key": "c3-matter-001-1",
+      "topicCode": "C-MATTER-001",
+      "skill": "carbonate_count",
+      "designedDifficulty": "medium",
+      "zh": [
+        "足量稀盐酸分别与等物质的量的碳酸钠、碳酸氢钠完全反应。两者消耗盐酸的物质的量之比是多少？",
+        [
+          "2∶1",
+          "1∶1",
+          "1∶2",
+          "3∶1"
+        ],
+        "碳酸根需结合两个氢离子，碳酸氢根只需再结合一个，故耗酸比为 2∶1。选 A。"
+      ],
+      "en": [
+        "Equal molar amounts of sodium carbonate and sodium hydrogen carbonate react completely with excess dilute hydrochloric acid. In that order, what is the ratio of acid amounts consumed?",
+        [
+          "2∶1",
+          "1∶1",
+          "1∶2",
+          "3∶1"
+        ],
+        "Carbonate accepts two protons while hydrogen carbonate needs only one more. The acid ratio is 2∶1. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "用产生气体的比例代替耗酸比。",
+        "C": "颠倒两种盐的需酸量。",
+        "D": "按碳酸根中氧原子数估算。"
+      },
+      "note": "比较酸式盐与正盐的反应计量。"
+    },
+    {
+      "key": "c3-matter-001-2",
+      "topicCode": "C-MATTER-001",
+      "skill": "quicklime_product",
+      "designedDifficulty": "basic",
+      "zh": [
+        "生石灰吸收水分生成熟石灰，熟石灰的主要成分是什么？",
+        [
+          "CaO",
+          "CaCO₃",
+          "Ca(OH)₂",
+          "CaCl₂"
+        ],
+        "氧化钙与水化合生成氢氧化钙，俗称熟石灰。选 C。"
+      ],
+      "en": [
+        "Quicklime takes up water to form slaked lime. What is the main component of slaked lime?",
+        [
+          "CaO",
+          "CaCO₃",
+          "Ca(OH)₂",
+          "CaCl₂"
+        ],
+        "Hydration of quicklime yields the hydroxide of calcium. This product is called slaked lime. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "写成了起始物。",
+        "B": "把吸水与吸收二氧化碳混淆。",
+        "D": "引入了不存在的氯元素。"
+      },
+      "note": "识别氧化物的水合产物。"
+    },
+    {
+      "key": "c3-matter-001-3",
+      "topicCode": "C-MATTER-001",
+      "skill": "rust_controls",
+      "designedDifficulty": "medium",
+      "zh": [
+        "三组相同铁片分别置于干燥空气、除氧水中隔绝空气、潮湿空气中。只有第三组明显生锈。哪一解释与对照结果一致？",
+        [
+          "只需要水",
+          "只需要氧气",
+          "必须加入食盐",
+          "水和氧气共同参与"
+        ],
+        "干燥组缺水，除氧组缺氧，潮湿空气同时提供这两种条件。选 D。"
+      ],
+      "en": [
+        "Identical iron strips are placed in dry air, in air-free water isolated from air, and in humid air. Only the last rusts visibly. Which explanation fits both controls?",
+        [
+          "Water alone suffices",
+          "Oxygen alone suffices",
+          "Added table salt is essential",
+          "Water and oxygen both participate"
+        ],
+        "Dry air lacks moisture and the isolated water lacks oxygen. Humid air supplies both. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "无法解释除氧水组。",
+        "B": "无法解释干燥空气组。",
+        "C": "第三组未加盐仍生锈。"
+      },
+      "note": "同时解释两组对照。"
+    },
+    {
+      "key": "c3-matter-001-4",
+      "topicCode": "C-MATTER-001",
+      "skill": "salt_acid_switch",
+      "designedDifficulty": "medium",
+      "zh": [
+        "同一瓶无色溶液可能是稀盐酸或氯化钠溶液。用哪种试剂能凭明显不同的现象区分两者？",
+        [
+          "硝酸银溶液",
+          "碳酸钙粉末",
+          "蒸馏水",
+          "氯化钾溶液"
+        ],
+        "碳酸钙遇盐酸放出二氧化碳，在氯化钠溶液中无此现象。选 B。"
+      ],
+      "en": [
+        "A colorless solution is either dilute hydrochloric acid or aqueous sodium chloride. Which reagent gives a clear visible distinction?",
+        [
+          "Silver nitrate solution",
+          "Powdered calcium carbonate",
+          "Distilled water",
+          "Potassium chloride solution"
+        ],
+        "Calcium carbonate releases carbon dioxide with the acid and shows no such bubbling in sodium chloride solution. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "两者都含氯离子。",
+        "C": "稀释两者均无明显变化。",
+        "D": "两者均无明显反应。"
+      },
+      "note": "需排除两者共有的氯离子反应。"
+    },
+    {
+      "key": "c3-matter-001-5",
+      "topicCode": "C-MATTER-001",
+      "skill": "iron_oxide_acid",
+      "designedDifficulty": "basic",
+      "zh": [
+        "红棕色氧化铁 Fe₂O₃ 与足量稀盐酸反应后，溶液中的铁主要以哪种盐存在？",
+        [
+          "FeCl₃",
+          "FeCl₂",
+          "FeSO₄",
+          "Fe(NO₃)₃"
+        ],
+        "此反应中铁保持正三价，盐酸提供氯离子，生成氯化铁。选 A。"
+      ],
+      "en": [
+        "Identify the salt left in solution after red-brown Fe₂O₃ dissolves in an excess of dilute hydrochloric acid.",
+        [
+          "FeCl₃",
+          "FeCl₂",
+          "FeSO₄",
+          "Fe(NO₃)₃"
+        ],
+        "Iron retains its positive trivalent state and chloride comes from the acid, forming ferric chloride. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "误以为铁的价态降低。",
+        "C": "误引入硫酸根。",
+        "D": "把盐酸当成硝酸。"
+      },
+      "note": "判断酸与金属氧化物的生成物。"
+    },
+    {
+      "key": "c3-matter-002-1",
+      "topicCode": "C-MATTER-002",
+      "skill": "identify_aldehyde",
+      "designedDifficulty": "basic",
+      "zh": [
+        "哪种有机物含醛基？",
+        [
+          "CH₃CH₂OH",
+          "CH₃COCH₃",
+          "CH₃CHO",
+          "CH₃COOH"
+        ],
+        "醛基的羰基碳直接连有氢原子，乙醛符合这一结构。选 C。"
+      ],
+      "en": [
+        "Which compound contains an aldehyde group?",
+        [
+          "CH₃CH₂OH",
+          "CH₃COCH₃",
+          "CH₃CHO",
+          "CH₃COOH"
+        ],
+        "In an aldehyde the carbonyl carbon is directly bonded to hydrogen. Ethanal satisfies this requirement. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "混同羟基和醛基。",
+        "B": "把酮的羰基当成醛基。",
+        "D": "把羧基当成醛基。"
+      },
+      "note": "辨认官能团。"
+    },
+    {
+      "key": "c3-matter-002-2",
+      "topicCode": "C-MATTER-002",
+      "skill": "alkyne_bonds",
+      "designedDifficulty": "medium",
+      "zh": [
+        "一分子丙炔 CH₃C≡CH 中，所有原子间共用电子对总数是多少？",
+        [
+          "8",
+          "6",
+          "7",
+          "4"
+        ],
+        "碳氢单键贡献 4 对，碳碳单键贡献 1 对，三键贡献 3 对，共 8 对。选 A。"
+      ],
+      "en": [
+        "How many electron pairs are shared in total between atoms in one molecule of propyne CH₃C≡CH?",
+        [
+          "8",
+          "6",
+          "7",
+          "4"
+        ],
+        "The carbon–hydrogen bonds contribute 4 pairs, the single carbon–carbon bond 1 and the triple bond 3, for 8 pairs. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "把三键当作一对共用电子。",
+        "C": "把三键当作双键。",
+        "D": "只统计碳原子之间的成键电子对。"
+      },
+      "note": "综合隐含氢数和键级。"
+    },
+    {
+      "key": "c3-matter-002-3",
+      "topicCode": "C-MATTER-002",
+      "skill": "butane_skeleton",
+      "designedDifficulty": "medium",
+      "zh": [
+        "只考虑碳骨架的连接方式，分子式为 C₄H₁₀ 的烷烃有几种结构？",
+        [
+          "1",
+          "3",
+          "6",
+          "2"
+        ],
+        "四个碳可连成一条链，也可由一个中心碳连接其余三个碳，所以有 2 种。选 D。"
+      ],
+      "en": [
+        "Considering only carbon connectivity, how many distinct alkane structures have formula C₄H₁₀?",
+        [
+          "1",
+          "3",
+          "6",
+          "2"
+        ],
+        "The carbons form either a chain or a central carbon bonded to the other three. These give 2 structures. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "遗漏支链结构。",
+        "B": "把从另一端编号的同一支链重复计算。",
+        "C": "误将碳原子间任取一对的组合数当成结构数。"
+      },
+      "note": "枚举后排除重复编号。"
+    },
+    {
+      "key": "c3-matter-002-4",
+      "topicCode": "C-MATTER-002",
+      "skill": "ester_fragments",
+      "designedDifficulty": "medium",
+      "zh": [
+        "乙酸甲酯 CH₃COOCH₃ 完全水解为酸和醇，得到哪一对产物？",
+        [
+          "甲酸和乙醇",
+          "乙酸和甲醇",
+          "乙酸和乙醇",
+          "甲酸和甲醇"
+        ],
+        "羰基所在的两碳片段形成乙酸，与氧相连的甲基对应甲醇。选 B。"
+      ],
+      "en": [
+        "Methyl ethanoate CH₃COOCH₃ is hydrolyzed completely to an acid and an alcohol. Which pair forms?",
+        [
+          "Methanoic acid and ethanol",
+          "Ethanoic acid and methanol",
+          "Ethanoic acid and ethanol",
+          "Methanoic acid and methanol"
+        ],
+        "The two-carbon acyl fragment yields ethanoic acid. The methyl group on oxygen corresponds to methanol. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "颠倒酯基两侧的碳归属。",
+        "C": "多算醇中的碳数。",
+        "D": "遗漏羰基旁的甲基。"
+      },
+      "note": "按酯键两侧碳骨架反推产物。"
+    },
+    {
+      "key": "c3-matter-002-5",
+      "topicCode": "C-MATTER-002",
+      "skill": "benzene_class",
+      "designedDifficulty": "basic",
+      "zh": [
+        "苯的分子式为 C₆H₆，六个碳原子构成一个平面六元环，碳碳键等长。苯属于哪一类？",
+        [
+          "饱和链烃",
+          "炔烃",
+          "芳香烃",
+          "酚"
+        ],
+        "苯环是典型的芳香结构，苯只含碳氢元素，属于芳香烃。选 C。"
+      ],
+      "en": [
+        "Benzene, C₆H₆, has a planar ring of six carbons with equal carbon–carbon bond lengths. Which structural class does it belong to?",
+        [
+          "Saturated chain hydrocarbon",
+          "Alkyne",
+          "Aromatic hydrocarbon",
+          "Phenol"
+        ],
+        "Benzene has an aromatic ring and contains no elements other than carbon and hydrogen, making it an aromatic hydrocarbon. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "忽略环状结构。",
+        "B": "以不饱和程度推断存在三键。",
+        "D": "忽略酚中必须有氧。"
+      },
+      "note": "根据环和元素组成分类。"
+    },
+    {
+      "key": "c3-matter-003-1",
+      "topicCode": "C-MATTER-003",
+      "skill": "mixed_iron_valence",
+      "designedDifficulty": "medium",
+      "zh": [
+        "将 Fe₃O₄ 中的铁看作正二价和正三价，氧为负二价。两种铁按低价到高价的个数比是多少？",
+        [
+          "2∶1",
+          "1∶1",
+          "3∶4",
+          "1∶2"
+        ],
+        "四个氧合计为 −8，铁的总价必须为 +8。需要一个二价铁和两个三价铁，比例为 1∶2。选 D。"
+      ],
+      "en": [
+        "In Fe₃O₄, iron has oxidation states of positive two and positive three. Oxygen is negative two. What is the ratio of lower to higher oxidation state iron atoms?",
+        [
+          "2∶1",
+          "1∶1",
+          "3∶4",
+          "1∶2"
+        ],
+        "Four oxygen atoms contribute −8, so iron must contribute +8. One divalent and two trivalent iron atoms supply this charge, in the ratio 1∶2. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "该组合正电荷总量不足。",
+        "B": "误认为两种价态数量相同。",
+        "C": "使用了铁氧原子比。"
+      },
+      "note": "结合铁原子数与电中性。"
+    },
+    {
+      "key": "c3-matter-003-2",
+      "topicCode": "C-MATTER-003",
+      "skill": "carbon_change",
+      "designedDifficulty": "medium",
+      "zh": [
+        "碳在甲烷变成二氧化碳时化合价由 −4 变为 +4。按每摩尔碳计，形式上转移了多少摩尔电子？",
+        [
+          "8 mol",
+          "0 mol",
+          "4 mol",
+          "2 mol"
+        ],
+        "化合价跨过零点，升高量为 4 − (−4) = 8，对应失去 8 mol 电子。选 A。"
+      ],
+      "en": [
+        "Carbon changes from −4 in methane to +4 in carbon dioxide. How many moles of electrons are formally transferred per mole of carbon?",
+        [
+          "8 mol",
+          "0 mol",
+          "4 mol",
+          "2 mol"
+        ],
+        "The rise across zero is 4 − (−4) = 8, corresponding to a loss of 8 mol of electrons. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "直接相加两个有符号的价态。",
+        "C": "只算到零价为止。",
+        "D": "按氧原子数计电子。"
+      },
+      "note": "需计算跨零的价态差。"
+    },
+    {
+      "key": "c3-matter-003-3",
+      "topicCode": "C-MATTER-003",
+      "skill": "water_oxygen",
+      "designedDifficulty": "basic",
+      "zh": [
+        "水分子中的氧转化为氧气时，该氧发生了什么变化？",
+        [
+          "化合价降低，被还原",
+          "化合价升高，被氧化",
+          "化合价不变",
+          "化合价升高，被还原"
+        ],
+        "水中的氧为负二价，单质中的氧为零价，由低价变到高价属于氧化。选 B。"
+      ],
+      "en": [
+        "What happens to the oxygen in water when it becomes elemental oxygen gas?",
+        [
+          "Its oxidation number falls and it is reduced",
+          "Its oxidation number rises and it is oxidized",
+          "Its oxidation number is unchanged",
+          "Its oxidation number rises and it is reduced"
+        ],
+        "Oxygen goes from negative two in water to zero in the element. An increase in oxidation number is oxidation. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "颠倒反应物与生成物。",
+        "C": "混淆元素种类和价态。",
+        "D": "混同氧化与还原。"
+      },
+      "note": "由两端价态辨别过程。"
+    },
+    {
+      "key": "c3-matter-003-4",
+      "topicCode": "C-MATTER-003",
+      "skill": "redox_partner",
+      "designedDifficulty": "medium",
+      "zh": [
+        "若唯一的氧化过程是每个锌原子失去两个电子，唯一的还原过程是每个银离子得到一个电子，则 0.15 mol 锌被氧化时有多少银离子被还原？",
+        [
+          "0.075 mol",
+          "0.15 mol",
+          "0.30 mol",
+          "0.60 mol"
+        ],
+        "每个锌原子提供的电子恰够两个银离子接受，银离子的量为 0.15 × 2 = 0.30 mol。选 C。"
+      ],
+      "en": [
+        "Each zinc atom loses two electrons and each silver ion gains one, with no other redox processes. What amount of silver ions is reduced when 0.15 mol of zinc is oxidized?",
+        [
+          "0.075 mol",
+          "0.15 mol",
+          "0.30 mol",
+          "0.60 mol"
+        ],
+        "One zinc atom supplies enough electrons for two silver ions, so the amount reduced is 0.15 × 2 = 0.30 mol. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "倒用电子计量比。",
+        "B": "按粒子一比一计。",
+        "D": "将锌的电子数重复乘入。"
+      },
+      "note": "用电子守恒连接两个半反应。"
+    },
+    {
+      "key": "c3-matter-003-5",
+      "topicCode": "C-MATTER-003",
+      "skill": "opposite_states",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某元素由单质生成两种产物，化合价分别变为 +1 和 −1，其他元素价态不变。进入两种产物的该元素原子数之比是多少？",
+        [
+          "1∶2",
+          "2∶1",
+          "1∶3",
+          "1∶1"
+        ],
+        "每个被氧化的原子失去一个电子，每个被还原的原子接受一个电子，因而原子数相同。选 D。"
+      ],
+      "en": [
+        "An element in its free state forms products in which its oxidation numbers are +1 and −1. All other elements keep their oxidation numbers. What is the ratio of its atom counts in the two products?",
+        [
+          "1∶2",
+          "2∶1",
+          "1∶3",
+          "1∶1"
+        ],
+        "Each oxidized atom loses one electron and each reduced atom accepts one. Their counts must match. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "还原方向多计一份原子。",
+        "B": "氧化方向多计一份原子。",
+        "C": "未使总得失电子数相等。"
+      },
+      "note": "由升降幅度反推粒子数比。"
+    },
+    {
+      "key": "c3-matter-004-1",
+      "topicCode": "C-MATTER-004",
+      "skill": "sulfate_distinguish",
+      "designedDifficulty": "medium",
+      "zh": [
+        "用硝酸钡溶液区分硫酸钠与碳酸钠，两者都出现白色沉淀。加入足量稀硝酸后，哪项观察支持原溶液是硫酸钠？",
+        [
+          "沉淀消失并放出气体",
+          "白色沉淀保留",
+          "沉淀变为红褐色",
+          "溶液变蓝"
+        ],
+        "硫酸钡在稀硝酸中难溶，碳酸钡会被酸溶解，故酸处理能区分两者。选 B。"
+      ],
+      "en": [
+        "Barium nitrate gives white precipitates with both sodium sulfate and sodium carbonate. After excess dilute nitric acid is added, which observation supports identifying sodium sulfate?",
+        [
+          "The solid disappears with gas evolution",
+          "The white solid persists",
+          "The precipitate turns reddish brown",
+          "The solution turns blue"
+        ],
+        "Barium sulfate resists dilute nitric acid whereas barium carbonate dissolves. Persistence identifies the sulfate here. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "对应的是碳酸钡与酸的反应。",
+        "C": "误用了铁离子的特征。",
+        "D": "未考虑体系中没有铜离子。"
+      },
+      "note": "先判断共同现象再利用酸中溶解性差异。"
+    },
+    {
+      "key": "c3-matter-004-2",
+      "topicCode": "C-MATTER-004",
+      "skill": "residual_ions",
+      "designedDifficulty": "medium",
+      "zh": [
+        "溶液中有 0.30 mol 氯离子，加入含 0.20 mol 银离子的硝酸银溶液。忽略沉淀溶解且无其他反应，滤液还含多少氯离子？",
+        [
+          "0 mol",
+          "0.20 mol",
+          "0.10 mol",
+          "0.50 mol"
+        ],
+        "银离子等量消耗氯离子，滤去氯化银后余下 0.30 − 0.20 = 0.10 mol 氯离子。选 C。"
+      ],
+      "en": [
+        "A solution contains 0.30 mol of chloride ions. Silver nitrate supplies 0.20 mol of silver ions. Neglect precipitate solubility and other reactions. How much chloride remains in the filtrate?",
+        [
+          "0 mol",
+          "0.20 mol",
+          "0.10 mol",
+          "0.50 mol"
+        ],
+        "Silver removes an equal amount of chloride as silver chloride. The filtrate retains 0.30 − 0.20 = 0.10 mol of chloride. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "未判断银离子是否足量。",
+        "B": "把沉淀量当作剩余量。",
+        "D": "把两种反应离子的量相加。"
+      },
+      "note": "用沉淀关系求反应后离子余量。"
+    },
+    {
+      "key": "c3-matter-004-3",
+      "topicCode": "C-MATTER-004",
+      "skill": "weak_acid_notation",
+      "designedDifficulty": "basic",
+      "zh": [
+        "写乙酸溶液与氢氧化钠溶液反应的净离子方程式时，反应物乙酸应怎样表示？",
+        [
+          "CH₃COOH",
+          "H⁺",
+          "CH₃COO⁻",
+          "OH⁻"
+        ],
+        "乙酸是弱电解质，在净离子方程式的反应物一侧保留分子式。选 A。"
+      ],
+      "en": [
+        "In the net ionic equation for aqueous ethanoic acid reacting with sodium hydroxide, how should the reactant ethanoic acid be written?",
+        [
+          "CH₃COOH",
+          "H⁺",
+          "CH₃COO⁻",
+          "OH⁻"
+        ],
+        "Ethanoic acid ionizes only partially, so it remains in molecular form on the reactant side. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "按强酸完全拆写。",
+        "C": "只写酸失去氢离子后的部分。",
+        "D": "混淆酸和碱。"
+      },
+      "note": "辨认弱酸的书写规则。"
+    },
+    {
+      "key": "c3-matter-004-4",
+      "topicCode": "C-MATTER-004",
+      "skill": "sequence_cloud",
+      "designedDifficulty": "medium",
+      "zh": [
+        "向碳酸钠溶液中加入适量氯化钙，出现白色沉淀。再加入足量稀盐酸，沉淀怎样变化？",
+        [
+          "不发生变化",
+          "转为蓝色沉淀",
+          "溶解但无气体生成",
+          "溶解且产生气泡"
+        ],
+        "白色固体是碳酸钙，遇足量酸转化为可溶性钙盐，同时释放二氧化碳。选 D。"
+      ],
+      "en": [
+        "Calcium chloride produces a white precipitate in sodium carbonate solution. What happens to the precipitate when excess dilute hydrochloric acid is added?",
+        [
+          "It remains unchanged",
+          "It becomes a blue solid",
+          "It dissolves without gas formation",
+          "It dissolves with bubbling"
+        ],
+        "Acid breaks down the carbonate precipitate. Calcium ions return to solution while escaping carbon dioxide accounts for the bubbles. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略碳酸盐与酸的反应。",
+        "B": "引入了体系没有的显色离子。",
+        "C": "只考虑生成可溶性盐。"
+      },
+      "note": "需先识别固体再推断现象。"
+    },
+    {
+      "key": "c3-matter-004-5",
+      "topicCode": "C-MATTER-004",
+      "skill": "solution_color",
+      "designedDifficulty": "basic",
+      "zh": [
+        "仅含一种溶质的稀水溶液显蓝色。哪种溶质最符合这一观察？",
+        [
+          "氯化钠",
+          "硫酸铜",
+          "硝酸钾",
+          "硫酸镁"
+        ],
+        "水合铜离子使溶液显蓝色，其余三种盐的稀水溶液均无色。选 B。"
+      ],
+      "en": [
+        "A dilute aqueous solution with one solute appears blue. Which solute best fits this observation?",
+        [
+          "Sodium chloride",
+          "Copper sulfate",
+          "Potassium nitrate",
+          "Magnesium sulfate"
+        ],
+        "Hydrated copper ions give a blue solution. Dilute solutions of the other listed salts are colorless. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "钠离子在水溶液中无色。",
+        "C": "误将焰色与溶液颜色混淆。",
+        "D": "误把蓝色归于硫酸根。"
+      },
+      "note": "识别水合离子的颜色。"
+    },
+    {
+      "key": "c3-theory-001-1",
+      "topicCode": "C-THEORY-001",
+      "skill": "isotope_average",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某元素只有两种同位素，相对原子质量近似取 20 和 22，原子数分别占 90% 和 10%。该元素平均相对原子质量约为多少？",
+        [
+          "21.0",
+          "21.8",
+          "20.2",
+          "18.0"
+        ],
+        "按原子数占比加权，得到 20 × 0.90 + 22 × 0.10 = 20.2。选 C。"
+      ],
+      "en": [
+        "An element has only two isotopes with approximate relative masses of 20 and 22. Their atomic abundances are 90% and 10%, respectively. Estimate the relative atomic mass.",
+        [
+          "21.0",
+          "21.8",
+          "20.2",
+          "18.0"
+        ],
+        "Weight each isotope by its abundance to obtain 20 × 0.90 + 22 × 0.10 = 20.2. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "取等权平均。",
+        "B": "调换丰度。",
+        "D": "只计算第一种同位素的贡献。"
+      },
+      "note": "从丰度推算平均值。"
+    },
+    {
+      "key": "c3-theory-001-2",
+      "topicCode": "C-THEORY-001",
+      "skill": "anion_identity",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某单原子阴离子带两个单位负电荷，共有 18 个电子。该原子的核电荷数是多少？",
+        [
+          "20",
+          "18",
+          "9",
+          "16"
+        ],
+        "阴离子比质子多两个电子，因此质子数为 18 − 2 = 16。选 D。"
+      ],
+      "en": [
+        "A monatomic ion with two negative charges contains 18 electrons. What is its nuclear charge number?",
+        [
+          "20",
+          "18",
+          "9",
+          "16"
+        ],
+        "There are two more electrons than protons. The proton count is 18 − 2 = 16. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "误当成阳离子。",
+        "B": "假定粒子不带电。",
+        "C": "将电子数除以电荷数。"
+      },
+      "note": "由电荷反推质子数。"
+    },
+    {
+      "key": "c3-theory-001-3",
+      "topicCode": "C-THEORY-001",
+      "skill": "halogen_family",
+      "designedDifficulty": "basic",
+      "zh": [
+        "某中性原子的电子层排布为 2、8、7。下列哪种元素与它同主族？",
+        [
+          "氟",
+          "硫",
+          "氩",
+          "钠"
+        ],
+        "最外层为七个电子，与氟相同，二者均属于卤族。选 A。"
+      ],
+      "en": [
+        "A neutral atom has shell populations of 2, 8, 7. Which element belongs to the same main group?",
+        [
+          "Fluorine",
+          "Sulfur",
+          "Argon",
+          "Sodium"
+        ],
+        "Seven outer electrons identify a halogen. Fluorine also has seven valence electrons. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "误选同周期的相邻元素。",
+        "C": "把接近满层当成满层。",
+        "D": "按电子层数相同来选。"
+      },
+      "note": "由最外层确定族。"
+    },
+    {
+      "key": "c3-theory-001-4",
+      "topicCode": "C-THEORY-001",
+      "skill": "period_trend_oxide",
+      "designedDifficulty": "medium",
+      "zh": [
+        "比较同周期的钠、镁、铝，按金属性变化推断，哪种氢氧化物具有最强的碱性？",
+        [
+          "Mg(OH)₂",
+          "NaOH",
+          "Al(OH)₃",
+          "三者一样强"
+        ],
+        "从钠到铝，金属性减弱，对应氢氧化物的碱性也减弱，氢氧化钠最强。选 B。"
+      ],
+      "en": [
+        "Consider sodium, magnesium and aluminum in one period. From the trend in metallic character, which hydroxide is the most basic?",
+        [
+          "Mg(OH)₂",
+          "NaOH",
+          "Al(OH)₃",
+          "All equally basic"
+        ],
+        "Metallic character declines from sodium to aluminum, as does the basicity of these hydroxides. Sodium hydroxide is the strongest base here. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "以羟基个数代替碱性。",
+        "C": "忽略两性与周期趋势。",
+        "D": "误以为同周期性质相同。"
+      },
+      "note": "将周期趋势迁移到化合物性质。"
+    },
+    {
+      "key": "c3-theory-001-5",
+      "topicCode": "C-THEORY-001",
+      "skill": "isotope_difference",
+      "designedDifficulty": "basic",
+      "zh": [
+        "两种氯原子的质量数分别为 35 和 37。若质子数相同，较重原子比另一个多什么？",
+        [
+          "两个质子",
+          "两个电子",
+          "两个中子",
+          "一个质子和一个中子"
+        ],
+        "质量数是质子数与中子数之和，差值 37 − 35 = 2 完全来自中子。选 C。"
+      ],
+      "en": [
+        "Two chlorine atoms have mass numbers 35 and 37. With equal proton counts, what extra particles does the heavier atom have?",
+        [
+          "Two protons",
+          "Two electrons",
+          "Two neutrons",
+          "One proton and one neutron"
+        ],
+        "Mass number counts protons and neutrons. The difference of 37 − 35 = 2 comes entirely from neutrons. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "违反同元素质子数相等的条件。",
+        "B": "电子数不计入质量数。",
+        "D": "改变了元素种类。"
+      },
+      "note": "由质量数差分析核组成。"
+    },
+    {
+      "key": "c3-theory-002-1",
+      "topicCode": "C-THEORY-002",
+      "skill": "dual_bond_types",
+      "designedDifficulty": "medium",
+      "zh": [
+        "哪种晶体在离子之间有离子键，同时在多原子离子内部有共价键？",
+        [
+          "KBr",
+          "冰",
+          "金刚石",
+          "NH₄Cl"
+        ],
+        "铵根内氮和氢共用电子，铵根与氯离子之间存在静电吸引。选 D。"
+      ],
+      "en": [
+        "Which crystal has ionic bonding between ions and covalent bonding within a polyatomic ion?",
+        [
+          "KBr",
+          "Ice",
+          "Diamond",
+          "NH₄Cl"
+        ],
+        "Nitrogen and hydrogen share electrons inside ammonium. Ammonium and chloride ions attract electrostatically. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "两种离子都是单原子离子。",
+        "B": "混淆氢键和离子键。",
+        "C": "忽略共价网络中没有离子。"
+      },
+      "note": "区分离子内部与离子之间。"
+    },
+    {
+      "key": "c3-theory-002-2",
+      "topicCode": "C-THEORY-002",
+      "skill": "linear_dipole",
+      "designedDifficulty": "medium",
+      "zh": [
+        "二氧化碳分子是直线形，两个碳氧键相同且方向相反。分子与键的极性如何？",
+        [
+          "键有极性，分子无极性",
+          "键和分子均有极性",
+          "键和分子均无极性",
+          "键无极性，分子有极性"
+        ],
+        "氧吸引共用电子的能力较强，单个键有极性，但对称分布使偶极矩相互抵消。选 A。"
+      ],
+      "en": [
+        "A carbon dioxide molecule is linear with two identical carbon–oxygen bonds pointing in opposite directions. How are the bonds and molecule classified?",
+        [
+          "Polar bonds, nonpolar molecule",
+          "Polar bonds and polar molecule",
+          "Nonpolar bonds and nonpolar molecule",
+          "Nonpolar bonds, polar molecule"
+        ],
+        "Oxygen attracts shared electrons more strongly. The two bond dipoles cancel because of the symmetry. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略键偶极的抵消。",
+        "C": "由整体无极性反推每个键无极性。",
+        "D": "将两个层次的结论颠倒。"
+      },
+      "note": "需从键的极性推断分子整体。"
+    },
+    {
+      "key": "c3-theory-002-3",
+      "topicCode": "C-THEORY-002",
+      "skill": "graphite_layers",
+      "designedDifficulty": "basic",
+      "zh": [
+        "石墨层内容易保持完整而层间易滑动。哪种相互作用相对较弱？",
+        [
+          "层内碳碳共价键",
+          "层与层之间的吸引",
+          "碳原子核内的作用力",
+          "层间离子键"
+        ],
+        "层内有牢固的共价网络，较弱的层间吸引使各层能相对滑动。选 B。"
+      ],
+      "en": [
+        "Graphite sheets tend to stay intact but slide past one another. Which interaction is relatively weak?",
+        [
+          "Covalent bonds within a sheet",
+          "Attraction between sheets",
+          "Forces within carbon nuclei",
+          "Ionic bonds between sheets"
+        ],
+        "Each sheet is a strong covalent network. Weaker attractions between sheets permit sliding. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "混淆层内和层间作用。",
+        "C": "把宏观滑动误归因于原子核变化。",
+        "D": "不存在所假设的离子晶格。"
+      },
+      "note": "识别层状结构中的弱作用。"
+    },
+    {
+      "key": "c3-theory-002-4",
+      "topicCode": "C-THEORY-002",
+      "skill": "halogen_boiling",
+      "designedDifficulty": "medium",
+      "zh": [
+        "氟、氯、溴的单质都是非极性双原子分子，电子云依次更易变形。相同压强下，哪种单质的沸点最高？",
+        [
+          "氟",
+          "氯",
+          "溴",
+          "沸点相等"
+        ],
+        "溴分子的电子云最易变形，分子间色散力最强，汽化需要克服的吸引最大。选 C。"
+      ],
+      "en": [
+        "Elemental fluorine, chlorine and bromine have nonpolar diatomic molecules of increasing polarizability in that order. At the same pressure, which has the highest boiling point?",
+        [
+          "Fluorine",
+          "Chlorine",
+          "Bromine",
+          "Identical boiling points"
+        ],
+        "Bromine has the most easily distorted electron cloud. This maximizes dispersion attraction and raises the boiling point. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "以元素吸引成键电子的能力判断沸点。",
+        "B": "未沿给定趋势比较至最后。",
+        "D": "以分子原子数相同推断分子间作用相同。"
+      },
+      "note": "从电子云性质联系沸点。"
+    },
+    {
+      "key": "c3-theory-002-5",
+      "topicCode": "C-THEORY-002",
+      "skill": "iodine_solvent",
+      "designedDifficulty": "basic",
+      "zh": [
+        "碘分子无极性。仅按相似相溶规律，碘更容易溶入哪种介质？",
+        [
+          "非极性有机溶剂",
+          "纯水",
+          "稀食盐水",
+          "稀糖水"
+        ],
+        "非极性碘分子与非极性溶剂在分子间作用类型上更相近。选 A。"
+      ],
+      "en": [
+        "Iodine molecules are nonpolar. Using the like-dissolves-like rule, which medium should dissolve iodine most readily?",
+        [
+          "A nonpolar organic solvent",
+          "Pure water",
+          "Dilute table salt solution",
+          "Dilute sugar solution"
+        ],
+        "Nonpolar iodine is best matched by a solvent with similar intermolecular interactions, here the nonpolar organic liquid. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "忽略水分子有极性。",
+        "C": "将离子存在误作非极性环境。",
+        "D": "糖水仍以水为溶剂。"
+      },
+      "note": "应用相似相溶规律。"
+    },
+    {
+      "key": "c3-theory-003-1",
+      "topicCode": "C-THEORY-003",
+      "skill": "molar_rate",
+      "designedDifficulty": "medium",
+      "zh": [
+        "恒容反应中，某反应物的浓度在 40 s 内由 0.80 mol/L 降至 0.28 mol/L。这段时间它的平均消耗速率是多少？",
+        [
+          "0.020 mol/(L·s)",
+          "0.013 mol/(L·s)",
+          "0.007 mol/(L·s)",
+          "0.52 mol/(L·s)"
+        ],
+        "取浓度减少量除以时间，得到 (0.80 − 0.28) ÷ 40 = 0.013 mol/(L·s)。选 B。"
+      ],
+      "en": [
+        "At constant volume, a reactant concentration falls from 0.80 mol/L to 0.28 mol/L over 40 s. What is its average rate of disappearance?",
+        [
+          "0.020 mol/(L·s)",
+          "0.013 mol/(L·s)",
+          "0.007 mol/(L·s)",
+          "0.52 mol/(L·s)"
+        ],
+        "Divide the drop in concentration by elapsed time, (0.80 − 0.28) ÷ 40 = 0.013 mol/(L·s). Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "直接使用初浓度。",
+        "C": "直接使用末浓度。",
+        "D": "漏除时间。"
+      },
+      "note": "先求变化量再换算速率。"
+    },
+    {
+      "key": "c3-theory-003-2",
+      "topicCode": "C-THEORY-003",
+      "skill": "inert_constant_volume",
+      "designedDifficulty": "medium",
+      "zh": [
+        "理想气体反应在恒温恒容容器中达到平衡，此时加入不参与反应的氦气。平衡如何移动？",
+        [
+          "向气体量少的一侧移动",
+          "向气体量多的一侧移动",
+          "必向生成物方向移动",
+          "不移动"
+        ],
+        "氦气增加总压，各反应气体的浓度与分压却保持原值，平衡不受影响。选 D。"
+      ],
+      "en": [
+        "A rigid vessel holds an equilibrated mixture of ideal gases. Predict the direction of any shift upon introducing inert helium without changing the temperature.",
+        [
+          "Toward fewer gas molecules",
+          "Toward more gas molecules",
+          "Always toward products",
+          "No shift"
+        ],
+        "Helium raises the total pressure while each reacting species retains its concentration and partial pressure. Equilibrium is maintained. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "把总压升高等同压缩。",
+        "B": "误设容器膨胀。",
+        "C": "把氦气当成反应物。"
+      },
+      "note": "区分总压和反应气体分压。"
+    },
+    {
+      "key": "c3-theory-003-3",
+      "topicCode": "C-THEORY-003",
+      "skill": "heat_sign_inference",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某可逆反应在恒压下升温，重新平衡后产物的物质的量减少。只有这一反应发生，正反应的热效应是什么？",
+        [
+          "放热",
+          "吸热",
+          "热效应为零",
+          "由催化剂决定"
+        ],
+        "升温有利于吸热方向，产物减少说明逆向吸热，故正向放热。选 A。"
+      ],
+      "en": [
+        "Heating a reversible system at constant pressure lowers the amount of product at the new equilibrium. Only this reaction occurs. What does this imply about the forward reaction?",
+        [
+          "Exothermic",
+          "Endothermic",
+          "No heat effect",
+          "Determined by the catalyst"
+        ],
+        "The product is consumed as the mixture absorbs added heat. Thus the reverse process absorbs heat and the forward process releases it. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "把升温有利的逆向当成正向。",
+        "C": "忽略平衡组成随温度改变。",
+        "D": "催化剂不决定反应热。"
+      },
+      "note": "由平衡变化反推热效应。"
+    },
+    {
+      "key": "c3-theory-003-4",
+      "topicCode": "C-THEORY-003",
+      "skill": "control_rate",
+      "designedDifficulty": "basic",
+      "zh": [
+        "研究浓度对反应初速的影响。已知温度和固体颗粒大小也影响初速，应选哪一组对照？",
+        [
+          "同时改变浓度和温度",
+          "只改变颗粒大小",
+          "只改变溶液浓度",
+          "三项都改变"
+        ],
+        "保持温度、颗粒大小及其他条件相同，只让浓度有差异，才能归因于浓度。选 C。"
+      ],
+      "en": [
+        "To study how concentration affects initial rate, temperature and solid particle size are also known to matter. Which comparison isolates concentration?",
+        [
+          "Change both concentration and temperature",
+          "Change particle size alone",
+          "Vary only solution concentration",
+          "Change all three variables"
+        ],
+        "Hold temperature, grain size and all other conditions constant so the rate difference can be attributed to concentration. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "引入温度变量。",
+        "B": "未改变目标变量。",
+        "D": "无法分离各因素的作用。"
+      },
+      "note": "辨认单一变量实验。"
+    },
+    {
+      "key": "c3-theory-003-5",
+      "topicCode": "C-THEORY-003",
+      "skill": "equal_gas_moles",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某可逆气相反应每消耗两份气体恰生成两份气体。理想气体体系等温压缩到原体积的一半并重新平衡，反应物的平衡转化率怎样变化？",
+        [
+          "必定上升",
+          "保持不变",
+          "必定下降",
+          "变为零"
+        ],
+        "两侧气体计量数总和相同，压缩时各分压同比增加，平衡组成不变。选 B。"
+      ],
+      "en": [
+        "A piston halves the volume at constant temperature. In a reversible system of ideal gases, two moles are formed per two moles consumed. How is the final fraction converted affected?",
+        [
+          "It always increases",
+          "It stays the same",
+          "It always decreases",
+          "It drops to zero"
+        ],
+        "Equal gas stoichiometric totals make the common pressure factor cancel, so the equilibrium composition is unchanged. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "误以为加压总能提高转化率。",
+        "C": "误判反应前后气体总量。",
+        "D": "混淆压缩和完全逆反应。"
+      },
+      "note": "从反应前后气体计量数判断压缩效果。"
+    },
+    {
+      "key": "c3-theory-004-1",
+      "topicCode": "C-THEORY-004",
+      "skill": "dissociation_degree",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某一元弱酸初始浓度为 0.20 mol/L，平衡时有 5% 的酸分子电离。忽略水的电离，氢离子浓度是多少？",
+        [
+          "0.20 mol/L",
+          "0.19 mol/L",
+          "0.05 mol/L",
+          "0.010 mol/L"
+        ],
+        "每个电离的酸分子贡献一个氢离子，所以浓度为 0.20 × 0.05 = 0.010 mol/L。选 D。"
+      ],
+      "en": [
+        "A weak monoprotic acid has an initial concentration of 0.20 mol/L and is 5% ionized at equilibrium. Ignoring water ionization, find the hydrogen ion concentration.",
+        [
+          "0.20 mol/L",
+          "0.19 mol/L",
+          "0.05 mol/L",
+          "0.010 mol/L"
+        ],
+        "Each ionized molecule supplies one proton. Its contribution to concentration is 0.20 × 0.05 = 0.010 mol/L. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "误设全部电离。",
+        "B": "算出未电离部分。",
+        "C": "把电离百分比直接当成浓度。"
+      },
+      "note": "将电离程度与初始浓度结合。"
+    },
+    {
+      "key": "c3-theory-004-2",
+      "topicCode": "C-THEORY-004",
+      "skill": "common_ion_effect",
+      "designedDifficulty": "medium",
+      "zh": [
+        "在稀乙酸中加入少量乙酸钠固体，温度不变且忽略体积变化。乙酸分子的电离平衡如何响应？",
+        [
+          "向生成乙酸分子的方向移动",
+          "向生成更多氢离子的方向移动",
+          "完全不移动",
+          "乙酸全部电离"
+        ],
+        "盐提供乙酸根，使电离产物浓度升高，部分乙酸根与氢离子重新结合。选 A。"
+      ],
+      "en": [
+        "A little solid sodium ethanoate dissolves in dilute ethanoic acid at fixed temperature and negligible volume change. How does the ionization equilibrium of the acid respond?",
+        [
+          "It shifts toward molecular acid",
+          "It shifts toward forming more hydrogen ions",
+          "It does not shift",
+          "The acid ionizes completely"
+        ],
+        "The salt supplies ethanoate ions, a product of ionization. Some recombine with hydrogen ions to form acid molecules. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "把增加产物当成增加反应物。",
+        "C": "忽略盐提供的乙酸根。",
+        "D": "误以为强电解质能使弱酸完全电离。"
+      },
+      "note": "结合同离子和电离平衡判断。"
+    },
+    {
+      "key": "c3-theory-004-3",
+      "topicCode": "C-THEORY-004",
+      "skill": "melt_species",
+      "designedDifficulty": "basic",
+      "zh": [
+        "只考虑熔融氯化钠中的主要带电粒子，它们分别是什么？",
+        [
+          "钠原子和氯原子",
+          "自由电子和钠原子",
+          "钠离子和氯离子",
+          "氢离子和氢氧根"
+        ],
+        "熔融时离子可自由运动，阳离子是钠离子，阴离子是氯离子。选 C。"
+      ],
+      "en": [
+        "Which particles are the principal charge carriers in molten sodium chloride?",
+        [
+          "Sodium and chlorine atoms",
+          "Free electrons and sodium atoms",
+          "Sodium ions and chloride ions",
+          "Hydrogen and hydroxide ions"
+        ],
+        "Melting frees the lattice ions to move. The positive and negative carriers are sodium and chloride ions respectively. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "中性原子不能承担净电荷。",
+        "B": "套用了金属导电模型。",
+        "D": "将熔融盐误当作水。"
+      },
+      "note": "识别熔融物中的载流粒子。"
+    },
+    {
+      "key": "c3-theory-004-4",
+      "topicCode": "C-THEORY-004",
+      "skill": "mix_chloride",
+      "designedDifficulty": "medium",
+      "zh": [
+        "等体积的 0.10 mol/L 氯化钠溶液与 0.10 mol/L 氯化镁溶液混合。假定体积相加且完全电离，氯离子浓度是多少？",
+        [
+          "0.10 mol/L",
+          "0.15 mol/L",
+          "0.20 mol/L",
+          "0.30 mol/L"
+        ],
+        "两份溶液的氯离子浓度分别为 0.10 和 0.20 mol/L，等体积混合得 0.15 mol/L。选 B。"
+      ],
+      "en": [
+        "Equal volumes of 0.10 mol/L sodium chloride and 0.10 mol/L magnesium chloride solutions are mixed. Assume additive volumes and complete dissociation. Find the chloride concentration.",
+        [
+          "0.10 mol/L",
+          "0.15 mol/L",
+          "0.20 mol/L",
+          "0.30 mol/L"
+        ],
+        "The original chloride concentrations are 0.10 and 0.20 mol/L. Equal volumes give their mean of 0.15 mol/L. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "漏算氯化镁的第二个氯离子。",
+        "C": "直接采用氯化镁溶液的氯离子浓度。",
+        "D": "未除以合并后的总体积倍数。"
+      },
+      "note": "同时处理电离系数和混合体积。"
+    },
+    {
+      "key": "c3-theory-004-5",
+      "topicCode": "C-THEORY-004",
+      "skill": "electroneutral_mix",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某溶液主要离子只有钠离子、镁离子和硝酸根，前两者浓度依次为 0.12 和 0.04 mol/L。忽略其他离子，硝酸根浓度是多少？",
+        [
+          "0.16 mol/L",
+          "0.08 mol/L",
+          "0.28 mol/L",
+          "0.20 mol/L"
+        ],
+        "由溶液电中性，硝酸根浓度应等于正电荷浓度，即 0.12 + 2 × 0.04 = 0.20 mol/L。选 D。"
+      ],
+      "en": [
+        "The only significant ions in a solution are sodium, magnesium and nitrate. The first two have concentrations of 0.12 and 0.04 mol/L respectively. Find the nitrate concentration.",
+        [
+          "0.16 mol/L",
+          "0.08 mol/L",
+          "0.28 mol/L",
+          "0.20 mol/L"
+        ],
+        "Each nitrate balances one positive charge. Charge balance gives 0.12 + 2 × 0.04 = 0.20 mol/L. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略镁离子的二价电荷。",
+        "B": "错误地将两种正电荷相减。",
+        "C": "加倍了钠离子而非镁离子的贡献。"
+      },
+      "note": "利用不同价态的电荷平衡。"
+    },
+    {
+      "key": "c3-exp-001-1",
+      "topicCode": "C-EXP-001",
+      "skill": "flask_overfill",
+      "designedDifficulty": "medium",
+      "zh": [
+        "用容量瓶配制一定浓度的糖水，定容时水面超过刻度线，又从混匀后的溶液中移出多余部分至刻度。此时浓度如何？",
+        [
+          "仍偏低",
+          "恰好恢复",
+          "偏高",
+          "无法判断高低"
+        ],
+        "加水过量已使浓度降低。取走均匀溶液同时带走糖和水，不会提高剩余液的浓度。选 A。"
+      ],
+      "en": [
+        "A sugar solution is made in a volumetric flask, but water is added past the mark. After mixing, excess solution is removed down to the mark. How does the concentration compare with the target?",
+        [
+          "Still too low",
+          "Exactly restored",
+          "Too high",
+          "Direction unknown"
+        ],
+        "Excess water dilutes the sugar. Removing a homogeneous portion takes away both sugar and water in proportion, leaving the lower concentration unchanged. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "误以为移出的只有水。",
+        "C": "误以为取出后溶质全部保留。",
+        "D": "忽略混匀后各部分浓度相同。"
+      },
+      "note": "分两步分析误差方向。"
+    },
+    {
+      "key": "c3-exp-001-2",
+      "topicCode": "C-EXP-001",
+      "skill": "burette_difference",
+      "designedDifficulty": "basic",
+      "zh": [
+        "滴定管的刻度由上向下递增，初读数为 1.30 mL，末读数为 18.95 mL，无气泡或漏液。放出了多少液体？",
+        [
+          "18.95 mL",
+          "20.25 mL",
+          "17.65 mL",
+          "1.30 mL"
+        ],
+        "滴定管的放液量取末读数减去初读数，即 18.95 − 1.30 = 17.65 mL。选 C。"
+      ],
+      "en": [
+        "A burette scale increases downward. Readings change from 1.30 mL to 18.95 mL without bubbles or leaks. What volume was delivered?",
+        [
+          "18.95 mL",
+          "20.25 mL",
+          "17.65 mL",
+          "1.30 mL"
+        ],
+        "Delivered volume is the change in scale reading, 18.95 − 1.30 = 17.65 mL. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "未扣除初始读数。",
+        "B": "错误地将读数相加。",
+        "D": "误取初读数为放液量。"
+      },
+      "note": "根据刻度方向作差。"
+    },
+    {
+      "key": "c3-exp-001-3",
+      "topicCode": "C-EXP-001",
+      "skill": "wet_pipette",
+      "designedDifficulty": "medium",
+      "zh": [
+        "移液管内残留少量蒸馏水，未用待测盐溶液润洗就直接移取至刻度。与正确移取相比，送出的盐的物质的量怎样？",
+        [
+          "偏多",
+          "偏少",
+          "相同",
+          "必为零"
+        ],
+        "残留水使管内盐溶液变稀，移出相同体积时其中盐的量就偏少。选 B。"
+      ],
+      "en": [
+        "A pipette contains residual distilled water and is filled to the mark with salt solution without conditioning. Compared with proper transfer, how much salt is delivered?",
+        [
+          "More",
+          "Less",
+          "The same",
+          "Always zero"
+        ],
+        "Residual water dilutes the liquid inside the pipette, so the same delivered volume contains less salt. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "误把水看作额外盐溶液。",
+        "C": "只考虑移取体积相同。",
+        "D": "把稀释误作完全去除溶质。"
+      },
+      "note": "联系润洗、浓度与移出量。"
+    },
+    {
+      "key": "c3-exp-001-4",
+      "topicCode": "C-EXP-001",
+      "skill": "funnel_rod",
+      "designedDifficulty": "basic",
+      "zh": [
+        "进行普通重力过滤时，用玻璃棒引导液体流入漏斗，玻璃棒在此处的主要作用是什么？",
+        [
+          "吸附溶解杂质",
+          "改变滤纸孔径",
+          "加快溶剂蒸发",
+          "引流以减少飞溅"
+        ],
+        "液体沿玻璃棒连续流下，有助于减少飞溅和转移损失。选 D。"
+      ],
+      "en": [
+        "During gravity filtration, a glass rod guides liquid into a funnel. What is its main purpose here?",
+        [
+          "Adsorb dissolved impurities",
+          "Alter the filter pore size",
+          "Speed solvent evaporation",
+          "Direct the flow to reduce splashing"
+        ],
+        "Liquid follows the rod in a controlled stream, reducing splashes and transfer losses. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "误将玻璃棒当作吸附剂。",
+        "B": "将引流和截留混淆。",
+        "C": "误解该步分离目的。"
+      },
+      "note": "辨别玻璃棒在过滤中的用途。"
+    },
+    {
+      "key": "c3-exp-001-5",
+      "topicCode": "C-EXP-001",
+      "skill": "cylinder_displacement",
+      "designedDifficulty": "medium",
+      "zh": [
+        "量筒中水的读数为 32.0 mL。完全浸没一块不溶于水的固体后读数为 46.5 mL，无气泡且无溢出。若固体质量为 29.0 g，密度是多少？",
+        [
+          "2.00 g/mL",
+          "0.50 g/mL",
+          "0.62 g/mL",
+          "0.91 g/mL"
+        ],
+        "两次读数之差是固体的体积，所以密度为 29.0 ÷ (46.5 − 32.0) = 2.00 g/mL。选 A。"
+      ],
+      "en": [
+        "Water in a graduated cylinder reads 32.0 mL before and 46.5 mL after an insoluble solid is fully immersed, without bubbles or overflow. Its mass is 29.0 g. Find its density.",
+        [
+          "2.00 g/mL",
+          "0.50 g/mL",
+          "0.62 g/mL",
+          "0.91 g/mL"
+        ],
+        "The solid displaces its own volume. Density is 29.0 ÷ (46.5 − 32.0) = 2.00 g/mL. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "颠倒体积和质量。",
+        "C": "使用了末读数作固体体积。",
+        "D": "使用了初读数作固体体积。"
+      },
+      "note": "读数作差再计算密度。"
+    },
+    {
+      "key": "c3-exp-002-1",
+      "topicCode": "C-EXP-002",
+      "skill": "density_collection",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某气体密度约为空气的 1.5 倍，不与空气反应。用正放的集气瓶排空气收集，哪种气流路径更有利于减少混合？",
+        [
+          "气体从瓶口进入，空气从底部排出",
+          "气体从瓶底进入，空气从上部排出",
+          "进气口和排气口都贴近瓶底",
+          "两个口都设在瓶口附近"
+        ],
+        "较重的气体易聚集在低处，从下部缓慢进入可把较轻的空气向上推。选 B。"
+      ],
+      "en": [
+        "A gas is about 1.5 times as dense as air and does not react with it. Which flow path best limits mixing when collecting it by air displacement in an upright jar?",
+        [
+          "Gas enters at the top and air leaves at the base",
+          "Gas enters near the base and air leaves at the top",
+          "Both openings are near the base",
+          "Both openings are near the top"
+        ],
+        "The denser gas tends to settle. Gentle entry near the bottom displaces lighter air upward. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "套用了轻气体的收集方式。",
+        "C": "新气体易直接逸出。",
+        "D": "不利于由下而上排出空气。"
+      },
+      "note": "把密度关系转化为气流方向。"
+    },
+    {
+      "key": "c3-exp-002-2",
+      "topicCode": "C-EXP-002",
+      "skill": "wet_gas_pressure",
+      "designedDifficulty": "medium",
+      "zh": [
+        "用排水法收集与水不反应的气体。瓶内外水面等高，大气压为 101 kPa，水蒸气分压为 3 kPa，瓶内无空气。干气的分压是多少？",
+        [
+          "101 kPa",
+          "104 kPa",
+          "98 kPa",
+          "3 kPa"
+        ],
+        "液面等高表示瓶内总压等于大气压，扣除水蒸气即 101 − 3 = 98 kPa。选 C。"
+      ],
+      "en": [
+        "Gas collected over water does not react with it. Water levels match, atmospheric pressure is 101 kPa and water vapor contributes 3 kPa. No air remains. Find the dry gas pressure.",
+        [
+          "101 kPa",
+          "104 kPa",
+          "98 kPa",
+          "3 kPa"
+        ],
+        "Equal water levels imply that total pressure matches atmospheric pressure. Subtract water vapor to obtain 101 − 3 = 98 kPa. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "把湿气总压当成干气分压。",
+        "B": "把水蒸气分压重复加入。",
+        "D": "求成了水蒸气分压。"
+      },
+      "note": "先读出总压再扣除水蒸气。"
+    },
+    {
+      "key": "c3-exp-002-3",
+      "topicCode": "C-EXP-002",
+      "skill": "gas_blank",
+      "designedDifficulty": "basic",
+      "zh": [
+        "检验一份气体是否含水蒸气，已知无其他干扰物。无水硫酸铜由白变蓝，但空白组通入干气后也变蓝。应如何解释？",
+        [
+          "样品一定含水",
+          "样品一定干燥",
+          "样品一定比空白湿",
+          "空白也变色，不能据此确认样品含水"
+        ],
+        "空白组说明装置或试剂也可能带入水分，因此不能把变色唯一归因于样品。选 D。"
+      ],
+      "en": [
+        "To test a gas for moisture without interfering substances, white anhydrous copper sulfate turns blue. A dry gas blank also turns it blue. What can be concluded?",
+        [
+          "Moisture is confirmed",
+          "The sample must be dry",
+          "The sample must be wetter than the blank",
+          "The positive blank prevents confirmation of moisture in the sample"
+        ],
+        "The apparatus or reagent may have supplied moisture in the blank. The color change cannot be attributed uniquely to the sample. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "忽略空白组同样变色。",
+        "B": "对照异常不能证明样品无水。",
+        "C": "没有定量比较的依据。"
+      },
+      "note": "识别空白对照异常。"
+    },
+    {
+      "key": "c3-exp-002-4",
+      "topicCode": "C-EXP-002",
+      "skill": "gas_purity_air",
+      "designedDifficulty": "medium",
+      "zh": [
+        "一份标称纯二氧化碳的气样体积为 80 mL。选择性完全吸收二氧化碳后，同温同压下剩余不被吸收的气体为 4 mL。原样中二氧化碳体积分数是多少？",
+        [
+          "95%",
+          "5%",
+          "76%",
+          "100%"
+        ],
+        "被吸收的部分是二氧化碳，占原体积的 (80 − 4) ÷ 80 = 95%。选 A。"
+      ],
+      "en": [
+        "A nominally pure carbon dioxide sample occupies 80 mL. After selective and complete carbon dioxide absorption, 4 mL of other gas remains at the same temperature and pressure. Find the original volume percentage of carbon dioxide.",
+        [
+          "95%",
+          "5%",
+          "76%",
+          "100%"
+        ],
+        "Only carbon dioxide was absorbed. Its fraction of the initial volume is (80 − 4) ÷ 80 = 95%. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "求成了杂质体积分数。",
+        "C": "将体积差直接写成百分数。",
+        "D": "只看标签未使用检测数据。"
+      },
+      "note": "由选择性吸收前后体积求纯度。"
+    },
+    {
+      "key": "c3-exp-002-5",
+      "topicCode": "C-EXP-002",
+      "skill": "gas_rate_endpoint",
+      "designedDifficulty": "medium",
+      "zh": [
+        "相同温压下，两组收集气体的累计体积最终均稳定在 60 mL，甲用 30 s，乙用 50 s。均从零开始且气体收集完全，能得出什么结论？",
+        [
+          "乙平均产气较快",
+          "甲平均产气较快，总产气量相同",
+          "甲总产气量更多",
+          "两组平均速率相同"
+        ],
+        "相同终体积对应相同产气量，甲所用时间更短，单位时间内收集的气体更多。选 B。"
+      ],
+      "en": [
+        "At identical temperature and pressure, two trials both reach a final collected volume of 60 mL. The first takes 30 s and the second 50 s. Both start at zero with complete collection. What follows?",
+        [
+          "The second is faster on average",
+          "The first is faster on average with the same total gas yield",
+          "The first produces more gas overall",
+          "Both have equal average rates"
+        ],
+        "Matching final volumes mean equal yields. The first trial takes less time for that volume, so its average rate is higher. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "误以为耗时越长速率越大。",
+        "C": "混淆速度和最终体积。",
+        "D": "只看最终体积。"
+      },
+      "note": "从两条收集记录分别判断速率与气量。"
+    },
+    {
+      "key": "c3-exp-003-1",
+      "topicCode": "C-EXP-003",
+      "skill": "wash_crystals",
+      "designedDifficulty": "medium",
+      "zh": [
+        "晶体表面附有少量含可溶杂质的母液，晶体在冷水中微溶、热水中易溶，杂质易溶于冷水。怎样洗涤更能兼顾纯度和回收率？",
+        [
+          "大量热水浸泡",
+          "用原母液冲洗",
+          "少量冷水分次洗涤",
+          "只蒸干附着液"
+        ],
+        "冷水能除去易溶杂质，控制用水量有助于减少晶体随洗液损失。选 C。"
+      ],
+      "en": [
+        "Crystals carry mother liquor with a soluble impurity. The crystals dissolve slightly in cold water and readily in hot water. The impurity dissolves well in cold water. Which wash best balances purity and recovery?",
+        [
+          "Soak in abundant hot water",
+          "Rinse with the original mother liquor",
+          "Several small cold water rinses",
+          "Evaporate the adhering liquid only"
+        ],
+        "Cold rinses remove the soluble impurity. Small portions limit loss of product into the washings. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "会溶解大量目标晶体。",
+        "B": "重新带入杂质。",
+        "D": "杂质会留在晶体表面。"
+      },
+      "note": "同时考虑去杂和产物损失。"
+    },
+    {
+      "key": "c3-exp-003-2",
+      "topicCode": "C-EXP-003",
+      "skill": "crystal_mass",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某盐在热水和冷水中的溶解度分别为每 100 g 水溶解 60 g 和 20 g。将 80 g 热饱和溶液冷却，不蒸发且析出无水晶体。析出多少克？",
+        [
+          "20 g",
+          "40 g",
+          "32 g",
+          "30 g"
+        ],
+        "热溶液中水为 80 × 100 ÷ 160 = 50 g，析出量为 (60 − 20) × 50 ÷ 100 = 20 g。选 A。"
+      ],
+      "en": [
+        "A salt dissolves to a limit of 60 g in hot water and 20 g in cold water per 100 g of water. Cool 80 g of hot saturated solution without evaporation. What mass of anhydrous crystals forms?",
+        [
+          "20 g",
+          "40 g",
+          "32 g",
+          "30 g"
+        ],
+        "The water mass is 80 × 100 ÷ 160 = 50 g. Crystals formed weigh (60 − 20) × 50 ÷ 100 = 20 g. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "直接使用每百克水的溶解度差。",
+        "C": "把溶液质量当成水的质量。",
+        "D": "忽略冷却后仍溶解的部分。"
+      },
+      "note": "先求溶剂量再用溶解度差。"
+    },
+    {
+      "key": "c3-exp-003-3",
+      "topicCode": "C-EXP-003",
+      "skill": "filter_residue_goal",
+      "designedDifficulty": "basic",
+      "zh": [
+        "粗盐中只有少量沙粒杂质。加水使盐完全溶解并过滤后，为制得精盐，应保留哪一部分继续处理？",
+        [
+          "干燥的沙粒",
+          "滤纸本身",
+          "仅保留蒸干滤液时的冷凝水",
+          "滤液"
+        ],
+        "氯化钠随水穿过滤纸，后续应从滤液中回收盐。选 D。"
+      ],
+      "en": [
+        "Crude salt contains only a little sand as impurity. After dissolving all salt in water and filtering, which fraction should be retained to recover the salt?",
+        [
+          "Dry sand",
+          "Filter paper itself",
+          "Only condensed water from evaporating the filtrate",
+          "Filtrate"
+        ],
+        "Dissolved sodium chloride passes through the paper with water. Recover the product from this liquid. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "保留了杂质。",
+        "B": "把过滤介质当成目标物。",
+        "C": "盐不会随水蒸气一起冷凝。"
+      },
+      "note": "辨认目标所在部分。"
+    },
+    {
+      "key": "c3-exp-003-4",
+      "topicCode": "C-EXP-003",
+      "skill": "extraction_two_steps",
+      "designedDifficulty": "medium",
+      "zh": [
+        "水中原有 16 g 溶质，每次用新鲜萃取剂都能移走水中现存溶质的 75%。连续萃取两次后，水中还剩多少？",
+        [
+          "4 g",
+          "1 g",
+          "9 g",
+          "15 g"
+        ],
+        "每次保留四分之一，最终水中剩余 16 × 0.25 × 0.25 = 1 g。选 B。"
+      ],
+      "en": [
+        "Water initially contains 16 g of solute. Each fresh extraction removes 75% of the solute then in water. How much remains in water after two extractions?",
+        [
+          "4 g",
+          "1 g",
+          "9 g",
+          "15 g"
+        ],
+        "A quarter stays in water on each pass. The remaining mass is 16 × 0.25 × 0.25 = 1 g. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "只计算一次萃取。",
+        "C": "将移走比例当成保留比例。",
+        "D": "求成已移走总量。"
+      },
+      "note": "第二次以第一次的余量为基数。"
+    },
+    {
+      "key": "c3-exp-003-5",
+      "topicCode": "C-EXP-003",
+      "skill": "dry_constant",
+      "designedDifficulty": "basic",
+      "zh": [
+        "湿晶体放在同一称量皿中反复干燥、冷却后称量，连续读数为 18.62、18.43、18.43 g，空皿为 10.00 g。以恒重为准，干晶体质量是多少？",
+        [
+          "18.43 g",
+          "8.62 g",
+          "8.43 g",
+          "0.19 g"
+        ],
+        "最后两次读数一致，取恒重值减去空皿质量得 18.43 − 10.00 = 8.43 g。选 C。"
+      ],
+      "en": [
+        "Wet crystals in one dish are repeatedly dried, cooled and weighed. Readings are 18.62, 18.43 and 18.43 g. The empty dish weighs 10.00 g. Find the dry crystal mass at constant weight.",
+        [
+          "18.43 g",
+          "8.62 g",
+          "8.43 g",
+          "0.19 g"
+        ],
+        "Use the repeated final reading and subtract the tare, 18.43 − 10.00 = 8.43 g. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "未扣空皿。",
+        "B": "采用尚未恒重的读数。",
+        "D": "计算成了失水量。"
+      },
+      "note": "识别恒重数据并去皮。"
+    },
+    {
+      "key": "c3-exp-004-1",
+      "topicCode": "C-EXP-004",
+      "skill": "minerals_feed",
+      "designedDifficulty": "medium",
+      "zh": [
+        "某石灰生产线需投入纯碳酸钙 12 t。甲矿石含碳酸钙 80%，已投入 10 t，乙矿石含碳酸钙 50%。还需乙矿石多少吨？",
+        [
+          "2 t",
+          "4 t",
+          "6 t",
+          "8 t"
+        ],
+        "甲提供 8 t 有效成分，余量由乙补足，需 (12 − 8) ÷ 0.50 = 8 t。选 D。"
+      ],
+      "en": [
+        "A lime plant needs 12 t of pure calcium carbonate in its feed. It already has 10 t of rock containing 80% calcium carbonate. How much additional rock with 50% calcium carbonate is needed?",
+        [
+          "2 t",
+          "4 t",
+          "6 t",
+          "8 t"
+        ],
+        "The first rock supplies 8 t of active material. The second must supply the balance, requiring (12 − 8) ÷ 0.50 = 8 t. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "直接用目标量减去甲矿石总量。",
+        "B": "只算缺少的纯物质量。",
+        "C": "误将目标纯物质量乘以乙的品位。"
+      },
+      "note": "两种原料分别折算纯度。"
+    },
+    {
+      "key": "c3-exp-004-2",
+      "topicCode": "C-EXP-004",
+      "skill": "evaporation_mass",
+      "designedDifficulty": "medium",
+      "zh": [
+        "浓缩工段每小时进料 500 kg，溶质质量分数为 12%，出口为 30%。只有水蒸发，溶质无损失。每小时蒸发水多少？",
+        [
+          "200 kg",
+          "300 kg",
+          "60 kg",
+          "440 kg"
+        ],
+        "出口质量由溶质守恒得 500 × 0.12 ÷ 0.30 = 200 kg，蒸发水为 500 − 200 = 300 kg。选 B。"
+      ],
+      "en": [
+        "An evaporator receives 500 kg of feed per hour at 12% solute by mass. The outlet contains 30% solute. Only water evaporates and all solute is retained. How much water evaporates per hour?",
+        [
+          "200 kg",
+          "300 kg",
+          "60 kg",
+          "440 kg"
+        ],
+        "Solute conservation gives an outlet mass of 500 × 0.12 ÷ 0.30 = 200 kg. Evaporated water is 500 − 200 = 300 kg. Choose B."
+      ],
+      "answer": "B",
+      "misconceptions": {
+        "A": "求成出口浓缩液质量。",
+        "C": "求成进料溶质质量。",
+        "D": "把进料中的水全部蒸发。"
+      },
+      "note": "用溶质守恒和总质量差核算。"
+    },
+    {
+      "key": "c3-exp-004-3",
+      "topicCode": "C-EXP-004",
+      "skill": "purge_purpose",
+      "designedDifficulty": "basic",
+      "zh": [
+        "循环工段的原料持续带入少量不反应的惰性气体，产品分离器不能除去它。为什么要定期排出一小股循环气？",
+        [
+          "防止惰性气体不断积累",
+          "使惰性气体全部变成产品",
+          "使催化剂变成反应物",
+          "保证原料全部一次转化"
+        ],
+        "惰性气体随原料不断进入又不被消耗，需要出口来限制其在回路内的存量。选 A。"
+      ],
+      "en": [
+        "A recycle loop receives an inert gas continuously with the feed. The product separator cannot remove it. Why is a small portion of the recycle gas periodically withdrawn?",
+        [
+          "Prevent accumulation of inert gas",
+          "Convert all inert gas into product",
+          "Turn the catalyst into a reactant",
+          "Ensure complete conversion in one pass"
+        ],
+        "An inert component enters continuously without being consumed. A purge provides an outlet and limits its inventory. Choose A."
+      ],
+      "answer": "A",
+      "misconceptions": {
+        "B": "与不反应的条件矛盾。",
+        "C": "排气不改变催化剂的角色。",
+        "D": "排气不能保证完全转化。"
+      },
+      "note": "判断循环系统排放支路的作用。"
+    },
+    {
+      "key": "c3-exp-004-4",
+      "topicCode": "C-EXP-004",
+      "skill": "heat_reuse",
+      "designedDifficulty": "medium",
+      "zh": [
+        "换热器用热产物流预热原料，热产物流每小时可放出 900 MJ，其中 70% 被原料利用。原料每小时需热 800 MJ，外部至少还需供热多少？",
+        [
+          "630 MJ",
+          "100 MJ",
+          "170 MJ",
+          "270 MJ"
+        ],
+        "实际回收 900 × 0.70 = 630 MJ，仍缺 800 − 630 = 170 MJ。选 C。"
+      ],
+      "en": [
+        "Hot product can release 900 MJ per hour in a heat exchanger. The feed recovers 70% of it and needs 800 MJ each hour. What minimum additional heat must be supplied externally per hour?",
+        [
+          "630 MJ",
+          "100 MJ",
+          "170 MJ",
+          "270 MJ"
+        ],
+        "Heat recovered is 900 × 0.70 = 630 MJ. The remaining demand is 800 − 630 = 170 MJ. Choose C."
+      ],
+      "answer": "C",
+      "misconceptions": {
+        "A": "只计算回收热量。",
+        "B": "未考虑换热效率且颠倒差值。",
+        "D": "计算了未回收的热量。"
+      },
+      "note": "将有效回收量与需求量比较。"
+    },
+    {
+      "key": "c3-exp-004-5",
+      "topicCode": "C-EXP-004",
+      "skill": "solvay_stream",
+      "designedDifficulty": "basic",
+      "zh": [
+        "制碱流程中，碳酸氢钠先从母液中结晶，随后晶体受热转化成纯碱、水蒸气和二氧化碳。哪股物流可返回碳酸化工段作为含碳气体原料？",
+        [
+          "水蒸气",
+          "固体纯碱",
+          "结晶母液",
+          "二氧化碳"
+        ],
+        "分解气体中只有二氧化碳含碳，可以作为碳酸化工段的原料回用。选 D。"
+      ],
+      "en": [
+        "In a soda ash process, sodium hydrogen carbonate crystallizes from mother liquor. Heating the crystals yields soda ash, steam and carbon dioxide. Which stream can return to carbonation as a gaseous carbon feed?",
+        [
+          "Steam",
+          "Solid soda ash",
+          "Mother liquor",
+          "Carbon dioxide"
+        ],
+        "Of the gases released, only carbon dioxide supplies carbon and can be routed back to carbonation. Choose D."
+      ],
+      "answer": "D",
+      "misconceptions": {
+        "A": "虽为气体却不含碳。",
+        "B": "含碳却不是所需气体。",
+        "C": "误选液体支路。"
+      },
+      "note": "按元素和物态筛选回用物流。"
+    }
+  ]
+}

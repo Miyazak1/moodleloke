@@ -16,9 +16,14 @@ const BINDINGS: Readonly<Record<string, readonly string[]>> = Object.freeze({
   'math-probability': ['M-PROB-001', 'M-STAT-001', 'M-STAT-002']
 });
 
-export function verifiedMathCellsForTopic(hostCode: string, difficulty: MathDifficulty, catalog: MathCell[]): MathCell[] {
+export function verifiedMathBinding(hostCode: string) {
   const codes = Object.prototype.hasOwnProperty.call(BINDINGS, hostCode) ? BINDINGS[hostCode] : [hostCode];
   const prefix = hostCode === 'math-solid-vector' ? 'vector_' : hostCode === 'math-complex' ? 'complex_' : null;
+  return { codes, prefix };
+}
+
+export function verifiedMathCellsForTopic(hostCode: string, difficulty: MathDifficulty, catalog: MathCell[]): MathCell[] {
+  const { codes, prefix } = verifiedMathBinding(hostCode);
   return catalog.filter(cell => codes.includes(cell.topicCode) && cell.difficulty === difficulty).map(cell => ({
     ...cell,
     scopes: cell.scopes.filter(scope => !prefix || scope.id.split(':').slice(1).join(':').startsWith(prefix))

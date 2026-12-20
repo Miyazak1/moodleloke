@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { clamp } from './csca-adaptive.types';
 import { SpecialPracticeSubject } from './csca-special-practice.types';
@@ -32,9 +33,20 @@ export class MasteryEngineService {
   constructor(private readonly prisma: PrismaService) {}
 
   async updateFromRound(evidenceItems: MasteryEvidence[]) {
+    if (evidenceItems.length > 1 && evidenceItems.every(row =>
+      row.subject === 'math' && row.userId === evidenceItems[0].userId)) {
+      return this.prisma.$transaction(async tx => {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(2147001228, ${evidenceItems[0].userId}::int)`;
+        return this.applyRound(evidenceItems, tx);
+      }, {maxWait:10000,timeout:30000});
+    }
+    return this.applyRound(evidenceItems, this.prisma);
+  }
+
+  private async applyRound(evidenceItems: MasteryEvidence[], db: Prisma.TransactionClient) {
     const changes = [];
     for (const evidence of evidenceItems) {
-      const existing = await this.prisma.userCscaTopicMastery.findUnique({
+      const existing = await db.userCscaTopicMastery.findUnique({
         where: { userId_topicId: { userId: evidence.userId, topicId: evidence.topicId } }
       });
       const previousMastery = existing?.mastery ?? 0.5;
@@ -46,7 +58,7 @@ export class MasteryEngineService {
       const nextAttemptCount = (existing?.attemptCount ?? 0) + 1;
       const nextCorrectCount = (existing?.correctCount ?? 0) + (evidence.isCorrect ? 1 : 0);
 
-      const updated = await this.prisma.userCscaTopicMastery.upsert({
+      const updated = await db.userCscaTopicMastery.upsert({
         where: { userId_topicId: { userId: evidence.userId, topicId: evidence.topicId } },
         create: {
           userId: evidence.userId,

@@ -70,6 +70,31 @@ function buildFollowupItems(file,sourceBank){
 function renderBilingualReview(pack,followup=[]){
  const lines=['# 物理、化学逐题中英审阅清单','','本材料是技术复核与工程验收稿，未获独立人工签署或正式发布资格。设计难度不是学生实测校准。',''];
  for(const subject of ['physics','chemistry']){lines.push('## '+(subject==='physics'?'物理':'化学'),'');for(const i of [...pack.items,...followup].filter(i=>i.subject===subject)){
+  if(i.aiReview){
+   const a=i.aiReview;
+   const parent=i.source.parentCandidateKey;
+   const retired=pack.replacements?.find(r=>r.previousKey===parent)??pack.priorReplacements?.find(r=>r.previousKey===parent);
+   lines.push('### '+i.key+' · '+i.topicCode+' · '+i.role+' · '+i.designedDifficulty,'',
+    retired?'历史参考题 '+parent+'（已退出本版，原记录仅供追溯）':'题源 '+(parent||i.source.key||(i.source.file?i.source.file+' #'+i.source.questionNumber:'bank:'+i.source.id)),
+    '','双语内容指纹 '+i.bilingualContentSha256,'');
+   if(a.needsDiagnosticUseReview)lines.push('**待核对用途**　历史记录限普通练习。','');
+   if(a.needsPaperUseReview)lines.push('**待核对来源**　区分原卷展示、翻译和改编复用。','');
+   if(a.humanFocus)lines.push('**人工判断**　'+(pack.reviewFocusOverrides?.[i.key]??a.humanFocus),'');
+   if(i.scopeReview)lines.push('**考纲复核**　'+i.scopeReview.anchor+' · '+(i.scopeReview.action==='retain'?'保留原题':'重编自题位 '+i.scopeReview.previousKey)+'　'+i.scopeReview.reason,'');
+   for(const [label,q] of [['中文',i.localizations.zh],['English',i.body]]){
+    lines.push('**'+label+'**','',q.prompt,'',...q.options.map(o=>'- '+o.id+'. '+o.text),'',
+     '**'+q.correctAnswer+'**　'+q.explanation,'');
+   }
+   if(i.scopeReview?.reason!==a.rationale)lines.push('**AI 复核依据**　'+a.rationale,'');
+   if(i.optionMetadata?.length){
+    lines.push('**干扰项对应的误解**','',...i.optionMetadata.map(o=>'- '+o.optionId+'　'+o.distractorIntent),'');
+   }
+   for(const issue of a.issues)lines.push('- '+issue);
+   if(a.answerRelocated)lines.push('- 正确选项位置由 '+a.previousPosition+' 调整为 '+i.body.correctAnswer);
+   if(a.previousDifficulty!==i.designedDifficulty)lines.push('- 建议难度由 '+a.previousDifficulty+' 调整为 '+i.designedDifficulty);
+   lines.push('');
+   continue;
+  }
   lines.push(`### ${i.key} · ${i.topicCode} · ${i.role} · 建议 ${i.designedDifficulty}`,'',`来源指纹：${i.source.sourceContentSha256}；当前英文指纹：${i.draftContentSha256}`,'');
   if(i.source.kind==='editorial_followup_extension')lines.push('新编普通练习稿：在已绑定题源与大纲主题上扩写，不是原真题译文。',`父候选：${i.source.parentCandidateKey}；父内容指纹：${i.source.parentContentSha256}；技能：${i.skill}。`,i.difficultyRationale,'');
   if(i.difficultyReplacement)lines.push('原稿难度复核：中等；本题为另写的多步推理新稿，未把原稿改回较难。',i.difficultyReplacement.difficultyRationale,'');

@@ -1,0 +1,917 @@
+{
+  "schemaVersion": "nonmath-scope-review-v1",
+  "date": "2026-12-15",
+  "formalPublicationAllowed": false,
+  "humanReviewCompleted": false,
+  "items": [
+    {
+      "slot": "p09",
+      "topicCode": "P-EM-003",
+      "priorSha256": "a3c5cd518d829a191fa727762f2d55cc10c61eb5733ebc13bc952195b3e53d04",
+      "level": "hard",
+      "anchor": "洛伦兹力",
+      "note": "用半径、受力和转向的联合判断考查较难档，去除边界交点几何。",
+      "answer": "A",
+      "action": "replace",
+      "skill": "magnetic_radius_force_sign",
+      "zh": [
+        "粒子甲和乙只受同一匀强磁场的作用。它们在纸面内同时向右运动，磁场垂直纸面向里。甲带正电，乙带负电，电荷量大小相同。乙的质量是甲的 2 倍，速率是甲的 3 倍。按非相对论模型，乙的轨道半径和所受磁场力大小分别是甲的几倍？此时乙向哪边偏转？",
+        [
+          "6 倍，3 倍，向下",
+          "6 倍，3 倍，向上",
+          "3 倍，3 倍，向下",
+          "6 倍，6 倍，向下"
+        ],
+        "速度垂直于磁场，磁场力大小与速率成正比，力之比为 3。由圆周运动可知半径与质量和速率的乘积成正比，半径之比为 2×3=6。正电荷向上偏，负电荷向下偏。故选 A。"
+      ],
+      "en": [
+        "Particles X and Y move to the right in the plane of the page. The only force on each is due to the same uniform magnetic field directed into the page. X is positive and Y is negative with equal charge magnitude. Y has 2 times the mass and 3 times the speed of X. In the nonrelativistic model, what are the ratios of orbit radius and magnetic force magnitude for Y relative to X, and which way does Y initially turn?",
+        [
+          "6, 3, downward",
+          "6, 3, upward",
+          "3, 3, downward",
+          "6, 6, downward"
+        ],
+        "For perpendicular motion, the force magnitude is proportional to speed, giving a force ratio of 3. Circular motion makes radius proportional to mass times speed, giving a radius ratio of 2×3=6. A positive charge turns upward, so Y turns downward. Choose A."
+      ],
+      "misconceptions": {
+        "B": "忽略负电荷使力反向",
+        "C": "未计入质量对半径的影响",
+        "D": "把质量倍数也计入磁场力"
+      }
+    },
+    {
+      "slot": "ind-p15",
+      "topicCode": "P-OPT-002",
+      "priorSha256": "96d4ce7979bb8a599b1a6b725f7f18074b2457921e8253d4d63c61b62accabc0",
+      "level": "hard",
+      "anchor": "干涉",
+      "note": "用两个单独照明记录和共同照明的暗纹判断干涉，再区分衍射和偏振。保留多证据推理，去掉双缝级数计算。",
+      "answer": "D",
+      "action": "replace",
+      "skill": "light_patterns_evidence",
+      "zh": [
+        "用同一单色光源照亮两条狭缝。只开任意一条缝时，屏上某点都有光；两缝同时打开时，该点变暗至无光，附近出现稳定的明暗条纹。另有两条记录。甲记录到光经过很窄的单缝后明显展宽。乙记录到线偏振光通过旋转的偏振片时明暗交替。哪项依次解释暗点、甲和乙？",
+        [
+          "单缝衍射、干涉、偏振",
+          "相长干涉、衍射、偏振",
+          "相消干涉、偏振、衍射",
+          "相消干涉、衍射、偏振"
+        ],
+        "任一条缝单独照明都能照亮该点，同时照明却变暗，说明两路光在该点相消。单缝后的展宽是衍射，透射亮度随偏振片方向变化是偏振现象。故选 D。"
+      ],
+      "en": [
+        "Monochromatic light illuminates a double slit. A point on the screen is lit with either slit open alone but goes dark with both open, with stable bright and dark fringes nearby. In record X, light spreads noticeably after passing through a very narrow single slit. In record Y, linearly polarized light varies in brightness as a polarizer in its path rotates. What explains the dark point, X and Y, in order?",
+        [
+          "Single-slit diffraction, interference, polarization",
+          "Constructive interference, diffraction, polarization",
+          "Destructive interference, polarization, diffraction",
+          "Destructive interference, diffraction, polarization"
+        ],
+        "Each slit alone illuminates the point, so darkness with both open indicates cancellation. Spreading at a single slit is diffraction. The dependence of transmitted brightness on polarizer orientation indicates polarization. Choose D."
+      ],
+      "misconceptions": {
+        "A": "把两路叠加的暗点归因于单缝展宽",
+        "B": "混淆相长和相消",
+        "C": "混淆展宽和方向选择"
+      }
+    },
+    {
+      "slot": "p21",
+      "topicCode": "P-MECH-001",
+      "priorSha256": "cc2e1f008e0fc2069dcab3b2e7d7b6b26e733b132489d1c6cb68ff874080926b",
+      "level": "medium",
+      "anchor": "速度时间关系",
+      "note": "直接按速度随时间的记录求路程和位移，避免要求平抛速度合成。",
+      "answer": "A",
+      "action": "replace",
+      "skill": "reversal_velocity_intervals",
+      "zh": [
+        "取向东为正。一辆小车在直线上做匀变速运动，速度在 6 s 内从 +4 m/s 变为 −2 m/s。这段时间内小车的位移和路程分别是多少？",
+        [
+          "向东 6 m，10 m",
+          "向东 6 m，6 m",
+          "向东 10 m，10 m",
+          "向西 6 m，10 m"
+        ],
+        "速度每秒减小 1 m/s，第 4 s 末小车换向。向东行驶 4×4/2=8 m，向西行驶 2×2/2=2 m。位移为向东 8−2=6 m，路程为 8+2=10 m。故选 A。"
+      ],
+      "en": [
+        "Take east as positive. A cart moves along a line and its velocity changes uniformly from +4 m/s to −2 m/s in 6 s. What are its displacement and distance traveled, respectively?",
+        [
+          "6 m east, 10 m",
+          "6 m east, 6 m",
+          "10 m east, 10 m",
+          "6 m west, 10 m"
+        ],
+        "Velocity decreases by 1 m/s each second, so the cart reverses at 4 s. It travels 4×4/2=8 m east and 2×2/2=2 m west. The displacement is 8−2=6 m east and the distance is 8+2=10 m. Choose A."
+      ],
+      "misconceptions": {
+        "B": "只用净位移表示路程",
+        "C": "把两段路程直接相加作为位移",
+        "D": "以末速度决定总位移方向"
+      }
+    },
+    {
+      "slot": "p23",
+      "topicCode": "P-MECH-006",
+      "priorSha256": "b89b2ee07390e6b8c2e74fa3236ab3fd1e55839b26c2bdecc5657fb023884a2e",
+      "level": "medium",
+      "anchor": "波速",
+      "note": "由相邻波峰间距和振动记录分别读出波长与频率，使用行波求波速。",
+      "answer": "C",
+      "action": "replace",
+      "skill": "wave_crest_span_cycles",
+      "zh": [
+        "在均匀绳上传播的简谐横波中，同一时刻从第 1 个波峰到第 5 个波峰相距 6.0 m。绳上一点在 2.0 s 内完成 8 次全振动。波的传播速率是多少？",
+        [
+          "1.5 m/s",
+          "4.8 m/s",
+          "6.0 m/s",
+          "24 m/s"
+        ],
+        "波峰之间有 5−1=4 个间隔，波长为 6.0/4=1.5 m。频率为 8/2.0=4 Hz，波速为 1.5×4=6.0 m/s。故选 C。"
+      ],
+      "en": [
+        "At one instant the distance along a uniform string from crest 1 to crest 5 of a traveling sinusoidal wave is 6.0 m. A point on the string completes 8 cycles in 2.0 s. What is the wave speed?",
+        [
+          "1.5 m/s",
+          "4.8 m/s",
+          "6.0 m/s",
+          "24 m/s"
+        ],
+        "There are 5−1=4 intervals, so the wavelength is 6.0/4=1.5 m. The frequency is 8/2.0=4 Hz. The wave speed is 1.5×4=6.0 m/s. Choose C."
+      ],
+      "misconceptions": {
+        "A": "只算出波长",
+        "B": "把波峰数当成间隔数",
+        "D": "将波峰跨度当成一个波长"
+      }
+    },
+    {
+      "slot": "c07",
+      "topicCode": "C-MATTER-002",
+      "priorSha256": "ffdbebb18b3d2158d601fe965d2ec60f46dea9f3ba32b899a40906c43d2319c0",
+      "level": "medium",
+      "anchor": "官能团",
+      "note": "直接判断两种有机物的结构类别及是否为同系物，避免主要考查燃烧计量。",
+      "answer": "A",
+      "action": "replace",
+      "skill": "ester_acid_isomers",
+      "zh": [
+        "甲的结构简式为 CH₃CH₂COOH，乙的结构简式为 CH₃COOCH₃。哪项正确描述了它们的类别及关系？",
+        [
+          "甲是羧酸，乙是酯，两者分子式相同",
+          "甲和乙都是羧酸，互为同系物",
+          "甲是酯，乙是羧酸，两者分子式相同",
+          "甲是醇，乙是酯，两者分子式不同"
+        ],
+        "甲含羧基，乙含酯基。两者的分子式都是 C₃H₆O₂，结构不同，属于不同类别。故选 A。"
+      ],
+      "en": [
+        "X has the condensed formula CH₃CH₂COOH and Y has the condensed formula CH₃COOCH₃. Which statement correctly classifies and compares them?",
+        [
+          "X is a carboxylic acid and Y is an ester with the same molecular formula as X",
+          "Both are carboxylic acids in the same homologous series",
+          "X is an ester and Y is a carboxylic acid with the same molecular formula as X",
+          "X is an alcohol and Y is an ester with a different molecular formula from X"
+        ],
+        "X contains a carboxyl group and Y contains an ester group. Both have the molecular formula C₃H₆O₂ but their structures and functional classes differ. Choose A."
+      ],
+      "misconceptions": {
+        "B": "只看元素种类判断同系物",
+        "C": "对调羧基与酯基",
+        "D": "将羧基中的羟基误认成醇羟基"
+      }
+    },
+    {
+      "slot": "ind-c10",
+      "topicCode": "C-THEORY-001",
+      "priorSha256": "159db594e14796d7428049ab28ed7946154e3998b79a4b761128df4dc23ea4db",
+      "level": "hard",
+      "anchor": "核外电子排布",
+      "note": "从等电子关系、周期和最外层电子数确定三种原子，区分原子与离子的大小顺序。",
+      "answer": "D",
+      "action": "replace",
+      "skill": "shell_charge_ranking",
+      "zh": [
+        "离子 X²⁻、Y⁺、Z²⁺ 都有 10 个电子。中性原子 Y、Z 在同一周期。哪一项依次给出中性原子 X 的最外层电子数、Y 和 Z 中半径较大的中性原子、三种离子中半径最小的离子？按主族元素的一般规律判断。",
+        [
+          "8，Y，Z²⁺",
+          "6，Z，Z²⁺",
+          "6，Y，X²⁻",
+          "6，Y，Z²⁺"
+        ],
+        "原子序数依次为 10−2=8、10+1=11、10+2=12。中性原子 X 的第一层有 2 个电子，最外层有 8−2=6 个电子。同周期中 Y 在 Z 左侧，原子半径较大。三种离子的电子排布相同，Z²⁺ 的核电荷最大，离子半径最小。故选 D。"
+      ],
+      "en": [
+        "The ions X²⁻, Y⁺ and Z²⁺ each have 10 electrons. Neutral atoms Y and Z are in the same period. Using the usual main-group trends, which option gives the outer-shell electron count of neutral X, the larger neutral atom of Y and Z, and the smallest of the three ions, in order?",
+        [
+          "8, Y, Z²⁺",
+          "6, Z, Z²⁺",
+          "6, Y, X²⁻",
+          "6, Y, Z²⁺"
+        ],
+        "The atomic numbers are 10−2=8, 10+1=11 and 10+2=12. Neutral X has 2 electrons in the first shell, leaving 8−2=6 in the outer shell. Y is to the left of Z in the same period and has the larger atomic radius. Among the isoelectronic ions, Z²⁺ has the greatest nuclear charge and the smallest radius. Choose D."
+      ],
+      "misconceptions": {
+        "A": "把阴离子的电子层当成原子的电子层",
+        "B": "颠倒同周期原子半径变化趋势",
+        "C": "颠倒同电子结构离子的半径变化趋势"
+      }
+    },
+    {
+      "slot": "c12",
+      "topicCode": "C-THEORY-003",
+      "priorSha256": "6b266f5a622b6efecb398aa98a8c624f614df264f3dad387b78a1782a40e287c",
+      "level": "medium",
+      "anchor": "平衡移动",
+      "note": "结合气体计量数和温度判断两种独立变化的效果，无需求平衡常数。",
+      "answer": "A",
+      "action": "replace",
+      "skill": "compression_cooling_shift",
+      "zh": [
+        "在密闭容器中，理想气体反应 2A(g) ⇌ B(g) 的正反应吸热。两份相同的平衡体系分别进行下列改变。甲恒温压缩，乙恒压降温。重新平衡后，与原来相比，两份体系中 B 的物质的量如何变化？",
+        [
+          "甲增大，乙减小",
+          "甲减小，乙增大",
+          "甲、乙均增大",
+          "甲不变，乙减小"
+        ],
+        "气体系数之和从 2 减至 1，恒温压缩使平衡向生成 B 的方向移动。降温有利于放热的逆反应，B 的物质的量减小。故选 A。"
+      ],
+      "en": [
+        "The forward reaction 2A(g) ⇌ B(g) is endothermic. Two identical closed ideal-gas systems are initially at equilibrium. System X is compressed at constant temperature. System Y is cooled at constant pressure. How does the amount of B in moles change in each system once equilibrium is restored?",
+        [
+          "Increases in X, decreases in Y",
+          "Decreases in X, increases in Y",
+          "Increases in both",
+          "Unchanged in X, decreases in Y"
+        ],
+        "The sum of gas coefficients drops from 2 to 1. Compression at constant temperature favors formation of B. Cooling favors the exothermic reverse reaction and reduces the amount of B. Choose A."
+      ],
+      "misconceptions": {
+        "B": "两个移动方向都判断反了",
+        "C": "误以为降温促进吸热反应",
+        "D": "把恒温等同于平衡组成不变"
+      }
+    },
+    {
+      "slot": "ind-c15",
+      "topicCode": "C-EXP-002",
+      "priorSha256": "c49977e686998fdf48d9187d6f37a6a662a6164c1727760cb8405f9a26f8c71c",
+      "level": "hard",
+      "anchor": "气体检验",
+      "note": "根据对照记录辨认气体，交叉校验两项异常。按记录推断，无需实际操作。",
+      "answer": "C",
+      "action": "replace",
+      "skill": "gas_two_record_errors",
+      "zh": [
+        "三份纯气体甲、乙、丙分别为氧气、氨气和二氧化碳中的一种，互不相同。按理想检验现象，三项检验依次为使湿润红色石蕊试纸变蓝、使带火星木条复燃、少量气体使澄清石灰水变浑浊。用“+”表示出现该现象，“−”表示未出现。记录为甲（+，+，−）、乙（−，+，−）、丙（−，−，−）。恰有两格记反。哪项给出正确的气体顺序和应改为“+”的格子？",
+        [
+          "氧气、氨气、二氧化碳；丙的石灰水记录",
+          "氨气、氧气、二氧化碳；丙的石蕊记录",
+          "氨气、氧气、二氧化碳；丙的石灰水记录",
+          "氨气、二氧化碳、氧气；丙的木条记录"
+        ],
+        "每种气体只对应一项阳性。甲有两项阳性，丙没有阳性，各至少一处错误，因此乙完全正确，是氧气。甲应保留石蕊阳性，是氨气。丙为二氧化碳，石灰水记录应改为“+”。故选 C。"
+      ],
+      "en": [
+        "Pure gases X, Y and Z are oxygen, ammonia and carbon dioxide in some order. Three ideal tests are recorded in this order: moist red litmus turns blue, a glowing splint relights, and a small gas sample turns clear limewater cloudy. A “+” means the effect was seen and a “−” means it was absent. The entries are X (+, +, −), Y (−, +, −), Z (−, −, −). Exactly two signs were reversed. Which option gives the correct order and the entry that must change to “+”?",
+        [
+          "Oxygen, ammonia, carbon dioxide / limewater for Z",
+          "Ammonia, oxygen, carbon dioxide / litmus for Z",
+          "Ammonia, oxygen, carbon dioxide / limewater for Z",
+          "Ammonia, carbon dioxide, oxygen / splint for Z"
+        ],
+        "Each gas gives exactly one positive result. X has two positives and Z has none, so each needs at least one correction. Y must be correct and is oxygen. X retains the positive litmus result and is ammonia. Z is carbon dioxide, so its limewater entry must become “+”. Choose C."
+      ],
+      "misconceptions": {
+        "A": "误把乙的木条阳性判为错误",
+        "B": "气体顺序正确但补错检测格",
+        "D": "忽略交换乙丙后需要更多更正"
+      }
+    },
+    {
+      "slot": "pf02",
+      "topicCode": "P-MECH-001",
+      "priorSha256": "cd08826f59338ca48acc17826f030d3f3c7c3584fe3e2d9254bf584c70b4626e",
+      "level": "basic",
+      "anchor": "加速度",
+      "note": "考查直线运动中速度、加速度的符号，删去斜抛前提。",
+      "answer": "D",
+      "action": "replace",
+      "skill": "negative_velocity_speed",
+      "zh": [
+        "一辆车沿直线运动。某段时间内速度始终为负，加速度恒为正。车的运动方向和速率怎样变化？",
+        [
+          "沿正方向，速率增大",
+          "沿负方向，速率增大",
+          "沿正方向，速率减小",
+          "沿负方向，速率减小"
+        ],
+        "负速度表示沿负方向运动。加速度和速度反向，速度的绝对值减小。故选 D。"
+      ],
+      "en": [
+        "A cart moves on a straight line. Its velocity is negative throughout an interval and its acceleration is constant and positive. Which describes its direction of motion and speed?",
+        [
+          "Positive direction, increasing speed",
+          "Negative direction, increasing speed",
+          "Positive direction, decreasing speed",
+          "Negative direction, decreasing speed"
+        ],
+        "Negative velocity means motion in the negative direction. Acceleration opposes velocity, so the magnitude of velocity decreases. Choose D."
+      ],
+      "misconceptions": {
+        "A": "把加速度的方向当成运动方向且误判速率",
+        "B": "认为正加速度必然使速率增大",
+        "C": "忽略速度的负号"
+      }
+    },
+    {
+      "slot": "c-basic-003-followup-10",
+      "topicCode": "C-BASIC-003",
+      "priorSha256": "1e33a882d103a4378309e4b48316c02a5ca1c2264cbb3fa3d66e45e05ea73f04",
+      "level": "basic",
+      "anchor": "pH",
+      "note": "比较氢离子浓度之比，去掉与原卷相近的十倍稀释场景。",
+      "answer": "B",
+      "action": "replace",
+      "skill": "compare_ph_concentrations",
+      "zh": [
+        "按理想稀溶液模型，甲、乙两份溶液的 pH 分别为 3 和 5。甲的氢离子浓度是乙的多少倍？",
+        [
+          "2 倍",
+          "100 倍",
+          "0.01 倍",
+          "10 倍"
+        ],
+        "pH 每降低一个单位，氢离子浓度增至原来的十倍。两者相差 5−3=2 个单位，浓度之比为 10²=100。故选 B。"
+      ],
+      "en": [
+        "In the ideal dilute solution model, solutions X and Y have pH values of 3 and 5 respectively. What is the ratio of the hydrogen ion concentration in X to that in Y?",
+        [
+          "2",
+          "100",
+          "0.01",
+          "10"
+        ],
+        "Each unit decrease in pH means a tenfold increase in hydrogen ion concentration. The difference is 5−3=2 units, so the ratio is 10²=100. Choose B."
+      ],
+      "misconceptions": {
+        "A": "直接取差值",
+        "C": "反转浓度比",
+        "D": "只考虑一个单位的差别"
+      }
+    },
+    {
+      "slot": "c-matter-004-followup-01",
+      "topicCode": "C-MATTER-004",
+      "priorSha256": "8aed5b38b10c4ed79699e251d0b8a37259299b06a37139efef5bd4928a52de74",
+      "level": "basic",
+      "anchor": "AgCl",
+      "note": "限定候选盐及单一溶质，直接考查离子反应，排除其他卤离子的干扰。",
+      "answer": "D",
+      "action": "replace",
+      "skill": "silver_chloride_net_pair",
+      "zh": [
+        "某溶液只含 NaCl 和水。与 AgNO₃ 溶液混合后出现白色沉淀。哪一对离子直接形成沉淀？",
+        [
+          "Na⁺ 与 NO₃⁻",
+          "Na⁺ 与 Cl⁻",
+          "Ag⁺ 与 NO₃⁻",
+          "Ag⁺ 与 Cl⁻"
+        ],
+        "白色沉淀是 AgCl。Ag⁺ 与 Cl⁻ 形成难溶固体，Na⁺ 与 NO₃⁻ 留在溶液中。故选 D。"
+      ],
+      "en": [
+        "A solution containing only NaCl and water forms a white precipitate when mixed with aqueous AgNO₃. Which pair of ions forms the precipitate?",
+        [
+          "Na⁺ and NO₃⁻",
+          "Na⁺ and Cl⁻",
+          "Ag⁺ and NO₃⁻",
+          "Ag⁺ and Cl⁻"
+        ],
+        "The white precipitate is AgCl. Ag⁺ and Cl⁻ form the insoluble solid. Na⁺ and NO₃⁻ remain in solution. Choose D."
+      ],
+      "misconceptions": {
+        "A": "选择旁观离子",
+        "B": "把原来可溶的氯化钠当成沉淀",
+        "C": "把硝酸银当成沉淀"
+      }
+    },
+    {
+      "slot": "c-matter-004-followup-03",
+      "topicCode": "C-MATTER-004",
+      "priorSha256": "4e0115082dd4dd70a8e47dd5709725c7333437f4b428d5e0ee5d8a1e8467760a",
+      "level": "basic",
+      "anchor": "Cu(OH)2",
+      "note": "改为从沉淀辨认金属离子，避免气体性质题重复。",
+      "answer": "D",
+      "action": "replace",
+      "skill": "blue_precipitate_cation",
+      "zh": [
+        "某溶液只含一种可溶性硝酸盐。与适量 NaOH 溶液混合后出现蓝色沉淀。原溶液中的阳离子是哪一种？",
+        [
+          "Na⁺",
+          "Mg²⁺",
+          "Fe³⁺",
+          "Cu²⁺"
+        ],
+        "Cu²⁺ 与 OH⁻ 形成蓝色的 Cu(OH)₂。镁离子对应白色沉淀，铁离子对应红褐色沉淀，钠离子不产生沉淀。故选 D。"
+      ],
+      "en": [
+        "A solution contains just one soluble nitrate salt. A suitable amount of aqueous NaOH gives a blue precipitate. Which cation was in the original solution?",
+        [
+          "Na⁺",
+          "Mg²⁺",
+          "Fe³⁺",
+          "Cu²⁺"
+        ],
+        "Cu²⁺ and OH⁻ form blue Cu(OH)₂. Magnesium gives a white precipitate, iron in the listed oxidation state gives a reddish-brown one, and sodium gives none. Choose D."
+      ],
+      "misconceptions": {
+        "A": "误选试剂带入的离子",
+        "B": "混淆白色和蓝色沉淀",
+        "C": "混淆红褐色和蓝色沉淀"
+      }
+    },
+    {
+      "slot": "c-exp-001-followup-01",
+      "topicCode": "C-EXP-001",
+      "priorSha256": "1b97a2ffaf1996fed737a830d4c3321720eae39af70327faa9f0b985d5f4b4b2",
+      "level": "basic",
+      "anchor": "仪器识别",
+      "note": "改为辨认冷凝管的作用，避免把浓酸操作细节用作学生练习指引。",
+      "answer": "D",
+      "action": "replace",
+      "skill": "condenser_role",
+      "zh": [
+        "在蒸馏装置中，一段玻璃管外有冷却水夹套，管内蒸气在这里变成液体。该仪器叫什么？",
+        [
+          "滴定管",
+          "量筒",
+          "分液漏斗",
+          "冷凝管"
+        ],
+        "能使蒸气散热并液化的是冷凝管。其余仪器分别用于滴定、量取体积和分离不相混溶的液体。故选 D。"
+      ],
+      "en": [
+        "In a distillation apparatus, a glass tube has a cooling water jacket. Vapor inside the tube turns into liquid. What is the instrument called?",
+        [
+          "Burette",
+          "Graduated cylinder",
+          "Separating funnel",
+          "Condenser"
+        ],
+        "A condenser removes heat from vapor to turn it into liquid. The other instruments are used for titration, measuring volume and separating immiscible liquids, respectively. Choose D."
+      ],
+      "misconceptions": {
+        "A": "把长管外观当成滴定管",
+        "B": "依据圆筒外形判断用途",
+        "C": "混淆冷凝和分液"
+      }
+    },
+    {
+      "slot": "c-exp-001-followup-09",
+      "topicCode": "C-EXP-001",
+      "priorSha256": "3ca0b6ce35240c431586663c555d6e0d96bcca90cd20d37d1f78b0fe9179ed4e",
+      "level": "basic",
+      "anchor": "实验安全",
+      "note": "把具体处置流程改为辨认标签缺失的风险，学生无须决定处置权限。",
+      "answer": "A",
+      "action": "replace",
+      "skill": "unlabeled_identity",
+      "zh": [
+        "两瓶试剂的标签均已脱落。记录显示两瓶中的液体都无色透明。仅根据这条记录，可以得出什么结论？",
+        [
+          "无法确认各瓶的物质身份",
+          "两瓶装着同一种物质",
+          "两瓶的浓度相同",
+          "两瓶都装着纯水"
+        ],
+        "多种不同物质的溶液都可能无色透明。外观相同不能证明物质相同，也不能确定浓度。故选 A。"
+      ],
+      "en": [
+        "Two reagent bottles have lost their labels. Both liquids are recorded as clear and colorless. What can be concluded from this record alone?",
+        [
+          "The identity of each liquid is uncertain",
+          "Both contain the same substance",
+          "Their concentrations are equal",
+          "Both contain pure water"
+        ],
+        "Many different solutions can be clear and colorless. Matching appearance establishes neither identity nor concentration. Choose A."
+      ],
+      "misconceptions": {
+        "B": "把相同外观当作相同物质",
+        "C": "以透明度判断浓度",
+        "D": "把无色透明等同于纯水"
+      }
+    },
+    {
+      "slot": "c-exp-001-followup-10",
+      "topicCode": "C-EXP-001",
+      "priorSha256": "59b6cd150b64569fc4282726dd657cb63dcb257af982fdf527a231826cdd99ae",
+      "level": "basic",
+      "anchor": "实验安全",
+      "note": "只识别记录中的危险类别，不涉及加热方式或校内设备授权。",
+      "answer": "B",
+      "action": "replace",
+      "skill": "flammability_label",
+      "zh": [
+        "实验室清单把一种液体标为“易燃”。该标记直接说明了哪种危险？",
+        [
+          "容易腐蚀玻璃",
+          "容易着火",
+          "具有放射性",
+          "具有强碱性"
+        ],
+        "易燃描述物质容易被点燃的性质。该标记本身没有说明腐蚀性、放射性或酸碱性。故选 B。"
+      ],
+      "en": [
+        "A laboratory inventory lists a liquid as flammable. Which hazard does this label directly identify?",
+        [
+          "It readily corrodes glass",
+          "It readily catches fire",
+          "It is radioactive",
+          "It is strongly alkaline"
+        ],
+        "Flammability describes how readily a substance can ignite. This label alone tells us nothing about corrosiveness, radioactivity or alkalinity. Choose B."
+      ],
+      "misconceptions": {
+        "A": "混淆易燃性与腐蚀性",
+        "C": "混淆易燃性与放射性",
+        "D": "把易燃性当作碱性"
+      }
+    },
+    {
+      "slot": "c-exp-002-followup-05",
+      "topicCode": "C-EXP-002",
+      "priorSha256": "88c60ebe552e5b5d8e9884a657376ad242c87beee855d630dbfabe63d527d568",
+      "level": "basic",
+      "anchor": "气体收集",
+      "note": "以抽象气体的性质判断样品损失原因，不涉及氨气装置操作。",
+      "answer": "A",
+      "action": "replace",
+      "skill": "gas_loss_by_dissolution",
+      "zh": [
+        "某气体极易溶于水，不与水反应。模拟记录显示，排水收集得到的气体远少于实际产生量。已知装置不漏气，最可能的原因是什么？",
+        [
+          "大量气体进入了水溶液",
+          "气体一定发生了分解",
+          "气体全部变成了水蒸气",
+          "排水使气体的相对分子质量减小"
+        ],
+        "气体可以在不发生化学反应的情况下溶于水。进入液相的部分不会计入收集到的气体体积。故选 A。"
+      ],
+      "en": [
+        "A gas is very soluble in water but does not react with it. In a simulation, collection over water yields far less gas than was produced. The apparatus is airtight. What best explains the shortfall?",
+        [
+          "Much of the gas dissolved in water",
+          "The gas must have decomposed",
+          "All the gas turned into water vapor",
+          "Water displacement reduced the relative molecular mass of the gas"
+        ],
+        "A gas can dissolve without a chemical reaction. The portion in the liquid phase is absent from the measured gas volume. Choose A."
+      ],
+      "misconceptions": {
+        "B": "把溶解看成分解",
+        "C": "把气体当成水蒸气",
+        "D": "误认为收集方法改变粒子质量"
+      }
+    },
+    {
+      "slot": "c-exp-002-followup-06",
+      "topicCode": "C-EXP-002",
+      "priorSha256": "0db8f355b16194590db38da7cbe7073c43a2db33ddb849f61341cf77cdbf2f99",
+      "level": "basic",
+      "anchor": "气体检验",
+      "note": "改为判断检验的证据边界，避免燃烧操作内容。",
+      "answer": "D",
+      "action": "replace",
+      "skill": "oxygen_test_limit",
+      "zh": [
+        "实验报告记载，某气体样品能使带火星木条复燃。按中学常见气体检验模型，仅此现象最能支持哪项判断？",
+        [
+          "样品一定是纯氧气",
+          "样品本身一定能燃烧",
+          "样品中氧气的体积分数已知",
+          "样品能支持燃烧，不能由此确定纯度"
+        ],
+        "复燃说明样品能支持燃烧。富氧混合物也可能有这种现象，定性观察无法给出确切的氧气含量。故选 D。"
+      ],
+      "en": [
+        "A laboratory report states that a glowing splint relit in a gas sample. In the usual school model of gas tests, what does this observation alone support?",
+        [
+          "The sample must be pure oxygen",
+          "The sample itself must be combustible",
+          "The volume fraction of oxygen is known",
+          "The sample supports combustion but its purity is undetermined"
+        ],
+        "Relighting indicates that the sample supports combustion. An oxygen-rich mixture can give this result too. A qualitative observation does not give an exact oxygen content. Choose D."
+      ],
+      "misconceptions": {
+        "A": "把现象当成纯度证明",
+        "B": "混淆助燃性与可燃性",
+        "C": "把定性检验当成定量检验"
+      }
+    },
+    {
+      "slot": "p-mech-001-followup-05",
+      "topicCode": "P-MECH-001",
+      "priorSha256": "3a11d420c1b74236ac1d456626525661a94a59527dfbdfe7b8fe58ddc827b560",
+      "level": "medium",
+      "anchor": "自由落体运动",
+      "note": "改为已知最后一段时间的下落距离反推总高度，用两段位移关系取代平抛。",
+      "answer": "A",
+      "action": "replace",
+      "skill": "last_second_free_fall",
+      "zh": [
+        "小球从静止开始自由下落，落地前最后 1 s 内下落 25 m。忽略空气阻力，取 g=10 m/s²。小球最初离地多高？",
+        [
+          "45 m",
+          "25 m",
+          "30 m",
+          "80 m"
+        ],
+        "设总时间为 t 秒，最后一秒的位移为 5t²−5(t−1)²=25，解得 t=3。总高度为 5×3²=45 m。故选 A。"
+      ],
+      "en": [
+        "A ball is dropped from rest and falls 25 m in the last 1 s before reaching the ground. Neglect air resistance and take g=10 m/s². What was its initial height above the ground?",
+        [
+          "45 m",
+          "25 m",
+          "30 m",
+          "80 m"
+        ],
+        "Let the total fall time in seconds be t. The displacement in the final second gives 5t²−5(t−1)²=25, so t=3. The total height is 5×3²=45 m. Choose A."
+      ],
+      "misconceptions": {
+        "B": "把最后一秒位移当成总高度",
+        "C": "将末速的数值当成高度",
+        "D": "多计算了一秒"
+      }
+    },
+    {
+      "slot": "p-mech-003-followup-03",
+      "topicCode": "P-MECH-003",
+      "priorSha256": "4cb200bed24e238c87284e2a025628c73bd19063293e90674c18e165bd9ac64b",
+      "level": "medium",
+      "anchor": "动量定理",
+      "note": "考查反弹时的动量方向及平均合力，去掉与诊断重合的碰撞粘连模型。",
+      "answer": "D",
+      "action": "replace",
+      "skill": "rebound_mean_force",
+      "zh": [
+        "质量 0.20 kg 的球水平向右以 6 m/s 运动，碰到墙壁后水平向左以 4 m/s 反弹。接触时间为 0.05 s。球在接触期间所受平均水平合力是多少？",
+        [
+          "向右 40 N",
+          "向左 8 N",
+          "向右 8 N",
+          "向左 40 N"
+        ],
+        "取向右为正，水平动量变化为 0.20×(−4−6)=−2 N·s。平均水平合力向左，大小为 2/0.05=40 N。故选 D。"
+      ],
+      "en": [
+        "A ball of mass 0.20 kg moves horizontally to the right at 6 m/s and rebounds from a wall to the left at 4 m/s. Contact lasts 0.05 s. What is the average net horizontal force on the ball during contact?",
+        [
+          "40 N right",
+          "8 N left",
+          "8 N right",
+          "40 N left"
+        ],
+        "Taking right as positive, the horizontal momentum change is 0.20×(−4−6)=−2 N·s. The average net horizontal force points left with magnitude 2/0.05=40 N. Choose D."
+      ],
+      "misconceptions": {
+        "A": "求成球对墙的力",
+        "B": "用速率之差代替速度变化",
+        "C": "速率之差和力的方向均错"
+      }
+    },
+    {
+      "slot": "p-em-001-followup-06",
+      "topicCode": "P-EM-001",
+      "priorSha256": "6d5dd5380c63217a0e158fd1fb8994d768030dc86c4acbe8a6a1a8fcaf0d25a8",
+      "level": "basic",
+      "anchor": "电荷守恒",
+      "note": "本地考纲明列电荷守恒。系统孤立且给出两导体的初始电荷和一个末电荷，守恒即可唯一确定另一个末电荷。",
+      "answer": "D",
+      "action": "retain",
+      "misconceptions": {
+        "A": "只算出第一个导体转移的电荷量",
+        "B": "总量守恒时给余量加错符号",
+        "C": "把系统净电荷当成第二个导体的末电荷"
+      }
+    },
+    {
+      "slot": "p-em-001-followup-07",
+      "topicCode": "P-EM-001",
+      "priorSha256": "3531d98fcf9f917a6f645a40fbaeba943290af5f59c899107ceace17a96cb9e2",
+      "level": "basic",
+      "anchor": "电场线",
+      "note": "本地考纲明列电场线。已排除零场点，方向由电场线的有向切线给出，无须实际配图。",
+      "answer": "A",
+      "action": "retain",
+      "misconceptions": {
+        "B": "把切线错当成法线",
+        "C": "混淆场强与任意粒子的速度",
+        "D": "把负电荷的受力方向当作场强方向"
+      }
+    },
+    {
+      "slot": "p-em-002-followup-03",
+      "topicCode": "P-EM-002",
+      "priorSha256": "42ce1c3178aac69e43c7a993417c69d0321a4d4d45c04df00992c05eb98d0df1",
+      "level": "basic",
+      "anchor": "并联电路",
+      "note": "由电源电压判断并联支路电流。保留并联知识点，去掉与诊断及历史试题相近的等效电阻计算。",
+      "answer": "A",
+      "action": "replace",
+      "skill": "parallel_branch_current",
+      "zh": [
+        "两个电阻并联在理想 12 V 直流电源两端。其中一条支路的电阻为 8 Ω。通过这条支路的电流是多少？",
+        [
+          "1.5 A",
+          "0.75 A",
+          "0.67 A",
+          "无法确定，必须知道另一支路的电阻"
+        ],
+        "并联支路两端电压等于电源电压。由欧姆定律，支路电流为 12/8=1.5 A。故选 A。"
+      ],
+      "en": [
+        "Two resistors are connected in parallel across an ideal 12 V direct-current source. One branch has a resistance of 8 Ω. What is the current in that branch?",
+        [
+          "1.5 A",
+          "0.75 A",
+          "0.67 A",
+          "Unknown without the other branch resistance"
+        ],
+        "The full source voltage appears across each parallel branch. By Ohm’s law, the branch current is 12/8=1.5 A. Choose A."
+      ],
+      "misconceptions": {
+        "B": "将电压平均分配",
+        "C": "颠倒欧姆定律中的比值",
+        "D": "混淆总电流和支路电流"
+      }
+    },
+    {
+      "slot": "p-em-003-followup-09",
+      "topicCode": "P-EM-003",
+      "priorSha256": "d00e224f0daebb0e0c4cc78976facb8258721f039a8e48ca9f88cb8c0634a365",
+      "level": "medium",
+      "anchor": "带电粒子运动",
+      "note": "消除原题不具代表性的质量和电荷量，比较同粒子在两个磁场内的轨道，需同时考虑速率和场强。",
+      "answer": "D",
+      "action": "replace",
+      "skill": "orbit_scaled_radius",
+      "zh": [
+        "同一个带电粒子分别垂直进入两个匀强磁场，仅受磁场力作用。第二次的速率为第一次的 2 倍，磁感应强度为第一次的 5 倍。两次均可按非相对论模型处理。第二次的圆轨道半径是第一次的几倍？",
+        [
+          "10 倍",
+          "5/2 倍",
+          "1/5 倍",
+          "2/5 倍"
+        ],
+        "洛伦兹力提供向心力。对同一粒子，半径与速率成正比，与磁感应强度成反比。半径比为 2/5。故选 D。"
+      ],
+      "en": [
+        "The same charged particle enters each of two uniform magnetic fields at right angles to the field. Only the magnetic force acts. In the second trial its speed is 2 times as large and the magnetic field strength is 5 times as large. Both speeds are nonrelativistic. What is the ratio of the second orbit radius to the first?",
+        [
+          "10",
+          "5/2",
+          "1/5",
+          "2/5"
+        ],
+        "The magnetic force provides the centripetal force. For the same particle, radius is proportional to speed and inversely proportional to magnetic field strength. The radius ratio is 2/5. Choose D."
+      ],
+      "misconceptions": {
+        "A": "将两个比例直接相乘",
+        "B": "把两次半径的顺序颠倒",
+        "C": "漏掉速率变化"
+      }
+    },
+    {
+      "slot": "p-em-004-followup-01",
+      "topicCode": "P-EM-004",
+      "priorSha256": "1adde042aaf5bbb60b595c792405f93d2a3dc683c5548b1b3fe229bf84dfdc17",
+      "level": "medium",
+      "anchor": "法拉第定律",
+      "note": "从平均电动势反推每匝末磁通量，明确磁通量始终为正且单调减小。",
+      "answer": "D",
+      "action": "replace",
+      "skill": "final_flux_from_emf",
+      "zh": [
+        "某线圈有 40 匝，每匝的磁通量从 0.080 Wb 开始均匀减小，且始终为正。经过 0.20 s，测得这段时间内感应电动势的大小为 6.0 V。每匝的末磁通量是多少？",
+        [
+          "0.030 Wb",
+          "0.110 Wb",
+          "0.075 Wb",
+          "0.050 Wb"
+        ],
+        "每匝磁通量的减少量为 6.0×0.20/40=0.030 Wb。末磁通量为 0.080−0.030=0.050 Wb。故选 D。"
+      ],
+      "en": [
+        "A coil has 40 turns. The flux through each turn starts at 0.080 Wb and decreases uniformly while remaining positive. The induced emf has magnitude 6.0 V throughout a 0.20 s interval starting at that instant. What is the final flux through each turn?",
+        [
+          "0.030 Wb",
+          "0.110 Wb",
+          "0.075 Wb",
+          "0.050 Wb"
+        ],
+        "The flux decrease per turn is 6.0×0.20/40=0.030 Wb. The final flux is 0.080−0.030=0.050 Wb. Choose D."
+      ],
+      "misconceptions": {
+        "A": "把变化量当成末值",
+        "B": "把减少量加到初值上",
+        "C": "把时间除以匝数直接当作减少量"
+      }
+    },
+    {
+      "slot": "p-em-004-followup-05",
+      "topicCode": "P-EM-004",
+      "priorSha256": "09066d01aa80d656c1b74086b702ae9ff5d2c83e9c1185b81ff6c47009379b22",
+      "level": "medium",
+      "anchor": "感应电动势",
+      "note": "两两垂直条件完整，但原题只需一步代入。改为从电动势反推棒长并判断改变速度后的读数，保留中等档。",
+      "answer": "C",
+      "action": "replace",
+      "skill": "rod_length_speed_reversal",
+      "zh": [
+        "直导体棒在 0.50 T 的匀强磁场中以 4.0 m/s 平移，棒、速度和磁场方向两两垂直。棒两端的动生电动势大小为 1.2 V。若在同一磁场中反向以 2.0 m/s 平移，棒的取向不变，棒长和新的电动势大小分别是多少？",
+        [
+          "0.60 m，1.2 V",
+          "0.60 m，2.4 V",
+          "0.60 m，0.60 V",
+          "1.5 m，0.60 V"
+        ],
+        "三者两两垂直，棒长为 1.2/(0.50×4.0)=0.60 m。速度反向使极性对调，大小由速率决定，新电动势大小为 0.50×0.60×2.0=0.60 V。故选 C。"
+      ],
+      "en": [
+        "A straight conducting rod moves at 4.0 m/s in a uniform 0.50 T magnetic field. The rod, velocity and field are mutually perpendicular. The motional emf has magnitude 1.2 V. The rod then moves in the opposite direction at 2.0 m/s without changing its orientation in the same field. What are the rod length and the new emf magnitude?",
+        [
+          "0.60 m, 1.2 V",
+          "0.60 m, 2.4 V",
+          "0.60 m, 0.60 V",
+          "1.5 m, 0.60 V"
+        ],
+        "The perpendicular geometry gives a length of 1.2/(0.50×4.0)=0.60 m. Reversal switches polarity, while speed determines magnitude. The new magnitude is 0.50×0.60×2.0=0.60 V. Choose C."
+      ],
+      "misconceptions": {
+        "A": "忽视速率变化",
+        "B": "把电动势当作与速率成反比",
+        "D": "错误反解棒长"
+      }
+    },
+    {
+      "slot": "p-opt-002-followup-08",
+      "topicCode": "P-OPT-002",
+      "priorSha256": "973822e95e58c102503027adba3aa8cf53c0c3792c080d0b8bf2e51f8902ac43",
+      "level": "basic",
+      "anchor": "衍射",
+      "note": "通过遮挡物边缘的明暗变化识别衍射，避免抽象的电场矢量叠加。",
+      "answer": "B",
+      "action": "replace",
+      "skill": "edge_diffraction",
+      "zh": [
+        "一束单色光照到不透明直边上，屏幕上几何阴影边缘附近出现明暗相间的细条纹，部分光进入几何阴影区。这是哪种光学现象？",
+        [
+          "色散",
+          "衍射",
+          "全反射",
+          "光电效应"
+        ],
+        "光经过障碍物边缘时可偏离几何光学预测的直线传播范围，并在阴影边缘形成条纹，这是衍射。故选 B。"
+      ],
+      "en": [
+        "Monochromatic light falls on a straight opaque edge. Fine light and dark fringes appear near the geometric shadow boundary on a screen, with some light entering the shadow. What phenomenon is observed?",
+        [
+          "Dispersion",
+          "Diffraction",
+          "Total internal reflection",
+          "Photoelectric effect"
+        ],
+        "Light can spread beyond the region predicted by straight rays at an obstacle edge and form fringes near the shadow boundary. This is diffraction. Choose B."
+      ],
+      "misconceptions": {
+        "A": "单色光条纹误判成色散",
+        "C": "将阴影边缘与界面全反射混淆",
+        "D": "把光强分布与电子逸出混淆"
+      }
+    },
+    {
+      "slot": "p-modern-002-followup-02",
+      "topicCode": "P-MODERN-002",
+      "priorSha256": "0931b9cb68e6af2895e41f0c4c85ff1c92dc0ca9bccd094308ff01a07832228a",
+      "level": "basic",
+      "anchor": "能级",
+      "note": "考纲明列能级和吸收。模型已限定起始能级与允许跃迁，已给选项中只有 2 eV 满足要求。",
+      "answer": "B",
+      "action": "retain",
+      "misconceptions": {
+        "A": "将首个能级差加倍当成允许能量",
+        "C": "将能级差的一半误作单个光子的能量",
+        "D": "选择了两个高能级之间的能量差"
+      }
+    }
+  ]
+}

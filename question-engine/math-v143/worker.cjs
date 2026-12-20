@@ -48,8 +48,26 @@ async function preview(input) {
   };
 }
 
-process.once('message', async input => {
-  try { process.send({ ok: true, value: await preview(input) }); }
-  catch (error) { process.send({ ok: false, error: error.message }); }
-  finally { process.disconnect(); }
+let initialized = false;
+// Report process counters on the private IPC channel, separately from
+// the verified result. No host configuration reaches this process.
+function reply(value) {
+  const { user, system } = process.cpuUsage();
+  process.send({ ok:true, value, usage:{cpuUs:user+system, rss:process.memoryUsage().rss} });
+}
+process.on('message', async input => {
+  try {
+    if (!initialized) {
+      if (input.init !== true) throw Error('math_lab_worker_not_initialized');
+      // Never load executable bundle files before the full integrity check.
+      const metadata = await require('./runtime.cjs').workerCatalog();
+      load('config.cjs');
+      load('production-entry.cjs');
+      initialized = true;
+      reply(metadata);
+      return;
+    }
+    reply(await preview(input));
+  } catch (error) { process.send({ ok: false, error: error.message }); }
 });
+process.once('disconnect', () => process.exit(0));

@@ -4,9 +4,9 @@ import { PrismaService } from '../prisma/prisma.service';
 import type { ReviewResult } from '../ai-questioning/ai-questioning.types';
 import { ADAPTIVE_EXPOSURE_SOURCE } from '../csca-special-practice/csca-adaptive.types';
 import { isStandardStudentChoiceQuestion } from '../csca-special-practice/student-question-eligibility';
-import { MATH_ENGINE_SOURCE, isReadyMathEngineQuestion, isReadyInitialDiagnosticMathQuestion, mathEngineContentHash } from '../csca-special-practice/math-engine-question.policy';
+import { MATH_ENGINE_SOURCE, hasMathEnglishContent, isReadyMathEngineQuestion, isReadyInitialDiagnosticMathQuestion, mathEngineContentHash } from '../csca-special-practice/math-engine-question.policy';
 import { MATH_INITIAL_DIAGNOSTIC_POLICY } from '../csca-special-practice/math-initial-diagnostic.policy';
-import { questionFigure, isFigureReadyForPractice } from '../csca-special-practice/question-figure.policy';
+import { isFigureReadyForMathStock } from '../csca-special-practice/question-figure.policy';
 import { evaluateQuestionCandidateWriteGate } from './question-candidate-write-gate';
 import { QuestionEnginePluginRegistryService } from './question-engine-plugin-registry.service';
 import { VERIFIED_MATH_PLUGIN_ID, type MathGenerationOutput, type MathDifficulty } from './verified-math143.adapter';
@@ -17,48 +17,77 @@ const json = (value: unknown) => JSON.parse(JSON.stringify(value)) as Prisma.Inp
 export class VerifiedQuestionPublicationService {
   constructor(private readonly prisma: PrismaService, private readonly registry: QuestionEnginePluginRegistryService) {}
 
-  async publish(output: MathGenerationOutput, binding: { topicId: number; topicCode: string; difficulty: MathDifficulty; userId?: number; excludedIds?: number[]; taskId: string; leaseOwner: string; purpose?: 'initial_diagnostic' }) {
+  async publish(output: MathGenerationOutput, binding: {
+    topicId: number; topicCode: string; difficulty: MathDifficulty; userId?: number; excludedIds?: number[];
+    taskId: string; leaseOwner: string; purpose?: 'initial_diagnostic'; newOnly?: boolean;
+    progress: { previousIds: readonly number[]; total: number };
+  }) {
     this.registry.assertVerifiedMath(output);
     const catalog = this.registry.mathCatalog().cells;
     const r = output.result, candidate = r.candidate;
     if (!isStandardStudentChoiceQuestion(candidate) || !r.questionArtifact.identity.identityHash) throw new ServiceUnavailableException('MATH_PUBLICATION_SCHEMA_REJECTED');
     const diagnostic = binding.purpose === 'initial_diagnostic';
-    const en = (candidate.localizations as { en?: { prompt?: string; explanation?: string; options?: Array<{id:string;text:string}> } } | null)?.en;
-    if (diagnostic && (!en?.prompt?.trim() || !en.explanation?.trim() || /[\u3400-\u9fff]/.test(JSON.stringify([en.prompt,en.options,en.explanation])) || !isStandardStudentChoiceQuestion({ questionType:candidate.questionType, options:en.options, correctAnswer:candidate.correctAnswer }) || JSON.stringify(en.options?.map(option=>option.id)) !== JSON.stringify(candidate.options.map(option=>option.id)))) throw new ServiceUnavailableException('MATH_DIAGNOSTIC_TRANSLATION_REJECTED');
+    const bilingual = diagnostic || binding.newOnly;
+    if (bilingual && !hasMathEnglishContent(candidate, candidate.localizations)) {
+      throw new ServiceUnavailableException('MATH_DIAGNOSTIC_TRANSLATION_REJECTED');
+    }
     const diagnosticAdmission = { policyVersion:MATH_INITIAL_DIAGNOSTIC_POLICY, state:'ready', contentHash:mathEngineContentHash(candidate), studentCalibrated:false, topicId:binding.topicId, topicCode:binding.topicCode, difficulty:binding.difficulty };
     const diagnosticPublication = { policyVersion:MATH_INITIAL_DIAGNOSTIC_POLICY, state:'published', contentHash:mathEngineContentHash(candidate), kind:'initial_learning_diagnostic', taskId:binding.taskId, publishedAt:new Date().toISOString() };
-    const assertDiagnosticFigure = (question: Parameters<typeof questionFigure>[0]) => {
-      if (diagnostic && (!isFigureReadyForPractice(question) || ['en','zh'].some(language=>['question','review'].some(phase=>questionFigure(question,phase as 'question'|'review',language).state === 'hold')))) throw new ServiceUnavailableException('MATH_DIAGNOSTIC_FIGURE_REJECTED');
+    const assertBilingualFigure = (question: Parameters<typeof isFigureReadyForMathStock>[0]) => {
+      if (bilingual && !isFigureReadyForMathStock(question)) throw new ServiceUnavailableException('MATH_DIAGNOSTIC_FIGURE_REJECTED');
     };
     return this.prisma.$transaction(async tx => {
       const leases = await tx.$queryRaw<Array<{ id: string }>>`SELECT id FROM verified_question_generation_tasks WHERE id = ${binding.taskId}
         AND state = 'running' AND lease_owner = ${binding.leaseOwner} AND lease_until > CURRENT_TIMESTAMP FOR UPDATE`;
       if (!leases.length) throw new ServiceUnavailableException('MATH_PUBLICATION_LEASE_LOST');
+      // The task row is locked until commit. A retry must never see an
+      // approved question without its corresponding durable checkpoint.
+      const checkpoint = async <T extends { id: number }>(question: T) => {
+        const questionIds = [...binding.progress.previousIds, question.id];
+        const complete = questionIds.length === binding.progress.total;
+        await tx.verifiedQuestionGenerationTask.update({
+          where: { id: binding.taskId },
+          data: complete
+            ? { questionIds, state: 'published', leaseOwner: null, leaseUntil: null }
+            : { questionIds, leaseUntil: new Date(Date.now() + 180000) }
+        });
+        return question;
+      };
       const topic = await tx.cscaExamTopic.findFirst({ where: { id: binding.topicId, code: binding.topicCode, subject: 'math', status: 'published' } });
       if (!topic || !verifiedMathScopeMatches(topic.code, binding.difficulty, r.questionArtifact.cellId, output.task.scopeId, catalog)) throw new ServiceUnavailableException('MATH_PUBLICATION_TOPIC_REJECTED');
       const scopeId = output.task.scopeId, identityHash = r.questionArtifact.identity.identityHash;
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${scopeId}), hashtext(${identityHash}))`;
-      const existing = await tx.cscaQuestion.findFirst({ where: { sourceType: MATH_ENGINE_SOURCE,
-        AND: [{ generationMetadata: { path: ['mathIdentityHash'], equals: identityHash } }, { generationMetadata: { path: ['scopeId'], equals: scopeId } }] } });
+      // Match the cross-topic expression index. The topic-first unique
+      // constraint remains in place as the final same-topic protection.
+      const copies = await tx.$queryRaw<{id:number}[]>`
+        SELECT id FROM csca_questions WHERE source_type='verified_math_engine'
+          AND generation_metadata->>'scopeId' = ${scopeId}
+          AND generation_metadata->>'mathIdentityHash' = ${identityHash}
+        ORDER BY id`;
+      if (copies.length && binding.newOnly) return null;
+      const existing = copies.length ? await tx.cscaQuestion.findUniqueOrThrow({
+        where:{id:copies[0].id}, include:{qualityMetric:{select:{needsReview:true}}}
+      }) : null;
       if (existing) {
+        // A stock refill must grow the pool. It cannot count an existing item
+        // or promote a practice-only question on the basis of a collision.
+        if (existing.qualityMetric?.needsReview) return null;
         // Alias topics must not create a second copy of the same engine instance.
         // Keep the student's chosen host ID; retry with a fresh instance instead.
         if (existing.topicId !== topic.id) return null;
         if (existing.status !== 'approved' || !isReadyMathEngineQuestion(existing) || binding.excludedIds?.includes(existing.id)) return null;
         if (binding.userId) {
-          const copies = await tx.cscaQuestion.findMany({ where: { sourceType: MATH_ENGINE_SOURCE,
-            AND: [{ generationMetadata: { path: ['mathIdentityHash'], equals: identityHash } }, { generationMetadata: { path: ['scopeId'], equals: scopeId } }] }, select: { id: true } });
           if (await tx.cscaQuestionExposure.findFirst({ where: { userId: binding.userId, questionId: { in: copies.map(copy => copy.id) }, source: `${ADAPTIVE_EXPOSURE_SOURCE}:csca_question` } })) return null;
         }
         if (diagnostic) {
           if (mathEngineContentHash(existing) !== mathEngineContentHash(candidate)) return null;
-          assertDiagnosticFigure(existing);
-          if (!isReadyInitialDiagnosticMathQuestion(existing)) return tx.cscaQuestion.update({ where:{id:existing.id}, data:{
+          assertBilingualFigure(existing);
+          if (!isReadyInitialDiagnosticMathQuestion(existing)) return checkpoint(await tx.cscaQuestion.update({ where:{id:existing.id}, data:{
             generationMetadata:json({ ...(existing.generationMetadata as Prisma.JsonObject), initialDiagnosticAdmission:diagnosticAdmission }),
             reviewMetadata:json({ ...(existing.reviewMetadata as Prisma.JsonObject), initialDiagnosticPublication:diagnosticPublication })
-          } });
+          } }));
         }
-        return existing;
+        return checkpoint(existing);
       }
       if (await tx.cscaQuestion.findFirst({ where: { topicId: topic.id, prompt: candidate.prompt } })) return null;
       const generation = { generator: 'local-deterministic', intendedUse: 'subject_practice',
@@ -91,14 +120,17 @@ export class VerifiedQuestionPublicationService {
         reviewMetadata: json({ mathEngine: { sourceAdmission: r.admission, checks: r.gate.checks, qualification: 'machine_verified_ordinary_practice',
           independentMeasurementAllowed: false, providerCalls: 0, costUsd: 0 }, candidateWriteGate: gate, review })
       } });
-      assertDiagnosticFigure(created);
-      // Only this publication boundary changes a verified candidate into student inventory.
-      return tx.cscaQuestion.update({ where: { id: created.id }, data: { status: 'approved', reviewMetadata: json({
+      const reviewMetadata = json({
         mathEngine: { sourceAdmission: r.admission, checks: r.gate.checks, qualification: 'machine_verified_ordinary_practice', independentMeasurementAllowed: false, providerCalls: 0, costUsd: 0 },
         ...(diagnostic ? {initialDiagnosticPublication:diagnosticPublication} : {}),
         candidateWriteGate: gate, review, publication: { policyVersion: 'verified-math-publication-v1', state: 'published', scope: 'ordinary_practice_only',
           pluginId: VERIFIED_MATH_PLUGIN_ID, taskId: binding.taskId, publishedAt: new Date().toISOString() }
-      }) } });
-    });
+      });
+      // Check the exact proposed publication in memory. Presenting the pending
+      // row skips the native renderer because it has no publication binding.
+      const proposed = { ...created, reviewMetadata };
+      assertBilingualFigure(proposed);
+      return checkpoint(await tx.cscaQuestion.update({ where: { id: created.id }, data: { status: 'approved', reviewMetadata } }));
+    }, { maxWait: 10000, timeout: 30000 });
   }
 }

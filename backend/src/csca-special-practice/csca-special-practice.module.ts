@@ -19,6 +19,7 @@ import { MasteryEngineService } from './mastery-engine.service';
 import { PlannerAssistantService } from './planner-assistant.service';
 import { TrainingEventService } from './training-event.service';
 import { PracticeQuotaService } from './practice-quota.service';
+import { MathInventoryService } from './math-inventory.service';
 import { QuestionEnginePluginModule } from '../question-engine-plugin/question-engine-plugin.module';
 
 @Module({
@@ -26,6 +27,7 @@ import { QuestionEnginePluginModule } from '../question-engine-plugin/question-e
   controllers: [CscaSpecialPracticeController],
   providers: [
     PracticeQuotaService,
+    MathInventoryService,
     CscaSpecialPracticeService,
     CscaAdaptiveService,
     AdaptivePlannerService,

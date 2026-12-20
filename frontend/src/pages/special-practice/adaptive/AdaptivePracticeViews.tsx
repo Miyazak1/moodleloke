@@ -1,7 +1,7 @@
 import { QuestionFigure } from '../../../components/QuestionFigure';
 import { StudentFeedbackForm } from '../../../components/StudentFeedbackForm';
 import '../../../styles/student-question.css';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import '../../../styles/special-practice.css';
 import { Icon } from '../../../components/Icon';
 import { MathContent } from '../../../components/MathContent';
@@ -1329,6 +1329,21 @@ export function AdaptiveRoundView({
   }, [isAgentLearningRound, roundId, locale]);
 
   const currentQuestion = detail?.questions[currentIndex] ?? null;
+  const questionCardRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (!isAgentLearningRound || !currentQuestion?.id) return;
+    // A long answer can leave the next stem behind the sticky progress bar.
+    // Scroll only this task pane, preserving the conversation and per-question feedback.
+    const card = questionCardRef.current;
+    const pane = card?.closest<HTMLElement>('.agent-task-rail-body');
+    if (!card || !pane) return;
+    const bar = pane.querySelector('.special-taking-bar');
+    if (!bar) return;
+    const offset = card.getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+    if (offset < 0 || card.getBoundingClientRect().top >= pane.getBoundingClientRect().bottom) {
+      pane.scrollTop += offset - 12;
+    }
+  }, [isAgentLearningRound, detail?.round.id, currentQuestion?.id]);
   const currentQuestionLanguage = normalizeQuestionLanguage(detail?.session.questionLanguage, locale);
   const currentCoachLanguage = coachResponseLanguage(locale);
   async function refreshLearningAssistance(question = currentQuestion) {
@@ -1925,7 +1940,7 @@ export function AdaptiveRoundView({
             })}
           </div>
         </details>
-        <section className="special-question-card">
+        <section ref={questionCardRef} className="special-question-card">
           <div className="special-question-head">
             <div>
               <p className="page-kicker">Q{currentIndex + 1} / {currentQuestion.difficulty} / {currentTopicTitle}</p>

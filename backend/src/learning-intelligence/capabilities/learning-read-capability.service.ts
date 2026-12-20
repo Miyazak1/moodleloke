@@ -1,5 +1,6 @@
 import { Injectable, Optional } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { ordinaryQuestionWhere, ordinarySpecialWhere } from '../../csca-special-practice/verification-stock.filter';
 import { PrismaService } from '../../prisma/prisma.service';
 import { PastPapersService } from '../../past-papers/past-papers.service';
 import { CscaSubjectCode, CscaSubjectCodeSchema } from '../contracts/learning-intelligence.contracts';
@@ -304,6 +305,7 @@ export class LearningReadCapabilityService {
     const cscaCount = await this.prisma.cscaQuestion.count({
       where: {
         subject: input.subject,
+        ...ordinaryQuestionWhere,
         status: { in: ['approved', 'published'] },
         ...(input.topicIds?.length ? { topicId: { in: input.topicIds } } : {}),
         ...(input.questionType ? { questionType: input.questionType } : {}),
@@ -315,6 +317,7 @@ export class LearningReadCapabilityService {
       : await this.prisma.specialPracticeQuestion.count({
           where: {
             status: 'published',
+            ...ordinarySpecialWhere,
             topic: { subject: input.subject, status: 'published' },
           }
         });

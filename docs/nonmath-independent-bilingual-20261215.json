@@ -1,0 +1,1157 @@
+{
+  "schemaVersion": "nonmath-independent-bilingual-v1",
+  "itemsSha256": "9bcc5259cc8a99237c29e6c9579fa78301479fb048e870b7028762484ad228ed",
+  "date": "2026-12-15",
+  "parentContentSha256": "62515a5c6841b0807d447384a2afd29cd1f9155d1280ae50031c3ddfc19c0a7f",
+  "formalPublicationAllowed": false,
+  "humanReviewCompleted": false,
+  "items": [
+    {
+      "slot": "p01",
+      "answer": "D",
+      "skill": "displacement_from_positions",
+      "zh": [
+        "在一条东西向的直线上，取向东为正。巡检车出发时的位置为 −7 m，结束时为 −2 m。它的位移是多少？",
+        [
+          "向西 5 m",
+          "向东 9 m",
+          "向西 2 m",
+          "向东 5 m"
+        ],
+        "位移等于末位置减初位置，−2−(−7)=+5 m。正号表示向东，故选 D。"
+      ],
+      "en": [
+        "A maintenance cart moves along an east–west line with east positive. Its position is −7 m at the start and −2 m at the end. What is its displacement?",
+        [
+          "5 m west",
+          "9 m east",
+          "2 m west",
+          "5 m east"
+        ],
+        "Subtract the initial position from the final position: −2−(−7)=+5 m. The positive sign means east. Choose D."
+      ],
+      "misconceptions": {
+        "A": "颠倒初末位置",
+        "B": "将两个坐标的绝对值相加",
+        "C": "把末位置当成位移"
+      },
+      "note": "用带符号的位置求位移，检验方向判断。"
+    },
+    {
+      "slot": "p04",
+      "answer": "B",
+      "skill": "energy_loss_then_spring",
+      "zh": [
+        "质量 2 kg 的滑块由静止沿光滑轨道下降 1.8 m，进入水平段。它先通过长 3 m、滑动摩擦力为 4 N 的粗糙带，再在光滑段压缩劲度系数为 300 N/m 的轻弹簧。弹簧起初处于原长，取 g=10 m/s²，忽略其他损耗。最大压缩量是多少？",
+        [
+          "0.28 m",
+          "0.40 m",
+          "0.49 m",
+          "0.57 m"
+        ],
+        "重力势能减少 2×10×1.8=36 J，摩擦耗能 4×3=12 J。压缩到最短时，弹簧储能 36−12=24 J。由 300x²/2=24 得 x=0.40 m，故选 B。"
+      ],
+      "en": [
+        "A 2 kg block starts from rest and descends 1.8 m vertically along a smooth track. On the horizontal part it crosses a 3 m rough strip with 4 N of kinetic friction, then compresses a spring on a smooth section. The initially relaxed spring has stiffness 300 N/m and negligible mass. Take g=10 m/s² and neglect all other losses. What is the maximum compression?",
+        [
+          "0.28 m",
+          "0.40 m",
+          "0.49 m",
+          "0.57 m"
+        ],
+        "The loss of gravitational potential energy is 2×10×1.8=36 J. Friction removes 4×3=12 J. At maximum compression the spring stores 36−12=24 J. Solving 300x²/2=24 gives x=0.40 m. Choose B."
+      ],
+      "misconceptions": {
+        "A": "漏掉弹性势能的二分之一系数",
+        "C": "忽略粗糙带损耗",
+        "D": "把摩擦耗能加到可用机械能上"
+      },
+      "note": "分段处理重力、摩擦和弹性势能，核对最大压缩时的能量分配。"
+    },
+    {
+      "slot": "p05",
+      "answer": "D",
+      "skill": "orbit_altitude_from_surface_gravity",
+      "zh": [
+        "某球形行星半径为 R，表面重力加速度为 g。忽略行星自转。卫星仅在该行星引力下做匀速圆周运动，轨道上向心加速度为 g/9。设 T₀=2π√(R/g)，卫星离地高度和轨道周期分别是多少？",
+        [
+          "3R，3√3 T₀",
+          "2R，3T₀",
+          "8R，27T₀",
+          "2R，3√3 T₀"
+        ],
+        "引力加速度与到球心距离的平方成反比，故轨道半径为 3R，高度为 2R。由向心加速度公式得周期 2π√(3R/(g/9))=3√3 T₀，故选 D。"
+      ],
+      "en": [
+        "A spherical planet has radius R and surface gravity g. Ignore its rotation. A satellite in a circular orbit under the planet's gravity alone has centripetal acceleration g/9. With T₀=2π√(R/g), what are the altitude above the surface and the orbital period, respectively?",
+        [
+          "3R, 3√3 T₀",
+          "2R, 3T₀",
+          "8R, 27T₀",
+          "2R, 3√3 T₀"
+        ],
+        "Gravity varies as the inverse square of distance from the center. The orbital radius is 3R, so the altitude is 2R. The centripetal acceleration gives a period of 2π√(3R/(g/9))=3√3 T₀. Choose D."
+      ],
+      "misconceptions": {
+        "A": "将轨道半径当成高度",
+        "B": "计算周期时沿用行星半径",
+        "C": "把引力加速度当作距离的一次反比"
+      },
+      "note": "从引力反平方关系反求轨道，再区分离地高度与轨道半径。"
+    },
+    {
+      "slot": "p06",
+      "answer": "C",
+      "skill": "oscillation_amplitude",
+      "zh": [
+        "弹簧振子做简谐运动，位移的最大值为 +6 cm，最小值为 −6 cm。它从最左端运动到最右端后又回到最左端。振幅是多少？",
+        [
+          "0 cm",
+          "12 cm",
+          "6 cm",
+          "24 cm"
+        ],
+        "振幅是相对平衡位置的最大位移大小，为 6 cm。两端距离为 12 cm，一次往返的路程为 24 cm，故选 C。"
+      ],
+      "en": [
+        "A spring oscillator in simple harmonic motion has a maximum displacement of +6 cm and a minimum of −6 cm. It moves from the left extreme to the right extreme and back. What is the amplitude?",
+        [
+          "0 cm",
+          "12 cm",
+          "6 cm",
+          "24 cm"
+        ],
+        "Amplitude is the greatest distance from equilibrium, 6 cm. The extremes are 12 cm apart and the round trip covers 24 cm. Choose C."
+      ],
+      "misconceptions": {
+        "A": "用往返净位移作答",
+        "B": "使用峰峰值",
+        "D": "使用一周期总路程"
+      },
+      "note": "区分振幅、两端距离与往返路程。"
+    },
+    {
+      "slot": "p10",
+      "answer": "B",
+      "skill": "loop_crosses_field",
+      "zh": [
+        "20 匝矩形线圈在自身平面内以 0.50 m/s 匀速平移，运动方向垂直于宽 0.40 m 的匀强磁场带的两条平行边界。磁场垂直线圈平面，大小为 0.50 T，带外磁场为零。每匝沿运动方向长 0.10 m，平行边界的边长为 0.20 m。从前边刚进入到后边刚离开，线圈感应电动势大小的时间平均值是多少？忽略自感。",
+        [
+          "0 V",
+          "0.40 V",
+          "0.20 V",
+          "1.00 V"
+        ],
+        "进入和离开各持续 0.10/0.50=0.20 s，各段电动势大小为 20×0.50×0.20×0.50=1.00 V。完全在带内时磁通量不变。总时长为 (0.40+0.10)/0.50=1.00 s，大小的平均值为 2×0.20×1.00/1.00=0.40 V，故选 B。"
+      ],
+      "en": [
+        "A rectangular coil of 20 turns moves in its plane at 0.50 m/s across a 0.40 m wide strip of uniform magnetic field. Its velocity is perpendicular to the two parallel boundaries. The field is 0.50 T normal to the coil and zero outside. Each turn measures 0.10 m along the motion and 0.20 m parallel to the boundaries. From first entry of the leading edge until final exit of the trailing edge, what is the time average of the magnitude of the induced emf? Ignore self-inductance.",
+        [
+          "0 V",
+          "0.40 V",
+          "0.20 V",
+          "1.00 V"
+        ],
+        "Entry and exit each last 0.10/0.50=0.20 s with emf magnitude 20×0.50×0.20×0.50=1.00 V. Flux is constant while the coil is fully inside. Total time is (0.40+0.10)/0.50=1.00 s, so the mean magnitude is 2×0.20×1.00/1.00=0.40 V. Choose B."
+      ],
+      "misconceptions": {
+        "A": "计算有符号平均值",
+        "C": "只计算进入阶段的贡献",
+        "D": "把峰值当成全程平均值"
+      },
+      "note": "要区分两个反向脉冲和中间无感应的时段，题目明确求大小的平均值。"
+    },
+    {
+      "slot": "p11",
+      "answer": "D",
+      "skill": "molecular_spacing_attraction",
+      "zh": [
+        "在常用的分子间作用力模型中，两个中性分子相距略大于平衡距离，此时净作用力有什么趋势？",
+        [
+          "使它们继续分离",
+          "使它们沿相同方向加速",
+          "保持为零",
+          "使它们相互靠近"
+        ],
+        "间距略大于平衡距离时，引力强于斥力，两分子相互吸引，故选 D。"
+      ],
+      "en": [
+        "In the usual model of intermolecular interactions, two neutral molecules are slightly farther apart than their equilibrium separation. What is the net effect of their interaction?",
+        [
+          "Push them farther apart",
+          "Accelerate both in the same direction",
+          "Remain zero",
+          "Pull them toward each other"
+        ],
+        "Just beyond equilibrium, attraction exceeds repulsion. Each molecule is pulled toward the other. Choose D."
+      ],
+      "misconceptions": {
+        "A": "混淆平衡距离两侧的作用力",
+        "B": "忽略相互作用力方向相反",
+        "C": "把平衡点的性质外推到附近"
+      },
+      "note": "只判断合力方向，无需计算分子势能。"
+    },
+    {
+      "slot": "p12",
+      "answer": "B",
+      "skill": "gas_two_stages",
+      "zh": [
+        "一定量理想气体初态为 300 K、120 kPa、2.0 L。先保持体积不变升温至 450 K，再保持温度不变缓慢膨胀，直到压强回到 120 kPa。第一阶段结束时的压强和第二阶段结束时的体积分别是多少？",
+        [
+          "120 kPa，3.0 L",
+          "180 kPa，3.0 L",
+          "180 kPa，2.0 L",
+          "80 kPa，1.33 L"
+        ],
+        "定容时压强正比于绝对温度，120×450/300=180 kPa。等温时压强与体积的乘积不变，末体积为 2.0×180/120=3.0 L，故选 B。"
+      ],
+      "en": [
+        "A fixed amount of ideal gas starts at 300 K, 120 kPa and 2.0 L. It is heated at constant volume to 450 K, then expands slowly at constant temperature until the pressure returns to 120 kPa. What are the pressure at the end of the first stage and the volume at the end of the second?",
+        [
+          "120 kPa, 3.0 L",
+          "180 kPa, 3.0 L",
+          "180 kPa, 2.0 L",
+          "80 kPa, 1.33 L"
+        ],
+        "At fixed volume, pressure scales with absolute temperature, giving 120×450/300=180 kPa. At fixed temperature the pressure–volume product is constant, so the final volume is 2.0×180/120=3.0 L. Choose B."
+      ],
+      "misconceptions": {
+        "A": "第一阶段误用定压条件",
+        "C": "把定容条件延续到第二阶段",
+        "D": "两阶段均倒置比例"
+      },
+      "note": "将定容升温与等温膨胀串联，保留中等档。"
+    },
+    {
+      "slot": "p14",
+      "answer": "C",
+      "skill": "refract_then_reflect",
+      "zh": [
+        "一束光从空气进入折射率为 1.50 的透明直角棱块，入射角为 30°。折射光在垂直于两个相邻面的截面内传播，接着射向与入射面垂直的侧面。棱块外均为空气，空气折射率取 1.00。第二个界面处的入射角约为多少？该处会发生什么？已知 arcsin(1/3)≈19.5°，arcsin(2/3)≈41.8°。",
+        [
+          "19.5°，有光折射出去",
+          "60.0°，发生全反射",
+          "70.5°，发生全反射",
+          "70.5°，有光折射出去"
+        ],
+        "第一次折射角的正弦为 sin(30°)/1.50=1/3，折射角约为 19.5°。两面法线垂直，第二次入射角为 90°−19.5°=70.5°。它大于临界角 arcsin(1/1.50)≈41.8°，故发生全反射，选 C。"
+      ],
+      "en": [
+        "Light enters a transparent rectangular block of refractive index 1.50 from air at an incidence angle of 30°. The refracted ray travels in a plane normal to both adjacent faces and next strikes a side face perpendicular to the entry face. The block is surrounded by air of index 1.00. Approximately what is the angle of incidence at the second face, and what happens there? Use arcsin(1/3)≈19.5° and arcsin(2/3)≈41.8°.",
+        [
+          "19.5°, some light refracts out",
+          "60.0°, total internal reflection",
+          "70.5°, total internal reflection",
+          "70.5°, some light refracts out"
+        ],
+        "The sine of the first refraction angle is sin(30°)/1.50=1/3, giving about 19.5°. The normals are perpendicular, so the second incidence angle is 90°−19.5°=70.5°. This exceeds the critical angle arcsin(1/1.50)≈41.8°, giving total internal reflection. Choose C."
+      ],
+      "misconceptions": {
+        "A": "把第一面的折射角直接当成侧面入射角",
+        "B": "忽略入射面折射",
+        "D": "未应用临界角条件"
+      },
+      "note": "两次界面判断需折射定律、几何互余和临界角。已提供反三角函数数值。"
+    },
+    {
+      "slot": "p15",
+      "answer": "D",
+      "skill": "interference_order_coincidence",
+      "zh": [
+        "同一双缝依次用波长为 480 nm 和 600 nm 的单色光照明，两缝同相。屏上距中央亮纹最近的同侧非中央重合亮纹，对两种光分别是第几级？若前一种光的亮纹间距为 1.2 mm，重合处距中心多远？中央为零级，亮纹位置等于级数乘以间距，间距与波长成正比。",
+        [
+          "4，5，4.8 mm",
+          "5，4，4.8 mm",
+          "10，8，12 mm",
+          "5，4，6.0 mm"
+        ],
+        "设两级数为 m、n。重合要求 480m=600n，最小正整数解为 m=5、n=4。距中心 5×1.2=6.0 mm，故选 D。"
+      ],
+      "en": [
+        "The same double slit is illuminated in turn by monochromatic light of wavelengths 480 nm and 600 nm. The slits are in phase. For the nearest coincident bright fringes on one side of the center, what are their respective orders and distance from the center if the first wavelength gives a spacing of 1.2 mm? The center is order zero. Bright fringe position equals order times spacing, and spacing is proportional to wavelength.",
+        [
+          "4, 5, 4.8 mm",
+          "5, 4, 4.8 mm",
+          "10, 8, 12 mm",
+          "5, 4, 6.0 mm"
+        ],
+        "Let the orders be m and n. Coincidence requires 480m=600n. The smallest positive integers are m=5 and n=4. The distance is 5×1.2=6.0 mm. Choose D."
+      ],
+      "misconceptions": {
+        "A": "把波长比当成级数比",
+        "B": "错用后一种光的级数乘前一种光的间距",
+        "C": "取到下一处重合位置"
+      },
+      "note": "提供条纹关系，考查最小正整数解及位置。请核对定量干涉的考查深度。"
+    },
+    {
+      "slot": "p16",
+      "answer": "B",
+      "skill": "current_saturation_definition",
+      "zh": [
+        "光电管受稳定单色光照射，已有光电子逸出。增大收集电压后，光电流达到饱和值。在不发生额外电离的理想模型中，饱和表示什么？",
+        [
+          "入射光停止传递能量",
+          "每秒逸出的光电子已全部被收集",
+          "光电子离开金属时的动能都相同",
+          "金属的逸出功变为零"
+        ],
+        "光电流取决于单位时间收集的电荷。已收集全部逸出电子时，再增大收集电压也不会增加收集数，故选 B。"
+      ],
+      "en": [
+        "A photocell emits photoelectrons under steady monochromatic light. Increasing the collecting voltage brings the photocurrent to saturation. In an ideal model with no extra ionization, what does saturation mean?",
+        [
+          "The light stops transferring energy",
+          "All photoelectrons emitted per second are collected",
+          "All photoelectrons leave the metal with equal kinetic energy",
+          "The work function becomes zero"
+        ],
+        "Current measures the charge collected per unit time. Once all emitted electrons are collected, raising the collecting voltage cannot increase their number. Choose B."
+      ],
+      "misconceptions": {
+        "A": "混淆光能输入与电流平台",
+        "C": "误认为电子初动能单一",
+        "D": "把饱和与材料逸出功混淆"
+      },
+      "note": "识别光电流平台所对应的收集状态。"
+    },
+    {
+      "slot": "p19",
+      "answer": "B",
+      "skill": "catch_after_speed_cap",
+      "zh": [
+        "在直线上，甲车从静止出发，以 2 m/s² 匀加速行驶 4 s 后保持末速度。甲车出发时，乙车在前方 18 m 处，以 3 m/s 匀速同向行驶。将两车视为质点。甲车出发后多久追上乙车？相遇处距甲车起点多远？",
+        [
+          "2.8 s，38.4 m",
+          "6.8 s，38.4 m",
+          "6.0 s，36.0 m",
+          "7.6 s，44.8 m"
+        ],
+        "甲车在 4 s 末速度为 8 m/s，已走 16 m，乙车位于 18+3×4=30 m。剩余间距 14 m，以相对速率 5 m/s 再用 2.8 s。总时间 6.8 s，相遇位置 16+8×2.8=38.4 m，故选 B。"
+      ],
+      "en": [
+        "On a straight line, cart X starts from rest, accelerates at 2 m/s² for 4 s and then maintains its attained speed. At the start, cart Y is 18 m ahead, moving in the same direction at a steady 3 m/s. Treat both carts as points. When does X catch Y, measured from the start, and how far is the meeting point from the start of X?",
+        [
+          "2.8 s, 38.4 m",
+          "6.8 s, 38.4 m",
+          "6.0 s, 36.0 m",
+          "7.6 s, 44.8 m"
+        ],
+        "After 4 s, X moves at 8 m/s and has covered 16 m. Y is at 18+3×4=30 m. Closing the remaining 14 m at a relative speed of 5 m/s takes another 2.8 s. Total time is 6.8 s and the position is 16+8×2.8=38.4 m. Choose B."
+      ],
+      "misconceptions": {
+        "A": "只报第二段时间",
+        "C": "把加速运动延续到相遇",
+        "D": "误把初始间距当成第二段间距"
+      },
+      "note": "分段追及，需要先确认相遇发生在哪一段。"
+    },
+    {
+      "slot": "p20",
+      "answer": "A",
+      "skill": "connected_blocks_force_window",
+      "zh": [
+        "水平光滑桌面上，质量 2 kg 的木块放在质量 3 kg 的长板上。两者间静摩擦因数为 0.40。水平向右的力 F 只作用于上方木块，两者从静止开始运动，取 g=10 m/s²。要使它们不相对滑动，F 最大为多少？此时共同加速度为多少？",
+        [
+          "40/3 N，8/3 m/s²",
+          "8 N，8/5 m/s²",
+          "20 N，4 m/s²",
+          "12 N，4 m/s²"
+        ],
+        "最大静摩擦力为 0.40×2×10=8 N。它是长板唯一的水平力，因此共同加速度最大为 8/3 m/s²。对整体应用牛顿第二定律，F=5×8/3=40/3 N，故选 A。"
+      ],
+      "en": [
+        "A 2 kg block rests on a 3 kg plank on a frictionless horizontal table. The coefficient of static friction between them is 0.40. A horizontal force F pulls only the upper block to the right, starting from rest. Take g=10 m/s². What is the largest F for which they move without slipping, and what is their common acceleration at that limit?",
+        [
+          "40/3 N, 8/3 m/s²",
+          "8 N, 8/5 m/s²",
+          "20 N, 4 m/s²",
+          "12 N, 4 m/s²"
+        ],
+        "Maximum static friction is 0.40×2×10=8 N. It is the only horizontal force on the plank, so the largest common acceleration is 8/3 m/s². For the whole system, Newton's second law gives F=5×8/3=40/3 N. Choose A."
+      ],
+      "misconceptions": {
+        "B": "把拉力直接等同于最大静摩擦力",
+        "C": "错把上方木块当作只受摩擦驱动",
+        "D": "将长板质量用于接触面的正压力且忽略上块惯性"
+      },
+      "note": "区分上块受力与长板受力，再用系统合力求拉力。"
+    },
+    {
+      "slot": "p24",
+      "answer": "C",
+      "skill": "two_step_heat_budget",
+      "zh": [
+        "一份封闭气体先被压缩，外界对气体做功 45 J，气体同时放热 15 J。随后气体在刚性容器中冷却，只放热而不做功，直至内能比最初低 10 J。第二阶段放出多少热量？",
+        [
+          "10 J",
+          "20 J",
+          "40 J",
+          "70 J"
+        ],
+        "第一阶段内能增加 45−15=30 J。第二阶段不做功，要使内能从高于初态 30 J 变为低于初态 10 J，放出的热量为 30+10=40 J，故选 C。"
+      ],
+      "en": [
+        "During compression, 45 J of work is done on a closed gas while it releases 15 J of heat. It then cools in a rigid vessel, releasing heat with no work transfer, until its internal energy is 10 J below its initial value. How much heat is released in the second stage?",
+        [
+          "10 J",
+          "20 J",
+          "40 J",
+          "70 J"
+        ],
+        "Internal energy rises by 45−15=30 J. With no work transfer in the second stage, going from 30 J above the initial energy to 10 J below it requires heat release of 30+10=40 J. Choose C."
+      ],
+      "misconceptions": {
+        "A": "把过程总变化当成第二段变化",
+        "B": "把末态内能差当成正值",
+        "D": "将第一段放热算作吸热"
+      },
+      "note": "两次能量收支，检查放热和对气体做功的符号。"
+    },
+    {
+      "slot": "p25",
+      "answer": "B",
+      "skill": "wire_balance_reversal",
+      "zh": [
+        "水平直导线由竖直弹簧秤悬挂，重 1.6 N。通电后它在垂直于导线的水平匀强磁场中保持静止，秤示数为 1.2 N。只将电流反向且大小不变，重新静止后秤示数是多少？导线始终完全处于磁场中，忽略连接线作用力。",
+        [
+          "0.8 N",
+          "2.0 N",
+          "1.6 N",
+          "1.2 N"
+        ],
+        "原来安培力向上，大小为 1.6−1.2=0.4 N。反向后安培力向下，秤示数为 1.6+0.4=2.0 N，故选 B。"
+      ],
+      "en": [
+        "A vertical spring scale supports a horizontal straight wire of weight 1.6 N. With current flowing in a uniform horizontal magnetic field perpendicular to the wire, the scale reads 1.2 N at rest. Only the current direction is reversed. What is the new reading at rest? The entire wire stays in the field. Ignore forces from the leads.",
+        [
+          "0.8 N",
+          "2.0 N",
+          "1.6 N",
+          "1.2 N"
+        ],
+        "Initially the magnetic force acts upward and equals 1.6−1.2=0.4 N. Reversal makes it act downward. The scale reads 1.6+0.4=2.0 N. Choose B."
+      ],
+      "misconceptions": {
+        "A": "再次减去安培力",
+        "C": "误认为反向后安培力消失",
+        "D": "忽略力的方向改变"
+      },
+      "note": "从静力平衡反推安培力，再处理电流反向。"
+    },
+    {
+      "slot": "p26",
+      "answer": "D",
+      "skill": "pressure_vs_temperature_graph",
+      "zh": [
+        "一定量理想气体装在密闭刚性容器内。纵轴为绝对压强，横轴为热力学温度。在理想气体模型中，表示两者关系的直线延长后有何特征？",
+        [
+          "水平且在横轴上方",
+          "向右下降",
+          "向右上升且纵截距为正",
+          "向右上升且过原点"
+        ],
+        "气体的物质的量和体积均不变，绝对压强正比于热力学温度，图线延长后过原点，故选 D。"
+      ],
+      "en": [
+        "A fixed amount of ideal gas is in a sealed rigid tank. Absolute pressure is plotted vertically against absolute temperature horizontally. What describes the extended line predicted by the ideal gas model?",
+        [
+          "Horizontal above the horizontal axis",
+          "Sloping downward",
+          "Rising with a positive vertical intercept",
+          "Rising through the origin"
+        ],
+        "With amount and volume fixed, absolute pressure is proportional to absolute temperature. Extending the line gives a positive slope through the origin. Choose D."
+      ],
+      "misconceptions": {
+        "A": "将定容当成定压",
+        "B": "误判为负相关",
+        "C": "把摄氏温标的截距带入绝对温标"
+      },
+      "note": "只考理想模型图线外推，不要求真实气体达到绝对零度。"
+    },
+    {
+      "slot": "c01",
+      "answer": "B",
+      "skill": "sublimation_evidence",
+      "zh": [
+        "密闭透明容器内的碘晶体受热直接形成紫色蒸气，冷却后又析出碘晶体。整个过程中碘分子保持不变。加热时发生了什么变化？",
+        [
+          "熔化，属于物理变化",
+          "升华，属于物理变化",
+          "分解，属于化学变化",
+          "凝华，属于物理变化"
+        ],
+        "固态碘直接变为气态碘，分子种类不变。固体直接变成气体叫升华，故选 B。"
+      ],
+      "en": [
+        "In a sealed transparent vessel, iodine crystals turn directly into purple vapor on warming. Crystals return on cooling. The iodine molecules remain unchanged throughout. What happens during warming?",
+        [
+          "Melting, a physical change",
+          "Sublimation, a physical change",
+          "Decomposition, a chemical change",
+          "Deposition, a physical change"
+        ],
+        "Solid iodine becomes a gas directly without changing molecular identity. This physical change is sublimation. Choose B."
+      ],
+      "misconceptions": {
+        "A": "误判中间有液态",
+        "C": "凭颜色变化判定有新物质",
+        "D": "把冷却方向用于加热"
+      },
+      "note": "由物态和分子身份判断变化类型。"
+    },
+    {
+      "slot": "c02",
+      "answer": "D",
+      "skill": "salt_ion_charge_count",
+      "zh": [
+        "一份硫酸铝的化学式为 Al2(SO4)3。假定在水中完全解离且不水解。每 2 mol 该盐产生多少摩尔硫酸根离子？这些硫酸根所带负电荷的总量相当于多少摩尔电子的电荷量？",
+        [
+          "3 mol，6 mol",
+          "6 mol，6 mol",
+          "4 mol，12 mol",
+          "6 mol，12 mol"
+        ],
+        "每个化学式单位有 3 个硫酸根，2 mol 盐给出 2×3=6 mol 硫酸根。每个硫酸根带 2 个单位负电荷，对应 6×2=12 mol 电子的电荷量，故选 D。"
+      ],
+      "en": [
+        "Aluminum sulfate has the formula Al2(SO4)3. Assume complete dissociation in water without hydrolysis. For 2 mol of this salt, how many moles of sulfate ions form, and how many moles of electrons would carry the same total negative charge as those ions?",
+        [
+          "3 mol, 6 mol",
+          "6 mol, 6 mol",
+          "4 mol, 12 mol",
+          "6 mol, 12 mol"
+        ],
+        "Each formula unit contains 3 sulfate ions, so 2 mol of salt yields 2×3=6 mol of sulfate. Each ion carries 2 negative elementary charges, equivalent in total to the charge of 6×2=12 mol of electrons. Choose D."
+      ],
+      "misconceptions": {
+        "A": "未乘题给盐的物质的量",
+        "B": "硫酸根按一价处理",
+        "C": "把铝离子的数目当成硫酸根数目"
+      },
+      "note": "同时解释括号外下标与离子电荷。"
+    },
+    {
+      "slot": "c06",
+      "answer": "D",
+      "skill": "oxide_from_salt_product",
+      "zh": [
+        "某无色气体是硫的一种氧化物。它溶于水得到酸性溶液，在足量氢氧化钠溶液中生成亚硫酸钠和水。该气体是什么？",
+        [
+          "SO3",
+          "CO2",
+          "H2S",
+          "SO2"
+        ],
+        "亚硫酸钠中的硫为 +4 价，对应氧化物为 SO2。SO3 对应硫酸盐，故选 D。"
+      ],
+      "en": [
+        "A colorless oxide of sulfur forms an acidic solution in water. With excess aqueous sodium hydroxide it yields sodium sulfite and water. Which gas is it?",
+        [
+          "SO3",
+          "CO2",
+          "H2S",
+          "SO2"
+        ],
+        "Sulfur has oxidation state +4 in sodium sulfite. Its corresponding oxide is SO2. SO3 would give sulfate. Choose D."
+      ],
+      "misconceptions": {
+        "A": "混淆亚硫酸盐与硫酸盐",
+        "B": "只根据酸性选择碳的氧化物",
+        "C": "忽略氧化物必须含氧"
+      },
+      "note": "由盐的名称识别常见氧化物，限于性质判断。"
+    },
+    {
+      "slot": "c09",
+      "answer": "B",
+      "skill": "ion_table_elimination",
+      "zh": [
+        "甲、乙、丙三瓶溶液分别是 NaCl、Na2CO3、Ba(NO3)2 中的一种，互不相同。两两混合时只有甲与乙生成白色沉淀。另取新样，加入稀硝酸，只有乙放出气体。哪一项同时给出了丙的溶质和甲乙反应中实际形成沉淀的离子？假定相关沉淀和气泡均可观察到。",
+        [
+          "Ba(NO3)2，Ba²⁺ 与 CO₃²⁻",
+          "NaCl，Ba²⁺ 与 CO₃²⁻",
+          "NaCl，Na⁺ 与 NO₃⁻",
+          "Na2CO3，Ba²⁺ 与 Cl⁻"
+        ],
+        "只有碳酸盐遇酸放气，故乙是 Na2CO3。能与乙生成沉淀的甲是 Ba(NO3)2，沉淀由 Ba²⁺ 与 CO₃²⁻ 形成，丙只能是 NaCl，故选 B。"
+      ],
+      "en": [
+        "Three solutions X, Y and Z contain NaCl, Na2CO3 and Ba(NO3)2 in some order, one solute per bottle. Of the pairwise mixtures, only X with Y gives a white precipitate. In separate fresh samples, only Y releases gas with dilute nitric acid. Which option gives both the solute in Z and the ions that form the precipitate in the X and Y mixture? Assume all relevant precipitates and bubbles are visible.",
+        [
+          "Ba(NO3)2, Ba²⁺ and CO₃²⁻",
+          "NaCl, Ba²⁺ and CO₃²⁻",
+          "NaCl, Na⁺ and NO₃⁻",
+          "Na2CO3, Ba²⁺ and Cl⁻"
+        ],
+        "Only the carbonate releases gas with acid, so Y contains Na2CO3. X must contain Ba(NO3)2 to precipitate Ba²⁺ with CO₃²⁻. This leaves NaCl for Z. Choose B."
+      ],
+      "misconceptions": {
+        "A": "未用两两混合结果定位钡盐",
+        "C": "混淆实际反应离子和旁观离子",
+        "D": "错误定位碳酸盐且误判氯化钡溶解性"
+      },
+      "note": "两组独立观察定位未知瓶，再识别生成沉淀的离子。"
+    },
+    {
+      "slot": "c10",
+      "answer": "D",
+      "skill": "isoelectronic_radius",
+      "zh": [
+        "三种离子 X²⁻、Y⁺、Z²⁺ 都含 10 个电子。已知同电子层结构的这些离子中，核电荷越大，半径越小。下列哪项同时给出 X、Y、Z 的原子序数和离子半径从大到小的次序？",
+        [
+          "12，9，8；X²⁻ > Y⁺ > Z²⁺",
+          "8，11，12；Z²⁺ > Y⁺ > X²⁻",
+          "8，11，12；Y⁺ > Z²⁺ > X²⁻",
+          "8，11，12；X²⁻ > Y⁺ > Z²⁺"
+        ],
+        "质子数等于电子数加带符号的离子电荷数，依次为 10−2=8、10+1=11、10+2=12。电子排布相同，核电荷越小半径越大，故 X²⁻ > Y⁺ > Z²⁺，选 D。"
+      ],
+      "en": [
+        "The ions X²⁻, Y⁺ and Z²⁺ each contain 10 electrons. For these ions with the same electron configuration, greater nuclear charge means a smaller radius. Which option gives the atomic numbers of X, Y and Z in that order and ranks the ionic radii from largest to smallest?",
+        [
+          "12, 9, 8; X²⁻ > Y⁺ > Z²⁺",
+          "8, 11, 12; Z²⁺ > Y⁺ > X²⁻",
+          "8, 11, 12; Y⁺ > Z²⁺ > X²⁻",
+          "8, 11, 12; X²⁻ > Y⁺ > Z²⁺"
+        ],
+        "Add the signed charge number to the electron count to obtain 10−2=8, 10+1=11 and 10+2=12 protons. With the same electron configuration, lower nuclear charge means larger radius. Hence X²⁻ > Y⁺ > Z²⁺. Choose D."
+      ],
+      "misconceptions": {
+        "A": "反向处理得失电子",
+        "B": "把半径按核电荷正序排列",
+        "C": "用中性原子电子层数比较离子"
+      },
+      "note": "同时处理负离子与阳离子，再按同电子结构排序。请核定较难档区分度。"
+    },
+    {
+      "slot": "c11",
+      "answer": "C",
+      "skill": "melting_molecular_crystal",
+      "zh": [
+        "萘晶体熔化时，萘分子本身保持完整。熔化主要克服了哪种作用力？",
+        [
+          "分子内的碳碳共价键",
+          "晶格中正负离子间的静电引力",
+          "萘分子之间的作用力",
+          "金属离子与离域电子之间的作用力"
+        ],
+        "熔化时分子摆脱晶格中固定位置的束缚，分子内的共价键保留。主要克服分子间作用力，故选 C。"
+      ],
+      "en": [
+        "Naphthalene crystals melt while their molecules remain intact. Which interactions are mainly overcome during melting?",
+        [
+          "Carbon–carbon covalent bonds within molecules",
+          "Electrostatic attraction between oppositely charged ions in a lattice",
+          "Attractions between naphthalene molecules",
+          "Attraction between metal ions and delocalized electrons"
+        ],
+        "On melting, molecules leave their fixed lattice positions while internal covalent bonds remain intact. Intermolecular attractions are partly overcome. Choose C."
+      ],
+      "misconceptions": {
+        "A": "误认为相变破坏分子内共价键",
+        "B": "把分子晶体看作离子晶体",
+        "D": "误判为金属晶体"
+      },
+      "note": "区分分子内化学键与分子间作用力。"
+    },
+    {
+      "slot": "c13",
+      "answer": "D",
+      "skill": "mobile_ion_count",
+      "zh": [
+        "等体积的两份稀溶液中，甲为 0.020 mol/L 的 NaCl 溶液，乙为 0.010 mol/L 的 CaCl2 溶液。假定完全解离，忽略水的电离和离子间的缔合。甲与乙中全部溶质离子数之比是多少？",
+        [
+          "2∶1",
+          "1∶1",
+          "2∶3",
+          "4∶3"
+        ],
+        "每个化学式单位分别给出 2 和 3 个离子。体积相等，甲、乙溶质离子数之比等于总离子浓度之比，即 (0.020×2)∶(0.010×3)=4∶3，故选 D。"
+      ],
+      "en": [
+        "Equal volumes of two dilute solutions are compared. X contains 0.020 mol/L NaCl and Y contains 0.010 mol/L CaCl2. Assume complete dissociation and ignore ion association and water ionization. What is the ratio of the total numbers of solute ions in X and Y?",
+        [
+          "2∶1",
+          "1∶1",
+          "2∶3",
+          "4∶3"
+        ],
+        "The salts yield 2 and 3 ions per formula unit, respectively. For equal volumes, the ratio of ion counts equals the ratio of total ion concentrations: (0.020×2)∶(0.010×3)=4∶3. Choose D."
+      ],
+      "misconceptions": {
+        "A": "只比较溶质浓度",
+        "B": "只比较氯离子数",
+        "C": "忽略两份溶液的浓度差异"
+      },
+      "note": "由完全解离计算粒子数，不把离子数当作电导率。"
+    },
+    {
+      "slot": "c14",
+      "answer": "A",
+      "skill": "balance_transfer_correction",
+      "zh": [
+        "一台天平所有示数都比真实质量大同一个固定值。一个质量为 50.00 g 的标准砝码示数为 50.20 g。同一天平上，带盖称量瓶和盐在转移前后分别显示 48.70 g 和 43.30 g。只有盐离开称量瓶，其中 0.40 g 留在转移纸上，余下的全部进入接收杯。空杯在该天平上显示 30.20 g。杯中盐的质量及装盐后杯与盐的真实总质量分别是多少？",
+        [
+          "5.00 g，35.00 g",
+          "5.40 g，35.40 g",
+          "5.00 g，35.20 g",
+          "4.80 g，34.80 g"
+        ],
+        "固定偏差为 50.20−50.00=0.20 g，在两次读数相减时抵消。转出盐 48.70−43.30=5.40 g，入杯 5.40−0.40=5.00 g。真实总质量为 30.20−0.20+5.00=35.00 g，故选 A。"
+      ],
+      "en": [
+        "A balance adds the same fixed offset to every mass. A 50.00 g reference mass reads 50.20 g. A capped weighing bottle with salt reads 48.70 g before transfer and 43.30 g afterward. Only salt leaves the bottle. Of that salt, 0.40 g stays on the transfer paper and the rest reaches a cup. The empty cup reads 30.20 g on the same balance. What are the salt mass in the cup and the true combined mass of the cup and its contents?",
+        [
+          "5.00 g, 35.00 g",
+          "5.40 g, 35.40 g",
+          "5.00 g, 35.20 g",
+          "4.80 g, 34.80 g"
+        ],
+        "The offset of 50.20−50.00=0.20 g cancels in a difference. The bottle loses 48.70−43.30=5.40 g, leaving 5.40−0.40=5.00 g in the cup. The true total is 30.20−0.20+5.00=35.00 g. Choose A."
+      ],
+      "misconceptions": {
+        "B": "遗漏转移纸上的残留",
+        "C": "空杯示数未扣固定偏差",
+        "D": "在差量称量后又扣了一次偏差"
+      },
+      "note": "先判断固定偏差在哪一步抵消，再核算转移损失和真实质量。"
+    },
+    {
+      "slot": "c15",
+      "answer": "C",
+      "skill": "gas_observation_crosscheck",
+      "zh": [
+        "三份纯气体甲、乙、丙依次待鉴别，分别为氧气、二氧化碳和氨气中的一种，互不相同。记录中恰有一条错误。甲能使湿润红色石蕊试纸变蓝。乙能使带火星木条复燃。丙也能使带火星木条复燃。另有独立记录表明，少量丙能使澄清石灰水变浑浊。按常见气体检验的理想现象，唯一符合记录要求的排列是什么？",
+        [
+          "氧气、氨气、二氧化碳",
+          "氨气、二氧化碳、氧气",
+          "氨气、氧气、二氧化碳",
+          "二氧化碳、氧气、氨气"
+        ],
+        "乙、丙不可能都使木条复燃，这两条中至少一条错。只有一条错误，所以石蕊和石灰水两条都对，甲为氨气，丙为二氧化碳，乙为氧气。错误的是丙使木条复燃，故选 C。"
+      ],
+      "en": [
+        "Three pure gases X, Y and Z are oxygen, carbon dioxide and ammonia in some order, all different. Exactly one of these four records is incorrect. X turns moist red litmus blue. Y relights a glowing splint. Z also relights a glowing splint. A separate record says a small amount of Z turns clear limewater cloudy. Assuming ideal textbook observations, which order fits?",
+        [
+          "Oxygen, ammonia, carbon dioxide",
+          "Ammonia, carbon dioxide, oxygen",
+          "Ammonia, oxygen, carbon dioxide",
+          "Carbon dioxide, oxygen, ammonia"
+        ],
+        "Y and Z cannot both relight a splint, so at least one of those records is wrong. With only one error, both the litmus and limewater records must be true. X is ammonia, Z is carbon dioxide and Y is oxygen. The record about Z relighting a splint is false. Choose C."
+      ],
+      "misconceptions": {
+        "A": "忽略石蕊记录与乙的复燃记录",
+        "B": "把丙的复燃当作可靠记录导致两处矛盾",
+        "D": "忽略甲和丙的特征现象"
+      },
+      "note": "按理想化记录排错，不要求实际实验操作。请核定证据推断的区分度。"
+    },
+    {
+      "slot": "c16",
+      "answer": "B",
+      "skill": "collect_crystals",
+      "zh": [
+        "冷却一种水溶液后，得到较大的晶体，杂质仍溶在母液中。要先把晶体从母液中取出，应该选择哪种操作？",
+        [
+          "把全部母液蒸干",
+          "用合适的滤纸过滤",
+          "用分液漏斗分出两层液体",
+          "补加水至晶体全部溶解"
+        ],
+        "过滤可截留晶体，溶解的杂质大多随母液进入滤液。若把母液蒸干，杂质也会留下，故选 B。"
+      ],
+      "en": [
+        "Cooling an aqueous solution has produced large crystals. The impurities are still dissolved in the mother liquor. Which operation should be used first to collect the crystals separately from the liquid?",
+        [
+          "Evaporate all the liquid to dryness",
+          "Filter with suitable filter paper",
+          "Use a separating funnel to separate two liquid layers",
+          "Add enough water to dissolve all crystals"
+        ],
+        "Filtration retains the crystals while most dissolved impurities leave with the liquid. Evaporating to dryness would leave the impurities behind as well. Choose B."
+      ],
+      "misconceptions": {
+        "A": "蒸干导致混入可溶杂质",
+        "C": "误把固液分离当成两液分层",
+        "D": "使待收集晶体重新溶解"
+      },
+      "note": "依据杂质所在相选择第一步操作。"
+    },
+    {
+      "slot": "c17",
+      "answer": "C",
+      "skill": "kiln_recycle_fraction",
+      "zh": [
+        "石灰窑中，碳酸钙分解为氧化钙和二氧化碳。每批进入窑内的碳酸钙有 80% 分解，未分解部分全部分离并返回下一批。稳定运行时每批新加 40 t 纯碳酸钙，窑内无积存。每批返回的碳酸钙和进入窑内的碳酸钙总质量分别是多少？",
+        [
+          "8 t，48 t",
+          "10 t，40 t",
+          "10 t，50 t",
+          "32 t，72 t"
+        ],
+        "稳定运行时每批分解量等于新加量。总进料为 40/0.80=50 t，回流量为 50−40=10 t，故选 C。"
+      ],
+      "en": [
+        "In a lime kiln, calcium carbonate decomposes into calcium oxide and carbon dioxide. Each pass converts 80% of the calcium carbonate entering the kiln. All unconverted carbonate is separated and returned for the next pass. At steady operation, 40 t of fresh pure calcium carbonate is added per pass with no accumulation. What masses of carbonate are recycled and fed into the kiln in total per pass, respectively?",
+        [
+          "8 t, 48 t",
+          "10 t, 40 t",
+          "10 t, 50 t",
+          "32 t, 72 t"
+        ],
+        "At steady operation the carbonate consumed equals the fresh input. Total feed is 40/0.80=50 t. Recycle is 50−40=10 t. Choose C."
+      ],
+      "misconceptions": {
+        "A": "用新料作单程转化的基数",
+        "B": "把新料当成总料",
+        "D": "把首批转化量当成循环量"
+      },
+      "note": "区分新料量、总料量与回流量。"
+    },
+    {
+      "slot": "c18",
+      "answer": "A",
+      "skill": "closed_vessel_phase_count",
+      "zh": [
+        "密闭容器内只有液态水、冰和水蒸气，三者共存。忽略水的电离。关于物质种类与微粒的描述，哪项正确？",
+        [
+          "只有一种化合物，三种物态中的分子种类相同",
+          "有三种化合物，每种物态各一种",
+          "含两种单质，因为水含两种元素",
+          "是混合物，因为有固体和气体共存"
+        ],
+        "水分子的构成不随物态改变。物态不同不代表有多种物质，分子中含不同元素也不表示有游离单质，故选 A。"
+      ],
+      "en": [
+        "A sealed vessel contains only liquid water, ice and water vapor, all present together. Ignore the ionization of water. Which statement about substances and particles is correct?",
+        [
+          "There is one compound with the same molecular species in all three phases",
+          "There are three compounds, one for each phase",
+          "There are two elemental substances because water contains two elements",
+          "It is a mixture because a solid and a gas coexist"
+        ],
+        "Water molecules retain their composition across phases. Several phases can belong to one substance, and the elements bound in a compound need not be present as free elemental substances. Choose A."
+      ],
+      "misconceptions": {
+        "B": "用相数代替化合物数",
+        "C": "把组成元素视为游离单质",
+        "D": "用物态不均一判定混合物"
+      },
+      "note": "联合判断相、组分与元素，区分宏观现象和微观组成。"
+    },
+    {
+      "slot": "c19",
+      "answer": "D",
+      "skill": "formal_balance_unknown_oxide",
+      "zh": [
+        "一种铁的氧化物只含铁、氧两种元素，化学式为 FeₓOᵧ。反应式 a FeₓOᵧ + b CO → c Fe + d CO₂ 的系数取最小正整数，且 b=4、c=3。该氧化物的最简式以及全部系数之和分别是什么？",
+        [
+          "Fe₂O₃，12",
+          "Fe₃O₄，11",
+          "FeO，12",
+          "Fe₃O₄，12"
+        ],
+        "由碳守恒得 d=4。氧化物提供的氧原子数为 2×4−4=4，铁原子数为 3。最简式是 Fe₃O₄，故 a=1，系数和为 1+4+3+4=12，选 D。"
+      ],
+      "en": [
+        "An iron oxide contains only iron and oxygen and has formula FeₓOᵧ. The coefficients in a FeₓOᵧ + b CO → c Fe + d CO₂ are the smallest positive integers, with b=4 and c=3. What are the empirical formula of the oxide and the sum of all coefficients?",
+        [
+          "Fe₂O₃, 12",
+          "Fe₃O₄, 11",
+          "FeO, 12",
+          "Fe₃O₄, 12"
+        ],
+        "Carbon balance gives d=4. The oxide supplies 2×4−4=4 oxygen atoms and 3 iron atoms. Its empirical formula is Fe₃O₄, so a=1. The sum is 1+4+3+4=12. Choose D."
+      ],
+      "misconceptions": {
+        "A": "用常见氧化铁化学式替代守恒推导",
+        "B": "遗漏未写出的系数一",
+        "C": "忽略铁氧原子数之比"
+      },
+      "note": "依次用碳、氧、铁守恒恢复化学式，再求系数和。"
+    },
+    {
+      "slot": "c20",
+      "answer": "B",
+      "skill": "evaporate_then_sample",
+      "zh": [
+        "有 200 g 质量分数为 12% 的食盐溶液。只蒸发水，使溶液总质量变为 150 g，未析出晶体。混匀后取出 50 g 溶液，向剩余溶液加入 60 g 水。最后溶液中食盐的质量分数是多少？",
+        [
+          "15%",
+          "10%",
+          "8%",
+          "16%"
+        ],
+        "蒸发后食盐仍为 200×0.12=24 g。取样后留下的盐为 24×(150−50)/150=16 g。最终溶液质量为 150−50+60=160 g，故质量分数为 16/160=10%，选 B。"
+      ],
+      "en": [
+        "A 200 g salt solution contains 12% salt by mass. Only water evaporates until 150 g of solution remains, with no crystallization. After mixing, 50 g of solution is withdrawn. Then 60 g of water is added to the remainder. What is the final mass percentage of salt?",
+        [
+          "15%",
+          "10%",
+          "8%",
+          "16%"
+        ],
+        "After evaporation the salt mass is still 200×0.12=24 g. The remaining salt after withdrawal is 24×(150−50)/150=16 g. Final solution mass is 150−50+60=160 g. The salt fraction is 16/160=10%. Choose B."
+      ],
+      "misconceptions": {
+        "A": "忽略取样带走的溶质",
+        "C": "沿用初始溶液质量作为最终分母",
+        "D": "未处理最后加水步骤"
+      },
+      "note": "同一题中区分蒸发、取样和稀释对溶质质量的不同影响。"
+    },
+    {
+      "slot": "c24",
+      "answer": "A",
+      "skill": "reverse_mix_concentration",
+      "zh": [
+        "将 0.50 mol/L 的某溶液与 0.20 mol/L 的同种溶质溶液混合，得到 300 mL 浓度为 0.30 mol/L 的溶液。假设体积可加且不发生反应。较浓的原溶液用了多少？",
+        [
+          "100 mL",
+          "150 mL",
+          "180 mL",
+          "200 mL"
+        ],
+        "设较浓溶液体积为 x，体积均以 mL 计。溶质守恒给出 0.50x+0.20(300−x)=0.30×300，解得 x=100 mL，故选 A。"
+      ],
+      "en": [
+        "Two solutions of the same solute, at 0.50 mol/L and 0.20 mol/L, are mixed to obtain 300 mL at 0.30 mol/L. Assume additive volumes and no reaction. What volume of the more concentrated solution was used?",
+        [
+          "100 mL",
+          "150 mL",
+          "180 mL",
+          "200 mL"
+        ],
+        "Let x be the volume of the more concentrated solution, using mL throughout. Solute balance gives 0.50x+0.20(300−x)=0.30×300. Thus x=100 mL. Choose A."
+      ],
+      "misconceptions": {
+        "B": "直接将总体积平分",
+        "C": "把另一溶液当成纯水",
+        "D": "求出了较稀溶液的体积"
+      },
+      "note": "由混合后的浓度反求其中一份溶液体积。"
+    },
+    {
+      "slot": "c25",
+      "answer": "D",
+      "skill": "net_ionic_filter",
+      "zh": [
+        "在水溶液中混合硫酸钠和氯化钡，生成硫酸钡沉淀。若按恰好完全反应的比例混合，忽略沉淀的微量溶解，反应后溶液中主要剩余哪些离子？它们的数目之比是多少？",
+        [
+          "Ba²⁺ 与 SO₄²⁻，1∶1",
+          "Na⁺ 与 Cl⁻，2∶1",
+          "Ba²⁺ 与 Cl⁻，1∶2",
+          "Na⁺ 与 Cl⁻，1∶1"
+        ],
+        "Ba²⁺ 和 SO₄²⁻ 进入沉淀。每生成一个硫酸钡化学式单位，留下 2 个 Na⁺ 和 2 个 Cl⁻，数目比为 1∶1，故选 D。"
+      ],
+      "en": [
+        "Aqueous sodium sulfate and barium chloride are mixed in exactly the proportions needed to precipitate barium sulfate completely. Neglect its slight solubility. Which ions remain in appreciable amounts in the solution, and in what number ratio?",
+        [
+          "Ba²⁺ and SO₄²⁻, 1∶1",
+          "Na⁺ and Cl⁻, 2∶1",
+          "Ba²⁺ and Cl⁻, 1∶2",
+          "Na⁺ and Cl⁻, 1∶1"
+        ],
+        "Ba²⁺ and SO₄²⁻ form the solid. Each formula unit precipitated leaves 2 Na⁺ and 2 Cl⁻ ions in solution, a ratio of 1∶1. Choose D."
+      ],
+      "misconceptions": {
+        "A": "误把沉淀成分当作滤液成分",
+        "B": "漏计氯离子的下标",
+        "C": "假设氯化钡过量"
+      },
+      "note": "结合离子反应和旁观离子的数量关系。"
+    },
+    {
+      "slot": "c26",
+      "answer": "B",
+      "skill": "hydrate_water_loss",
+      "zh": [
+        "某纯净水合盐的化学式为 MgSO₄·nH₂O。取 24.6 g 样品，失去全部结晶水后剩下 12.0 g 无水盐，未发生其他变化。已知无水盐和水的摩尔质量分别为 120 g/mol、18 g/mol。n 为多少？另取 49.2 g 原水合盐，若每个化学式单位保留 1 个水分子，剩余固体的质量是多少？",
+        [
+          "7，24.0 g",
+          "7，27.6 g",
+          "6，27.6 g",
+          "7，45.6 g"
+        ],
+        "第一份样品中盐为 12.0/120=0.10 mol，水为 (24.6−12.0)/18=0.70 mol，因此 n=7。第二份含盐 0.20 mol，余下固体质量为 0.20×(120+18)=27.6 g，故选 B。"
+      ],
+      "en": [
+        "A pure hydrate has formula MgSO₄·nH₂O. Removing all water of crystallization from 24.6 g leaves 12.0 g of anhydrous salt with no other change. The molar masses of anhydrous salt and water are 120 g/mol and 18 g/mol, respectively. Find n and the mass of solid left when a fresh 49.2 g sample of the hydrate retains 1 water molecule per formula unit.",
+        [
+          "7, 24.0 g",
+          "7, 27.6 g",
+          "6, 27.6 g",
+          "7, 45.6 g"
+        ],
+        "The first sample contains 12.0/120=0.10 mol of salt and (24.6−12.0)/18=0.70 mol of water, so n=7. The second contains 0.20 mol of salt. The solid remaining has mass 0.20×(120+18)=27.6 g. Choose B."
+      ],
+      "misconceptions": {
+        "A": "把剩余固体当成无水盐",
+        "C": "把失去的水分子数当成原结晶水数",
+        "D": "只扣一份水的质量"
+      },
+      "note": "先从完全失水反推化学式，再求另一份样品部分失水的余量。"
+    },
+    {
+      "slot": "cf01",
+      "answer": "A",
+      "skill": "element_and_substance_count",
+      "zh": [
+        "某气体样品只有两类分子，一类为 O₂，另一类为 O₃。下列哪项判断正确？",
+        [
+          "只含一种元素的混合物",
+          "含两种元素的化合物",
+          "只含一种分子的纯净物",
+          "由氧原子和另一种元素的原子组成"
+        ],
+        "O₂ 与 O₃ 是氧元素的不同单质。两种物质共同存在构成混合物，但元素只有氧，故选 A。"
+      ],
+      "en": [
+        "A gas sample contains only two kinds of molecules, O₂ and O₃. Which description is correct?",
+        [
+          "A mixture containing one element",
+          "A compound containing two elements",
+          "A pure substance with only one molecular species",
+          "Oxygen atoms combined with atoms of a different element"
+        ],
+        "O₂ and O₃ are different elemental forms of oxygen. Together they make a mixture containing only the element oxygen. Choose A."
+      ],
+      "misconceptions": {
+        "B": "把不同分子当作不同元素",
+        "C": "把一种元素等同于一种分子",
+        "D": "把下标误认为其他元素"
+      },
+      "note": "通过粒子组成区分物质和元素的种类。"
+    },
+    {
+      "slot": "cf02",
+      "answer": "D",
+      "skill": "classify_salt_by_ions",
+      "zh": [
+        "一种纯净固体由铵根离子和硝酸根离子组成。按酸、碱、盐和氧化物分类，它属于哪一类？",
+        [
+          "酸",
+          "碱",
+          "氧化物",
+          "盐"
+        ],
+        "铵根是阳离子，硝酸根是酸根离子，两者组成的化合物属于盐，故选 D。"
+      ],
+      "en": [
+        "A pure solid consists of ammonium ions and nitrate ions. How is it classified among acids, bases, salts and oxides?",
+        [
+          "Acid",
+          "Base",
+          "Oxide",
+          "Salt"
+        ],
+        "Ammonium is a cation and nitrate is a negatively charged polyatomic ion. Their ionic compound is a salt. Choose D."
+      ],
+      "misconceptions": {
+        "A": "见氢元素便判为酸",
+        "B": "将铵盐等同于氨水",
+        "C": "把含氧物质一概归为氧化物"
+      },
+      "note": "区分铵盐与酸碱类别。"
+    },
+    {
+      "slot": "cf03",
+      "answer": "B",
+      "skill": "physical_or_chemical_evidence",
+      "zh": [
+        "观察蜡烛时，哪一条记录能直接证明发生了化学变化？",
+        [
+          "烛芯附近的蜡熔化",
+          "燃烧时蜡转化为二氧化碳和水",
+          "液态蜡沿蜡烛侧面流动",
+          "蜡滴冷却后凝固"
+        ],
+        "生成二氧化碳和水表明生成了新物质。熔化、流动和凝固都不能单独证明有新物质生成，故选 B。"
+      ],
+      "en": [
+        "Which observation of a candle directly demonstrates a chemical change?",
+        [
+          "Wax near the wick melts",
+          "Burning converts wax into carbon dioxide and water",
+          "Liquid wax runs down the side",
+          "Wax droplets solidify on cooling"
+        ],
+        "The formation of carbon dioxide and water shows that new substances are produced. Melting, flowing and solidifying alone do not show this. Choose B."
+      ],
+      "misconceptions": {
+        "A": "把熔化视为生成新物质",
+        "C": "把位置改变当成组成改变",
+        "D": "把凝固当成化学变化"
+      },
+      "note": "在同一现象中区分燃烧和相变。"
+    },
+    {
+      "slot": "cf04",
+      "answer": "D",
+      "skill": "elemental_sample_particles",
+      "zh": [
+        "常温下，一瓶纯氦气中的氦以彼此独立的中性微粒存在。直接构成该气体的微粒是什么？",
+        [
+          "氦离子",
+          "双原子氦分子",
+          "自由电子",
+          "氦原子"
+        ],
+        "常温下的氦气是单原子气体，组成微粒为中性氦原子，故选 D。"
+      ],
+      "en": [
+        "At room temperature, pure helium gas contains separate neutral particles. What kind of particles make up this gas?",
+        [
+          "Helium ions",
+          "Diatomic helium molecules",
+          "Free electrons",
+          "Helium atoms"
+        ],
+        "Helium is a monatomic gas under ordinary conditions. Its particles are neutral helium atoms. Choose D."
+      ],
+      "misconceptions": {
+        "A": "把中性微粒视为带电离子",
+        "B": "将双原子分子模型套用到稀有气体",
+        "C": "把原子组成部分当成完整的中性微粒"
+      },
+      "note": "从粒子层次识别单原子气体。"
+    },
+    {
+      "slot": "cf05",
+      "answer": "A",
+      "skill": "oxide_definition",
+      "zh": [
+        "按氧化物由两种元素组成且其中一种为氧的定义，下面哪项是氧化物？",
+        [
+          "MgO",
+          "Mg(OH)₂",
+          "MgCO₃",
+          "O₂"
+        ],
+        "MgO 只含镁和氧。Mg(OH)₂ 和 MgCO₃ 均含三种元素，O₂ 是单质，故选 A。"
+      ],
+      "en": [
+        "An oxide is a compound of two elements, one of which is oxygen. Which entry is an oxide?",
+        [
+          "MgO",
+          "Mg(OH)₂",
+          "MgCO₃",
+          "O₂"
+        ],
+        "MgO contains only magnesium and oxygen. Mg(OH)₂ and MgCO₃ each contain three elements. O₂ is an elemental substance. Choose A."
+      ],
+      "misconceptions": {
+        "B": "忽略氢氧根中的氢",
+        "C": "漏数碳酸根中的碳",
+        "D": "把氧气本身判为氧化物"
+      },
+      "note": "按不同元素的种类数判定氧化物。"
+    }
+  ]
+}

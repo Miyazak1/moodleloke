@@ -6,9 +6,22 @@ export type StudentChoiceQuestion = {
 
 export type IndependentVerificationQuestionCandidate = StudentChoiceQuestion & {
   sourceType?: string | null;
+  generationMetadata?: unknown;
   reviewMetadata?: unknown;
   localizations?: unknown;
 };
+
+export const verificationScopes = new Set(['independent_verification', 'intervention_verification', 'measurement']);
+
+/** Reserve measurement stock before the student sees it in a practice or diagnostic round. */
+export function isReservedForVerification(question: Pick<IndependentVerificationQuestionCandidate, 'reviewMetadata' | 'localizations' | 'generationMetadata'>) {
+  const generation = recordFrom(question.generationMetadata);
+  const reviews = [recordFrom(question.reviewMetadata), recordFrom(recordFrom(question.localizations)._reviewMetadata)];
+  return verificationScopes.has(String(generation.targetUseCase ?? ''))
+    || verificationScopes.has(String(recordFrom(generation.scope).targetUseCase ?? ''))
+    || reviews.some(review => [review.publicationScope, recordFrom(review.externalImport).publicationScope]
+      .some(scope => verificationScopes.has(String(scope ?? ''))));
+}
 
 type ChoiceOption = { id: string; text: string };
 
@@ -44,11 +57,13 @@ function recordFrom(value: unknown): Record<string, unknown> {
  * SpecialPractice preserves the existing external-import review envelope under
  * localizations; direct CSCA questions already carry it in reviewMetadata.
  */
-export function isOrdinaryPracticeOnlyQuestion(question: { reviewMetadata?: unknown; localizations?: unknown }) {
-  const direct = recordFrom(recordFrom(question.reviewMetadata).externalImport);
+export function isOrdinaryPracticeOnlyQuestion(question: IndependentVerificationQuestionCandidate) {
+  const direct = recordFrom(question.reviewMetadata);
   const localizedReview = recordFrom(recordFrom(question.localizations)._reviewMetadata);
-  const legacy = recordFrom(localizedReview.externalImport);
-  return [direct, legacy].some(review => review.publicationScope === 'ordinary_practice_only');
+  const generation = recordFrom(question.generationMetadata);
+  return [direct, localizedReview].some(review =>
+    review.publicationScope === 'ordinary_practice_only' || recordFrom(review.externalImport).publicationScope === 'ordinary_practice_only')
+    || [generation.targetUseCase, recordFrom(generation.scope).targetUseCase].includes('ordinary_practice_only');
 }
 
 /**
@@ -59,12 +74,12 @@ export function isOrdinaryPracticeOnlyQuestion(question: { reviewMetadata?: unkn
  */
 export function isIndependentVerificationQuestion(question: IndependentVerificationQuestionCandidate) {
   if (isOrdinaryPracticeOnlyQuestion(question)) return false;
-  if (['verified_math_engine', 'math_reading_pilot'].includes(question.sourceType ?? '')) return false;
+  if (['ai', 'verified_math_engine', 'math_reading_pilot'].includes(question.sourceType ?? '')) return false;
   if (!isStandardStudentChoiceQuestion(question)) return false;
   if (question.sourceType !== 'external_oer') return true;
   const externalReview = recordFrom(recordFrom(question.reviewMetadata).externalImport);
   const publicationScope = String(externalReview.publicationScope ?? '').trim();
   return externalReview.contentReviewed === true
     && externalReview.answerRecomputed === true
-    && ['independent_verification', 'intervention_verification', 'measurement'].includes(publicationScope);
+    && verificationScopes.has(publicationScope);
 }

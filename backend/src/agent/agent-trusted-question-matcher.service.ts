@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { ordinaryQuestionWhere } from '../csca-special-practice/verification-stock.filter';
 
 export const AGENT_TRUSTED_QUESTION_MATCHER_VERSION = 'agent-question-match-v2';
 const MIN_PROMPT_LENGTH = 12;
@@ -208,7 +209,7 @@ export class AgentTrustedQuestionMatcherService {
         orderBy: { id: 'asc' }, take: MAX_SOURCE_ROWS
       }),
       this.db.cscaQuestion.findMany({
-        where: { subject: { equals: subject, mode: 'insensitive' }, status: 'approved', topic: { status: 'published' } },
+        where: { ...ordinaryQuestionWhere, subject: { equals: subject, mode: 'insensitive' }, status: 'approved', topic: { status: 'published' } },
         select: { id: true, prompt: true, options: true, correctAnswer: true, subject: true, topicId: true, version: true },
         orderBy: { id: 'asc' }, take: MAX_SOURCE_ROWS
       })

@@ -29,6 +29,10 @@ export function learningEvidenceReceipt(writes: LearningEvidenceWriteResult[]) {
  * and must never update UserCscaTopicStateV2 synchronously.
  */
 export interface LearningEvidenceWriter {
+  appendRoundInTransaction?(
+    transaction: Prisma.TransactionClient,
+    inputs: LearningEvidenceWriteInputV1[]
+  ): Promise<LearningEvidenceWriteResult[]>;
   appendInTransaction(
     transaction: Prisma.TransactionClient,
     evidence: LearningEvidenceWriteInputV1

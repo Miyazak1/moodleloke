@@ -1000,17 +1000,53 @@ export class QuestionQualityService {
     return this.refreshUnifiedQuestionMetrics(rows.map((row) => row.questionId), { useCase: 'subject_practice' });
   }
 
+  // A submitted round must be included in the aggregate. Requests received
+  // after a read starts join the *next* pass, never the in-flight snapshot.
+  private pendingMathRefresh?: { ids: Set<number>; work: Promise<void> };
+  private lastMathRefresh: Promise<void> = Promise.resolve();
+
+  async refreshSubmittedMathQuestions(questionIds: number[]) {
+    if (!questionIds.length) return;
+    // A larger bank makes whole rounds almost always different. Merge the
+    // question IDs, not just submissions with exactly the same list of IDs.
+    // Acquire a DB connection only after the preceding refresh has settled.
+    if (this.pendingMathRefresh) {
+      for (const id of questionIds) this.pendingMathRefresh.ids.add(id);
+      return this.pendingMathRefresh.work;
+    }
+    const pending = new Set(questionIds);
+    const work = Promise.all([
+      new Promise<void>(resolve => setTimeout(resolve, 40)), this.lastMathRefresh
+    ]).then(async () => {
+      this.pendingMathRefresh = undefined;
+      const ordered = [...pending].sort((a,b) => a-b);
+      for (let i = 0; i < ordered.length; i += 200) {
+        const ids = ordered.slice(i, i + 200);
+        await this.prisma.$transaction(async tx => {
+          // Retain ordered topic locks across backend instances.
+          await tx.$executeRaw`SELECT pg_advisory_xact_lock(2147001227, topic_id)
+            FROM (SELECT DISTINCT topic_id FROM csca_questions WHERE id=ANY(${ids}::int[]) ORDER BY topic_id) AS topics`;
+          await this.refreshUnifiedQuestionMetrics(ids, {}, false, tx);
+        }, {maxWait:10000,timeout:30000});
+      }
+    });
+    this.pendingMathRefresh = {ids: pending, work};
+    // Current callers see the real result. A failed batch cannot poison the next.
+    this.lastMathRefresh = work.catch(() => undefined);
+    return work;
+  }
+
   async refreshForCscaQuestionIds(questionIds: number[]) {
     const ids = Array.from(new Set(questionIds.filter((id) => Number.isInteger(id) && id > 0)));
     if (!ids.length) return { refreshed: 0, items: [] };
     return this.refreshUnifiedQuestionMetrics(ids);
   }
 
-  private async refreshUnifiedQuestionMetrics(questionIds: number[], listQuery: { subject?: string; useCase?: string } = {}) {
+  private async refreshUnifiedQuestionMetrics(questionIds: number[], listQuery: { subject?: string; useCase?: string } = {}, includeItems = true, db: Prisma.TransactionClient = this.prisma) {
     const ids = Array.from(new Set(questionIds.filter((id) => Number.isInteger(id) && id > 0)));
     if (!ids.length) return { refreshed: 0, items: [] };
 
-    const aggregates = await this.prisma.$queryRaw<AggregateRow[]>(Prisma.sql`
+    const aggregates = await db.$queryRaw<AggregateRow[]>(Prisma.sql`
       SELECT
         cq."id" AS "questionId",
         cq."source_question_id" AS "sourceQuestionId",
@@ -1038,9 +1074,15 @@ export class QuestionQualityService {
       GROUP BY cq."id", cq."source_question_id", cq."generated_variant_of", cq."subject", cq."topic_id", cq."designed_difficulty"
     `);
 
+    const optionRows = await this.optionSelectionRows(db, aggregates.map(row => row.questionId));
     const refreshedIds: number[] = [];
+    // Keep the original per-question evidence calculations. Combine writes
+    // within the math transaction to avoid per-question network round trips.
+    const metrics: Prisma.Sql[] = [];
+    const updates: Prisma.Sql[] = [];
     for (const aggregate of aggregates) {
-      const optionSelectionStats = await this.optionSelectionStats(aggregate.questionId);
+      const rows = optionRows.get(aggregate.questionId) ?? [];
+      const optionSelectionStats = this.optionSelectionStats(rows);
       const attemptCount = Number(aggregate.attemptCount);
       const correctRate = aggregate.correctRate === null ? null : Number(Number(aggregate.correctRate).toFixed(4));
       const unansweredRate = aggregate.unansweredRate === null ? null : Number(Number(aggregate.unansweredRate).toFixed(4));
@@ -1056,19 +1098,34 @@ export class QuestionQualityService {
       });
       const reviewReason = reviewReasonWithOptionQuality(baseReviewReason, optionSelectionStats.stats);
 
-      await this.prisma.$executeRaw(Prisma.sql`
+      metrics.push(Prisma.sql`(
+          ${aggregate.questionId}, ${attemptCount}, ${correctRate}, ${aggregate.medianSeconds},
+          ${unansweredRate}, 0, ${JSON.stringify(optionSelectionStats.stats)}::jsonb,
+          ${optionSelectionStats.mostSelectedWrongOption}, ${empiricalDifficulty}, ${difficultyConfidence},
+          ${Boolean(reviewReason)}, ${reviewReason}, CURRENT_TIMESTAMP
+        )`);
+      const metadata = this.optionMetadataEvidence(rows[0]?.optionMetadata, optionSelectionStats.stats, attemptCount);
+      await this.upsertMisconceptionsFromOptionStats(db, aggregate, optionSelectionStats.stats);
+      await this.ensureConceptCardAndVariantCandidate(db, {
+        questionId: aggregate.questionId,
+        subject: aggregate.subject,
+        topicId: aggregate.topicId,
+        designedDifficulty: aggregate.designedDifficulty,
+        stats: optionSelectionStats.stats,
+        attemptCount
+      });
+      updates.push(Prisma.sql`(${aggregate.questionId}::int,${empiricalDifficulty}::text,${difficultyConfidence}::float8,
+        ${JSON.stringify(rows[0]?.optionMetadata ?? null)}::jsonb,${metadata ? JSON.stringify(metadata) : null}::jsonb)`);
+      refreshedIds.push(aggregate.questionId);
+      if (!includeItems && metrics.length < 200 && aggregate !== aggregates[aggregates.length - 1]) continue;
+      await db.$executeRaw(Prisma.sql`
         INSERT INTO "csca_question_quality_metrics" (
           "question_id", "attempt_count", "correct_rate", "median_seconds", "unanswered_rate",
           "marked_rate", "option_selection_stats", "most_selected_wrong_option",
           "empirical_difficulty", "difficulty_confidence", "needs_review",
           "review_reason", "updated_at"
         )
-        VALUES (
-          ${aggregate.questionId}, ${attemptCount}, ${correctRate}, ${aggregate.medianSeconds},
-          ${unansweredRate}, 0, ${JSON.stringify(optionSelectionStats.stats)}::jsonb,
-          ${optionSelectionStats.mostSelectedWrongOption}, ${empiricalDifficulty}, ${difficultyConfidence},
-          ${Boolean(reviewReason)}, ${reviewReason}, CURRENT_TIMESTAMP
-        )
+        VALUES ${Prisma.join(metrics)}
         ON CONFLICT ("question_id") DO UPDATE SET
           "attempt_count" = EXCLUDED."attempt_count",
           "correct_rate" = EXCLUDED."correct_rate",
@@ -1083,27 +1140,20 @@ export class QuestionQualityService {
           "review_reason" = EXCLUDED."review_reason",
           "updated_at" = CURRENT_TIMESTAMP
       `);
-      await this.refreshOptionMetadataEvidence(aggregate.questionId, optionSelectionStats.stats, attemptCount);
-      await this.upsertMisconceptionsFromOptionStats(aggregate.questionId, optionSelectionStats.stats);
-      await this.ensureConceptCardAndVariantCandidate({
-        questionId: aggregate.questionId,
-        subject: aggregate.subject,
-        topicId: aggregate.topicId,
-        designedDifficulty: aggregate.designedDifficulty,
-        stats: optionSelectionStats.stats,
-        attemptCount
-      });
-      await this.prisma.$executeRaw(Prisma.sql`
-        UPDATE "csca_questions"
-        SET "empirical_difficulty" = ${empiricalDifficulty},
-            "difficulty_confidence" = ${difficultyConfidence},
+      await db.$executeRaw(Prisma.sql`
+        UPDATE "csca_questions" AS q
+        SET "empirical_difficulty" = v.band, "difficulty_confidence" = v.confidence,
+            "option_metadata" = CASE WHEN q."option_metadata" = v.previous
+              THEN COALESCE(v.metadata, q."option_metadata") ELSE q."option_metadata" END,
             "updated_at" = CURRENT_TIMESTAMP
-        WHERE "id" = ${aggregate.questionId}
+        FROM (VALUES ${Prisma.join(updates)}) AS v(id,band,confidence,previous,metadata)
+        WHERE q."id" = v.id
       `);
-      refreshedIds.push(aggregate.questionId);
+      metrics.length = 0;
+      updates.length = 0;
     }
 
-    const items = refreshedIds.length ? await this.listMetrics({ questionIds: refreshedIds, ...listQuery }) : [];
+    const items = includeItems && refreshedIds.length ? await this.listMetrics({ questionIds: refreshedIds, ...listQuery }) : [];
     return { refreshed: refreshedIds.length, items };
   }
 
@@ -1254,8 +1304,10 @@ export class QuestionQualityService {
       .filter((metric) => !query.recommendedAction || metric.qualitySummary?.recommendedAction === query.recommendedAction);
   }
 
-  private async optionSelectionStats(questionId: number) {
-    const rows = await this.prisma.$queryRaw<OptionSelectionRow[]>(Prisma.sql`
+  private async optionSelectionRows(db: Prisma.TransactionClient, ids: number[]) {
+    const groups = new Map<number, OptionSelectionRow[]>();
+    if (!ids.length) return groups;
+    const rows = await db.$queryRaw<OptionSelectionRow[]>(Prisma.sql`
       SELECT
         cq."id" AS "questionId",
         cq."correct_answer" AS "correctAnswer",
@@ -1274,10 +1326,19 @@ export class QuestionQualityService {
         )
       )
       JOIN "csca_adaptive_rounds" round ON round."id" = item."round_id"
-      WHERE cq."id" = ${questionId}
+      WHERE cq."id" IN (${Prisma.join(ids)})
         AND round."status" = 'submitted'
       GROUP BY cq."id", cq."correct_answer", cq."option_metadata", cq."subject", cq."topic_id", item."selected_answer"
     `);
+    for (const row of rows) {
+      const group = groups.get(row.questionId) ?? [];
+      group.push(row);
+      groups.set(row.questionId, group);
+    }
+    return groups;
+  }
+
+  private optionSelectionStats(rows: OptionSelectionRow[]) {
     const attemptCount = rows.reduce((sum, row) => sum + Number(row.count), 0);
     const wrongAttemptCount = rows
       .filter((row) => row.selectedAnswer && row.selectedAnswer !== row.correctAnswer)
@@ -1316,20 +1377,14 @@ export class QuestionQualityService {
     };
   }
 
-  private async refreshOptionMetadataEvidence(questionId: number, stats: Array<{
+  private optionMetadataEvidence(raw: unknown, stats: Array<{
     optionId: string;
     count: number;
     selectionRate: number;
     wrongSelectionRate: number;
     qualitySignal: string;
   }>, attemptCount: number) {
-    const rows = await this.prisma.$queryRaw<Array<{ optionMetadata: unknown }>>(Prisma.sql`
-      SELECT "option_metadata" AS "optionMetadata"
-      FROM "csca_questions"
-      WHERE "id" = ${questionId}
-      LIMIT 1
-    `);
-    const metadata = optionMetadataItems(rows[0]?.optionMetadata);
+    const metadata = optionMetadataItems(raw);
     if (!metadata.length) return;
     const statsByOption = new Map(stats.map((item) => [item.optionId, item]));
     const updated = metadata.map((item) => {
@@ -1348,30 +1403,17 @@ export class QuestionQualityService {
         }
       };
     });
-    await this.prisma.$executeRaw(Prisma.sql`
-      UPDATE "csca_questions"
-      SET "option_metadata" = ${JSON.stringify(updated)}::jsonb,
-          "updated_at" = CURRENT_TIMESTAMP
-      WHERE "id" = ${questionId}
-    `);
+    return updated;
   }
 
-  private async upsertMisconceptionsFromOptionStats(questionId: number, stats: Array<{
+  private async upsertMisconceptionsFromOptionStats(db: Prisma.TransactionClient, row: AggregateRow, stats: Array<{
     optionId: string;
     misconceptionTags: string[];
   }>) {
-    const rows = await this.prisma.$queryRaw<Array<{ subject: string; topicId: number }>>(Prisma.sql`
-      SELECT "subject", "topic_id" AS "topicId"
-      FROM "csca_questions"
-      WHERE "id" = ${questionId}
-      LIMIT 1
-    `);
-    const row = rows[0];
-    if (!row) return;
     const tags = Array.from(new Set(stats.flatMap((item) => item.misconceptionTags ?? []).map((tag) => cleanText(tag)).filter(Boolean)));
     for (const tag of tags) {
       const slug = `${cleanSlug(row.subject)}-${row.topicId}-${cleanSlug(tag)}`;
-      await this.prisma.$executeRaw(Prisma.sql`
+      await db.$executeRaw(Prisma.sql`
         INSERT INTO "csca_question_misconceptions" ("slug", "subject", "topic_id", "label", "description", "status", "updated_at")
         VALUES (${slug}, ${row.subject}, ${row.topicId}, ${tag}, 'Observed from AI question option metadata and student answer distribution.', 'active', CURRENT_TIMESTAMP)
         ON CONFLICT ("slug") DO UPDATE SET
@@ -1383,7 +1425,7 @@ export class QuestionQualityService {
     }
   }
 
-  private async ensureConceptCardAndVariantCandidate(input: {
+  private async ensureConceptCardAndVariantCandidate(db: Prisma.TransactionClient, input: {
     questionId: number;
     subject: string;
     topicId: number;
@@ -1408,7 +1450,7 @@ export class QuestionQualityService {
     const tag = trigger?.misconceptionTags[0];
     if (!trigger || !tag) return;
 
-    const [misconception] = await this.prisma.$queryRaw<Array<{ id: number; label: string }>>(Prisma.sql`
+    const [misconception] = await db.$queryRaw<Array<{ id: number; label: string }>>(Prisma.sql`
       SELECT "id", "label"
       FROM "csca_question_misconceptions"
       WHERE "slug" = ${`${cleanSlug(input.subject)}-${input.topicId}-${cleanSlug(tag)}`}
@@ -1416,7 +1458,7 @@ export class QuestionQualityService {
     `);
     if (!misconception) return;
 
-    const [topic] = await this.prisma.$queryRaw<Array<{ title: string; syllabusVersion: string }>>(Prisma.sql`
+    const [topic] = await db.$queryRaw<Array<{ title: string; syllabusVersion: string }>>(Prisma.sql`
       SELECT "title", "syllabus_version" AS "syllabusVersion"
       FROM "csca_exam_topics"
       WHERE "id" = ${input.topicId}
@@ -1424,7 +1466,7 @@ export class QuestionQualityService {
     `);
     if (!topic) return;
 
-    const [card] = await this.prisma.$queryRaw<Array<{ id: number }>>(Prisma.sql`
+    const [card] = await db.$queryRaw<Array<{ id: number }>>(Prisma.sql`
       INSERT INTO "csca_concept_cards" (
         "topic_id", "misconception_id", "title", "body", "example_json", "status", "source", "review_metadata", "updated_at"
       )
@@ -1459,7 +1501,7 @@ export class QuestionQualityService {
       )
       RETURNING "id"
     `);
-    const existingCards = card ? [card] : await this.prisma.$queryRaw<Array<{ id: number }>>(Prisma.sql`
+    const existingCards = card ? [card] : await db.$queryRaw<Array<{ id: number }>>(Prisma.sql`
       SELECT "id"
       FROM "csca_concept_cards"
       WHERE "topic_id" = ${input.topicId}
@@ -1477,7 +1519,7 @@ export class QuestionQualityService {
       misconceptionTag: tag,
       conceptCardId
     };
-    const [blueprint] = await this.prisma.$queryRaw<Array<{ id: number }>>(Prisma.sql`
+    const [blueprint] = await db.$queryRaw<Array<{ id: number }>>(Prisma.sql`
       INSERT INTO "csca_question_blueprints" ("subject", "topic_id", "difficulty", "question_type", "skill", "source", "constraints", "status", "updated_at")
       SELECT ${input.subject}, ${input.topicId}, ${input.designedDifficulty}, 'single_choice',
              ${`variant:${tag}`}, 'misconception_variant', ${JSON.stringify(constraints)}::jsonb, 'active', CURRENT_TIMESTAMP
@@ -1489,7 +1531,7 @@ export class QuestionQualityService {
       )
       RETURNING "id"
     `);
-    const blueprintId = blueprint?.id ?? (await this.prisma.$queryRaw<Array<{ id: number }>>(Prisma.sql`
+    const blueprintId = blueprint?.id ?? (await db.$queryRaw<Array<{ id: number }>>(Prisma.sql`
       SELECT "id"
       FROM "csca_question_blueprints"
       WHERE "topic_id" = ${input.topicId}
@@ -1500,7 +1542,7 @@ export class QuestionQualityService {
     `))[0]?.id;
     if (!blueprintId) return;
 
-    await this.prisma.$executeRaw(Prisma.sql`
+    await db.$executeRaw(Prisma.sql`
       INSERT INTO "csca_questions" (
         "subject", "topic_id", "blueprint_id", "source_type", "generated_variant_of",
         "designed_difficulty", "question_type", "prompt", "options", "correct_answer",

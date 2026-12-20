@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "chemistry-bilingual-revisions-v1",
+  "parentPackSha256": "94dcdeb35cc1421f9c807423945ecb3232fc172340d34d29a833b3647da75179",
+  "formalPublicationAllowed": false,
+  "humanReviewCompleted": false,
+  "items": [
+    {
+      "key": "c05",
+      "issue": "answer_explanation_numeric_mismatch",
+      "reason": "分别计算取气前后的物质的量，舍去容易被读为最终结果的错误示例。",
+      "zh": {
+        "explanation": "取气后物质的量减少，不能把初末状态当作同一份气体直接换算。初态 n1=P1V1/(RT1)≈0.096223 mol，取气后 n2=n1−0.0250≈0.071223 mol。用剩余气体的物质的量计算末态体积，V2=n2RT2/P2≈1.97 L。选 B。"
+      },
+      "en": {
+        "explanation": "Gas is removed, so the amount changes between states. Initially n1=P1V1/(RT1)≈0.096223 mol. The remaining amount is n2=n1−0.0250≈0.071223 mol. Use this amount to find the final volume, V2=n2RT2/P2≈1.97 L. Choose B."
+      }
+    },
+    {
+      "key": "ind-c26",
+      "issue": "answer_explanation_numeric_mismatch",
+      "reason": "用 n 标出原结晶水数，用 m 标出第二份剩余固体的质量，分两步复算，排除只答对一问的选项。",
+      "zh": {
+        "explanation": "无水盐为 12.0 ÷ 120 = 0.10 mol，失去的水为 (24.6 − 12.0) ÷ 18 = 0.70 mol。水与无水盐的物质的量之比给出 n = 0.70 ÷ 0.10 = 7。第二份样品的质量是第一份的两倍，含盐 0.20 mol。每个化学式单位保留一个水分子，剩余固体的质量 m = 0.20 × (120 + 18) = 27.6 g。选 B。"
+      },
+      "en": {
+        "explanation": "The first sample contains 12.0 ÷ 120 = 0.10 mol of anhydrous salt and loses (24.6 − 12.0) ÷ 18 = 0.70 mol of water. The water-to-salt mole ratio gives n = 0.70 ÷ 0.10 = 7. The second sample is twice as heavy and contains 0.20 mol of salt. With one water molecule retained per formula unit, the remaining solid has mass m = 0.20 × (120 + 18) = 27.6 g. Choose B."
+      },
+      "labelHydratePair": true
+    },
+    {
+      "key": "c-basic-002-followup-06",
+      "issue": "chemistry_iron_combustion_product_conflict",
+      "reason": "题设直接给定产物，只考查原子守恒与最简整数比，不要求根据实验现象推断产物。",
+      "zh": {
+        "prompt": "已知反应物是 Fe 和 O₂，题设指定的唯一产物是 Fe₂O₃。只按原子守恒配平，依次列出 Fe、O₂、Fe₂O₃ 的最小正整数系数。",
+        "explanation": "氧分子含两个氧原子，每个氧化铁化学式单位含三个氧原子。二和三的最小公倍数是 6，故需 3 个氧分子和 2 个氧化铁化学式单位。再配平铁原子，系数依次为 4、3、2。选 A。"
+      },
+      "en": {
+        "prompt": "Fe and O₂ are the reactants in a balancing exercise with Fe₂O₃ as the sole product. Select the whole-number ratio for Fe, O₂ and Fe₂O₃ that balances both elements and cannot be reduced further.",
+        "explanation": "Each oxygen molecule contains two oxygen atoms and each formula unit of iron oxide contains three. The least common multiple is 6 oxygen atoms, requiring 3 oxygen molecules and 2 formula units of iron oxide. Balancing iron then gives coefficients of 4, 3, 2 in order. Choose A."
+      }
+    },
+    {
+      "key": "c-matter-001-followup-06",
+      "issue": "weak_explanation",
+      "reason": "明确哪种物质是反应物、哪种是对应的碱，并回扣选择依据。",
+      "zh": {
+        "explanation": "氧化钙是金属氧化物，能与水化合形成碱。产物是氢氧化钙，符合题目对碱性氧化物的要求。选 D。"
+      },
+      "en": {
+        "explanation": "Calcium oxide is a metal oxide that combines with water to form a base. The product is calcium hydroxide, so calcium oxide fits the stated property of a basic oxide. Choose D."
+      }
+    },
+    {
+      "key": "c-matter-002-followup-05",
+      "issue": "weak_explanation",
+      "reason": "点明本题的酸、醇、酯和另一产物，区分酯化和放气反应。",
+      "zh": {
+        "explanation": "乙酸的羧基与乙醇的羟基参与酯化。生成的酯是乙酸乙酯，同时还生成水。题目问酯以外的产物，选 C。"
+      },
+      "en": {
+        "explanation": "The carboxyl group of ethanoic acid reacts with the hydroxyl group of ethanol in esterification. The products are ethyl ethanoate and water. The question asks for the product other than the ester, so the answer is water. Choose C."
+      }
+    },
+    {
+      "key": "c-matter-002-followup-03",
+      "issue": "explanation_missing_answer_reference",
+      "reason": "从羟基连接的碳原子判断，分别说明其余三个结构。",
+      "zh": {
+        "explanation": "乙醇的羟基与饱和碳原子直接相连，符合醇羟基的定义。乙酸中的羟基属于羧基，乙醛和乙酸甲酯都没有羟基。选 A。"
+      },
+      "en": {
+        "explanation": "In ethanol the hydroxyl group is attached directly to a saturated carbon atom, as required for an alcohol. In ethanoic acid it belongs to a carboxyl group. Neither ethanal nor methyl ethanoate has a hydroxyl group. Choose A."
+      }
+    },
+    {
+      "key": "c-theory-002-followup-06",
+      "issue": "explanation_missing_answer_reference",
+      "reason": "区分离子实的振动和电子的定向移动，指出实际载流粒子。",
+      "zh": {
+        "explanation": "固态铜的晶格中，带正电的离子实只能在各自的平衡位置附近振动。离域电子能在晶体中移动，在电场作用下定向移动形成电流。选 C。"
+      },
+      "en": {
+        "explanation": "The positive ion cores in solid copper vibrate around fixed equilibrium positions. Delocalized electrons can move through the crystal. Their drift in an electric field produces a current. Choose C."
+      }
+    }
+  ]
+}

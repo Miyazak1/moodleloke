@@ -1,4 +1,4 @@
-import { Injectable, ServiceUnavailableException } from '@nestjs/common';
+import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -20,7 +20,14 @@ export type MathGenerationOutput = {
     generationSource: unknown; pedagogy?: unknown; plan: unknown;
   };
 };
-type Runtime = { status(): { installed: boolean }; catalog(): { cells: MathCell[] }; generateVerifiedQuestion(input: { cellId: string; scopeId: string; seed: number }): Promise<MathGenerationOutput> };
+type Runtime = {
+  prepare(force: boolean, catalogOnly?: boolean): Promise<void>;
+  needsCheck(): boolean;
+  shutdown(): Promise<void>;
+  cachedStatus(): { installed: boolean };
+  catalog(): { cells: MathCell[] };
+  generateVerifiedQuestion(input: { cellId: string; scopeId: string; seed: number }): Promise<MathGenerationOutput>;
+};
 const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 @Injectable()
@@ -30,11 +37,27 @@ export class VerifiedMath143Adapter implements QuestionEnginePluginAdapter {
     return { id: VERIFIED_MATH_PLUGIN_ID, displayName: '数学 1.43 已核验出题引擎', version: '1.43.0', apiVersion: '1',
       capabilities: ['question.generate'], subjects: ['math'], executionBoundary: 'isolated-worker', activationMode: 'configuration-restart' };
   }
+  private readonly logger = new Logger(VerifiedMath143Adapter.name);
+  private loaded?: Runtime;
+  async prepare(force = false) {
+    const start = Date.now();
+    try {
+      const runtime = this.runtime();
+      const catalogOnly = process.env.MATH143_REALTIME_ENABLED !== 'true' && process.env.MATH143_PREBUILD_ENABLED !== 'true';
+      if (force || runtime.needsCheck()) await runtime.prepare(force, catalogOnly);
+    } catch (error) {
+      const reason = error instanceof Error ? error.message.split(':')[0] : '';
+      this.logger.error({ event: 'math_engine_prepare_failed', elapsedMs: Date.now() - start,
+        code: /^math_lab_[a-z_]+$/.test(reason) ? reason : 'verified_math_runtime_unavailable' });
+    }
+  }
+  async onModuleDestroy() { await this.loaded?.shutdown(); }
   private runtime(): Runtime {
+    if (this.loaded) return this.loaded;
     let directory = __dirname;
     while (true) {
       const file = path.join(directory, 'question-engine/math-v143/runtime.cjs');
-      if (fs.existsSync(file)) return require(file) as Runtime;
+      if (fs.existsSync(file)) return this.loaded = require(file) as Runtime;
       const parent = path.dirname(directory);
       if (parent === directory) throw new Error('verified_math_runtime_not_installed');
       directory = parent;
@@ -44,8 +67,10 @@ export class VerifiedMath143Adapter implements QuestionEnginePluginAdapter {
   runtimeStatus({ selectedPluginId, hostEnabled }: { selectedPluginId: string; hostEnabled: boolean }): QuestionEnginePluginRuntimeStatus {
     const selected = selectedPluginId === VERIFIED_MATH_PLUGIN_ID;
     let installed = false;
-    try { installed = this.runtime().status().installed === true; } catch { /* fail closed */ }
     const configured = process.env.MOODLELIKE_MATH_ENGINE_ENABLED === 'true';
+    if (configured && selected && hostEnabled) {
+      try { installed = this.runtime().cachedStatus().installed === true; } catch { /* fail closed */ }
+    }
     const blockers = [!selected ? 'plugin_not_selected' : '', !hostEnabled ? 'plugin_host_disabled' : '', !configured ? 'verified_math_disabled' : '', !installed ? 'frozen_runtime_integrity_required' : ''].filter(Boolean);
     const ready = blockers.length === 0;
     return { descriptor: this.describe(), selected, enabled: selected && hostEnabled, provider: 'local-deterministic', model: '',

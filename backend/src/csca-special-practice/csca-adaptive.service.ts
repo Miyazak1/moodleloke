@@ -1,9 +1,10 @@
 import { questionFigure, isFigureReadyForPractice } from './question-figure.policy';
-import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, Optional, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Inject, Injectable, Logger, NotFoundException, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { VerifiedQuestionSupplyService } from '../question-engine-plugin/verified-question-supply.service';
 import { MATH_ENGINE_SOURCE, isReadyMathEngineQuestion } from './math-engine-question.policy';
 import { studentMathExplanation } from './math-engine-explanation.presentation';
 import { Prisma } from '@prisma/client';
+import { retryIdempotentTransaction } from '../prisma/retry-idempotent-transaction';
 import {
   subjectPracticeCurrentPolicyBlockReasons
 } from '../ai-questioning/subject-practice-task-family-policy';
@@ -18,8 +19,7 @@ import { LEARNING_EVIDENCE_WRITER, LearningEvidenceWriter, LearningEvidenceWrite
 import { PrismaService } from '../prisma/prisma.service';
 import { AdaptivePlannerService } from './adaptive-planner.service';
 import { decideAdaptiveLearning } from './adaptive-learning-decision.policy';
-import { AdaptiveQuestionProviderService, trustedQuestionTransferSignature } from './adaptive-question-provider.service';
-import { isIndependentVerificationQuestion } from './student-question-eligibility';
+import { AdaptiveQuestionProviderService, eligibleVerificationRow, trustedQuestionTransferSignature } from './adaptive-question-provider.service';
 import {
   ADAPTIVE_EXPOSURE_SOURCE,
   ADAPTIVE_DIAGNOSTIC_ROUND_SIZE,
@@ -347,6 +347,19 @@ function publicQuestion(question: {
 
 @Injectable()
 export class CscaAdaptiveService {
+  private readonly logger = new Logger(CscaAdaptiveService.name);
+  // Coalesce only work on the public bank. Never share student selections,
+  // histories, request keys or failures. No DB transaction is held while waiting.
+  private readonly mathRefills = new Map<string, Promise<void>>();
+
+  private async refillMath(key: string, fill: () => Promise<void>) {
+    const previous = this.mathRefills.get(key);
+    const work = (previous ?? Promise.resolve()).catch(() => undefined).then(fill);
+    this.mathRefills.set(key, work);
+    try { await work; }
+    finally { if (this.mathRefills.get(key) === work) this.mathRefills.delete(key); }
+  }
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly planner: AdaptivePlannerService,
@@ -359,7 +372,7 @@ export class CscaAdaptiveService {
     private readonly learningFeatureFlags: LearningIntelligenceFeatureFlagsService,
     @Inject(LEARNING_EVIDENCE_WRITER) private readonly learningEvidenceWriter: LearningEvidenceWriter,
     @Optional() private readonly questionSupply?: VerifiedQuestionSupplyService,
-    @Optional() private readonly practiceQuota?: PracticeQuotaService
+    @Optional() private readonly practiceQuota?: PracticeQuotaService,
   ) {}
 
   async getOverview(userId?: number) {
@@ -412,6 +425,8 @@ export class CscaAdaptiveService {
         JOIN "special_practice_questions" spq ON spq."id" = mapping."source_id"
         WHERE mapping."source_type" = 'special_practice_question'
           AND spq."status" = 'published'
+          AND COALESCE(spq."localizations"->'_reviewMetadata'->'externalImport'->>'publicationScope','') NOT IN ('independent_verification','intervention_verification','measurement')
+          AND COALESCE(spq."localizations"->'_reviewMetadata'->>'publicationScope','') NOT IN ('independent_verification','intervention_verification','measurement')
           AND (
             NOT EXISTS (
               SELECT 1
@@ -454,6 +469,10 @@ export class CscaAdaptiveService {
         WHERE q."status" = 'approved'
           AND q."source_type" <> 'ai'
           AND q."source_question_id" IS NULL
+          AND COALESCE(q."review_metadata"->'externalImport'->>'publicationScope','') NOT IN ('independent_verification','intervention_verification','measurement')
+          AND COALESCE(q."review_metadata"->>'publicationScope','') NOT IN ('independent_verification','intervention_verification','measurement')
+          AND COALESCE(q."generation_metadata"->'scope'->>'targetUseCase','') NOT IN ('independent_verification','intervention_verification','measurement')
+          AND COALESCE(q."generation_metadata"->>'targetUseCase','') NOT IN ('independent_verification','intervention_verification','measurement')
           AND (
             q."source_type" <> 'external_oer'
             OR (
@@ -550,20 +569,37 @@ export class CscaAdaptiveService {
     if (!session) throw new NotFoundException('自适应训练 session 不存在。');
     if (session.status !== 'active') throw new BadRequestException('该训练 session 已结束。');
 
+    const verification = this.cleanVerificationInput(input.verification);
+    if (verification && session.mode === 'diagnostic') {
+      throw new ConflictException({ code: 'ADAPTIVE_REVIEW_ITEM_UNAVAILABLE', message: '请从错题复盘进入独立验证。' });
+    }
+    const checkOpenRound = (snapshot: unknown) => {
+      const active = verificationFromPlannerSnapshot(snapshot);
+      if ((verification || active) && (!verification || !active || active.patternId !== verification.reviewItemId
+        || active.patternType !== verification.patternType || (verification.topicId && active.topicId !== verification.topicId)
+        || (input.focusTopicId && active.topicId !== Number(input.focusTopicId)))) {
+        throw new ConflictException({ code: 'ADAPTIVE_REVIEW_ITEM_UNAVAILABLE', message: '本轮任务与请求不符，请返回原任务继续。' });
+      }
+    };
     const existingRound = await this.prisma.cscaAdaptiveRound.findFirst({
       where: { sessionId: session.id, submittedAt: null },
       orderBy: [{ roundIndex: 'desc' }, { id: 'desc' }]
     });
-    if (existingRound) return this.getRound(userId, String(existingRound.id));
+    if (existingRound) {
+      checkOpenRound(existingRound.plannerSnapshot);
+      return this.getRound(userId, String(existingRound.id));
+    }
 
     const isDiagnostic = session.mode === 'diagnostic';
     const initialMathDiagnostic = isDiagnostic && session.subject === 'math' && Boolean(this.questionSupply?.isEnabled());
-    const defaultRoundSize = isDiagnostic ? ADAPTIVE_DIAGNOSTIC_ROUND_SIZE : ADAPTIVE_ROUND_SIZE;
+    const defaultRoundSize = isDiagnostic ? ADAPTIVE_DIAGNOSTIC_ROUND_SIZE : verification ? WRONG_PATTERN_MINIMUM_TARGET_ITEMS : ADAPTIVE_ROUND_SIZE;
     const requestedRoundSize = Number(input.questionCount);
     const roundSize = Number.isInteger(requestedRoundSize) && requestedRoundSize > 0
       ? Math.min(requestedRoundSize, ADAPTIVE_DIAGNOSTIC_ROUND_SIZE)
       : defaultRoundSize;
-    const verification = isDiagnostic ? undefined : this.cleanVerificationInput(input.verification);
+    if (verification && roundSize < WRONG_PATTERN_MINIMUM_TARGET_ITEMS) {
+      throw new BadRequestException({ code: 'ADAPTIVE_VERIFICATION_TOO_SHORT', message: '验证题量不足以判断本轮结果。' });
+    }
     const focusTopicId = isDiagnostic ? undefined : this.cleanFocusTopicId(input.focusTopicId ?? verification?.topicId);
     const topicMode = !isDiagnostic && input.topicMode === 'single_topic' ? 'single_topic' : 'mixed';
     if (topicMode === 'single_topic' && !focusTopicId) {
@@ -587,6 +623,7 @@ export class CscaAdaptiveService {
       });
       if (!reviewItem
         || reviewItem.patternType !== verification.patternType
+        || !reviewItem.topicId || reviewItem.topicId !== focusTopicId
         || (verification.topicId && reviewItem.topicId !== verification.topicId)) {
         throw new ConflictException({ code: 'ADAPTIVE_REVIEW_ITEM_UNAVAILABLE', message: '这项错题复习已经完成或发生变化，请刷新后重试。' });
       }
@@ -608,7 +645,7 @@ export class CscaAdaptiveService {
         : topicMode === 'single_topic'
           ? await this.planner.planSingleTopicRound(userId, session.subject as SpecialPracticeSubject, roundSize, focusTopicId!)
           : await this.planner.planRound(userId, session.subject as SpecialPracticeSubject, roundSize, focusTopicId);
-    const assistedPlan = isDiagnostic
+    const assistedPlan = isDiagnostic || verification
       ? basePlan
       : await this.plannerAssistant.assist({
         userId,
@@ -619,18 +656,33 @@ export class CscaAdaptiveService {
     const plan = input.difficulty && !isDiagnostic && !verification ? { ...assistedPlan, requestedDifficulty: input.difficulty,
       plannedTopics: assistedPlan.plannedTopics.map(topic => ({ ...topic, targetDifficulty: input.difficulty === 'basic' ? '基础' : input.difficulty === 'medium' ? '中等' : '较难', targetDifficultyReason: 'student_selected_difficulty' })) } : assistedPlan;
     const generatedSupply = !isDiagnostic && !verification && session.subject === 'math' && this.questionSupply?.isEnabled();
-    const options = initialMathDiagnostic ? { initialMathDiagnostic:true, unseenOnly:true } : generatedSupply ? { unseenOnly: true } : { initialDiagnostic: isDiagnostic && session.subject !== 'math', excludeGenerated: isDiagnostic || Boolean(verification), unseenOnly: Boolean(verification) };
-    let plannedQuestions = await this.questionProvider.pickQuestions(userId, plan.plannedTopics, roundSize, initialMathDiagnostic ? undefined : input.difficulty, options);
-    if(initialMathDiagnostic && plannedQuestions.length<roundSize) {
-      await this.questionSupply!.prepareInitialDiagnostic(userId,`initial-diagnostic:${session.id}`,plan.plannedTopics,plannedQuestions);
-      plannedQuestions=await this.questionProvider.pickQuestions(userId,plan.plannedTopics,roundSize,undefined,options);
-    }
-    if (generatedSupply && plannedQuestions.length < roundSize) {
-      const cycle = await this.prisma.cscaAdaptiveRound.count({ where: { sessionId: session.id } });
-      await this.questionSupply!.preparePractice(userId, `adaptive:${session.id}:${cycle + 1}:${focusTopicId ?? 'mixed'}:${roundSize}:${input.difficulty ?? 'adaptive'}`,
-        plan.plannedTopics, roundSize - plannedQuestions.length, input.difficulty, plannedQuestions.map(question => question.questionId));
-      // Read back through the same published-inventory filter used for all student questions.
-      plannedQuestions = await this.questionProvider.pickQuestions(userId, plan.plannedTopics, roundSize, input.difficulty, options);
+    const options = initialMathDiagnostic ? { initialMathDiagnostic:true, unseenOnly:true } : generatedSupply ? { unseenOnly: true } : { initialDiagnostic: isDiagnostic && session.subject !== 'math', excludeGenerated: isDiagnostic };
+    // A wrong-pattern check measures an existing review. Never fill its slots from
+    // ordinary practice, including mappings to published SpecialPractice rows.
+    const measurement = verification
+      ? await this.questionProvider.pickIndependentVerificationQuestions(userId, focusTopicId!, roundSize)
+      : null;
+    let plannedQuestions = measurement
+      ? measurement.map((q, i) => ({ ...plan.plannedTopics[i], ...q }))
+      : await this.questionProvider.pickQuestions(userId, plan.plannedTopics, roundSize, initialMathDiagnostic ? undefined : input.difficulty, options);
+    if ((initialMathDiagnostic || generatedSupply) && plannedQuestions.length < roundSize && this.questionSupply?.allowsStudentGeneration()) {
+      const key = JSON.stringify([initialMathDiagnostic, roundSize, input.difficulty,
+        plan.plannedTopics.map(t => [t.topicId, t.targetDifficulty]).sort()]);
+      const pick = () => this.questionProvider.pickQuestions(userId, plan.plannedTopics, roundSize,
+        initialMathDiagnostic ? undefined : input.difficulty, options);
+      await this.refillMath(key, async () => {
+        // A different student may already have filled some or all of these slots.
+        plannedQuestions = await pick();
+        if (plannedQuestions.length >= roundSize) return;
+        if (initialMathDiagnostic) {
+          await this.questionSupply!.prepareInitialDiagnostic(userId, `initial-diagnostic:${session.id}`, plan.plannedTopics, plannedQuestions);
+        } else {
+          const cycle = await this.prisma.cscaAdaptiveRound.count({ where: { sessionId: session.id } });
+          await this.questionSupply!.preparePractice(userId, `adaptive:${session.id}:${cycle + 1}:${focusTopicId ?? 'mixed'}:${roundSize}:${input.difficulty ?? 'adaptive'}`,
+            plan.plannedTopics, roundSize - plannedQuestions.length, input.difficulty, plannedQuestions.map(question => question.questionId));
+        }
+        plannedQuestions = await pick();
+      });
     }
     if (plannedQuestions.length < roundSize) {
       await this.recordAdaptiveInventoryShortageEvents({
@@ -645,7 +697,7 @@ export class CscaAdaptiveService {
       const unsupportedMathTopic = generatedSupply && plan.plannedTopics.some(topic => !this.questionSupply!.topicAvailability(topic.code).available);
       throw new BadRequestException({
         code: initialMathDiagnostic ? 'MATH_DIAGNOSTIC_SUPPLY_INCOMPLETE' : verification ? 'ADAPTIVE_VERIFICATION_POOL_EXHAUSTED' : unsupportedMathTopic ? 'MATH_ENGINE_TOPIC_UNSUPPORTED' : ADAPTIVE_PRACTICE_POOL_EXHAUSTED,
-        message: verification ? '合格的独立验证题暂时不足，请先复盘或进行普通练习。' : unsupportedMathTopic ? '该知识点尚未纳入数学1.43正式出题范围，现有题库暂不足以组成所选批次。' : '这组练习你已经刷完啦。我们正在补充新的适配题，稍后再来会有更多题目。',
+        message: verification ? '合格的独立验证题暂时不足，请先复盘或进行普通练习。' : unsupportedMathTopic ? '该知识点尚未纳入数学1.43正式出题范围，现有题库暂不足以组成所选批次。' : initialMathDiagnostic ? '暂时没有足够的新题组成完整诊断，请稍后再试。' : '这组练习暂时没有足够的新题。可以调整知识点或难度，或者先复习错题。',
         shortage: {
           subject: session.subject,
           requested: roundSize,
@@ -669,45 +721,72 @@ export class CscaAdaptiveService {
         publicQuestion(question, topic, language, { allowExplanation: false });
       }
     }
-    const allocation = await this.prisma.$transaction(async tx => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(2147001104::int, ${session.id}::int)`;
-    const existing = await tx.cscaAdaptiveRound.findFirst({ where: { sessionId: session.id, submittedAt: null }, orderBy: { id: 'desc' } });
-    if (existing) return { round: existing, created: false };
-    if(initialMathDiagnostic) {
-      await this.practiceQuota?.lockAllocation(tx,userId);
-      const fresh=await this.questionProvider.pickQuestions(userId,plan.plannedTopics,roundSize,undefined,options);
-      if(fresh.length!==roundSize || fresh.some((item,index)=>item.questionId!==plannedQuestions[index]?.questionId))throw new ConflictException({code:'MATH_DIAGNOSTIC_ALLOCATION_CHANGED',message:'诊断题目状态已变化，请重试准备。'});
-    }
-    const usage = !isDiagnostic && !verification && this.practiceQuota ? await this.practiceQuota.prepare(tx, userId, plannedQuestions) : null;
-    const roundCount = await tx.cscaAdaptiveRound.count({ where: { sessionId: session.id } });
-    const round = await tx.cscaAdaptiveRound.create({
-      data: {
-        sessionId: session.id,
-        roundIndex: roundCount + 1,
-        plannerSnapshot: plan as unknown as Prisma.InputJsonValue,
-        items: {
-          create: plannedQuestions.map((question, index) => ({
-            questionId: question.questionId,
-            questionSource: question.questionSource,
-            topicId: question.topicId,
-            plannedDifficulty: question.targetDifficulty,
-            position: index + 1
-          }))
+    const allocate = () => this.prisma.$transaction(async tx => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(2147001104::int, ${session.id}::int)`;
+      const existing = await tx.cscaAdaptiveRound.findFirst({ where: { sessionId: session.id, submittedAt: null }, orderBy: { id: 'desc' } });
+      if (existing) {
+        checkOpenRound(existing.plannerSnapshot);
+        return { round: existing, created: false };
+      }
+      if (measurement) {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(${ADAPTIVE_ROUND_LOCK_NAMESPACE}::int, ${userId}::int)`;
+        await this.checkVerificationRows(tx, measurement, focusTopicId!);
+        await this.checkVerificationExposure(tx, userId, measurement.map(q => q.questionId));
+      }
+      if (initialMathDiagnostic) {
+        await this.practiceQuota?.lockAllocation(tx,userId);
+        const fresh=await this.questionProvider.pickQuestions(userId,plan.plannedTopics,roundSize,undefined,options,tx);
+        if(fresh.length!==roundSize || fresh.some((item,index)=>item.questionId!==plannedQuestions[index]?.questionId))throw new ConflictException({code:'MATH_DIAGNOSTIC_ALLOCATION_CHANGED',message:'诊断题目状态已变化，请重试准备。'});
+      }
+      const usage = !isDiagnostic && !verification && this.practiceQuota ? await this.practiceQuota.prepare(tx, userId, plannedQuestions) : null;
+      // prepare already holds the per-user allocation lock and returns only new
+      // identities, even when the daily cap is disabled. Reuse that determination.
+      if (generatedSupply && usage && usage.questions.length !== plannedQuestions.length) {
+        throw new ConflictException({ code: 'MATH_PRACTICE_ALLOCATION_CHANGED', message: '已有另一组练习使用了这些题目，请重新准备。' });
+      }
+      const roundCount = await tx.cscaAdaptiveRound.count({ where: { sessionId: session.id } });
+      const round = await tx.cscaAdaptiveRound.create({
+        data: {
+          sessionId: session.id,
+          roundIndex: roundCount + 1,
+          plannerSnapshot: (measurement ? { ...plan, measurement: { selectedQuestionVersions: measurement.map(q => q.questionVersion) } } : plan) as unknown as Prisma.InputJsonValue,
+          items: {
+            create: plannedQuestions.map((question, index) => ({
+              questionId: question.questionId,
+              questionSource: question.questionSource,
+              topicId: question.topicId,
+              plannedDifficulty: question.targetDifficulty,
+              position: index + 1
+            }))
+          }
+        }
+      });
+
+      if (usage) await this.practiceQuota!.record(tx, usage, 'adaptive_round', round.id);
+      if (initialMathDiagnostic || generatedSupply) {
+        await tx.$executeRaw(Prisma.sql`
+          INSERT INTO csca_question_exposures (user_id, question_id, source, seen_count, last_seen_at)
+          VALUES ${Prisma.join(plannedQuestions.map(q => Prisma.sql`(${userId},${q.questionId},${ADAPTIVE_EXPOSURE_SOURCE + ':' + q.questionSource},1,CURRENT_TIMESTAMP)`))}
+          ON CONFLICT (user_id, question_id, source) DO UPDATE
+            SET seen_count = csca_question_exposures.seen_count + 1, last_seen_at = CURRENT_TIMESTAMP`);
+      } else {
+        for (const question of plannedQuestions) {
+          await tx.cscaQuestionExposure.upsert({
+            where: { userId_questionId_source: { userId, questionId: question.questionId, source: `${ADAPTIVE_EXPOSURE_SOURCE}:${question.questionSource}` } },
+            create: { userId, questionId: question.questionId, source: `${ADAPTIVE_EXPOSURE_SOURCE}:${question.questionSource}` },
+            update: { seenCount: { increment: 1 }, lastSeenAt: new Date() }
+          });
         }
       }
-    });
 
-    if (usage) await this.practiceQuota!.record(tx, usage, 'adaptive_round', round.id);
-    for (const question of plannedQuestions) {
-      await tx.cscaQuestionExposure.upsert({
-        where: { userId_questionId_source: { userId, questionId: question.questionId, source: `${ADAPTIVE_EXPOSURE_SOURCE}:${question.questionSource}` } },
-        create: { userId, questionId: question.questionId, source: `${ADAPTIVE_EXPOSURE_SOURCE}:${question.questionSource}` },
-        update: { seenCount: { increment: 1 }, lastSeenAt: new Date() }
-      });
-    }
-
-    return { round, created: true };
-    }, initialMathDiagnostic ? {maxWait:10000,timeout:30000} : undefined);
+      return { round, created: true };
+    }, { maxWait: 10_000, timeout: 30_000 });
+    // A retry re-enters the session lock and first checks the existing round.
+    // It cannot issue a second set of questions, exposures or usage records.
+    const allocation = initialMathDiagnostic || generatedSupply
+      ? await retryIdempotentTransaction(allocate, code =>
+          this.logger.warn({ event: 'math_allocation_retry', sessionId: session.id, code }))
+      : await allocate();
     const round = allocation.round;
     if (!allocation.created) return this.getRound(userId, String(round.id));
     await this.trainingEvents.record({
@@ -731,6 +810,36 @@ export class CscaAdaptiveService {
     return this.getRound(userId, String(round.id));
   }
 
+  private async checkVerificationExposure(tx: Prisma.TransactionClient, userId: number, ids: number[]) {
+    const [adaptive, measurement, evidence] = await Promise.all([
+      tx.cscaQuestionExposure.count({ where: { userId, questionId: { in: ids }, source: { not: `${ADAPTIVE_EXPOSURE_SOURCE}:special_practice` } } }),
+      tx.assessmentItemExposure.count({ where: { userId, itemType: 'csca_question', itemId: { in: ids.map(String) } } }),
+      tx.learningEvidenceEvent.count({ where: { userId, questionId: { in: ids.map(id => `csca_question:${id}`) } } })
+    ]);
+    if (adaptive || measurement || evidence) {
+      throw new ConflictException({ code: 'INTERVENTION_VERIFICATION_EXPOSURE_CHANGED', message: '验证题已产生曝光，请重新获取方案。' });
+    }
+  }
+
+  private async checkVerificationRows(tx: Prisma.TransactionClient, questions: Array<{
+    questionId: number; questionVersion?: number; questionSource?: string | null; topicId: number
+  }>, topicId: number) {
+    const ids = questions.map(item => item.questionId);
+    const rows = await tx.cscaQuestion.findMany({
+      where: { id: { in: ids }, topicId, status: 'approved', sourceType: { not: 'ai' }, sourceQuestionId: null, topic: { status: 'published' } },
+      include: { topic: { select: { syllabusVersion: true } }, blueprint: { select: { skill: true } }, qualityMetric: { select: { needsReview: true } } }
+    });
+    const trusted = new Map(rows.map(row => [row.id, row]));
+    if (trusted.size !== ids.length || questions.some(item => {
+      const row = trusted.get(item.questionId);
+      return item.questionSource !== 'csca_question' || item.topicId !== topicId || !row
+        || (item.questionVersion !== undefined && row.version !== item.questionVersion) || !eligibleVerificationRow(row);
+    })) {
+      throw new ConflictException({ code: 'INTERVENTION_VERIFICATION_SUPPLY_CHANGED', message: '验证题状态已变化，请重新获取方案。' });
+    }
+    return trusted;
+  }
+
   async createInterventionVerificationRound(userId: number, input: InterventionVerificationRoundInput) {
     const subject = assertAdaptiveSubject(input.subject);
     const topic = await this.prisma.cscaExamTopic.findFirst({
@@ -742,30 +851,6 @@ export class CscaAdaptiveService {
       throw new BadRequestException({ code: 'INTERVENTION_VERIFICATION_SUPPLY_UNAVAILABLE', message: '独立验证题库存不足。' });
     }
     const ids = input.questions.map((item) => item.questionId);
-    const trustedRows = await this.prisma.cscaQuestion.findMany({
-      where: { id: { in: ids }, topicId: topic.id, status: 'approved', sourceType: { not: 'ai' }, sourceQuestionId: null, topic: { status: 'published' } },
-      select: {
-        id: true, version: true, sourceType: true, questionType: true, options: true, correctAnswer: true,
-        knowledgeTags: true, generationMetadata: true, reviewMetadata: true,
-        blueprint: { select: { skill: true } }, qualityMetric: { select: { needsReview: true } }
-      }
-    });
-    const trustedMap = new Map(trustedRows.map((item) => [item.id, item]));
-    if (input.questions.some((item) => {
-      const row = trustedMap.get(item.questionId);
-      return row?.version !== item.questionVersion || row?.qualityMetric?.needsReview
-        || (row ? !isIndependentVerificationQuestion(row) : true);
-    })) {
-      throw new ConflictException({ code: 'INTERVENTION_VERIFICATION_SUPPLY_CHANGED', message: '验证题状态已变化，请重新获取方案。' });
-    }
-    const excludedTransferSignatures = new Set(input.excludedTransferSignatures ?? []);
-    if (input.phase === 'transfer' && input.questions.some((item) => {
-      const row = trustedMap.get(item.questionId);
-      const signature = row ? trustedQuestionTransferSignature(row) : null;
-      return !signature || excludedTransferSignatures.has(signature) || signature !== item.transferSignature;
-    })) {
-      throw new ConflictException({ code: 'INTERVENTION_TRANSFER_SIGNATURE_CHANGED', message: '迁移验证题的任务结构标签已变化，请重新获取方案。' });
-    }
     const activeMock = await this.prisma.mockExamAttempt.findFirst({
       where: { userId, submittedAt: null, updatedAt: { gte: new Date(Date.now() - 4 * 60 * 60 * 1000) } }, select: { id: true }
     });
@@ -773,14 +858,15 @@ export class CscaAdaptiveService {
 
     const roundId = await this.prisma.$transaction(async (tx) => {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(${ADAPTIVE_ROUND_LOCK_NAMESPACE}::int, ${userId}::int)`;
-      const [priorAdaptive, priorMeasurement, priorEvidence] = await Promise.all([
-        tx.cscaQuestionExposure.count({ where: { userId, questionId: { in: ids } } }),
-        tx.assessmentItemExposure.count({ where: { userId, itemType: 'csca_question', itemId: { in: ids.map(String) } } }),
-        tx.learningEvidenceEvent.count({ where: { userId, questionId: { in: ids.map((id) => `csca_question:${id}`) } } })
-      ]);
-      if (priorAdaptive || priorMeasurement || priorEvidence) {
-        throw new ConflictException({ code: 'INTERVENTION_VERIFICATION_EXPOSURE_CHANGED', message: '验证题已产生曝光，请重新获取方案。' });
+      const trustedMap = await this.checkVerificationRows(tx, input.questions, topic.id);
+      const excludedTransferSignatures = new Set(input.excludedTransferSignatures ?? []);
+      if (input.phase === 'transfer' && input.questions.some((item) => {
+        const signature = trustedQuestionTransferSignature(trustedMap.get(item.questionId)!);
+        return !signature || excludedTransferSignatures.has(signature) || signature !== item.transferSignature;
+      })) {
+        throw new ConflictException({ code: 'INTERVENTION_TRANSFER_SIGNATURE_CHANGED', message: '迁移验证题的任务结构标签已变化，请重新获取方案。' });
       }
+      await this.checkVerificationExposure(tx, userId, ids);
       const reservations = await tx.assessmentItemExposure.createMany({
         data: input.questions.map((item) => ({
           userId, itemType: 'csca_question', itemId: String(item.questionId), itemVersion: String(item.questionVersion),
@@ -849,7 +935,14 @@ export class CscaAdaptiveService {
     const teamKey = member?.organizationId
       ? `organization:${member.organizationId}:cohort:${member.cohortId ?? 'all'}`
       : null;
-    const records = input.plannedTopics.filter((topic) => (selectedByTopic.get(topic.topicId) ?? 0) === 0);
+    // A partial batch cannot be issued either. Preserve one shortage per affected topic.
+    const records = input.plannedTopics.filter(topic => {
+      if (input.plannedTopics.length === 1 && input.selectedQuestions.length < input.roundSize) return true;
+      const count = selectedByTopic.get(topic.topicId) ?? 0;
+      if (!count) return true;
+      selectedByTopic.set(topic.topicId, count - 1);
+      return false;
+    }).filter((topic, i, all) => all.findIndex(item => item.topicId === topic.topicId) === i);
     if (!records.length) return;
     for (const topic of records) {
       await this.prisma.$executeRaw(Prisma.sql`
@@ -938,14 +1031,24 @@ export class CscaAdaptiveService {
       throw error;
     });
 
-    for (const item of round.items) {
-      await this.prisma.cscaAdaptiveRoundItem.update({
-        where: { id: item.id },
-        data: {
-          selectedAnswer: answers[String(item.questionId)] || null,
-          timeSpentSeconds: timeSpent[String(item.questionId)] ?? 0
-        }
-      });
+    if (round.session.subject === 'math' && round.items.length) {
+      await this.prisma.$executeRaw(Prisma.sql`
+        UPDATE csca_adaptive_round_items AS i
+        SET selected_answer = v.answer, time_spent_seconds = v.seconds, updated_at = CURRENT_TIMESTAMP
+        FROM (VALUES ${Prisma.join(round.items.map(item => Prisma.sql`(${item.id}::int,
+          ${answers[String(item.questionId)] || null}::text, ${timeSpent[String(item.questionId)] ?? 0}::int)`))})
+          AS v(id,answer,seconds)
+        WHERE i.id = v.id AND i.round_id = ${round.id}`);
+    } else {
+      for (const item of round.items) {
+        await this.prisma.cscaAdaptiveRoundItem.update({
+          where: { id: item.id },
+          data: {
+            selectedAnswer: answers[String(item.questionId)] || null,
+            timeSpentSeconds: timeSpent[String(item.questionId)] ?? 0
+          }
+        });
+      }
     }
     if (Object.keys(recordStringMap(round.answers)).length === 0 && Object.keys(answers).length > 0) {
       await this.trainingEvents.recordActivationMilestone({
@@ -1010,11 +1113,15 @@ export class CscaAdaptiveService {
     const round = await this.findRound(userId, id);
     if (round.submittedAt) return this.getReport(userId, String(round.id), languageValue);
 
+    const verification = verificationFromPlannerSnapshot(round.plannerSnapshot);
     const answers = recordStringMap(round.answers);
     const questionMap = await this.roundQuestionMap(round.items);
     const timeSpent = numberMap(round.timeSpent);
     const results = round.items.map((item) => {
       const question = questionMap.get(roundQuestionKey(item.questionSource, item.questionId));
+      if (verification && !question) {
+        throw new ConflictException({ code: 'INTERVENTION_VERIFICATION_SUPPLY_CHANGED', message: '验证题已撤回，请重新获取方案。' });
+      }
       if (!question) throw new NotFoundException('题目不存在。');
       if (!isFigureReadyForPractice(question)) throw new ConflictException('本题必需图形缺失或已变化，请重新准备练习。');
       const selected = answers[String(item.questionId)] ?? '';
@@ -1026,7 +1133,6 @@ export class CscaAdaptiveService {
     const unansweredCount = results.filter((result) => result.isUnanswered).length;
     const wrongCount = results.length - correctCount - unansweredCount;
     const submittedAt = new Date();
-    const verification = verificationFromPlannerSnapshot(round.plannerSnapshot);
     const evidenceSourceType = round.session.mode === 'diagnostic' ? 'diagnostic' : verification ? 'review' : 'adaptive';
 
     const submission = await this.prisma.$transaction(async (tx) => {
@@ -1035,30 +1141,55 @@ export class CscaAdaptiveService {
       const latest = await tx.cscaAdaptiveRound.findFirst({ where: { id: round.id } });
       if (!latest) throw new NotFoundException('自适应训练轮次不存在。');
       if (latest.submittedAt) return { writes, didSubmit: false as const };
-      for (const result of results) {
-        await tx.cscaAdaptiveRoundItem.update({
-          where: { id: result.item.id },
-          data: {
-            selectedAnswer: result.selected || null,
-            isCorrect: result.isUnanswered ? null : result.isCorrect,
-            timeSpentSeconds: timeSpent[String(result.item.questionId)] ?? 0
-          }
-        });
-        await tx.cscaQuestionExposure.upsert({
-          where: { userId_questionId_source: { userId, questionId: result.item.questionId, source: `${ADAPTIVE_EXPOSURE_SOURCE}:${result.item.questionSource || 'special_practice'}` } },
-          create: {
-            userId,
-            questionId: result.item.questionId,
-            source: `${ADAPTIVE_EXPOSURE_SOURCE}:${result.item.questionSource || 'special_practice'}`,
-            lastResult: result.isUnanswered ? 'unanswered' : result.isCorrect ? 'correct' : 'wrong'
-          },
-          update: {
-            lastResult: result.isUnanswered ? 'unanswered' : result.isCorrect ? 'correct' : 'wrong',
-            lastSeenAt: new Date()
-          }
-        });
-        if (this.learningFeatureFlags.isEnabled('evidenceWrite')) {
-          writes.push(await this.learningEvidenceWriter.appendInTransaction(tx, mapTrustedQuestionEvidence({
+      if (verification) {
+        // An in-flight round may predate the eligibility fix or lose its approval.
+        const versions = recordFrom(recordFrom(round.plannerSnapshot).measurement).selectedQuestionVersions;
+        await this.checkVerificationRows(tx, round.items.map((item, i) => ({
+          ...item, questionVersion: Array.isArray(versions) ? Number(versions[i]) : undefined
+        })), verification.topicId ?? 0);
+      }
+      const mathBatch = !verification && results.length > 0 && results.every(r => r.question.sourceType === MATH_ENGINE_SOURCE);
+      if (mathBatch) {
+        await tx.$executeRaw(Prisma.sql`
+          UPDATE csca_adaptive_round_items AS i SET selected_answer=v.answer, is_correct=v.correct,
+            time_spent_seconds=v.seconds, updated_at=CURRENT_TIMESTAMP
+          FROM (VALUES ${Prisma.join(results.map(r => Prisma.sql`(${r.item.id}::int, ${r.selected || null}::text,
+            ${r.isUnanswered ? null : r.isCorrect}::boolean, ${timeSpent[String(r.item.questionId)] ?? 0}::int)`))})
+            AS v(id,answer,correct,seconds)
+          WHERE i.id=v.id AND i.round_id=${round.id}`);
+        await tx.$executeRaw(Prisma.sql`
+          INSERT INTO csca_question_exposures (user_id, question_id, source, last_result, last_seen_at)
+          VALUES ${Prisma.join(results.map(r => Prisma.sql`(${userId},${r.item.questionId},
+            ${ADAPTIVE_EXPOSURE_SOURCE + ':' + r.item.questionSource},${r.isUnanswered ? 'unanswered' : r.isCorrect ? 'correct' : 'wrong'},CURRENT_TIMESTAMP)`))}
+          ON CONFLICT (user_id, question_id, source) DO UPDATE
+            SET last_result=EXCLUDED.last_result, last_seen_at=CURRENT_TIMESTAMP`);
+      } else {
+        for (const result of results) {
+          await tx.cscaAdaptiveRoundItem.update({
+            where: { id: result.item.id },
+            data: {
+              selectedAnswer: result.selected || null,
+              isCorrect: result.isUnanswered ? null : result.isCorrect,
+              timeSpentSeconds: timeSpent[String(result.item.questionId)] ?? 0
+            }
+          });
+          await tx.cscaQuestionExposure.upsert({
+            where: { userId_questionId_source: { userId, questionId: result.item.questionId, source: `${ADAPTIVE_EXPOSURE_SOURCE}:${result.item.questionSource || 'special_practice'}` } },
+            create: {
+              userId,
+              questionId: result.item.questionId,
+              source: `${ADAPTIVE_EXPOSURE_SOURCE}:${result.item.questionSource || 'special_practice'}`,
+              lastResult: result.isUnanswered ? 'unanswered' : result.isCorrect ? 'correct' : 'wrong'
+            },
+            update: {
+              lastResult: result.isUnanswered ? 'unanswered' : result.isCorrect ? 'correct' : 'wrong',
+              lastSeenAt: new Date()
+            }
+          });
+        }
+      }
+      if (this.learningFeatureFlags.isEnabled('evidenceWrite')) {
+        const evidence = results.map(result => mapTrustedQuestionEvidence({
             sourceType: evidenceSourceType,
             sourceId: String(round.id),
             sessionId: String(round.sessionId),
@@ -1082,7 +1213,11 @@ export class CscaAdaptiveService {
               postIntervention: isInterventionVerification(round.plannerSnapshot),
               interventionVerificationId: verification?.interventionVerificationId ?? null
             }
-          })));
+        }));
+        if (mathBatch && this.learningEvidenceWriter.appendRoundInTransaction) {
+          writes.push(...await this.learningEvidenceWriter.appendRoundInTransaction(tx,evidence));
+        } else {
+          for (const event of evidence) writes.push(await this.learningEvidenceWriter.appendInTransaction(tx,event));
         }
       }
       await tx.cscaAdaptiveRound.update({
@@ -1104,7 +1239,7 @@ export class CscaAdaptiveService {
         }
       });
       return { writes, didSubmit: true as const };
-    });
+    }, { maxWait: 10_000, timeout: 30_000 });
 
     if (!submission.didSubmit) return this.getReport(userId, String(round.id), languageValue);
     const evidenceWrites = submission.writes;
@@ -1197,9 +1332,14 @@ export class CscaAdaptiveService {
     await this.questionQualityService.refreshForSpecialPracticeQuestionIds(results
       .filter((result) => (result.item.questionSource || 'special_practice') === 'special_practice')
       .map((result) => result.item.questionId));
-    await this.questionQualityService.refreshForCscaQuestionIds(results
+    const directIds = results
       .filter((result) => result.item.questionSource === 'csca_question')
-      .map((result) => result.item.questionId));
+      .map((result) => result.item.questionId);
+    if (results.every(r => r.question.sourceType === MATH_ENGINE_SOURCE)) {
+      await this.questionQualityService.refreshSubmittedMathQuestions(directIds);
+    } else {
+      await this.questionQualityService.refreshForCscaQuestionIds(directIds);
+    }
 
     if (verification?.patternId) {
       const targetResults = verification.topicId
@@ -1275,7 +1415,8 @@ export class CscaAdaptiveService {
       if (!question || !topic) throw new NotFoundException('题目不存在。');
       const isUnanswered = !item.selectedAnswer;
       const localizedQuestion = publicQuestion(question, topic, questionLanguage, { phase: 'review' });
-      const localizedExplanation = publicQuestion(question, topic, explanationLanguage);
+      const localizedExplanation = explanationLanguage === questionLanguage ? localizedQuestion :
+        publicQuestion(question, topic, explanationLanguage, { phase: 'review' });
       return {
         ...localizedQuestion,
         feedbackReference: issueFeedbackReference({ userId, kind: 'question', roundId: round.id, roundVersion: round.version, questionId: item.questionId, questionSource: item.questionSource === 'csca_question' ? 'csca_question' : 'special_practice', questionVersion: question.version, questionLanguage: questionLanguage === 'zh' ? 'zh' : 'en', explanationLanguage: explanationLanguage === 'zh' ? 'zh' : 'en', phase: 'review', snapshot: feedbackQuestionSnapshot({ ...localizedQuestion, explanation: localizedExplanation.explanation ?? localizedQuestion.explanation }) }),

@@ -324,7 +324,8 @@ export class AgentTeachingAssetService {
       return { schemaVersion: '1' as const, item: null, gapReason: 'FEATURE_DISABLED' };
     }
     const context = await this.roundContext(userId, roundIdValue, questionIdValue);
-    if (context.round.plannerSnapshot && objectValue(context.round.plannerSnapshot).mode === 'intervention_verification') {
+    const mode = objectValue(context.round.plannerSnapshot).mode;
+    if (mode === 'intervention_verification' || (mode === 'verification' && !context.round.submittedAt)) {
       return { schemaVersion: '1' as const, item: null, gapReason: 'INDEPENDENT_VERIFICATION' };
     }
     if (context.item.isCorrect !== false) {
