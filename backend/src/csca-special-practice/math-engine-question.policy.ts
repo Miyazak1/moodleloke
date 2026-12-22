@@ -25,10 +25,11 @@ function canonical(value: unknown): unknown {
   return value;
 }
 type BoundQuestion = { prompt: string; options: unknown; correctAnswer?: string | null; explanation?: string | null; localizations?: unknown; generationMetadata?: unknown; reviewMetadata?: unknown; topicId?:number; designedDifficulty?:string };
-export function mathEngineContentHash(question: BoundQuestion) {
+export function questionContentHash(question: BoundQuestion) {
   const metadata = question.generationMetadata as { localizations?: unknown } | null;
   return createHash('sha256').update(JSON.stringify(canonical([question.prompt, question.options, question.correctAnswer, question.explanation, question.localizations ?? metadata?.localizations ?? null]))).digest('hex');
 }
+export const mathEngineContentHash = questionContentHash;
 export function isReadyMathEngineQuestion(question: BoundQuestion) {
   const metadata = question.generationMetadata as { practiceAdmission?: { version?: string; state?: string; contentHash?: string; scope?: string } } | null;
   const admission = metadata?.practiceAdmission;

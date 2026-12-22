@@ -12,6 +12,16 @@ dirty=$(git status --porcelain --ignored --untracked-files=all)
 [[ $(git rev-parse HEAD) == "$sha" && -z $dirty ]] || fail 'Source differs from Git'
 app=/www/wwwroot/moodlelike-next
 old=/root/moodlelike-math143-git-20261112
+mode=${3:-math143}
+baseline=0101_verified_question_generation_tasks
+if [[ $mode == p010 ]]; then
+  old=/root/moodlelike-bank-bc72860b357e
+  baseline=0105_math_inventory_identity_lookup
+  signoff=${4:-}
+  source deploy/p010-steps.sh
+elif [[ $mode != math143 ]]; then
+  fail 'Unknown release type'
+fi
 base=$app/deploy/docker-compose.prod.yml
 rel=/root/moodlelike-bank-${sha:0:12}
 backup=/root/moodlelike-backups/bank-${sha:0:12}
@@ -124,6 +134,7 @@ prepare() {
   [[ $(docker port "$ui" 80/tcp) == *:18081* ]] || fail 'Unexpected published port'
   grep -Eq '^[[:space:]]*proxy_pass[[:space:]]+http://127\.0\.0\.1:18081[;/]' "$ng"/proxy/www.cscapilot.com/*.conf || fail 'Check Baota vhost'
   ready previous
+  if [[ $mode == p010 ]]; then p010_inputs; fi
   if [[ ! -e $rel/source-commit.txt ]]; then
     bash deploy/math143-prepare-git.sh "$sha" "$rel"
   fi
@@ -145,8 +156,9 @@ ENV
   fi
   check_config
   preflight
-  [[ $(sql -c "select max(migration_name) from _prisma_migrations where finished_at is not null and rolled_back_at is null") == 0101_verified_question_generation_tasks ]] || fail 'Expected 0101 before upgrade'
+  [[ $(sql -c "select max(migration_name) from _prisma_migrations where finished_at is not null and rolled_back_at is null") == "$baseline" ]] || fail 'Unexpected baseline'
   check_bank topics
+  if [[ $mode == p010 ]]; then p010_before; fi
   docker inspect "$db" "$project-redis-1" --format '{{.Id}}' > "$rel/identity"
   config_hash > "$rel/config.sha256"
   touch "$rel/prepared"
@@ -158,7 +170,12 @@ backup_site() {
   [[ ! -e $rel/maintenance && ! -e $backup ]] || fail 'Previous backup exists'
   check_config
   preflight
-  [[ $(sql -c "select max(migration_name) from _prisma_migrations where finished_at is not null and rolled_back_at is null") == 0101_verified_question_generation_tasks ]] || fail 'Unexpected baseline'
+  [[ $(sql -c "select max(migration_name) from _prisma_migrations where finished_at is not null and rolled_back_at is null") == "$baseline" ]] || fail 'Unexpected baseline'
+  if [[ $mode == p010 ]]; then
+    p010_approval
+    p010_before
+    printf '%s\n' "$signoff" > "$rel/approval"
+  fi
   mkdir -p "$(dirname "$backup")"
   mkdir -m 700 "$backup"
   cp "$app/.env" "$backup/env.private"
@@ -194,6 +211,10 @@ backup_site() {
   trap - EXIT
   (cd "$backup" && sha256sum database.dump previous-images.tar uploads.tar before.txt restored.txt previous.ids \
     env.private docker-compose.prod.yml release.env release.yml previous.private.json > backup.sha256)
+  if [[ $mode == p010 ]]; then
+    cp "$rel/approval" "$backup/approval"
+    (cd "$backup" && sha256sum approval www.cscapilot.com.conf www.cscapilot.com/*.conf >> backup.sha256)
+  fi
   (cd "$backup" && sha256sum -c backup.sha256)
   touch "$rel/verified"
   echo "BACKUP_RESTORE_OK $backup (site stopped)"
@@ -204,6 +225,10 @@ deploy_site() {
   [[ ! -e $rel/opening ]] || fail 'Already activated or opening, run verify or rollback'
   stopped
   preflight
+  if [[ $mode == p010 ]]; then
+    p010_deploy
+    return
+  fi
   if [[ ! -e $rel/migrating ]]; then
     fingerprint "$db" | cmp - "$backup/before.txt"
     touch "$rel/migrating"
@@ -237,6 +262,7 @@ verify() {
   done
   ready candidate
   pages
+  if [[ $mode == p010 ]]; then p010_run check; fi
   # A successful HTML response does not prove that Nginx can read public files.
   for asset in logo-candidate-v2-csca.png favicon.svg og-cscapilot.png robots.txt sitemap.xml site.webmanifest; do
     curl --noproxy '*' -fsS --max-time 8 -H 'Host: www.cscapilot.com' "http://127.0.0.1:18081/$asset" |
@@ -256,7 +282,17 @@ rollback() {
     grep -Fqx "$actual" "$backup/previous.ids" || grep -Fqx "MATH143_RELEASE_${name^^}_IMAGE=$actual" "$rel/release.env" || fail 'Unrelated deployment'
   done
   old_images
-  if [[ -e $rel/opening ]]; then
+  if [[ $mode == p010 && -e $rel/applying ]]; then
+    check_backup
+    p010_archive
+    if [[ -e $rel/compatible ]]; then
+      p010_resume
+      touch "$rel/rolled-back"
+      echo 'CONTENT_ROLLBACK_OK candidate retained for submitted reports'
+      return
+    fi
+  fi
+  if [[ $mode != p010 && -e $rel/opening ]]; then
     # No automatic downgrade or data destruction. Snapshot new writes too.
     for name in frontend backend; do
       if [[ $(running "$project-$name-1" 2>/dev/null) == true ]]; then new stop -t 90 "$name"; fi
@@ -292,7 +328,7 @@ case "$stage" in
   status)
     echo "Revision: $sha"
     if flock -n /root/.moodlelike-bank.lock true; then echo 'Stage idle'; else echo 'Stage running'; fi
-    for mark in prepared maintenance verified migrating filling opening live rolled-back; do
+    for mark in prepared maintenance verified migrating filling applying opening live compatible rolled-back; do
       if [[ -e $rel/$mark ]]; then echo "Reached: $mark"; fi
     done
     docker ps -a --filter "label=com.docker.compose.project=$project" --format '{{.Names}} {{.Status}}'

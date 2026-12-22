@@ -1,10 +1,11 @@
 import { questionFigure, isFigureReadyForPractice } from './question-figure.policy';
 import { BadRequestException, ConflictException, Inject, Injectable, Logger, NotFoundException, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { VerifiedQuestionSupplyService } from '../question-engine-plugin/verified-question-supply.service';
-import { MATH_ENGINE_SOURCE, isReadyMathEngineQuestion } from './math-engine-question.policy';
+import { MATH_ENGINE_SOURCE, isReadyMathEngineQuestion, questionContentHash } from './math-engine-question.policy';
 import { studentMathExplanation } from './math-engine-explanation.presentation';
 import { Prisma } from '@prisma/client';
 import { retryIdempotentTransaction } from '../prisma/retry-idempotent-transaction';
+import { diagnosticDimensions, practiceChildren, practiceGroup, reviewedFacet, taggedPracticeChild, verificationMatchesTarget } from './student-topic-binding';
 import {
   subjectPracticeCurrentPolicyBlockReasons
 } from '../ai-questioning/subject-practice-task-family-policy';
@@ -303,7 +304,7 @@ function publicQuestion(question: {
   explanation?: string;
   knowledgeTags?: Prisma.JsonValue;
   localizations?: Prisma.JsonValue | null;
-  topic?: { title: string; localizations?: Prisma.JsonValue | null } | null;
+  topic?: { code?: string; slug?: string; title: string; localizations?: Prisma.JsonValue | null } | null;
   questionSource?: string;
   sourceType?: string | null;
   sourceQuestionId?: number | null;
@@ -320,7 +321,9 @@ function publicQuestion(question: {
   const localizedTopic = localizedRecord<{ title?: unknown }>(question.topic?.localizations, language);
   const localizedOptions = optionsFromJson(localizedQuestion?.options);
   const localizedTags = stringsFromJson(localizedQuestion?.knowledgeTags);
-  const topicTitle = cleanString(localizedTopic?.title, question.topic?.title || topic.title);
+  const sourceCode = question.topic?.code ?? question.topic?.slug;
+  const topicTitle = sourceCode && sourceCode !== topic.code
+    ? topic.title : cleanString(localizedTopic?.title, question.topic?.title || topic.title);
   const difficulty = question.sourceType === MATH_ENGINE_SOURCE ? question.difficulty : cleanString(localizedQuestion?.difficulty, question.difficulty);
   const prompt = cleanString(localizedQuestion?.prompt, question.prompt);
   const baseOptions = localizedOptions.length ? localizedOptions : optionsFromJson(question.options);
@@ -605,11 +608,14 @@ export class CscaAdaptiveService {
     if (topicMode === 'single_topic' && !focusTopicId) {
       throw new BadRequestException('按知识点练习必须选择知识点。');
     }
+    let reviewFacet: string | undefined;
+    let focusCode: string | undefined;
     if (!isDiagnostic && focusTopicId) {
       const focusTopic = await this.prisma.cscaExamTopic.findFirst({
         where: { id: focusTopicId, subject: session.subject, status: 'published' }
       });
       if (!focusTopic) throw new BadRequestException('该主题不属于当前自适应训练科目。');
+      focusCode = focusTopic.code;
     }
     if (verification) {
       const reviewItem = await this.prisma.cscaWrongPattern.findFirst({
@@ -619,7 +625,7 @@ export class CscaAdaptiveService {
           subject: session.subject,
           status: { in: ['active', 'improving'] }
         },
-        select: { id: true, topicId: true, patternType: true, status: true, nextReviewAt: true }
+        select: { id: true, topicId: true, patternType: true, status: true, nextReviewAt: true, metadata: true }
       });
       if (!reviewItem
         || reviewItem.patternType !== verification.patternType
@@ -634,6 +640,35 @@ export class CscaAdaptiveService {
           message: '间隔验证尚未到期，请先完成其他练习。',
           nextReviewAt: availability.nextReviewAt
         });
+      }
+      const metadata = recordFromUnknown(reviewItem.metadata);
+      const ref = recordFromUnknown(metadata.reviewedQuestionRef);
+      if (focusCode === 'math-probability' && ref.questionSource === 'csca_question' && Number.isInteger(ref.questionId)) {
+        // The reviewed 1.43 item has a narrower, published syllabus owner.
+        // It identifies the target but can never serve as a verification item.
+        const row = await this.prisma.cscaQuestion.findFirst({
+          where: { id: Number(ref.questionId), subject: 'math', sourceType: MATH_ENGINE_SOURCE, status: 'approved',
+            syllabusVersion: '2025', topic: { status: 'published', subject: 'math', syllabusVersion: '2025' } },
+          include: { topic: { select: { code: true } } }
+        });
+        if (row && isReadyMathEngineQuestion(row) && recordFrom(row.generationMetadata).hostTopicCode === row.topic.code) {
+          reviewFacet = reviewedFacet(focusCode, [row.topic.code]);
+        }
+      }
+      if (focusCode && ref.questionSource === 'special_practice' && Number.isInteger(ref.questionId)) {
+        const mappings = await this.prisma.cscaTopicMapping.findMany({
+          where: { sourceType: 'special_practice_question', sourceId: Number(ref.questionId),
+            topic: { subject: session.subject, status: 'published',
+              OR: [{ id: focusTopicId }, { code: { in: practiceChildren(focusCode) } }] } },
+          select: { topic: { select: { id: true, subject: true, code: true, syllabusVersion: true } } }
+        });
+        const question = mappings.length && await this.prisma.specialPracticeQuestion.findUnique({
+          where: { id: Number(ref.questionId) }, select: { knowledgeTags: true }
+        });
+        if (question && mappings.some(m => m.topic.id === focusTopicId ||
+            taggedPracticeChild(focusCode!, m.topic, question.knowledgeTags))) {
+          reviewFacet = reviewedFacet(focusCode, question.knowledgeTags);
+        }
       }
     }
 
@@ -656,11 +691,14 @@ export class CscaAdaptiveService {
     const plan = input.difficulty && !isDiagnostic && !verification ? { ...assistedPlan, requestedDifficulty: input.difficulty,
       plannedTopics: assistedPlan.plannedTopics.map(topic => ({ ...topic, targetDifficulty: input.difficulty === 'basic' ? '基础' : input.difficulty === 'medium' ? '中等' : '较难', targetDifficultyReason: 'student_selected_difficulty' })) } : assistedPlan;
     const generatedSupply = !isDiagnostic && !verification && session.subject === 'math' && this.questionSupply?.isEnabled();
-    const options = initialMathDiagnostic ? { initialMathDiagnostic:true, unseenOnly:true } : generatedSupply ? { unseenOnly: true } : { initialDiagnostic: isDiagnostic && session.subject !== 'math', excludeGenerated: isDiagnostic };
+    const options = initialMathDiagnostic ? { initialMathDiagnostic:true, unseenOnly:true } : generatedSupply ? { unseenOnly: true } : {
+      initialDiagnostic: isDiagnostic && session.subject !== 'math', excludeGenerated: isDiagnostic,
+      requireEnglish: session.subject !== 'math' && adaptiveLanguage(this.sessionQuestionLanguage(session)) === 'en'
+    };
     // A wrong-pattern check measures an existing review. Never fill its slots from
     // ordinary practice, including mappings to published SpecialPractice rows.
     const measurement = verification
-      ? await this.questionProvider.pickIndependentVerificationQuestions(userId, focusTopicId!, roundSize)
+      ? await this.questionProvider.pickIndependentVerificationQuestions(userId, focusTopicId!, roundSize, [], { reviewedFacet: reviewFacet })
       : null;
     let plannedQuestions = measurement
       ? measurement.map((q, i) => ({ ...plan.plannedTopics[i], ...q }))
@@ -730,7 +768,7 @@ export class CscaAdaptiveService {
       }
       if (measurement) {
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(${ADAPTIVE_ROUND_LOCK_NAMESPACE}::int, ${userId}::int)`;
-        await this.checkVerificationRows(tx, measurement, focusTopicId!);
+        await this.checkVerificationRows(tx, measurement, focusTopicId!, reviewFacet);
         await this.checkVerificationExposure(tx, userId, measurement.map(q => q.questionId));
       }
       if (initialMathDiagnostic) {
@@ -749,7 +787,12 @@ export class CscaAdaptiveService {
         data: {
           sessionId: session.id,
           roundIndex: roundCount + 1,
-          plannerSnapshot: (measurement ? { ...plan, measurement: { selectedQuestionVersions: measurement.map(q => q.questionVersion) } } : plan) as unknown as Prisma.InputJsonValue,
+          plannerSnapshot: (measurement ? { ...plan, measurement: {
+            selectedQuestionVersions: measurement.map(q => q.questionVersion),
+            ...(reviewFacet ? { reviewedFacet: reviewFacet } : {})
+          } } : options.initialDiagnostic ? {
+            ...plan, plannedTopics: plannedQuestions.map(({questionId,questionSource,questionDifficulty,...slot}) => slot)
+          } : plan) as unknown as Prisma.InputJsonValue,
           items: {
             create: plannedQuestions.map((question, index) => ({
               questionId: question.questionId,
@@ -823,16 +866,21 @@ export class CscaAdaptiveService {
 
   private async checkVerificationRows(tx: Prisma.TransactionClient, questions: Array<{
     questionId: number; questionVersion?: number; questionSource?: string | null; topicId: number
-  }>, topicId: number) {
+  }>, topicId: number, facet?: string) {
     const ids = questions.map(item => item.questionId);
+    const target = await tx.cscaExamTopic.findFirst({
+      where: { id: topicId, status: 'published' },
+      select: { id: true, code: true, subject: true, syllabusVersion: true }
+    });
     const rows = await tx.cscaQuestion.findMany({
-      where: { id: { in: ids }, topicId, status: 'approved', sourceType: { not: 'ai' }, sourceQuestionId: null, topic: { status: 'published' } },
-      include: { topic: { select: { syllabusVersion: true } }, blueprint: { select: { skill: true } }, qualityMetric: { select: { needsReview: true } } }
+      where: { id: { in: ids }, status: 'approved', sourceType: { not: 'ai' }, sourceQuestionId: null, topic: { status: 'published' } },
+      include: { topic: { select: { id: true, code: true, subject: true, syllabusVersion: true } }, blueprint: { select: { skill: true } }, qualityMetric: { select: { needsReview: true } } }
     });
     const trusted = new Map(rows.map(row => [row.id, row]));
     if (trusted.size !== ids.length || questions.some(item => {
       const row = trusted.get(item.questionId);
       return item.questionSource !== 'csca_question' || item.topicId !== topicId || !row
+        || !target || !verificationMatchesTarget(target, row, facet)
         || (item.questionVersion !== undefined && row.version !== item.questionVersion) || !eligibleVerificationRow(row);
     })) {
       throw new ConflictException({ code: 'INTERVENTION_VERIFICATION_SUPPLY_CHANGED', message: '验证题状态已变化，请重新获取方案。' });
@@ -977,7 +1025,7 @@ export class CscaAdaptiveService {
     const id = parseId(idValue, '自适应训练轮次不存在。');
     const round = await this.findRound(userId, id);
     const language = adaptiveLanguage(languageValue || this.sessionQuestionLanguage(round.session));
-    const questionMap = await this.roundQuestionMap(round.items);
+    const questionMap = await this.roundQuestionMap(round.items, Boolean(round.submittedAt && verificationFromPlannerSnapshot(round.plannerSnapshot)));
     const topicMap = await this.topicMap(round.items.map((item) => item.topicId));
     const allowFeedback = Boolean(round.submittedAt) || (round.session.mode !== 'diagnostic' && !verificationFromPlannerSnapshot(round.plannerSnapshot));
     return {
@@ -1143,10 +1191,10 @@ export class CscaAdaptiveService {
       if (latest.submittedAt) return { writes, didSubmit: false as const };
       if (verification) {
         // An in-flight round may predate the eligibility fix or lose its approval.
-        const versions = recordFrom(recordFrom(round.plannerSnapshot).measurement).selectedQuestionVersions;
+        const { selectedQuestionVersions: versions, reviewedFacet: facet } = recordFrom(recordFrom(round.plannerSnapshot).measurement);
         await this.checkVerificationRows(tx, round.items.map((item, i) => ({
           ...item, questionVersion: Array.isArray(versions) ? Number(versions[i]) : undefined
-        })), verification.topicId ?? 0);
+        })), verification.topicId ?? 0, typeof facet === 'string' ? facet : undefined);
       }
       const mathBatch = !verification && results.length > 0 && results.every(r => r.question.sourceType === MATH_ENGINE_SOURCE);
       if (mathBatch) {
@@ -1375,10 +1423,10 @@ export class CscaAdaptiveService {
     const sessionLanguage = this.sessionQuestionLanguage(round.session);
     const questionLanguage = cleanAdaptiveQuestionLanguage(languageValue || sessionLanguage);
     const explanationLanguage = adaptiveLanguage(languageValue || sessionLanguage || questionLanguage);
-    const questionMap = await this.roundQuestionMap(round.items);
+    const verification = verificationFromPlannerSnapshot(round.plannerSnapshot);
+    const questionMap = await this.roundQuestionMap(round.items, Boolean(verification));
     const topicMap = await this.topicMap(round.items.map((item) => item.topicId));
     const topicIds = [...new Set(round.items.map((item) => item.topicId))];
-    const verification = verificationFromPlannerSnapshot(round.plannerSnapshot);
     const evidenceSourceType = round.session.mode === 'diagnostic' ? 'diagnostic' : verification ? 'review' : 'adaptive';
     const [masteryRows, projectedStates, roundEvidence, reviewPatterns, projectionCheckpoint, latestEvidence] = await Promise.all([
       this.prisma.userCscaTopicMastery.findMany({ where: { userId, topicId: { in: topicIds } } }),
@@ -1522,7 +1570,7 @@ export class CscaAdaptiveService {
     const cardId = parseId(cardIdValue, '概念卡不存在。');
     const round = await this.findRound(userId, roundId);
     if (!round.submittedAt) throw new BadRequestException('请先提交本轮训练，再完成概念卡。');
-    const questionMap = await this.roundQuestionMap(round.items);
+    const questionMap = await this.roundQuestionMap(round.items, Boolean(verificationFromPlannerSnapshot(round.plannerSnapshot)));
     const topicMap = await this.topicMap(round.items.map((item) => item.topicId));
     const plan = await this.remediationPlan(userId, round.session.subject as SpecialPracticeSubject, round.items.map((item) => {
       const question = questionMap.get(roundQuestionKey(item.questionSource, item.questionId));
@@ -1756,6 +1804,7 @@ export class CscaAdaptiveService {
           topicId: topic.id,
           subject: topic.subject,
           code: topic.code,
+          practiceGroup: practiceGroup(topic),
           title: topic.title,
           module: topic.module,
           ...(generationAvailability?.has(topic.code) ? { questionGeneration: generationAvailability.get(topic.code) } : {}),
@@ -1781,7 +1830,7 @@ export class CscaAdaptiveService {
     return round;
   }
 
-  private async roundQuestionMap(items: Array<{ questionId: number; questionSource?: string | null }>) {
+  private async roundQuestionMap(items: Array<{ questionId: number; questionSource?: string | null }>, submittedVerification = false) {
     const specialIds = Array.from(new Set(items
       .filter((item) => (item.questionSource || 'special_practice') === 'special_practice')
       .map((item) => item.questionId)));
@@ -1791,19 +1840,19 @@ export class CscaAdaptiveService {
     const [specialQuestions, cscaQuestions, specialSourceQuestions] = await Promise.all([
       specialIds.length ? this.prisma.specialPracticeQuestion.findMany({
         where: { id: { in: specialIds } },
-        include: { topic: { select: { title: true, localizations: true } } },
+        include: { topic: { select: { slug: true, title: true, localizations: true } } },
         orderBy: [{ id: 'asc' }]
       }) : [],
       cscaQuestionIds.length ? this.prisma.cscaQuestion.findMany({
         where: {
           id: { in: cscaQuestionIds },
-          status: 'approved',
+          status: submittedVerification ? { in: ['approved', 'archived'] } : 'approved',
           OR: [
             { sourceType: { not: 'ai' }, sourceQuestionId: null },
             { sourceType: 'ai', sourceQuestionId: { not: null } }
           ]
         },
-        include: { topic: { select: { title: true } } },
+        include: { topic: { select: { code: true, title: true } } },
         orderBy: [{ id: 'asc' }]
       }) : [],
       specialIds.length ? this.prisma.cscaQuestion.findMany({
@@ -1835,7 +1884,7 @@ export class CscaAdaptiveService {
       explanation?: string;
       knowledgeTags?: Prisma.JsonValue;
       localizations?: Prisma.JsonValue | null;
-      topic?: { title: string; localizations?: Prisma.JsonValue | null } | null;
+      topic?: { code?: string; slug?: string; title: string; localizations?: Prisma.JsonValue | null } | null;
       questionSource?: string;
       sourceType?: string | null;
       sourceQuestionId?: number | null;
@@ -1855,6 +1904,15 @@ export class CscaAdaptiveService {
       });
     }
     for (const question of cscaQuestions) {
+      // Only an explicit batch withdrawal may retain this exact version for its owner's submitted review.
+      // Normal archives, quality holds, new rounds and grading do not use this exception.
+      if (question.status === 'archived') {
+        const review = recordFrom(question.reviewMetadata);
+        const retained = recordFrom(review.retainedForHistory);
+        if (!submittedVerification || question.sourceType !== 'manual' || question.sourceQuestionId !== null
+          || review.publicationScope !== 'independent_verification' || review.qualityGovernance
+          || retained.version !== question.version || retained.contentHash !== questionContentHash(question)) continue;
+      }
       if (question.sourceType === MATH_ENGINE_SOURCE && !isReadyMathEngineQuestion(question)) continue;
       if (question.sourceType === 'ai' && (
         isOnlineMockExamGeneratedQuestion(question.generationMetadata, question.reviewMetadata)
@@ -1878,7 +1936,7 @@ export class CscaAdaptiveService {
         explanation: question.explanation,
         knowledgeTags: question.knowledgeTags,
         localizations: questionLocalizations,
-        topic: question.topic ? { title: question.topic.title } : null,
+        topic: question.topic ? { code: question.topic.code, title: question.topic.title } : null,
         questionSource: 'csca_question',
         sourceType: question.sourceType,
         sourceQuestionId: question.sourceQuestionId,
@@ -1902,10 +1960,11 @@ export class CscaAdaptiveService {
     isCorrect: boolean | null;
     isUnanswered: boolean;
   }>, topicCodes?: string[]) {
-    const topics = await this.prisma.cscaExamTopic.findMany({
+    const published = await this.prisma.cscaExamTopic.findMany({
       where: { subject, status: 'published', ...(topicCodes ? {code:{in:topicCodes}} : {}) },
       orderBy: [{ weight: 'desc' }, { id: 'asc' }]
     });
+    const topics = diagnosticDimensions(published, new Set(roundItems.map(item => item.topicId)));
     if (!topics.length) {
       return {
         subject,

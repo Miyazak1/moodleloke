@@ -5,6 +5,7 @@ import { ADAPTIVE_DIAGNOSTIC_ROUND_SIZE, ADAPTIVE_ROUND_SIZE, AdaptivePlannedTop
 import { SpecialPracticeSubject } from './csca-special-practice.types';
 import type { MathCell } from '../question-engine-plugin/verified-math143.adapter';
 import { buildMathInitialDiagnosticPlan } from './math-initial-diagnostic.policy';
+import { diagnosticHosts, practiceGroup } from './student-topic-binding';
 
 type TopicWithMastery = {
   id: number;
@@ -183,7 +184,7 @@ export class AdaptivePlannerService {
       where: { subject, status: 'published' },
       orderBy: [{ weight: 'desc' }, { id: 'asc' }]
     });
-    const candidates: TopicWithMastery[] = topics.map((topic) => ({
+    const candidates: TopicWithMastery[] = diagnosticHosts(topics).map((topic) => ({
       id: topic.id,
       code: topic.code,
       title: topic.title,
@@ -211,8 +212,12 @@ export class AdaptivePlannerService {
   async planRound(userId: number, subject: SpecialPracticeSubject, limit = ADAPTIVE_ROUND_SIZE, focusTopicId?: number) {
     const context = await this.buildPlanningContext(userId, subject);
     const selected = new Map<number, AdaptivePlannedTopic>();
+    const groups = new Set<string>();
     const add = (topic: TopicWithMastery | undefined, reason: string, extras: Partial<AdaptivePlannedTopic> = {}) => {
       if (!topic || selected.has(topic.id) || selected.size >= limit) return;
+      const group = context.groups.get(topic.id)!;
+      if (groups.has(group)) return;
+      groups.add(group);
       selected.set(topic.id, { ...plannedTopic(topic, reason, context.adjustment), ...extras });
     };
 
@@ -235,7 +240,13 @@ export class AdaptivePlannerService {
       orderBy: { lastSeenAt: 'desc' }
     });
     if (wrongExposure) {
-      const topicId = wrongExposure.source === 'adaptive_round:csca_question'
+      const recorded = await this.prisma.cscaAdaptiveRoundItem.findFirst({
+        where: { questionId: wrongExposure.questionId, isCorrect: false,
+          questionSource: wrongExposure.source === 'adaptive_round:csca_question' ? 'csca_question' : 'special_practice',
+          round: { submittedAt: { not: null }, session: { userId, subject } } },
+        orderBy: { id: 'desc' }, select: { topicId: true }
+      });
+      const topicId = recorded?.topicId ?? (wrongExposure.source === 'adaptive_round:csca_question'
         ? (await this.prisma.cscaQuestion.findFirst({
           where: { id: wrongExposure.questionId, subject },
           select: { topicId: true }
@@ -243,7 +254,7 @@ export class AdaptivePlannerService {
         : (await this.prisma.cscaTopicMapping.findFirst({
           where: { sourceType: 'special_practice_question', sourceId: wrongExposure.questionId, topic: { subject } },
           include: { topic: true }
-        }))?.topicId;
+        }))?.topicId);
       const topic = topicId ? context.candidates.find((item) => item.id === topicId) : undefined;
       add(topic, 'recent_wrong_topic');
     }
@@ -341,7 +352,7 @@ export class AdaptivePlannerService {
     });
 
     const adjustment = await this.performanceAdjustment(userId, subject);
-    return { candidates, adjustment };
+    return { candidates, adjustment, groups: new Map(topics.map(topic => [topic.id, practiceGroup(topic)])) };
   }
 
   private async remediationVariantTopics(userId: number, subject: SpecialPracticeSubject, candidates: TopicWithMastery[], limit: number) {

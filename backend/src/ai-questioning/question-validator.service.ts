@@ -396,7 +396,11 @@ function likelyPhysicsExpectedUnits(candidate: GeneratedQuestionCandidate) {
 
 function optionHasUnit(value: string, units: string[]) {
   const normalized = text(value).toLowerCase().replace(/\s+/g, ' ');
-  return units.some((unit) => normalized.includes(unit.toLowerCase()));
+  return units.some((unit) => {
+    // A letter in "North", "objects" or "west" is not a unit. Keep 2N, kJ and mW.
+    if (/^[njw]$/.test(unit)) return new RegExp('(?:^|[^a-z])[pfnumkgtµμ]?' + unit + '(?![a-z])').test(normalized);
+    return normalized.includes(unit.toLowerCase());
+  });
 }
 
 function unitMultiplier(unit: string) {

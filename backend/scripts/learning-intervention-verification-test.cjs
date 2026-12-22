@@ -38,6 +38,7 @@ async function testStrictUnexposedSelection() {
     { id: 'C', text: '3' }, { id: 'D', text: '4' }
   ];
   const prisma = {
+    cscaExamTopic: { findFirst: async () => ({ id: 11, code: 'FUNC', title: '函数' }) },
     cscaQuestion: { findMany: async () => [
       { id: 1, version: 2, sourceType: 'manual', questionType: 'single-choice', options, correctAnswer: 'A', knowledgeTags: ['函数'], blueprint: { skill: 'direct' }, designedDifficulty: '中等', empiricalDifficulty: null, difficultyConfidence: null, qualityMetric: null, topic: { id: 11, code: 'FUNC', title: '函数' } },
       { id: 2, version: 1, sourceType: 'manual', questionType: 'single-choice', options, correctAnswer: 'B', knowledgeTags: ['函数'], blueprint: { skill: 'direct' }, designedDifficulty: '中等', empiricalDifficulty: null, difficultyConfidence: null, qualityMetric: { needsReview: true }, topic: { id: 11, code: 'FUNC', title: '函数' } },
@@ -57,6 +58,7 @@ async function testExternalOerPracticeAliasDoesNotBypassVerificationReview() {
     { id: 'C', text: '3' }, { id: 'D', text: '4' }
   ];
   const prisma = {
+    cscaExamTopic: { findFirst: async () => ({ id: 11, code: 'FUNC', title: '函数' }) },
     cscaQuestion: { findMany: async () => [
       {
         id: 10, version: 1, sourceType: 'external_oer', questionType: 'single_choice', options, correctAnswer: 'A',

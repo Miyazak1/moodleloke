@@ -1,10 +1,9 @@
-import type { AdaptiveRoundReport } from './api-types';
+import type { AdaptiveMasteryTopic, AdaptiveRoundReport } from './api-types';
 import { CSCA_PRACTICE_TOPIC_LABELS } from '../content/localized/csca-subjects';
 
 const ALIASES: Record<string, string> = {
   'M-SET-001': 'math-set', 'M-INEQ-001': 'math-inequality', 'M-FUNC-001': 'math-function', 'M-FUNC-002': 'math-function-basic',
   'M-CALC-001': 'math-calculus', 'M-SEQ-001': 'math-sequence', 'M-GEO-001': 'math-plane-geometry', 'M-GEO-002': 'math-solid-geometry',
-  'M-PROB-001': 'math-probability',
   'P-MECH-001': 'physics-motion', 'P-MECH-002': 'physics-force', 'P-MECH-003': 'physics-momentum',
   'P-MECH-004': 'physics-work-energy', 'P-MECH-005': 'physics-circular-gravity', 'P-MECH-006': 'physics-harmonic-wave',
   'P-EM-001': 'physics-electrostatic-field', 'P-EM-002': 'physics-circuit', 'P-EM-003': 'physics-magnetic', 'P-EM-004': 'physics-electromagnetic-induction',
@@ -18,6 +17,7 @@ const ALIASES: Record<string, string> = {
   'C-EXP-001': 'chemistry-laboratory-safety', 'C-EXP-002': 'chemistry-gas-preparation', 'C-EXP-003': 'chemistry-separation-purification', 'C-EXP-004': 'chemistry-industrial-process'
 };
 const CANONICAL: Record<string, [string, string]> = {
+  'M-PROB-001': ['Classical probability and counting', 'Xác suất cổ điển và phép đếm'],
   'M-ALG-001': ['Vectors and complex numbers', 'Vectơ và số phức'],
   'M-STAT-001': ['Statistical characteristics of data', 'Đặc trưng thống kê của dữ liệu'],
   'M-STAT-002': ['Normal distribution', 'Phân phối chuẩn']
@@ -28,10 +28,21 @@ const TITLE_CODES: Record<string, string> = {
   '立体几何': 'math-solid-geometry', '空间几何': 'math-solid-geometry', '平面解析几何': 'math-plane-geometry',
   '向量': 'math-solid-vector', '复数': 'math-complex', '空间直角坐标系': 'math-coordinate-geometry',
   '数列': 'math-sequence', '导数与微积分': 'math-calculus', '导数与微积分初步': 'math-calculus',
-  '概率与统计': 'math-probability', '古典概型与概率计算': 'math-probability', '集合': 'math-set',
+  '概率与统计': 'math-probability', '古典概型与概率计算': 'M-PROB-001', '集合': 'math-set',
   '集合的定义、运算及表示方法': 'math-set', '不等式': 'math-inequality', '不等式的基本性质与解法': 'math-inequality',
   '向量与复数': 'M-ALG-001', '数据的数字特征': 'M-STAT-001', '正态分布的基本概念': 'M-STAT-002'
 };
+
+export function practiceTopicChoices(topics: AdaptiveMasteryTopic[], selected: number | null) {
+  const choices = new Map<string, AdaptiveMasteryTopic>();
+  for (const item of topics) {
+    const group = item.practiceGroup || item.code;
+    const previous = choices.get(group);
+    if (!previous || item.topicId === selected || (previous.topicId !== selected &&
+        (item.lastPracticedAt ?? '') > (previous.lastPracticedAt ?? ''))) choices.set(group, item);
+  }
+  return [...choices.values()];
+}
 
 export function practiceTopicTitle(code: string, title: string, locale: string) {
   if (locale === 'zh-CN' || locale === 'zh' || !han(title)) return title;

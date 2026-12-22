@@ -2,12 +2,14 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { eligibleVerificationRow, trustedQuestionTransferSignature } from '../csca-special-practice/adaptive-question-provider.service';
 import { isReservedForVerification } from '../csca-special-practice/student-question-eligibility';
+import { verificationMatchesTarget } from '../csca-special-practice/student-topic-binding';
 
 const SUBJECTS = ['math', 'physics', 'chemistry'] as const;
 const PRACTICE_BATCH_SIZE = 5;
 const VERIFICATION_BATCH_SIZE = 3;
 
 type CoverageTopic = {
+  syllabusVersion?: string;
   id: number;
   subject: string;
   module: string | null;
@@ -16,6 +18,7 @@ type CoverageTopic = {
 };
 
 type CoverageQuestion = {
+  subject?: string;
   id: number;
   topicId: number;
   status: string;
@@ -50,10 +53,23 @@ export function buildQuestionSupplyCoverage(input: {
   const conceptCards = new Set(input.conceptCardTopicIds);
   const teachingAssets = new Set(input.teachingAssetTopicIds);
   const questionsByTopic = new Map<number, CoverageQuestion[]>();
+  const byId = new Map(input.topics.map(t => [t.id, t]));
   for (const question of input.questions) {
     const rows = questionsByTopic.get(question.topicId) ?? [];
     rows.push(question);
     questionsByTopic.set(question.topicId, rows);
+    const source = byId.get(question.topicId);
+    if (!source?.syllabusVersion || !question.subject || !isReservedForVerification(question)) continue;
+    for (const target of input.topics) {
+      if (!target.syllabusVersion || target.id === source.id || target.subject !== source.subject) continue;
+      if (verificationMatchesTarget({ ...target, syllabusVersion: target.syllabusVersion }, {
+        ...question, subject: question.subject, topic: { ...source, syllabusVersion: source.syllabusVersion }
+      })) {
+        const other = questionsByTopic.get(target.id) ?? [];
+        other.push(question);
+        questionsByTopic.set(target.id, other);
+      }
+    }
   }
   const topics = input.topics.map((topic) => {
     const questions = questionsByTopic.get(topic.id) ?? [];
@@ -139,7 +155,7 @@ export class QuestionSupplyCoverageService {
     const subject = SUBJECTS.includes(subjectValue as typeof SUBJECTS[number]) ? subjectValue : undefined;
     const topics = await this.prisma.cscaExamTopic.findMany({
       where: { status: 'published', ...(subject ? { subject } : { subject: { in: [...SUBJECTS] } }) },
-      select: { id: true, subject: true, module: true, code: true, title: true },
+      select: { id: true, subject: true, module: true, code: true, title: true, syllabusVersion: true },
       orderBy: [{ subject: 'asc' }, { module: 'asc' }, { code: 'asc' }]
     });
     const topicIds = topics.map((topic) => topic.id);
@@ -149,7 +165,7 @@ export class QuestionSupplyCoverageService {
         where: { topicId: { in: topicIds }, status: { in: ['approved', 'published'] } },
         select: {
           id: true, topicId: true, status: true, sourceType: true, sourceQuestionId: true, version: true,
-          prompt: true, syllabusVersion: true, topic: { select: { syllabusVersion: true } },
+          prompt: true, subject: true, syllabusVersion: true, topic: { select: { syllabusVersion: true } },
           designedDifficulty: true, empiricalDifficulty: true, difficultyConfidence: true,
           questionType: true, explanation: true, options: true, correctAnswer: true, knowledgeTags: true,
           generationMetadata: true, reviewMetadata: true,

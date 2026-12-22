@@ -5,6 +5,10 @@ import {
 } from '../ai-questioning/subject-practice-task-family-policy';
 import { isStudentConsumableAiVersionStatus } from '../ai-questioning/question-version-governance';
 import type { Prisma } from '@prisma/client';
+import {
+  compatibleScienceTopics, legacyScienceItem, legacyStem, practiceChildren, scienceCounterpart,
+  taggedPracticeChild, verificationMatchesTarget, verificationSourceCodes
+} from './student-topic-binding';
 import { PrismaService } from '../prisma/prisma.service';
 import { ADAPTIVE_EXPOSURE_SOURCE, AdaptivePlannedQuestion, AdaptivePlannedTopic, IndependentVerificationQuestion } from './csca-adaptive.types';
 import { isIndependentVerificationQuestion, isOrdinaryPracticeOnlyQuestion, isReservedForVerification, isStandardStudentChoiceQuestion } from './student-question-eligibility';
@@ -13,6 +17,8 @@ import { diagnosticDifficultyBand } from './math-initial-diagnostic.policy';
 import { verifiedMathBinding } from '../question-engine-plugin/verified-math-topic-binding';
 
 type CandidateQuestion = {
+  stem?: string;
+  paired?: boolean;
   mathIdentity?: string;
   id: number;
   source: 'special_practice' | 'csca_question';
@@ -23,6 +29,54 @@ type CandidateQuestion = {
   topicCode: string;
   topicTitle: string;
 };
+
+// When an old module has off-topic rows, swap difficulty slots, never the
+// actual question's topic. Keep all distinct hosts and the exact band mix.
+function repairScienceDiagnostic(slots: AdaptivePlannedTopic[], pools: Map<number, CandidateQuestion[]>) {
+  const band = diagnosticDifficultyBand;
+  const hosts = [...new Map(slots.map(t => [t.topicId, t])).values()];
+  const remaining = new Set(slots.map((_, i) => i));
+  const ids = new Set<number>(), stems = new Set<string>();
+  const result: AdaptivePlannedQuestion[] = [];
+  const ordered = [...slots].sort((a,b) => (pools.get(a.topicId)?.length ?? 0) - (pools.get(b.topicId)?.length ?? 0));
+  const unique = new Map(ordered.map(t => [t.topicId,t]));
+  const first = [...unique.values()];
+  const repeats = ordered.filter((t,i) => ordered.findIndex(s=>s.topicId===t.topicId) !== i);
+  const consumed = new Set<number>();
+  let budget = 1000;
+  function place(index: number, flexible: boolean): boolean {
+    if (!remaining.size) return true;
+    if (--budget < 0) return false;
+    const mandatory = index < first.length;
+    const preferred = mandatory ? first[index] : repeats[index-first.length];
+    const choices = mandatory || !flexible ? [preferred] : [preferred,...hosts.filter(t=>t.topicId!==preferred.topicId)];
+    for (const host of choices) {
+      if (!mandatory && consumed.has(host.topicId)) continue;
+      for (const q of pools.get(host.topicId) ?? []) {
+        if (ids.has(q.id) || (q.stem && stems.has(q.stem))) continue;
+        const available = [...remaining].filter(i=>band(slots[i].targetDifficulty)===band(q.difficulty));
+        if (!available.length) continue;
+        const i = available.find(i=>slots[i].topicId===host.topicId) ?? available[0];
+        remaining.delete(i);
+        ids.add(q.id);
+        if (q.stem) stems.add(q.stem);
+        if (!mandatory) consumed.add(host.topicId);
+        result[i] = { ...host, targetDifficulty:slots[i].targetDifficulty,
+          questionId:q.id, questionSource:q.source, questionDifficulty:q.difficulty };
+        if (place(index+1,flexible)) return true;
+        if (!mandatory) consumed.delete(host.topicId);
+        remaining.add(i);
+        ids.delete(q.id);
+        if (q.stem) stems.delete(q.stem);
+        if (budget < 0) return false;
+      }
+    }
+    return false;
+  }
+  if (place(0,false)) return result;
+  budget = 1000;
+  return place(0,true) ? result : [];
+}
 
 function recordFrom(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
@@ -158,26 +212,33 @@ export class AdaptiveQuestionProviderService {
     topicId: number,
     limit: number,
     excludedRefs: string[] = [],
-    constraints: { requireDifferentTransferSignature?: boolean; excludedTransferSignatures?: string[] } = {}
+    constraints: { requireDifferentTransferSignature?: boolean; excludedTransferSignatures?: string[]; reviewedFacet?: string } = {}
   ): Promise<IndependentVerificationQuestion[]> {
+    const target = await this.prisma.cscaExamTopic.findFirst({
+      where: { id: topicId, status: 'published' },
+      select: { id: true, code: true, title: true, subject: true, syllabusVersion: true }
+    });
+    if (!target) return [];
     const candidates = await this.prisma.cscaQuestion.findMany({
       where: {
-        topicId, status: 'approved', sourceType: { notIn: ['ai', MATH_ENGINE_SOURCE, 'math_reading_pilot'] }, sourceQuestionId: null,
-        topic: { status: 'published' }
+        subject: target.subject, status: 'approved', sourceType: { notIn: ['ai', MATH_ENGINE_SOURCE, 'math_reading_pilot'] }, sourceQuestionId: null,
+        topic: { status: 'published', subject: target.subject, OR: [{ id: topicId }, { code: { in: verificationSourceCodes(target, constraints.reviewedFacet) } }] }
       },
       select: {
+        subject: true,
         id: true, version: true, prompt: true, explanation: true, designedDifficulty: true, empiricalDifficulty: true, syllabusVersion: true,
         difficultyConfidence: true, qualityMetric: { select: { needsReview: true } },
         sourceType: true, questionType: true, options: true, correctAnswer: true,
         knowledgeTags: true, generationMetadata: true, reviewMetadata: true,
         blueprint: { select: { skill: true } },
-        topic: { select: { id: true, code: true, title: true, syllabusVersion: true } }
+        topic: { select: { id: true, code: true, title: true, subject: true, syllabusVersion: true } }
       },
       // Filter holds and prior exposures before limiting. A topic can have many generated rows.
       orderBy: [{ version: 'desc' }, { id: 'asc' }]
     });
     const excludedSignatures = new Set(constraints.excludedTransferSignatures ?? []);
     const allowed = candidates.filter((item) => {
+      if (!verificationMatchesTarget(target, item, constraints.reviewedFacet)) return false;
       if (!eligibleVerificationRow(item) || excludedRefs.includes(`csca_question:${item.id}:v${item.version}`)) return false;
       const signature = trustedQuestionTransferSignature(item);
       return !constraints.requireDifferentTransferSignature || Boolean(signature && !excludedSignatures.has(signature));
@@ -200,7 +261,7 @@ export class AdaptiveQuestionProviderService {
       .slice(0, limit)
       .map((item) => ({
         questionId: item.id, questionSource: 'csca_question' as const, questionVersion: item.version,
-        topicId: item.topic.id, topicCode: item.topic.code, topicTitle: item.topic.title,
+        topicId, topicCode: target.code, topicTitle: target.title,
         transferSignature: trustedQuestionTransferSignature(item),
         questionDifficulty: item.empiricalDifficulty && (item.difficultyConfidence ?? 0) >= .35
           ? item.empiricalDifficulty : item.designedDifficulty
@@ -208,6 +269,7 @@ export class AdaptiveQuestionProviderService {
   }
 
   async pickQuestions(userId: number | null, plannedTopics: AdaptivePlannedTopic[], limit: number, difficulty?: 'basic' | 'medium' | 'hard', options: {
+    requireEnglish?: boolean;
     unseenOnly?: boolean; excludeGenerated?: boolean; initialMathDiagnostic?: boolean; initialDiagnostic?: boolean;
     // A read-only inventory survey uses exactly the student eligibility rules.
     inventory?: 'practice' | 'diagnostic';
@@ -321,8 +383,29 @@ export class AdaptiveQuestionProviderService {
         directQuestions.some(q => q.sourceType === MATH_ENGINE_SOURCE && exposurePenaltyFromGovernance(q.reviewMetadata))) {
       return this.pickQuestions(userId, plannedTopics, limit, difficulty, { ...options, fullScan: true }, db);
     }
+    // Only admit mapped, bilingual special-practice rows. Direct questions
+    // (including OER) retain their original scope and approval requirements.
+    const sourceHosts = new Map<number, { id: number; code: string; child: boolean }[]>();
+    const peers = options.initialMathDiagnostic || options.inventory ? []
+      : plannedTopics.flatMap(t => {
+        const peer = scienceCounterpart(t.code);
+        return peer ? [peer] : options.initialDiagnostic ? [] : practiceChildren(t.code);
+      });
+    if (peers.length) {
+      const topics = await db.cscaExamTopic.findMany({
+        where: { status: 'published', OR: [{ id: { in: topicIds } }, { code: { in: peers } }] },
+        select: { id: true, code: true, subject: true, syllabusVersion: true }
+      });
+      for (const source of topics) {
+        const hosts = topics.filter(t => topicIds.includes(t.id) && t.subject === source.subject
+          && (compatibleScienceTopics(t, source) || (!options.initialDiagnostic && practiceChildren(t.code).includes(source.code))));
+        if (hosts.length) sourceHosts.set(source.id, hosts.map(t => ({
+          id: t.id, code: t.code, child: !compatibleScienceTopics(t, source)
+        })));
+      }
+    }
     const mappings = options.initialMathDiagnostic || options.inventory ? [] : await db.cscaTopicMapping.findMany({
-      where: { sourceType: 'special_practice_question', topicId: { in: topicIds }, topic: { status: 'published' } },
+      where: { sourceType: 'special_practice_question', topicId: { in: [...topicIds, ...sourceHosts.keys()] }, topic: { status: 'published' } },
       include: { topic: true }
     });
     const questionIds = Array.from(new Set(mappings.map((mapping) => mapping.sourceId)));
@@ -351,7 +434,8 @@ export class AdaptiveQuestionProviderService {
     }
     const questions = !questionIds.length ? [] : await db.specialPracticeQuestion.findMany({
       where: { id: { in: questionIds }, status: 'published' },
-      select: { id: true, difficulty: true, version: true, prompt: true, options: true, correctAnswer: true, explanation: true, localizations: true }
+      select: { id: true, difficulty: true, version: true, questionType: true, knowledgeTags: true, prompt: true, options: true, correctAnswer: true, explanation: true, localizations: true,
+        topic: { select: { status: true, subject: true } } }
     });
     const figureHolds = options.inventory ? [] : directQuestions.filter(question => !isFigureReadyForPractice(question));
     if (userId !== null && !options.inventory && db === this.prisma && figureHolds.length) await db.cscaAdaptiveInventoryEvent.createMany({ data: figureHolds.map(question => ({
@@ -422,7 +506,35 @@ export class AdaptiveQuestionProviderService {
     }) : [];
     const exposureMap = new Map(exposureRows.map((row) => [`${row.source ?? ADAPTIVE_EXPOSURE_SOURCE}:${row.questionId}`, row]));
     const questionMap = new Map(questions.map((question) => [question.id, question]));
+    const seenLegacyStems = new Set<string>();
+    // Module seeds repeat under different IDs and headings (e.g. optics vs.
+    // geometric optics). Include previous exposures outside this topic's pool.
+    if (userId !== null && !options.initialDiagnostic && questions.some(q =>
+        q.topic?.subject !== 'math' && legacyStem(q.prompt))) {
+      const seen = await db.$queryRaw<{prompt: string}[]>`
+        SELECT q.prompt FROM special_practice_questions q
+        JOIN csca_question_exposures e ON e.question_id = q.id
+        WHERE e.user_id = ${userId} AND e.source IN (${ADAPTIVE_EXPOSURE_SOURCE}, ${ADAPTIVE_EXPOSURE_SOURCE + ':special_practice'})
+          AND q.prompt LIKE '【%】第%'`;
+      for (const q of seen) {
+        const stem = legacyStem(q.prompt);
+        if (stem) seenLegacyStems.add(stem);
+      }
+    }
     const candidatesByTopic = new Map<number, CandidateQuestion[]>();
+    // Both language paths should use the same fresh, bilingual science stock
+    // before falling back to monolingual rows. Keep diagnostic ordering intact.
+    const ordinaryScience = !options.initialDiagnostic && !options.initialMathDiagnostic && !options.inventory
+      && plannedTopics.length > 0 && plannedTopics.every(t => /^(P-|C-|physics-|chemistry-)/.test(t.code));
+    const pairedScience = (q: {prompt: string; explanation: string | null; correctAnswer: string | null; options: unknown; questionType: string}, loc: unknown) => {
+      const zh = recordFrom(recordFrom(loc).zh);
+      const en = recordFrom(recordFrom(loc).en);
+      return !!q.prompt.trim() && !!q.explanation?.trim() && /[\u3400-\u9fff]/.test(q.prompt + q.explanation)
+        && isStandardStudentChoiceQuestion(q) && hasMathEnglishContent(q, loc)
+        && (!zh.correctAnswer || zh.correctAnswer === q.correctAnswer)
+        && (!en.correctAnswer || en.correctAnswer === q.correctAnswer);
+    };
+    const freshFirst = (a: number, b: number) => ordinaryScience ? Number(a > 0) - Number(b > 0) : 0;
 
     for (const question of directCurrentQuestions) {
       const targets=topicIds.includes(question.topicId)?[question.topicId]:[];
@@ -438,6 +550,10 @@ export class AdaptiveQuestionProviderService {
         items.push({
         id: question.id,
         source: 'csca_question',
+        paired: ordinaryScience
+          ? !question.qualityMetric?.needsReview && !isFallbackOrSmokeQuestion(question.generationMetadata)
+            && question.sourceType !== 'math_reading_pilot' && pairedScience(question, recordFrom(question.generationMetadata).localizations)
+          : options.requireEnglish && hasMathEnglishContent(question, recordFrom(question.generationMetadata).localizations),
         difficulty: !options.initialMathDiagnostic && !options.initialDiagnostic && question.empiricalDifficulty && (question.difficultyConfidence ?? 0) >= 0.35 ? question.empiricalDifficulty : question.designedDifficulty,
         mathIdentity: mathEngineIdentityKey(question) ?? undefined,
         exposurePenalty: exposurePenaltyFromGovernance(question.reviewMetadata),
@@ -456,6 +572,8 @@ export class AdaptiveQuestionProviderService {
       if (!question) continue;
       if (isReservedForVerification(question)) continue;
       if (options.initialDiagnostic && isOrdinaryPracticeOnlyQuestion(question)) continue;
+      const legacyItem = legacyScienceItem(mapping.topic.code, question.prompt, question.knowledgeTags);
+      if (legacyItem && (!legacyItem.matches || (!options.initialDiagnostic && seenLegacyStems.has(legacyItem.stem)))) continue;
       const aiRows = aiRowsBySourceQuestionId.get(mapping.sourceId) ?? [];
       const subjectPracticeAiRows = aiRows.filter((row) => !isReservedForVerification(row) && !isOnlineMockExamQuestion(row.generationMetadata, row.reviewMetadata) && !isFallbackOrSmokeQuestion(row.generationMetadata) && isUsableQuestionVersion(row.generationMetadata));
       if (aiRows.length && !subjectPracticeAiRows.some((row) => isFormalSubjectPracticeAiRow(row, mapping.topicId, mapping.topic.syllabusVersion))) {
@@ -468,18 +586,38 @@ export class AdaptiveQuestionProviderService {
           eventType: 'required_figure_unavailable', metadata: { questionSource: 'special_practice', questionVersion: question.version, reason: questionFigure(figureCandidate).reason ?? 'figure_unverified' } } });
         continue;
       }
-      const items = candidatesByTopic.get(mapping.topicId) ?? [];
-      items.push({
-        id: question.id,
-        source: 'special_practice',
-        difficulty: question.difficulty,
-        exposurePenalty: exposurePenaltyFromGovernance(activeAiRow?.reviewMetadata),
-        profilePriority: profilePriorityFromGenerationMetadata(activeAiRow?.generationMetadata),
-        topicId: mapping.topicId,
-        topicCode: mapping.topic.code,
-        topicTitle: mapping.topic.title
-      });
-      candidatesByTopic.set(mapping.topicId, items);
+      const en = recordFrom(recordFrom(question.localizations).en);
+      const zh = recordFrom(recordFrom(question.localizations).zh);
+      const paired = (peers.length > 0 || options.requireEnglish) && isStandardStudentChoiceQuestion(question)
+        && hasMathEnglishContent(question, question.localizations)
+        && (!zh.correctAnswer || zh.correctAnswer === question.correctAnswer)
+        && (!en.correctAnswer || en.correctAnswer === question.correctAnswer);
+      const targets = topicIds.includes(mapping.topicId) ? [mapping.topicId] : [];
+      if (paired && question.topic?.status === 'published' && question.topic.subject === mapping.topic.subject) {
+        for (const host of sourceHosts.get(mapping.topicId) ?? []) {
+          if (host.child && (!isOrdinaryPracticeOnlyQuestion(question)
+            || !taggedPracticeChild(host.code, mapping.topic, question.knowledgeTags))) continue;
+          targets.push(host.id);
+        }
+      }
+      for (const id of targets) {
+        const items = candidatesByTopic.get(id) ?? [];
+        items.push({
+          stem: legacyItem?.stem,
+          paired: ordinaryScience
+            ? question.topic?.status === 'published' && question.topic.subject === mapping.topic.subject && pairedScience(question, question.localizations)
+            : options.requireEnglish && paired,
+          id: question.id,
+          source: 'special_practice',
+          difficulty: question.difficulty,
+          exposurePenalty: exposurePenaltyFromGovernance(activeAiRow?.reviewMetadata),
+          profilePriority: profilePriorityFromGenerationMetadata(activeAiRow?.generationMetadata),
+          topicId: id,
+          topicCode: mapping.topic.code,
+          topicTitle: mapping.topic.title
+        });
+        candidatesByTopic.set(id, items);
+      }
     }
 
     const selected: AdaptivePlannedQuestion[] = [];
@@ -487,13 +625,13 @@ export class AdaptiveQuestionProviderService {
     // persisted contract is migrated to composite source:id keys, never place
     // equal numeric ids from two source tables in the same round.
     const selectedIds = new Set<number>();
+    const selectedStems = new Set<string>();
+    const diagnosticPools = new Map<number, CandidateQuestion[]>();
     const selectedIdentities = new Set<string>();
     for (const plannedTopic of plannedTopics) {
       const preferredQuestionIds = new Set(plannedTopic.preferredQuestionIds ?? []);
       const candidates = (candidatesByTopic.get(plannedTopic.topicId) ?? [])
         .filter(candidate => matchesDifficulty(candidate.difficulty))
-        .filter((candidate) => !selectedIds.has(candidate.id))
-        .filter(candidate => !options.initialDiagnostic || diagnosticDifficultyBand(candidate.difficulty) === diagnosticDifficultyBand(plannedTopic.targetDifficulty))
         .filter(candidate => !candidate.mathIdentity || !selectedIdentities.has(candidate.mathIdentity))
         .filter(candidate => !options.initialMathDiagnostic || (diagnosticDifficultyBand(candidate.difficulty) === diagnosticDifficultyBand(plannedTopic.targetDifficulty) && Boolean(candidate.mathIdentity)))
         .filter(candidate => !options.unseenOnly || !exposureMap.has(`${ADAPTIVE_EXPOSURE_SOURCE}:${candidate.source}:${candidate.id}`))
@@ -507,6 +645,8 @@ export class AdaptiveQuestionProviderService {
             ?? (b.source === 'special_practice' ? exposureMap.get(`${ADAPTIVE_EXPOSURE_SOURCE}:${b.id}`)?.seenCount : undefined)
             ?? 0;
           return (
+            freshFirst(aExposure, bExposure) ||
+            Number(!!b.paired) - Number(!!a.paired) ||
             a.exposurePenalty - b.exposurePenalty ||
             a.profilePriority - b.profilePriority ||
             aPreferred - bPreferred ||
@@ -515,9 +655,12 @@ export class AdaptiveQuestionProviderService {
             a.id - b.id
           );
         });
-      const next = candidates[0];
+      if (options.initialDiagnostic) diagnosticPools.set(plannedTopic.topicId, candidates);
+      const next = candidates.find(q => !selectedIds.has(q.id) && (!q.stem || !selectedStems.has(q.stem))
+        && (!options.initialDiagnostic || diagnosticDifficultyBand(q.difficulty) === diagnosticDifficultyBand(plannedTopic.targetDifficulty)));
       if (!next) continue;
       selectedIds.add(next.id);
+      if (next.stem) selectedStems.add(next.stem);
       if(next.mathIdentity)selectedIdentities.add(next.mathIdentity);
       selected.push({
         ...plannedTopic,
@@ -528,6 +671,11 @@ export class AdaptiveQuestionProviderService {
       if (selected.length >= limit) return selected;
     }
 
+    if (options.initialDiagnostic && selected.length < limit && plannedTopics.length === limit && limit === 20
+        && plannedTopics.some(t=>/^(chemistry|physics)-/.test(t.code))) {
+      const repaired = repairScienceDiagnostic(plannedTopics, diagnosticPools);
+      if (repaired.length === limit) return repaired;
+    }
     const complete=()=>{
       if(selected.length<limit && !options.fullScan && candidateIds.length<eligible.length){
         return this.pickQuestions(userId,plannedTopics,limit,difficulty,{...options,fullScan:true},db);
@@ -548,6 +696,8 @@ export class AdaptiveQuestionProviderService {
           ?? (b.source === 'special_practice' ? exposureMap.get(`${ADAPTIVE_EXPOSURE_SOURCE}:${b.id}`)?.seenCount : undefined)
           ?? 0;
         return (
+          freshFirst(aExposure, bExposure) ||
+          Number(!!b.paired) - Number(!!a.paired) ||
           a.exposurePenalty - b.exposurePenalty ||
           a.profilePriority - b.profilePriority ||
           aExposure - bExposure ||
@@ -556,10 +706,13 @@ export class AdaptiveQuestionProviderService {
         );
       });
     for (const candidate of fallbackCandidates) {
+      if (selectedIds.has(candidate.id)) continue;
+      if (candidate.stem && selectedStems.has(candidate.stem)) continue;
       if (candidate.mathIdentity && selectedIdentities.has(candidate.mathIdentity)) continue;
       const plannedTopic = plannedTopics.find((topic) => topic.topicId === candidate.topicId);
       if (!plannedTopic) continue;
       selectedIds.add(candidate.id);
+      if (candidate.stem) selectedStems.add(candidate.stem);
       if (candidate.mathIdentity) selectedIdentities.add(candidate.mathIdentity);
       selected.push({
         ...plannedTopic,

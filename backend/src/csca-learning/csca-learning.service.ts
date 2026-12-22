@@ -1531,6 +1531,7 @@ export class CscaLearningService {
   }
 
   async completeWrongPatternReview(userId: number, patternId: number, options?: {
+    reviewedQuestionId?: number;
     dailyPlanReviewCompletion?: DailyPlanReviewContext & { questionId: number | null };
   }) {
     const pattern = await this.prisma.cscaWrongPattern.findFirst({
@@ -1550,6 +1551,10 @@ export class CscaLearningService {
     const now = new Date();
     const metadata = jsonRecord(pattern.metadata);
     const reviewCount = Math.max(0, Number(metadata.reviewCount ?? 0) || 0) + 1;
+    // Keep the server-recorded source with the selected mistake. Numeric IDs
+    // can collide across banks, so never infer a missing source from the client.
+    const refs = Array.isArray(metadata.recentQuestionRefs) ? recentQuestionRefsFrom(metadata)
+      .filter(ref => ref.questionId === options?.reviewedQuestionId) : [];
     const planCompletion = options?.dailyPlanReviewCompletion ? {
       ...options.dailyPlanReviewCompletion,
       completedAt: now.toISOString()
@@ -1576,6 +1581,7 @@ export class CscaLearningService {
           ...metadata,
           reviewCount,
           lastReviewCompletedAt: now.toISOString(),
+          reviewedQuestionRef: refs.length === 1 ? refs[0] : null,
           ...(planCompletion ? {
             dailyPlanReviewCompletion: planCompletion,
             dailyPlanReviewCompletions: planCompletions
@@ -1653,12 +1659,13 @@ export class CscaLearningService {
         }
       }
     });
-    return this.completeWrongPatternReview(userId, pattern.id, planContext ? {
-      dailyPlanReviewCompletion: {
+    return this.completeWrongPatternReview(userId, pattern.id, {
+      reviewedQuestionId: questionId,
+      dailyPlanReviewCompletion: planContext ? {
         ...planContext,
         questionId: Number.isInteger(questionId) && questionId > 0 ? questionId : null
-      }
-    } : undefined);
+      } : undefined
+    });
   }
 
   private async subjectMasteryAverage(userId: number, subject: CscaLearningSubject) {

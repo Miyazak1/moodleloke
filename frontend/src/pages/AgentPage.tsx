@@ -1,4 +1,4 @@
-import { practiceTopicTitle } from '../lib/adaptive-report-presentation';
+import { practiceTopicChoices, practiceTopicTitle } from '../lib/adaptive-report-presentation';
 import { studentFeedbackCopy } from '../content/student-feedback-copy';
 import { PracticeUsageNotice, practiceQuotaError } from '../components/PracticeUsageNotice';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
@@ -499,7 +499,8 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
     return window.localStorage.getItem(AGENT_FREE_PRACTICE_MODE_STORAGE_KEY) === 'single_topic' ? 'single_topic' : 'mixed';
   });
   const [freePracticeTopicId, setFreePracticeTopicId] = useState<number | null>(null);
-  const [freePracticeTopics, setFreePracticeTopics] = useState<AdaptiveMasteryTopic[]>([]);
+  const [allPracticeTopics, setFreePracticeTopics] = useState<AdaptiveMasteryTopic[]>([]);
+  const freePracticeTopics = useMemo(() => practiceTopicChoices(allPracticeTopics, freePracticeTopicId), [allPracticeTopics, freePracticeTopicId]);
   const [freePracticeTopicsLoading, setFreePracticeTopicsLoading] = useState(false);
   const [freePracticeTopicsError, setFreePracticeTopicsError] = useState('');
   const [isStartingFreePractice, setIsStartingFreePractice] = useState(false);
@@ -571,7 +572,7 @@ export function AgentPage({ currentUser, isResolvingAuth, host }: AgentPageProps
           ? selected
           : topics.some((item) => item.topicId === saved)
             ? saved
-            : topics[0]?.topicId ?? null);
+            : practiceTopicChoices(topics, null)[0]?.topicId ?? null);
       })
       .catch((loadError) => {
         if (!current) return;

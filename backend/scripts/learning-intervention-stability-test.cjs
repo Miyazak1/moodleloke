@@ -39,6 +39,7 @@ function trustedQuestion(id, skill) {
 
 async function testTransferRequiresDifferentTrustedStructure() {
   const prisma = {
+    cscaExamTopic: { findFirst: async () => ({ id: 11, code: 'FUNC', title: '函数' }) },
     cscaQuestion: { findMany: async () => [trustedQuestion(1, 'direct'), trustedQuestion(2, 'graph'), trustedQuestion(3, null), trustedQuestion(4, 'application')] },
     cscaQuestionExposure: { findMany: async () => [] },
     assessmentItemExposure: { findMany: async () => [] },

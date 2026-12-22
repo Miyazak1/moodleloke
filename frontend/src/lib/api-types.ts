@@ -2801,6 +2801,7 @@ export type AdaptiveRoundReport = {
 };
 
 export type AdaptiveMasteryTopic = {
+  practiceGroup?: string;
   topicId: number;
   subject: SpecialPracticeSubject;
   code: string;
