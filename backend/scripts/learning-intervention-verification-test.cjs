@@ -81,6 +81,32 @@ async function testExternalOerPracticeAliasDoesNotBypassVerificationReview() {
   assert.deepEqual(selected.map((item) => item.questionId), [11]);
 }
 
+async function testMixedVerificationLanguages() {
+  const topic = { id: 11, code: 'M-FUNC-001', subject: 'math', syllabusVersion: '2025' };
+  const options = ['A','B','C','D'].map((id,i)=>({id,text:String(i+1)}));
+  const common = { version:1, subject:topic.subject, topic, syllabusVersion:topic.syllabusVersion,
+    sourceType:'manual', questionType:'single-choice', options, correctAnswer:'A',
+    reviewMetadata:{publicationScope:'independent_verification'} };
+  const translated = (id,answer='A') => ({...common,id,generationMetadata:{localizations:{
+    en:{prompt:'Find the value.',options,explanation:'The value is 1.',correctAnswer:answer}
+  }}});
+  const legacy = {...common,id:5,sourceType:'external_oer',reviewMetadata:{externalImport:{
+    publicationScope:'independent_verification',contentReviewed:true,answerRecomputed:true
+  }}};
+  const rows = [legacy, translated(6,'B'), {...translated(7),qualityMetric:{needsReview:true}},
+    translated(8),translated(9),translated(10),translated(11)];
+  const service = new AdaptiveQuestionProviderService({
+    cscaExamTopic:{findFirst:async()=>topic}, cscaQuestion:{findMany:async()=>rows},
+    cscaQuestionExposure:{findMany:async()=>[{questionId:8}]},
+    assessmentItemExposure:{findMany:async()=>[]}, learningEvidenceEvent:{findMany:async()=>[]}
+  });
+  const pick = async (requireEnglish,excluded=[]) => (await service.pickIndependentVerificationQuestions(
+    42,11,3,excluded,{requireEnglish})).map(q=>q.questionId);
+  assert.equal((await pick(false))[0],5);
+  assert.deepEqual(await pick(true),[9,10,11]);
+  assert.deepEqual(await pick(true,['csca_question:10:v1']),[9,11]);
+}
+
 async function testShortageAndMockSuppression() {
   let saved;
   const supplyRequests = [];
@@ -211,6 +237,7 @@ function testIsolationAndLeakageGuards() {
 async function main() {
   await testStrictUnexposedSelection();
   await testExternalOerPracticeAliasDoesNotBypassVerificationReview();
+  await testMixedVerificationLanguages();
   await testShortageAndMockSuppression();
   await testExcludedDeliveryCannotCreateVerification();
   await testStartReplayAndOutcomeEvidence();

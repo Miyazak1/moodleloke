@@ -698,7 +698,9 @@ export class CscaAdaptiveService {
     // A wrong-pattern check measures an existing review. Never fill its slots from
     // ordinary practice, including mappings to published SpecialPractice rows.
     const measurement = verification
-      ? await this.questionProvider.pickIndependentVerificationQuestions(userId, focusTopicId!, roundSize, [], { reviewedFacet: reviewFacet })
+      ? await this.questionProvider.pickIndependentVerificationQuestions(userId, focusTopicId!, roundSize, [], {
+          reviewedFacet: reviewFacet, requireEnglish: adaptiveLanguage(this.sessionQuestionLanguage(session)) === 'en'
+        })
       : null;
     let plannedQuestions = measurement
       ? measurement.map((q, i) => ({ ...plan.plannedTopics[i], ...q }))

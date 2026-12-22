@@ -127,7 +127,7 @@ async function topics(tx,pack,before) {
 }
 async function preflight(tx,pack) {
   phase = 'syllabus';
-  await topics(tx,pack,true);
+  const exam = await topics(tx,pack,true);
   phase = 'admin-validation';
   const result = await new CscaSpecialPracticeService(tx).validateAdminImport(pack.payload);
   assert(result.ok && !result.warnings.length && result.previews.length===35);
@@ -135,14 +135,39 @@ async function preflight(tx,pack) {
   phase = 'duplicate-check';
   const prior = await tx.$queryRawUnsafe("SELECT prompt,localizations #>> '{zh,prompt}' AS zh,localizations #>> '{en,prompt}' AS en FROM special_practice_questions UNION ALL SELECT prompt,generation_metadata #>> '{localizations,zh,prompt}',generation_metadata #>> '{localizations,en,prompt}' FROM csca_questions");
   assert(!prior.some(q=>[q.prompt,q.zh,q.en].some(s=>s && pack.stems.has(norm(s)))));
+  if (op==='preflight') {
+    // Preview the approved rows without allocating sequence values or writing to production.
+    phase = 'verification-preview';
+    let topicId = (await tx.cscaExamTopic.aggregate({_max:{id:true}}))._max.id ?? 0;
+    let questionId = (await tx.cscaQuestion.aggregate({_max:{id:true}}))._max.id ?? 0;
+    for (const code of gapCodes) exam.get(code).id = ++topicId;
+    const direct = verificationRows(pack,exam,publicationScope(false)).map(q=>({
+      ...q,id:++questionId,version:1,sourceQuestionId:null,qualityMetric:null,blueprint:null
+    }));
+    await verifyInventory(tx,exam,direct,true);
+  }
+}
+function publicationScope(rehearsal) {
+  return {engineeringTestOnly:rehearsal,formalPublicationAllowed:!rehearsal,
+    studentPublicationAllowed:!rehearsal,releaseBatch:digest};
+}
+function verificationRows(pack,exam,scope) {
+  return pack.verification.map(i=>{
+    const t = exam.get(i.topicCode);
+    assert.equal(i.reviewMetadata.publicationScope,'independent_verification');
+    return {subject:t.subject,topicId:t.id,sourceType:'manual',designedDifficulty:i.designedDifficulty,
+      syllabusVersion:t.syllabusVersion,questionType:'single-choice',...i.localizations.zh,
+      knowledgeTags:[t.code,t.title],optionMetadata:i.optionMetadata,reviewMetadata:{...i.reviewMetadata,...scope},
+      status:'approved',generationMetadata:{batch:digest,key:i.key,taskFamily:i.skill,
+        targetUseCase:'independent_verification',localizations:i.localizations}};
+  });
 }
 async function insert(tx,pack,decision) {
   phase = 'insert';
   assert.equal((await tx.cscaExamTopic.createMany({data:chemistry()})).count,2);
   const exam = await topics(tx,pack,false);
   const topicIds = [];
-  const scope = {engineeringTestOnly:decision.rehearsal,formalPublicationAllowed:!decision.rehearsal,
-    studentPublicationAllowed:!decision.rehearsal,releaseBatch:digest};
+  const scope = publicationScope(decision.rehearsal);
   for (const {questions,...topic} of pack.payload.topics) {
     const {id} = await tx.specialPracticeTopic.create({data:{...topic,status:'published'}});
     topicIds.push(id);
@@ -153,15 +178,7 @@ async function insert(tx,pack,decision) {
   const mappings = special.map(q=>({sourceType:'special_practice_question',sourceId:q.id,
     topicId:exam.get(q.localizations._candidateBatch.topicCode).id}));
   assert.equal((await tx.cscaTopicMapping.createMany({data:mappings})).count,481);
-  const direct = pack.verification.map(i=>{
-    const t = exam.get(i.topicCode);
-    assert.equal(i.reviewMetadata.publicationScope,'independent_verification');
-    return {subject:t.subject,topicId:t.id,sourceType:'manual',designedDifficulty:i.designedDifficulty,
-      syllabusVersion:t.syllabusVersion,questionType:'single-choice',...i.localizations.zh,
-      knowledgeTags:[t.code,t.title],optionMetadata:i.optionMetadata,reviewMetadata:{...i.reviewMetadata,...scope},
-      status:'approved',generationMetadata:{batch:digest,key:i.key,taskFamily:i.skill,
-        targetUseCase:'independent_verification',localizations:i.localizations}};
-  });
+  const direct = verificationRows(pack,exam,scope);
   assert.equal((await tx.cscaQuestion.createMany({data:direct})).count,441);
   const rows = await tx.cscaQuestion.findMany({where:{generationMetadata:{path:['batch'],equals:digest}},orderBy,select:{id:true}});
   return {decision,topicIds,specialIds:ids(special),directIds:ids(rows),gapIds:gapCodes.map(code=>exam.get(code).id)};
@@ -209,10 +226,49 @@ async function inspect(tx,pack,ledger) {
   return {exam,direct};
 }
 
+// A legitimate older item can rank before the new batch. Check every new ID and
+// version in the full eligible pool, without replacing a missing ID with a legacy one.
+async function verifyInventory(tx,exam,direct,preview=false) {
+  const released = new Set(ids(direct));
+  assert.equal(released.size,441);
+  assert.equal(exam.size,47);
+  const legacyInFirst = {zh:0,en:0};
+  const empty = {findMany:async()=>[]};
+  for (const t of exam.values()) {
+    const batch = direct.filter(q=>q.topicId===t.id);
+    const expected = new Map(batch.map(q=>[q.id,q.version]));
+    phase = 'verification-' + t.code;
+    assert.equal(expected.size,['M-GEO-002','M-ALG-001'].includes(t.code) ? 18 : 9);
+    const provider = new AdaptiveQuestionProviderService({
+      cscaQuestionExposure:empty,assessmentItemExposure:empty,learningEvidenceEvent:empty,
+      cscaExamTopic:preview ? {findFirst:async ({where})=>{
+        assert.equal(where.id,t.id);
+        assert.equal(where.status,t.status);
+        return t;
+      }} : tx.cscaExamTopic,
+      cscaQuestion:preview ? {findMany:async args=>[
+        ...await tx.cscaQuestion.findMany(args),...batch.map(q=>({...q,topic:t}))
+      ]} : tx.cscaQuestion
+    });
+    for (const lang of languages) {
+      phase = 'verification-' + t.code + '-' + lang;
+      const picked = await provider.pickIndependentVerificationQuestions(2147483646,t.id,
+        Number.MAX_SAFE_INTEGER,[],{requireEnglish:lang==='en'});
+      assert(picked.every(r=>r.questionSource==='csca_question' && r.topicId===t.id && r.topicCode===t.code));
+      assert.equal(new Set(picked.map(r=>r.questionId)).size,picked.length);
+      const found = picked.filter(r=>released.has(r.questionId));
+      assert.deepEqual(new Map(found.map(r=>[r.questionId,r.questionVersion])),expected);
+      legacyInFirst[lang] += picked.slice(0,expected.size).filter(r=>!released.has(r.questionId)).length;
+    }
+  }
+  console.log(preview?'VERIFICATION_PREVIEW_OK':'VERIFICATION_OK',JSON.stringify({topics:47,zh:441,en:441,legacyInFirst}));
+}
+
 // Exercise the compiled planner/provider against real rows with in-memory exposures only.
 // The probe cannot change a student's history, create a user or start a generation job.
 async function inventory(tx,pack,ledger) {
-  const {exam} = await inspect(tx,pack,ledger);
+  const {exam,direct} = await inspect(tx,pack,ledger);
+  await verifyInventory(tx,exam,direct);
   let seen = [];
   const memory = {
     cscaExamTopic:tx.cscaExamTopic, cscaTopicMapping:tx.cscaTopicMapping, cscaQuestion:tx.cscaQuestion,
@@ -228,18 +284,6 @@ async function inventory(tx,pack,ledger) {
   };
   const provider = new AdaptiveQuestionProviderService(memory);
   const fresh = 2147483646;
-  const reserve = new Set();
-  for (const t of exam.values()) {
-    phase = 'verification-' + t.code;
-    const expected = ['M-GEO-002','M-ALG-001'].includes(t.code) ? 18 : 9;
-    const picked = await provider.pickIndependentVerificationQuestions(fresh,t.id,expected);
-    assert.equal(picked.length,expected);
-    for (const q of picked) {
-      assert(ledger.directIds.includes(q.questionId));
-      reserve.add(q.questionId);
-    }
-  }
-  assert.equal(reserve.size,441);
   // Legacy practice entries use v1. The counterpart map below limits them to one-to-one aliases.
   const active = await tx.cscaExamTopic.findMany({where:{status:'published'}});
   const pool = new Map();

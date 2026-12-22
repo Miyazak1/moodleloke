@@ -212,7 +212,7 @@ export class AdaptiveQuestionProviderService {
     topicId: number,
     limit: number,
     excludedRefs: string[] = [],
-    constraints: { requireDifferentTransferSignature?: boolean; excludedTransferSignatures?: string[]; reviewedFacet?: string } = {}
+    constraints: { requireDifferentTransferSignature?: boolean; excludedTransferSignatures?: string[]; reviewedFacet?: string; requireEnglish?: boolean } = {}
   ): Promise<IndependentVerificationQuestion[]> {
     const target = await this.prisma.cscaExamTopic.findFirst({
       where: { id: topicId, status: 'published' },
@@ -240,6 +240,11 @@ export class AdaptiveQuestionProviderService {
     const allowed = candidates.filter((item) => {
       if (!verificationMatchesTarget(target, item, constraints.reviewedFacet)) return false;
       if (!eligibleVerificationRow(item) || excludedRefs.includes(`csca_question:${item.id}:v${item.version}`)) return false;
+      if (constraints.requireEnglish) {
+        const loc = recordFrom(item.generationMetadata).localizations;
+        const answer = recordFrom(recordFrom(loc).en).correctAnswer;
+        if (!hasMathEnglishContent(item, loc) || (answer && answer !== item.correctAnswer)) return false;
+      }
       const signature = trustedQuestionTransferSignature(item);
       return !constraints.requireDifferentTransferSignature || Boolean(signature && !excludedSignatures.has(signature));
     }).sort((a, b) => Number(isReservedForVerification(b)) - Number(isReservedForVerification(a)));
